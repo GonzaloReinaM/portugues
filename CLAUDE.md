@@ -4,6 +4,7 @@ App web instalable, sin servidor, para una persona en Android. El repositorio es
 
 ## Comandos
 - `npm run check` comprueba contenido, tipos, estilo, pruebas, compilación, código muerto y duplicado.
+- `npm run horas` repite las pruebas de `src/core/` en hora de Madrid, São Paulo y Shanghái. Va dentro de `check`.
 - `npm run e2e -- --trace off` hace el recorrido en tamaño de móvil y sin red.
 - `npm run dev` para desarrollar.
 

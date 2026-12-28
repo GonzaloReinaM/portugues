@@ -26,7 +26,8 @@
     "contenido": "node scripts/contenido.mjs",
     "dev": "npm run contenido && vite",
     "build": "npm run contenido && vite build",
-    "check": "npm run contenido && tsc && eslint . && vitest run --exclude 'e2e/**' && vite build && knip && jscpd src scripts",
+    "check": "npm run contenido && tsc && eslint . && vitest run --exclude 'e2e/**' && npm run horas && vite build && knip && jscpd src scripts",
+    "horas": "for z in Europe/Madrid America/Sao_Paulo Asia/Shanghai; do TZ=$z vitest run src/core || exit 1; done",
     "e2e": "playwright test"
   }
 }

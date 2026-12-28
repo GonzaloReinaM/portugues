@@ -1,20 +1,23 @@
 // Reglas de las estrellas (especificación, apartado 8). Sin estado registrado, la palabra está gris.
-import { PLAZOS } from './ajustes';
+import { DIAS_MAL_ESCRITA, PLAZOS } from './ajustes';
+import { dia, sumarDias } from './dias';
 import type { Estado, Motivo } from './tipos';
 
 export type Estrellas = Estado['estrellas'];
 
-const DIA = 24 * 60 * 60 * 1000;
-const dia = (iso: string): string => new Date(iso).toLocaleDateString('sv');
-const diasEntre = (a: string, b: string): number => (Date.parse(dia(b)) - Date.parse(dia(a))) / DIA;
-const sumarDias = (iso: string, dias: number): string => new Date(Date.parse(iso) + dias * DIA).toISOString();
+/** Dónde se ha acertado. */
+export type Donde = 'escribir' | 'memorizar' | 'conjugar' | 'hueco' | 'frase' | 'texto' | 'chat';
+
+/** Sitios en los que la palabra va dentro de una frase. Hace falta uno para llegar al verde. */
+const EN_FRASE: readonly Donde[] = ['hueco', 'frase', 'texto', 'chat'];
 
 const vacio = (id: string, estrellas: Estrellas): Estado => ({ id, estrellas, aMano: false, aciertoEnFrase: false });
-const acotar = (n: number): Estrellas => Math.max(0, Math.min(3, n)) as Estrellas;
+const bajar = (e: Estrellas): Estrellas => Math.max(0, e - 1) as Estrellas;
+const mismoDia = (fecha: string | undefined, ahora: string): boolean => fecha !== undefined && dia(fecha) === dia(ahora);
 
 /** Aplica el enfriado: un verde ganado vuelve a amarillo si lleva demasiado sin acertarse. */
 export function alDia(e: Estado, ahora: string): Estado {
-  if (e.estrellas !== 3 || e.aMano || !e.enfriaEl || ahora < e.enfriaEl) return e;
+  if (e.estrellas !== 3 || e.aMano || !e.enfriaEl || dia(ahora) < dia(e.enfriaEl)) return e;
   const frio: Estado = { ...e, estrellas: 2, seEnfrio: true };
   delete frio.enfriaEl;
   return frio;
@@ -27,47 +30,79 @@ export function ponerAMano(id: string, previo: Estado | undefined, estrellas: Es
   return e;
 }
 
-/** Un acierto escrito. `enFrase` si la palabra iba dentro de una frase, un texto o un chat. */
-export function acertar(id: string, previo: Estado | undefined, ahora: string, enFrase = false): Estado {
-  const antes = previo ? alDia(previo, ahora) : undefined;
+/** La gramática solo sube sola con huecos y conjugando. Las palabras, en cualquier sitio. */
+export function subeSola(que: 'palabra' | 'estructura', donde: Donde): boolean {
+  return que === 'palabra' || donde === 'hueco' || donde === 'conjugar';
+}
+
+/** Un acierto escrito. Sube una como mucho al día, y ninguna si hoy ya se ha fallado. */
+export function acertar(id: string, previo: Estado | undefined, ahora: string, donde: Donde): Estado {
+  const antes = previo ? alDia(previo, ahora) : vacio(id, 0);
+  const primerAcierto = antes.primerAcierto ?? ahora;
   const e: Estado = {
-    ...(antes ?? vacio(id, 0)),
-    primerAcierto: antes?.primerAcierto ?? ahora,
+    ...antes,
+    primerAcierto,
     ultimoAcierto: ahora,
-    aciertoEnFrase: enFrase || (antes?.aciertoEnFrase ?? false),
+    vistaEl: ahora,
+    aciertoEnFrase: antes.aciertoEnFrase || EN_FRASE.includes(donde),
   };
-  const yaSubioHoy = e.subioEl !== undefined && dia(e.subioEl) === dia(ahora);
-  if (!yaSubioHoy) {
-    const maduro = e.aciertoEnFrase && diasEntre(e.primerAcierto ?? ahora, ahora) >= PLAZOS.paraVerde;
-    const tope = maduro ? 3 : 2;
-    const siguiente = antes ? Math.min(antes.estrellas + 1, Math.max(tope, antes.estrellas)) : 1;
-    if (!antes || siguiente > antes.estrellas) {
-      e.estrellas = acotar(siguiente);
-      e.aMano = false;
-      e.subioEl = ahora;
-    }
+  delete e.malEscrita;
+  const maduro = e.aciertoEnFrase && dia(ahora) - dia(primerAcierto) >= PLAZOS.paraVerde;
+  const puedeSubir = !mismoDia(antes.subioEl, ahora) && !mismoDia(antes.ultimoFallo, ahora);
+  if (puedeSubir && antes.estrellas < (maduro ? 3 : 2)) {
+    e.estrellas = (antes.estrellas + 1) as Estrellas;
+    e.aMano = false;
+    e.subioEl = ahora;
   }
   if (e.estrellas === 3 && !e.aMano) e.enfriaEl = sumarDias(ahora, e.seEnfrio ? PLAZOS.recuperada : PLAZOS.seEnfria);
   return e;
 }
 
-/** Estrellas que se proponen al marcar un fallo. Una palabra gris que se falla queda en rojo. */
-export function propuesta(motivo: Exclude<Motivo, 'dedo'>, previo: Estado | undefined): Estrellas {
-  if (motivo === 'no-la-sabia' || !previo) return motivo === 'no-me-salio' ? 1 : 0;
-  if (motivo === 'no-me-salio') return 1;
-  if (motivo === 'mal-escrita') return previo.estrellas;
-  return acotar(previo.estrellas - 1);
+/** Fechas en que se ha escrito mal desde el último acierto, contando la de ahora. Una por día. */
+function malEscritas(e: Estado | undefined, ahora: string): string[] {
+  const fechas = e?.malEscrita ?? [];
+  return fechas.some((f) => mismoDia(f, ahora)) ? fechas : [...fechas, ahora];
 }
 
-/** Un fallo deja las estrellas propuestas, o las que el usuario elija. */
-export function fallar(id: string, previo: Estado | undefined, ahora: string, estrellas: Estrellas): Estado {
-  const antes = previo ? alDia(previo, ahora) : undefined;
-  const e: Estado = { ...(antes ?? vacio(id, estrellas)), estrellas, aMano: false };
-  if (estrellas < 3) delete e.enfriaEl;
+/** Estrellas que se proponen al marcar un fallo. Una palabra gris que se falla queda en rojo. */
+export function propuesta(motivo: Exclude<Motivo, 'dedo'>, previo: Estado | undefined, ahora: string): Estrellas {
+  if (motivo === 'no-me-salio') return 1;
+  if (motivo === 'no-la-sabia' || !previo) return 0;
+  const { estrellas } = alDia(previo, ahora);
+  if (motivo === 'mal-escrita' && malEscritas(previo, ahora).length < DIAS_MAL_ESCRITA) return estrellas;
+  return bajar(estrellas);
+}
+
+/**
+ * Un fallo deja las estrellas propuestas o, si el usuario elige otras, las suyas, que cuentan como puestas a mano.
+ * Al cambiar de motivo se llama otra vez con el estado de antes de responder.
+ */
+export function fallar(
+  id: string,
+  previo: Estado | undefined,
+  ahora: string,
+  motivo: Exclude<Motivo, 'dedo'>,
+  elegidas?: Estrellas,
+): Estado {
+  const antes = previo ? alDia(previo, ahora) : vacio(id, 0);
+  const propuestas = propuesta(motivo, previo, ahora);
+  const estrellas = elegidas ?? propuestas;
+  const e: Estado = {
+    ...antes,
+    estrellas,
+    aMano: estrellas !== propuestas || (estrellas === antes.estrellas && antes.aMano),
+    ultimoFallo: ahora,
+    vistaEl: ahora,
+  };
+  if (motivo === 'mal-escrita') {
+    const fechas = malEscritas(previo, ahora);
+    e.malEscrita = fechas.length < DIAS_MAL_ESCRITA ? fechas : [];
+  }
+  if (estrellas < 3 || e.aMano) delete e.enfriaEl;
   return e;
 }
 
-/** Leer un texto pasa a 1 las grises que no se tocaron. Las demás no cambian. */
-export function leer(id: string, previo: Estado | undefined): Estado {
-  return previo ?? vacio(id, 1);
+/** Leer un texto pasa a 1 las grises que no se tocaron. Las demás conservan sus estrellas. */
+export function leer(id: string, previo: Estado | undefined, ahora: string): Estado {
+  return { ...(previo ?? vacio(id, 1)), vistaEl: ahora };
 }
