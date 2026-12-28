@@ -1,4 +1,5 @@
 import 'fake-indexeddb/auto';
+import { openDB } from 'idb';
 import { describe, expect, it } from 'vitest';
 import { abrirAlmacen } from './db';
 
@@ -29,5 +30,37 @@ describe('almacén', () => {
     await expect(a.reemplazar({ respuestas: [], notas: [rota] })).rejects.toThrow();
     expect((await a.todo()).notas.map((n) => n.texto)).toEqual(['intacta']);
     a.cerrar();
+  });
+
+  it('guarda las estrellas y las cambia sin duplicar', async () => {
+    const a = await abrirAlmacen('estrellas');
+    expect(await a.estado('w0001')).toBeUndefined();
+    await a.guardarEstado({ id: 'w0001', estrellas: 1, aMano: false, aciertoEnFrase: false });
+    await a.guardarEstado({ id: 'w0001', estrellas: 2, aMano: true, aciertoEnFrase: false });
+    a.cerrar();
+    const b = await abrirAlmacen('estrellas');
+    expect(await b.estados()).toEqual([{ id: 'w0001', estrellas: 2, aMano: true, aciertoEnFrase: false }]);
+    b.cerrar();
+  });
+
+  it('pasar de la base publicada (versión 1) a la nueva no pierde nada', async () => {
+    // La forma de la versión 1 se escribe aquí a mano: es la que hay en el móvil.
+    const vieja = await openDB('antigua', 1, {
+      upgrade(db) {
+        db.createObjectStore('respuestas', { keyPath: 'id' });
+        db.createObjectStore('notas', { keyPath: 'id' });
+        db.createObjectStore('ajustes');
+      },
+    });
+    const nota = { id: 'n1', dispositivo: 'd1', perfil: 'p1', fecha: '2026-12-28', version: '1', pantalla: 'libro', texto: 'antes' };
+    await vieja.put('notas', nota);
+    await vieja.put('ajustes', 'd1', 'dispositivo');
+    vieja.close();
+
+    const nueva = await abrirAlmacen('antigua');
+    expect((await nueva.todo()).notas).toEqual([nota]);
+    expect(nueva.origen('2').dispositivo).toBe('d1');
+    expect(await nueva.estados()).toEqual([]);
+    nueva.cerrar();
   });
 });

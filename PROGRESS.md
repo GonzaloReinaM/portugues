@@ -1,15 +1,11 @@
 # Por dónde vamos
 
-| Fase | Estado |
+Se sigue el plan de 50 pasos del brain (`30-personal/portugues/plan-pasos.md`), un paso cada vez.
+
+| Paso | Estado |
 |---|---|
-| 1. Prueba del móvil | Hecha |
-| Esqueleto (0.1.0) | Publicado. Falta que el usuario lo pruebe en el móvil |
-| 2. Libro, buscador, ficha y copia (0.2.1) | Construida. Falta la prueba en el móvil |
-| 3. Estrellas y Estado | Sin empezar |
-| 4. Memorizar y frases | Sin empezar |
-| 5. Flujo de repaso | Sin empezar |
-| 6. Textos y chats | Sin empezar |
-| 7. Enviar a Claude y actualización | Sin empezar (ya hay descarga de respuestas) |
-| 8. Contenido de los puntos 1 y 2 | Sin empezar |
+| 1. Base de respuestas y notas | Hecho |
+| 2. Base de las estrellas | Hecho. Base en versión 2. La copia todavía no las incluye (paso 5) |
+| 3. Base de las tandas | Siguiente |
 
 Última revisión del arquitecto: e02d2ec (28/12). Sus cinco puntos, arreglados en 0.2.1.

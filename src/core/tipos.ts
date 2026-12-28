@@ -70,6 +70,17 @@ export interface Nota extends Origen {
   texto: string;
 }
 
+/** Cómo se lleva una palabra o estructura. Si no hay registro, está sin ver (gris). */
+export interface Estado {
+  id: string;
+  estrellas: 0 | 1 | 2 | 3;
+  aMano: boolean;
+  primerAcierto?: string;
+  ultimoAcierto?: string;
+  aciertoEnFrase: boolean;
+  enfriaEl?: string;
+}
+
 export interface Datos {
   respuestas: Respuesta[];
   notas: Nota[];

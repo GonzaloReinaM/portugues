@@ -1,11 +1,12 @@
 // Única puerta a la base de datos del móvil.
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
-import type { Datos, Nota, Origen, Respuesta } from '../core/tipos';
+import type { Datos, Estado, Nota, Origen, Respuesta } from '../core/tipos';
 
 interface Esquema extends DBSchema {
   respuestas: { key: string; value: Respuesta };
   notas: { key: string; value: Nota };
   ajustes: { key: string; value: string };
+  estados: { key: string; value: Estado };
 }
 
 // Cada cambio de forma es un paso nuevo al final. Los publicados no se tocan.
@@ -14,6 +15,9 @@ const PASOS: ((db: IDBPDatabase<Esquema>) => void)[] = [
     db.createObjectStore('respuestas', { keyPath: 'id' });
     db.createObjectStore('notas', { keyPath: 'id' });
     db.createObjectStore('ajustes');
+  },
+  (db) => {
+    db.createObjectStore('estados', { keyPath: 'id' });
   },
 ];
 
@@ -55,6 +59,15 @@ export async function abrirAlmacen(nombre = 'portugues') {
     },
     async guardarNota(n: Nota): Promise<void> {
       await db.add('notas', n);
+    },
+    async guardarEstado(e: Estado): Promise<void> {
+      await db.put('estados', e);
+    },
+    async estado(id: string): Promise<Estado | undefined> {
+      return db.get('estados', id);
+    },
+    async estados(): Promise<Estado[]> {
+      return db.getAll('estados');
     },
     /** Sustituye todo por la copia en una sola operación: o entra entera o no entra. */
     async reemplazar(datos: Datos): Promise<void> {
