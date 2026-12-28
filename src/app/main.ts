@@ -13,6 +13,7 @@ import { crearGrande, type Grande } from '../core/buscar';
 import { crearDiccionario } from '../core/diccionario';
 import { FLOJAS } from '../core/elegir';
 import { crearFlojas } from '../core/flojas';
+import { crearMias } from '../core/mias';
 import { crearNombres } from '../core/nombres';
 import { crearPreguntas, cuantasHay, modoDe, type Filtro, type Modo } from '../core/preguntas';
 import { paraEscuchar, type Dicha } from '../core/oir';
@@ -83,9 +84,10 @@ async function arrancar(): Promise<void> {
   const detectar = crearDetector(datos, diccionario);
   const textos = crearTextos(datos);
   const sueltas = crearPreguntas(datos);
-  const preguntas = { ...sueltas, flojas: crearFlojas(sueltas, textos) };
+  const mias = crearMias(textos);
+  const preguntas = { ...sueltas, flojas: crearFlojas(sueltas, textos, mias) };
   const textoDe = ({ material }: Tanda): Texto | undefined => textos.find((x) => x.id === material);
-  const nombre = crearNombres(datos, preguntas.normas);
+  const nombre = crearNombres(datos, [...preguntas.normas, ...mias]);
   const nota = crearNota(almacen);
   arriba.append(nota.aviso);
   let actual: Pantalla | undefined;
@@ -124,7 +126,7 @@ async function arrancar(): Promise<void> {
         ajustes: () => { ir({ pantalla: 'ajustes' }); },
       }),
       libro: () => pantallaLibro({
-        contenido: datos, diccionario, fichas, almacen, nota: nota.icono, alFallar, color: sitio.color, buscando: sitio.buscando ?? false, por: sitio.por,
+        contenido: datos, mias: mias.filter((p) => !p.hueco).map((p) => p.palabra), diccionario, fichas, almacen, nota: nota.icono, alFallar, color: sitio.color, buscando: sitio.buscando ?? false, por: sitio.por,
         // Si no carga, al volver a buscar se intenta otra vez.
         grande: () => (grande ??= import('../generado/diccionario.json').then((d) => crearGrande(d.default)).catch((e: unknown) => {
           grande = undefined;

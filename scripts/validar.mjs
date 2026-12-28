@@ -29,6 +29,7 @@ const OBLIGATORIAS = {
 };
 /** Quién puede hablar en cada tipo de texto. */
 const QUIEN = { texto: [''], chat: ['yo', 'otro'] };
+const TIEMPOS = ['presente', 'pasado', 'imperfecto'];
 export const TABLAS = Object.keys(OBLIGATORIAS);
 
 const sinMarcas = (s) => s.normalize('NFD').replace(/\p{M}/gu, '');
@@ -74,6 +75,7 @@ export function validar(tablas) {
   for (const nombre of ['ejemplos', 'verbos']) {
     for (const f of activas(nombre)) if (!palabras.has(f.palabra)) errores.push(`${f.id}: la palabra ${f.palabra} no existe`);
   }
+  for (const v of activas('verbos')) if (!TIEMPOS.includes(v.tiempo)) errores.push(`${v.id}: el tiempo "${v.tiempo}" no existe`);
   for (const n of activas('normas')) if (!NORMAS.has(n.regla)) errores.push(`${n.id}: la norma "${n.regla}" no existe`);
   const conEstrellas = new Set([...activas('gramatica'), ...activas('verbos')].map((f) => f.id));
   for (const h of activas('huecos')) {

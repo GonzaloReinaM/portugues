@@ -1,10 +1,12 @@
 // Practicar lo flojo y seguir practicando: a cada palabra, el ejercicio que piden sus estrellas, con lo que ya hay en el curso.
 import { elegir, FLOJAS, nivelDe, type Nivel, type Progreso, type Que } from './elegir';
+import { esMia } from './mias';
 import { elementos, seEntiende, type Pregunta } from './preguntas';
 import type { Texto } from './textos';
 
 /** Todo lo que puede salir. Las frases de los textos van sueltas; en los chats, solo las que se escriben. */
-export function crearFlojas({ escribir, frases, gramatica }: Record<'escribir' | 'frases' | 'gramatica', Pregunta[]>, textos: readonly Texto[]): Pregunta[] {
+export function crearFlojas({ escribir: delCurso, frases, gramatica }: Record<'escribir' | 'frases' | 'gramatica', Pregunta[]>, textos: readonly Texto[], mias: readonly Pregunta[] = []): Pregunta[] {
+  const escribir = [...delCurso, ...mias.filter((p) => !p.hueco)];
   const deTextos = textos.flatMap(({ tipo, frases: suyas }) => suyas.filter((f) => f.quien !== 'otro').flatMap(({ id, pt, es, entera }): Pregunta[] => {
     const [palabra] = entera.palabras;
     if (!palabra) return [];
@@ -17,7 +19,7 @@ export function crearFlojas({ escribir, frases, gramatica }: Record<'escribir' |
   return [
     ...escribir,
     ...escribir.map((p): Pregunta => ({ ...p, id: `${p.id}-test`, ensenar: false, test: true, ejercicio: 'memorizar' })),
-    ...frases.map((p): Pregunta => ({ ...p, ejercicio: 'frases' })),
+    ...[...frases, ...mias.filter((p) => p.hueco)].map((p): Pregunta => ({ ...p, ejercicio: 'frases' })),
     ...gramatica.map((p): Pregunta => ({ ...p, ejercicio: 'gramatica' })),
     ...deTextos,
   ];
@@ -36,8 +38,11 @@ interface Lo {
 }
 
 /** Las palabras y estructuras que se van a practicar. */
-export const cualesFlojas = ({ preguntas, progreso, ahora, que, de }: Lo): readonly string[] =>
-  de ?? elegir(que, elementos(preguntas.filter((p) => !p.entera && !p.test && (!p.hueco || (que === 'flojas' && p.ejercicio === 'gramatica')))), progreso, ahora).map((p) => p.id);
+export function cualesFlojas({ preguntas, progreso, ahora, que, de }: Lo): readonly string[] {
+  // De las que no son del curso, solo las que se han guardado.
+  const guardadas = new Set(progreso.estados.map((e) => e.id));
+  return de ?? elegir(que, elementos(preguntas.filter((p) => (!esMia(p.elemento) || guardadas.has(p.elemento)) && !p.entera && !p.test && (!p.hueco || (que === 'flojas' && p.ejercicio === 'gramatica')))), progreso, ahora).map((p) => p.id);
+}
 
 /** Todo lo que podría salir con esas, para saber cuándo salió por última vez. */
 export const candidatas = (preguntas: readonly Pregunta[], ids: readonly string[]): Pregunta[] =>

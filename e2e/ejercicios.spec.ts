@@ -74,19 +74,32 @@ test('la gramática se enseña antes, y el hueco cambia sus estrellas y no las d
   await expect(page.locator('details').first().locator('.puntos')).toHaveAttribute('data-estrellas', '1');
 });
 
-test('conjugar enseña antes las formas, y cambia las estrellas de ese tiempo y no las del verbo', async ({ page }) => {
-  const p = preguntas.gramatica.find((x) => x.elemento === 'w0003-presente');
+/** Una tanda con un solo hueco de ese tiempo de un verbo. */
+async function abrirElTiempo(page: Page, elemento: string) {
+  const p = preguntas.gramatica.find((x) => x.elemento === elemento);
   if (!p) throw new Error('falta');
   await conProgreso(page, [], {
     tandas: [{ id: 't', ejercicio: 'gramatica', cola: [p.id], posicion: 0, aciertos: {}, falladas: [], inicio: '2027-01-01T10:00:00.000Z' }],
   });
   await boton(page, /Seguir donde ibas/).click();
+  return p;
+}
+
+test('conjugar enseña antes las formas, y cambia las estrellas de ese tiempo y no las del verbo', async ({ page }) => {
+  const p = await abrirElTiempo(page, 'w0003-presente');
   await expect(page.getByText('você, ele')).toBeVisible();
   await boton(page, 'Seguir').click();
   await contestar(page, p.palabra.pt);
   await expect(page.getByText('Bien', { exact: true })).toBeVisible();
   const estados = (await bajarCopia(page)).split('\n').filter((l) => l.includes('"estrellas"')).map((l) => (JSON.parse(l) as { id: string }).id);
   expect(estados).toEqual(['w0003-presente']);
+});
+
+test('un hueco del pasado enseña antes el pasado de ese verbo, y no sus otros tiempos', async ({ page }) => {
+  await abrirElTiempo(page, 'w0008-pasado');
+  await expect(page.getByText('Pasado, hablé y he hablado')).toBeVisible();
+  await expect(page.getByText('você, ele')).toHaveCount(1);
+  await expect(page.getByText('foram', { exact: true })).toBeVisible();
 });
 
 const conNormas = (page: Page, material: string, cola: string[]) => conProgreso(page, [], {

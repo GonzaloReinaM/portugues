@@ -174,3 +174,78 @@ hv083,w0181-presente,Vocês ___ café?,bebem,¿Bebéis café?,activa
 hv084,w0208-presente,Eu não ___ o nome dela,lembro,No me acuerdo de su nombre (de ella),activa
 hv085,w0132-presente,Os seus pais sempre ___ de você,perguntam,Tus padres siempre preguntan por ti,activa
 hv_falar_5,w0763-presente,Eu ___ com os meus pais (morar),moro,Vivo con mis padres,activa
+h091,g19,Hoje eu ___ com a minha mãe. (falar),falei,Hoy he hablado con mi madre.,activa
+h092,g19,Ela já ___. (comer),comeu,Ya ha comido.,activa
+h093,g19,Vocês ___ a janela? (abrir),abriram,¿Habéis abierto la ventana?,activa
+h094,g19,Ontem eu ___ em casa. (jantar),jantei,Ayer cené en casa.,activa
+h095,g19,Os meus pais ___ um carro. (comprar),compraram,Mis padres se han comprado un coche.,activa
+h096,g19,A gente ___ tudo. (comer),comeu,Nos lo hemos comido todo.,activa
+h097,g20,Ontem a gente ___ para a praia. (ir),foi,Ayer fuimos a la playa.,activa
+h098,g20,O que você ___ ontem? (fazer),fez,¿Qué hiciste ayer?,activa
+h099,g20,Eu não ___ sair. (poder),pude,No pude salir.,activa
+h100,g20,Eles ___ de avião. (vir),vieram,Vinieron en avión.,activa
+h101,g20,Eu ___ que você está aqui. (saber),soube,Me he enterado de que estás aquí.,activa
+h102,g20,Ela me ___ um presente. (dar),deu,Me dio un regalo.,activa
+h103,g21,"Quando eu ___ criança, eu tinha um cachorro. (ser)",era,"Cuando era pequeño, tenía un perro.",activa
+h104,g21,A gente ___ muito naquela época. (falar),falava,Hablábamos mucho en aquella época.,activa
+h105,g21,Eles sempre ___ aqui. (comer),comiam,Siempre comían aquí.,activa
+h106,g21,Eu ___ dormindo quando você ligou. (estar),estava,Estaba durmiendo cuando llamaste.,activa
+h107,g21,"Eu ___ um café, por favor. (querer)",queria,"Quería un café, por favor.",activa
+h108,g21,Os meus avós ___ uma casa na praia. (ter),tinham,Mis abuelos tenían una casa en la playa.,activa
+h109,g22,"Quando eu cheguei, ela já ___ saído.",tinha,"Cuando llegué, ya había salido.",activa
+h110,g22,Eu nunca tinha ___ isso. (ver),visto,Nunca había visto eso.,activa
+h111,g22,Eles já ___ comido.,tinham,Ya habían comido.,activa
+h112,g22,Ela já tinha ___ tudo. (fazer),feito,Ya lo había hecho todo.,activa
+h113,g22,Eu já tinha ___ com ele. (falar),falado,Ya había hablado con él.,activa
+hv086,w0003-pasado,O jantar ___ muito bom,foi,La cena ha estado muy bien,activa
+hv087,w0003-pasado,Vocês ___ muito legais comigo,foram,Fuisteis muy majos conmigo,activa
+hv088,w0008-pasado,Ontem eu ___ no mercado,fui,Ayer fui al mercado,activa
+hv089,w0008-pasado,Os meus amigos já ___ embora,foram,Mis amigos ya se han ido,activa
+hv090,w0007-pasado,Eu ___ no Brasil em julho,estive,Estuve en Brasil en julio,activa
+hv091,w0007-pasado,Ela ___ aqui ontem,esteve,Estuvo aquí ayer,activa
+hv092,w0016-pasado,Eu ___ um problema com a mala,tive,Tuve un problema con la maleta,activa
+hv093,w0016-pasado,A gente não ___ tempo,teve,No tuvimos tiempo,activa
+hv094,w0153-pasado,Eu ___ o café,fiz,He hecho el café,activa
+hv095,w0153-pasado,Ela ___ um bolo para mim,fez,Me hizo una tarta,activa
+hv096,w0153-pasado,O que vocês ___ ontem?,fizeram,¿Qué hicisteis ayer?,activa
+hv097,w0156-pasado,O que ele ___?,disse,¿Qué ha dicho?,activa
+hv098,w0156-pasado,Eles não me ___ nada,disseram,No me dijeron nada,activa
+hv099,w0151-pasado,Ela não ___ vir,pôde,No pudo venir,activa
+hv100,w0155-pasado,Ele não ___ comer,quis,No quiso comer,activa
+hv101,w0154-pasado,"Quando eu ___, eu chorei",soube,"Cuando me enteré, lloré",activa
+hv102,w0165-pasado,Eu ___ um presente para você,trouxe,Te he traído un regalo,activa
+hv103,w0165-pasado,Vocês ___ a água?,trouxeram,¿Habéis traído el agua?,activa
+hv104,w0167-pasado,Eu ___ a chave na mesa,pus,Puse la llave en la mesa,activa
+hv105,w0158-pasado,Você ___ o meu celular?,viu,¿Has visto mi móvil?,activa
+hv106,w0158-pasado,Eu ___ a sua mãe na rua,vi,Vi a tu madre en la calle,activa
+hv107,w0163-pasado,Eu ___ de ônibus,vim,He venido en autobús,activa
+hv108,w0163-pasado,Ela não ___ hoje,veio,Hoy no ha venido,activa
+hv109,w0162-pasado,Eu ___ o dinheiro para ele,dei,Le di el dinero,activa
+hv110,w0162-pasado,Os meus sogros me ___ um livro,deram,Mis suegros me regalaron un libro,activa
+hv111,w0101-pasado,Eu ___ ontem,cheguei,Llegué ayer,activa
+hv112,w0101-pasado,O avião já ___,chegou,El avión ya ha llegado,activa
+hv113,w0164-pasado,Eu ___ muito da comida,gostei,Me ha gustado mucho la comida,activa
+hv114,w0056-pasado,Eu ___ em casa no domingo,fiquei,El domingo me quedé en casa,activa
+hv115,w0149-pasado,Você ___ pão?,comprou,¿Has comprado pan?,activa
+hv116,w0212-pasado,Eu ___ o voo,perdi,He perdido el vuelo,activa
+hv117,w0454-pasado,Eu ___ a chave no hotel,esqueci,Me he olvidado la llave en el hotel,activa
+hv118,w0069-pasado,"Desculpa, eu não ___",entendi,"Perdona, no he entendido",activa
+hv119,w0104-pasado,Ela já ___ do trabalho,saiu,Ya ha salido del trabajo,activa
+hv120,w0123-pasado,Vocês ___ bem?,dormiram,¿Habéis dormido bien?,activa
+hv121,w0125-pasado,Eu já ___ a conta,paguei,Ya he pagado la cuenta,activa
+hv122,w0076-pasado,Eu não ___ o hotel,encontrei,No he encontrado el hotel,activa
+hv123,w0316-pasado,O filme já ___,começou,La película ya ha empezado,activa
+hv124,w0785-pasado,Ontem ___ muito,choveu,Ayer llovió mucho,activa
+hv125,w0086-pasado,Eu ___ a Ana na praia,conheci,Conocí a Ana en la playa,activa
+hv126,w0003-imperfecto,A minha avó ___ muito bonita,era,Mi abuela era muy guapa,activa
+hv127,w0007-imperfecto,Eu ___ com fome,estava,Tenía hambre,activa
+hv128,w0016-imperfecto,A gente ___ um gato,tinha,Teníamos un gato,activa
+hv129,w0008-imperfecto,Eu sempre ___ a pé,ia,Siempre iba a pie,activa
+hv130,w0163-imperfecto,Eles ___ aqui todo domingo,vinham,Venían aquí todos los domingos,activa
+hv131,w0021-imperfecto,Ele ___ muito rápido,falava,Hablaba muy rápido,activa
+hv132,w0763-imperfecto,Eu ___ com os meus pais,morava,Vivía con mis padres,activa
+hv133,w0164-imperfecto,Ela ___ de dançar,gostava,Le gustaba bailar,activa
+hv134,w0154-imperfecto,Eu não ___,sabia,No lo sabía,activa
+hv135,w0155-imperfecto,O que você ___ me dizer?,queria,¿Qué querías decirme?,activa
+hv136,w0138-imperfecto,Os meus avós ___ muito,trabalhavam,Mis abuelos trabajaban mucho,activa
+hv137,w0153-imperfecto,O que você ___ antes?,fazia,¿Qué hacías antes?,activa

@@ -5,7 +5,7 @@ import { t } from '../../i18n/t';
 import { altavoz } from '../../ui/altavoz';
 import { boton, el } from '../../ui/el';
 import type { Fichas } from '../../ui/ficha';
-import { paginaGramatica, tablaVerbo } from '../../ui/gramatica';
+import { paginaGramatica, tiempoDe } from '../../ui/gramatica';
 import { pausar, type Cabecera } from './cabecera';
 
 /** Enseña algo nuevo antes de preguntarlo: una palabra con una frase, las formas de un verbo o una página de gramática. */
@@ -19,11 +19,11 @@ export function ver(p: Pregunta, diccionario: Diccionario, quedan: string, cabec
   if ('regla' in p.de) return [cabecera(quedan), fichas.norma(p.de), pie()];
   const f = diccionario.abrir(p.de);
   /** Un tiempo de un verbo, y no la palabra. */
-  const esTiempo = p.elemento !== f.id;
+  const tiempo = f.tiempos.find((v) => v.id === p.elemento);
   return [
-    cabecera(quedan, el('p', { textContent: t(esTiempo ? 'ejercicio.verbo' : 'ejercicio.nueva') }), el('h1', { className: 'grande', lang: 'pt-BR', textContent: f.pt }), altavoz(f.pt),
+    cabecera(quedan, el('p', { textContent: t(tiempo ? 'ejercicio.verbo' : 'ejercicio.nueva') }), el('h1', { className: 'grande', lang: 'pt-BR', textContent: f.pt }), altavoz(f.pt),
       el('p', { className: 'traduccion', textContent: traduccion(f) }), el('p', { className: 'gris', textContent: f.pista })),
-    ...(esTiempo ? f.tiempos.map(tablaVerbo) : f.ejemplos.slice(0, 1).map(fichas.ejemplo)),
+    ...(tiempo ? tiempoDe(tiempo) : f.ejemplos.slice(0, 1).map(fichas.ejemplo)),
     pie(),
   ];
 }

@@ -6,6 +6,9 @@ const verbos: [string, string][] = [
 ];
 /** Regulares y las demás que se dicen igual con *a gente* que con *nós*: a gente mora, nós moramos. */
 const regulares = 'morar gostar falar trabalhar chegar precisar achar ficar comprar viajar jantar almoçar esperar conversar comer beber viver conhecer entender escrever aprender'.split(' ');
+const pasados: [string, string][] = [['foi', 'fomos'], ['fez', 'fizemos'], ['teve', 'tivemos'], ['viu', 'vimos'], ['estava', 'estávamos'], ['tinha', 'tínhamos']];
+/** El pasado de una regular con *a gente*: falou, comeu. */
+const pasado = (v: string): string => v.slice(0, -2) + (v.endsWith('ar') ? 'ou' : 'eu');
 const cifras = [
   'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze', 'treze', 'quatorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove', 'vinte',
 ];
@@ -16,9 +19,9 @@ const GRUPOS: string[][] = [
   ['numa', 'em uma'], ['num', 'em um'], ['dizer que', 'falar que'], ['diz que', 'fala que'], ['disse que', 'falou que'], ['dizer a verdade', 'falar a verdade'],
   ['a gente precisa', 'nós precisamos', 'a gente tem que', 'nós temos que'],
   // Antes que los de ir: «nós vamos no» primero es «a gente vai no» y después «a gente vai ao».
-  ...verbos.map(([una, varias]) => [`a gente ${una}`, `nós ${varias}`]),
+  ...[...verbos, ...pasados].map(([una, varias]) => [`a gente ${una}`, `nós ${varias}`]),
   ...['vou', 'vai', 'vamos', 'vão', 'ir'].flatMap((v) => [[`${v} à`, `${v} na`, `${v} para a`, `${v} pra`], [`${v} ao`, `${v} no`, `${v} para o`, `${v} pro`]]),
-  ...regulares.map((v) => [`a gente ${v.slice(0, -1)}`, `nós ${v.slice(0, -1)}mos`]),
+  ...regulares.map((v) => [`a gente ${v.slice(0, -1)}`, `nós ${v.slice(0, -1)}mos`]), ...regulares.map((v) => [`a gente ${pasado(v)}`, `nós ${v.slice(0, -1)}mos`]),
   ...cifras.map((x, i) => [x, String(i + 3)]), ...decenas.map((x, i) => [x, String(i * 10 + 30)]),
   ['de novo', 'outra vez'], ['tchau', 'adeus'], ['obrigado', 'obrigada'], ['muito', 'bastante'], ['o jantar', 'a janta'],
   ['onde está', 'onde fica', 'onde é', 'cadê'], ['celular', 'telefone'], ['cardápio', 'menu'],

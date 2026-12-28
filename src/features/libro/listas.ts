@@ -7,7 +7,7 @@ import { el } from '../../ui/el';
 import { estrellasDe } from '../../ui/estrellas';
 import type { Fichas } from '../../ui/ficha';
 import { fila } from '../../ui/fila';
-import { tablaVerbo } from '../../ui/gramatica';
+import { tiempoDe } from '../../ui/gramatica';
 
 export function listaFichas(
   entradas: Palabra[], fichas: Fichas, estados: ReadonlyMap<string, Estado>,
@@ -30,8 +30,11 @@ export function plegado(titulo: string, dentro: () => Node[]): HTMLElement {
   return el('details', { ontoggle: () => { if (!caja.childElementCount) caja.append(...dentro()); } }, el('summary', { textContent: titulo }), caja);
 }
 
-export function paginaVerbo(v: Verbo, estrellas: HTMLElement): HTMLElement {
-  return el('article', {}, el('div', { className: 'entre' }, el('h2', { textContent: `${v.verbo} = ${traduccion(v)}` }), estrellas), tablaVerbo(v));
+/** Cada verbo plegado, con sus tiempos dentro. Al lado de cada uno, `suyo`. */
+export function listaVerbos(verbos: readonly Verbo[], suyo: (v: Verbo) => HTMLElement): HTMLElement[] {
+  return [...Map.groupBy(verbos, (v) => v.palabra).values()].map((tiempos) => plegado(
+    [...new Set(tiempos.map((v) => `${v.verbo} = ${traduccion(v)}`))].join(''),
+    () => tiempos.flatMap((v) => tiempoDe(v, suyo(v)))));
 }
 
 /** Cada expresión con a quién se le dice, el riesgo y un diálogo. Lo que no tenga dato no sale. */

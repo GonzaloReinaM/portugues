@@ -2,6 +2,7 @@
 import type { Pregunta } from './preguntas';
 import type { Contenido } from './tipos';
 
+/** `preguntas` son las que llevan palabras de fuera del curso. */
 export function crearNombres(c: Contenido, preguntas: readonly Pregunta[]): (id: string) => string | undefined {
   const nombres = new Map([
     ...preguntas.map((p) => [p.elemento, p.palabra.pt] as const),

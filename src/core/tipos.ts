@@ -51,7 +51,7 @@ export interface Verbo {
   palabra: string;
   verbo: string;
   es: string[];
-  tiempo: string;
+  tiempo: 'presente' | 'pasado' | 'imperfecto';
   eu: string;
   voce: string;
   voces: string;

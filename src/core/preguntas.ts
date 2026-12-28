@@ -34,7 +34,7 @@ export interface Pregunta extends EnTanda {
 const LETRA = /\p{L}/u;
 
 /** Lo que queda al quitar unas palabras de una frase. Sin crear una expresión por palabra, que al abrir la app tarda. */
-function separar(frase: string, falta: string): string[] {
+export function separar(frase: string, falta: string): string[] {
   const minusculas = frase.toLowerCase();
   const trozos: string[] = [];
   let desde = 0;
@@ -61,7 +61,7 @@ const dePalabra = (p: Palabra): Pregunta => ({
 });
 
 /** Una palabra que no es del curso, o una forma suelta, con lo justo para corregirla. */
-const suelta = (p: Pick<Palabra, 'id' | 'pt' | 'es' | 'tipo' | 'punto' | 'orden' | 'revision'>): Palabra =>
+export const suelta = (p: Pick<Palabra, 'id' | 'pt' | 'es' | 'tipo' | 'punto' | 'orden' | 'revision'>): Palabra =>
   ({ ...p, pista: '', genero: '', formas: [], seDice: '', parecido: '', norma: [], bloques: [] });
 
 /** Los ejemplos y las irregulares de cada norma, en las dos direcciones, y las frases que ya tiene cada palabra del curso. */
@@ -105,14 +105,16 @@ export function crearPreguntas(c: Contenido): Record<Suelto, Pregunta[]> {
   });
   // Las formas de un tiempo y una página de gramática son estructuras, cada una con sus estrellas.
   const estructuras = [
-    ...c.gramatica.map((g) => ({ id: g.id, de: g })),
-    ...c.verbos.flatMap((v) => { const de = porId.get(v.palabra); return de ? [{ id: v.id, de }] : []; }),
+    ...c.gramatica.map((g) => ({ id: g.id, de: g, punto: g.punto })),
+    // El presente y el pasado de un verbo van en puntos distintos.
+    ...c.verbos.flatMap((v) => { const de = porId.get(v.palabra); return de ? [{ id: v.id, de, punto: v.punto }] : []; }),
   ];
   const gramatica = c.huecos.flatMap((h): Pregunta[] => {
     const orden = estructuras.findIndex((e) => e.id === h.elemento);
-    const de = estructuras[orden]?.de;
-    if (!de) return [];
-    const { punto, revision } = de;
+    const estructura = estructuras[orden];
+    if (!estructura) return [];
+    const { de, punto } = estructura;
+    const { revision } = de;
     const esVerbo = 'pt' in de;
     return [{
       id: h.id, elemento: h.elemento, ensenar: true, hueco: h.pt.split('___'), de, punto, orden,

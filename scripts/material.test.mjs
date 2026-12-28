@@ -48,7 +48,7 @@ const material = () => ({
   'huecos-normas': [fila('huecos-normas', { id: 'nh1', norma: 'ue->o', es: 'muerte', respuesta_pt: 'morte' }), fila('huecos-normas', { id: 'nh2', norma: 'ue->o', es: 'nuevo', respuesta_pt: 'novo' })],
   expresiones: [fila('expresiones', { id: 'e1', expresion: 'Oi!', traduccion: '¡Hola!', punto: '1', con_quien: 'todos', region: 'una ciudad', fuente: 'una web', estado: 'dudosa' }), fila('expresiones', { id: 'e2', expresion: 'Falou', traduccion: 'Chao', punto: '10', con_quien: 'amigos', estado: 'sin revisar' })],
   'huecos-gramatica': [fila('huecos-gramatica', { id: 'h1', estructura: 'g01', frase_pt_con_hueco: '___ moro aqui.', respuesta: 'Eu', es: 'Vivo aquí.' })],
-  'huecos-verbos': [fila('huecos-verbos', { id: 'hv1', verbo: 'ser', frase_pt_con_hueco: 'Eu ___ novo aqui', respuesta: 'sou', es: 'Soy nuevo aquí' })],
+  'huecos-verbos': [fila('huecos-verbos', { id: 'hv1', verbo: 'ser', tiempo: 'presente', frase_pt_con_hueco: 'Eu ___ novo aqui', respuesta: 'sou', es: 'Soy nuevo aquí' })],
   textos: [fila('textos', { id: 'c1', tipo: 'chat', titulo: 'La cuenta', punto: '1', nivel: '1', tema: 'Comida', glosas: 'conta=cuenta', estado: 'sin revisar' }), fila('textos', { id: 't9', tipo: 'texto', titulo: 'Otro', punto: '9', nivel: '1', tema: 'Comida', estado: 'sin revisar' })],
   'textos-frases': [
     fila('textos-frases', { id: 'c1-1', texto: 'c1', quien: 'otro', pt: 'Oi', es: 'Hola' }), fila('textos-frases', { id: 'c1-2', texto: 'c1', quien: 'yo', pt: 'A conta', es: 'La cuenta' }),

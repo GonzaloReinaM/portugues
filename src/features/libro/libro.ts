@@ -10,13 +10,15 @@ import { boton, el } from '../../ui/el';
 import type { Fichas } from '../../ui/ficha';
 import { estrellasDe } from '../../ui/estrellas';
 import { paginaGramatica, paginaNorma } from '../../ui/gramatica';
-import { listaDiccionario, listaExpresiones, listaFichas, paginaVerbo, plegado } from './listas';
+import { listaDiccionario, listaExpresiones, listaFichas, listaVerbos, plegado } from './listas';
 
 const VISTAS = ['vocabulario', 'verbos', 'gramatica', 'expresiones', 'puntos'] as const;
 export type Vista = (typeof VISTAS)[number];
 
 interface Entorno {
   contenido: Contenido;
+  /** Las de los textos que se pueden guardar. */
+  mias: readonly Palabra[];
   diccionario: Diccionario;
   fichas: Fichas;
   almacen: Almacen;
@@ -36,7 +38,7 @@ interface Entorno {
   practicarFrases: (cuales: Expresion[]) => void;
 }
 
-export async function pantallaLibro({ contenido, diccionario, fichas, almacen, nota, alFallar, color, buscando, practicar, practicarPagina, practicarFrases, por = 'vocabulario', grande }: Entorno): Promise<HTMLElement> {
+export async function pantallaLibro({ contenido, mias, diccionario, fichas, almacen, nota, alFallar, color, buscando, practicar, practicarPagina, practicarFrases, por = 'vocabulario', grande }: Entorno): Promise<HTMLElement> {
   const estados = new Map((await almacen.estados()).map((e) => [e.id, e]));
   const ahora = new Date().toISOString();
   const cuerpo = el('div');
@@ -53,6 +55,7 @@ export async function pantallaLibro({ contenido, diccionario, fichas, almacen, n
   const lista = (palabras: Palabra[]): HTMLElement => (palabras.length
     ? listaFichas(palabras, fichas, estados, guardar, alFallar)
     : el('p', { className: 'gris', textContent: t('libro.vacio') }));
+  const guardadas = mias.filter((p) => estados.has(p.id));
   const porNombre = contenido.palabras.toSorted((a, b) => a.pt.localeCompare(b.pt, 'pt'));
 
   function filtros(): HTMLElement {
@@ -64,17 +67,18 @@ export async function pantallaLibro({ contenido, diccionario, fichas, almacen, n
   }
 
   const estrellas = (id: string): HTMLElement => estrellasDe(id, estados.get(id), guardar, alFallar);
-  const verbo = (v: Verbo): HTMLElement => paginaVerbo(v, estrellas(v.id));
+  const verbos = (suyos: readonly Verbo[]): HTMLElement[] => listaVerbos(suyos, (v) => estrellas(v.id));
   const pagina = (g: Estructura): HTMLElement => plegado(g.titulo, () => [
     estrellas(g.id), boton(t('libro.practicar'), () => { practicarPagina(g.id); }), paginaGramatica(g, fichas.texto)]);
 
   const vistas: Record<Vista, () => Node[]> = {
     vocabulario: () => [
+      ...(guardadas.length ? [plegado(t('mias.titulo', { n: guardadas.length }), () => [lista(guardadas)])] : []),
       filtros(),
       el('p', { className: 'gris', textContent: t('libro.sinRevisar') }),
       lista(porNombre.filter((p) => !filtro || colorDe(estados.get(p.id), ahora) === filtro)),
     ],
-    verbos: () => contenido.verbos.map(verbo),
+    verbos: () => verbos(contenido.verbos),
     gramatica: () => contenido.gramatica.map(pagina),
     expresiones: () => porTema(contenido.expresiones).map(({ tema, suyas }) =>
       plegado(tema || t('libro.diaria'), () => [boton(t('libro.practicar'), () => { practicarFrases(suyas); }), ...listaExpresiones(suyas, fichas.texto)])),
@@ -83,7 +87,7 @@ export async function pantallaLibro({ contenido, diccionario, fichas, almacen, n
       boton(t('elegir.practicar', { n }), () => { practicar(n); }),
       ...contenido.gramatica.filter((g) => g.punto === n).map(pagina),
       ...[contenido.verbos.filter((v) => v.punto === n)].filter((l) => l.length)
-        .map((l) => plegado(t('libro.verbos'), () => l.map(verbo))),
+        .map((l) => plegado(t('libro.verbos'), () => verbos(l))),
       ...contenido.normas.filter((x) => x.punto === n).map((x) => plegado(x.regla, () => [paginaNorma(x)])),
       ...[contenido.expresiones.filter((e) => e.punto === n)].filter((l) => l.length)
         .map((l) => plegado(t('libro.expresiones'), () => listaExpresiones(l, fichas.texto))),

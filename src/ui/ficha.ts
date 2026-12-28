@@ -1,18 +1,20 @@
 // Panel con la ficha de una palabra, y texto en el que cada palabra conocida se toca.
 import type { Diccionario } from '../core/diccionario';
+import { ponerAMano } from '../core/estrellas';
+import { esMia } from '../core/mias';
 import { traduccion } from '../core/texto';
 import type { Ejemplo, Estado, Estructura, Norma, Palabra, Respuesta } from '../core/tipos';
 import { t } from '../i18n/t';
 import { altavoz } from './altavoz';
 import { boton, el } from './el';
 import { estrellasDe } from './estrellas';
-import { paginaGramatica, paginaNorma, tablaVerbo } from './gramatica';
+import { paginaGramatica, paginaNorma, tiempoDe } from './gramatica';
 import { crearPanel } from './panel';
 
 /** De dónde sale lo que el usuario lleva hecho con cada palabra. */
 interface Vivo {
   estado: (id: string) => Promise<Estado | undefined>;
-  guardar: (cambio: { estados: Estado[] }) => Promise<void>;
+  guardar: (cambio: { estados?: Estado[]; quitar?: { estados: string[] } }) => Promise<void>;
   respuestasDe: (id: string) => Promise<Respuesta[]>;
 }
 
@@ -38,14 +40,14 @@ export function crearFichas(diccionario: Diccionario, vivo: Vivo, alFallar: (e: 
     panel.abrir(
       f.pt,
       el('div', { className: 'titular' }, el('h1', { className: 'grande', lang: 'pt-BR', textContent: f.pt }), altavoz(f.pt)),
-      el('p', { className: 'traduccion' }, traduccion(f), el('span', { className: 'gris', textContent: t('ficha.punto', { n: f.punto }) })),
+      el('p', { className: 'traduccion' }, traduccion(f), ...(f.punto ? [el('span', { className: 'gris', textContent: t('ficha.punto', { n: f.punto }) })] : [])),
       ...(f.pista ? [el('p', { className: 'gris', textContent: f.pista })] : []),
       ...(f.seDice ? [el('p', { textContent: t('ficha.dice', { como: f.seDice }) })] : []),
       suyo,
       ...(ahora ? [boton(t('ficha.practicar'), ahora)] : []),
       ...f.formaDe.map((otra) => boton(t('ficha.forma', { pt: otra.pt, es: traduccion(otra) }), () => { abrir(otra); })),
       ...f.normas.map(norma),
-      ...f.tiempos.map((v) => caja(tablaVerbo(v))),
+      ...f.tiempos.map((v) => caja(...tiempoDe(v))),
       ...f.ejemplos.map(ejemplo),
       ...(f.bloques.length ? [caja(...f.bloques.map((b) => el('p', {}, texto(b.pt), el('span', { className: 'gris', textContent: ` ${b.es}` }))))] : []),
     );
@@ -54,13 +56,21 @@ export function crearFichas(diccionario: Diccionario, vivo: Vivo, alFallar: (e: 
   /** Sus estrellas y lo último que se escribió. */
   async function pintarSuyo(id: string, sitio: HTMLElement): Promise<void> {
     const [estado, respuestas] = await Promise.all([vivo.estado(id), vivo.respuestasDe(id)]);
+    const cambiar = (texto: string, cambio: Parameters<Vivo['guardar']>[0]): HTMLElement => boton(texto, () => {
+      vivo.guardar(cambio).then(() => pintarSuyo(id, sitio)).catch(alFallar);
+    });
+    if (esMia(id) && !estado) {
+      sitio.replaceChildren(cambiar(t('mias.guardar'), { estados: [ponerAMano(id, undefined, 0)] }), el('p', { className: 'gris', textContent: t('mias.fuera') }));
+      return;
+    }
     // En Memorizar hay test, y ahí no se escribe. En un hueco lo escrito es otra forma.
     const ultima = respuestas.findLast((r) => r.escrito && r.ejercicio === 'escribir');
     sitio.replaceChildren(
       estrellasDe(id, estado, async (e) => { await vivo.guardar({ estados: [e] }); alPoner?.(e); }, alFallar),
       ...(ultima ? [el('p', { className: 'gris', textContent: t('ficha.ultimo', {
         escrito: ultima.escrito, fecha: new Date(ultima.fecha).toLocaleDateString('es', { day: 'numeric', month: 'short' }),
-      }) })] : []));
+      }) })] : []),
+      ...(esMia(id) ? [cambiar(t('mias.quitar'), { quitar: { estados: [id] } })] : []));
   }
 
   function texto(frase: string): HTMLElement {

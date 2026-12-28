@@ -17,7 +17,11 @@ export function paginaGramatica(g: Estructura, texto: (frase: string) => HTMLEle
   );
 }
 
-export function tablaVerbo(v: Verbo): HTMLElement {
+/** Un tiempo de un verbo, con su nombre y, si hay, algo a su derecha. */
+export const tiempoDe = (v: Verbo, ...derecha: Node[]): HTMLElement[] => [
+  el('div', { className: 'entre' }, el('p', { className: 'fuerte', textContent: t(`tiempo.${v.tiempo}`) }), ...derecha), tablaVerbo(v)];
+
+function tablaVerbo(v: Verbo): HTMLElement {
   const formas = [['verbo.eu', v.eu], ['verbo.voce', v.voce], ['verbo.nos', v.nos], ['verbo.voces', v.voces]] as const;
   return el('ul', {}, ...formas.filter(([, forma]) => forma).map(([quien, forma]) =>
     el('li', {}, el('span', { className: 'gris', textContent: t(quien) }), el('span', { lang: 'pt-BR', textContent: forma })),

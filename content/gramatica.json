@@ -1546,5 +1546,408 @@
   "revision": "sin revisar",
   "nota": "",
   "estado": "activa"
+ },
+ {
+  "id": "g19",
+  "titulo": "Hablé y he hablado: eu falei",
+  "linea": "Para lo que ya pasó. En Brasil hay un solo pasado: hablé y he hablado se dicen igual.",
+  "punto": 3,
+  "tablas": [
+   {
+    "cabecera": [
+     "Quién",
+     "falar",
+     "comer",
+     "abrir"
+    ],
+    "filas": [
+     [
+      "eu",
+      "falei",
+      "comi",
+      "abri"
+     ],
+     [
+      "você, ele, ela, a gente",
+      "falou",
+      "comeu",
+      "abriu"
+     ],
+     [
+      "nós",
+      "falamos",
+      "comemos",
+      "abrimos"
+     ],
+     [
+      "vocês, eles, elas",
+      "falaram",
+      "comeram",
+      "abriram"
+     ]
+    ]
+   }
+  ],
+  "ejemplos": [
+   {
+    "pt": "Hoje eu comi muito.",
+    "es": "Hoy he comido mucho."
+   },
+   {
+    "pt": "Ela já falou com a mãe.",
+    "es": "Ya ha hablado con su madre."
+   },
+   {
+    "pt": "Vocês abriram a porta?",
+    "es": "¿Habéis abierto la puerta?"
+   }
+  ],
+  "errores": [
+   {
+    "mal": "Hoje tenho comido muito.",
+    "bien": "Hoje eu comi muito.",
+    "nota": "«Tenho comido» es «vengo comiendo últimamente»."
+   },
+   {
+    "mal": "Eu falé com ela.",
+    "bien": "Eu falei com ela.",
+    "nota": "Con eu termina en -ei."
+   }
+  ],
+  "seOye": "Falei suena «falêi» y falou, «falô». La m de falaram suena por la nariz: «falárãu».",
+  "notas": [
+   "Con nós, el pasado y el presente se escriben igual. Se sabe por la frase."
+  ],
+  "fuente": "de memoria",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
+ },
+ {
+  "id": "g20",
+  "titulo": "Fui, hice, tuve: pasados irregulares",
+  "linea": "Los que más se usan van por su cuenta. Muchos se parecen al español. Ser e ir son iguales, como en español.",
+  "punto": 3,
+  "tablas": [
+   {
+    "cabecera": [
+     "Verbo",
+     "eu",
+     "você, ele, a gente",
+     "vocês, eles"
+    ],
+    "filas": [
+     [
+      "ser, ir",
+      "fui",
+      "foi",
+      "foram"
+     ],
+     [
+      "estar",
+      "estive",
+      "esteve",
+      "estiveram"
+     ],
+     [
+      "ter",
+      "tive",
+      "teve",
+      "tiveram"
+     ],
+     [
+      "fazer",
+      "fiz",
+      "fez",
+      "fizeram"
+     ],
+     [
+      "dizer",
+      "disse",
+      "disse",
+      "disseram"
+     ],
+     [
+      "poder",
+      "pude",
+      "pôde",
+      "puderam"
+     ],
+     [
+      "querer",
+      "quis",
+      "quis",
+      "quiseram"
+     ],
+     [
+      "saber",
+      "soube",
+      "soube",
+      "souberam"
+     ],
+     [
+      "trazer",
+      "trouxe",
+      "trouxe",
+      "trouxeram"
+     ],
+     [
+      "pôr",
+      "pus",
+      "pôs",
+      "puseram"
+     ],
+     [
+      "ver",
+      "vi",
+      "viu",
+      "viram"
+     ],
+     [
+      "vir",
+      "vim",
+      "veio",
+      "vieram"
+     ],
+     [
+      "dar",
+      "dei",
+      "deu",
+      "deram"
+     ]
+    ]
+   }
+  ],
+  "ejemplos": [
+   {
+    "pt": "Ontem eu fui para a praia.",
+    "es": "Ayer fui a la playa."
+   },
+   {
+    "pt": "O que você fez hoje?",
+    "es": "¿Qué has hecho hoy?"
+   },
+   {
+    "pt": "Ela veio de ônibus.",
+    "es": "Vino en autobús."
+   }
+  ],
+  "errores": [
+   {
+    "mal": "Ela vino ontem.",
+    "bien": "Ela veio ontem.",
+    "nota": "Vim es yo vine. Vinho es la bebida."
+   },
+   {
+    "mal": "Eu hizo o jantar.",
+    "bien": "Eu fiz o jantar.",
+    "nota": "Con eu, fiz. Con ele y ela, fez."
+   }
+  ],
+  "seOye": "La x de trouxe suena como una s: «trôssi».",
+  "notas": [],
+  "fuente": "de memoria",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
+ },
+ {
+  "id": "g21",
+  "titulo": "Hablaba, comía: eu falava, eu comia",
+  "linea": "Para lo que pasaba siempre, o lo que estaba pasando. Se usa igual que en español. Eu, você y ele llevan la misma forma.",
+  "punto": 4,
+  "tablas": [
+   {
+    "cabecera": [
+     "Quién",
+     "falar",
+     "comer",
+     "abrir"
+    ],
+    "filas": [
+     [
+      "eu, você, ele, ela, a gente",
+      "falava",
+      "comia",
+      "abria"
+     ],
+     [
+      "nós",
+      "falávamos",
+      "comíamos",
+      "abríamos"
+     ],
+     [
+      "vocês, eles, elas",
+      "falavam",
+      "comiam",
+      "abriam"
+     ]
+    ]
+   },
+   {
+    "cabecera": [
+     "Irregular",
+     "eu, você, ele",
+     "vocês, eles"
+    ],
+    "filas": [
+     [
+      "ser",
+      "era",
+      "eram"
+     ],
+     [
+      "ter",
+      "tinha",
+      "tinham"
+     ],
+     [
+      "vir",
+      "vinha",
+      "vinham"
+     ],
+     [
+      "pôr",
+      "punha",
+      "punham"
+     ]
+    ]
+   }
+  ],
+  "ejemplos": [
+   {
+    "pt": "Quando eu era criança, eu morava aqui.",
+    "es": "Cuando era pequeño, vivía aquí."
+   },
+   {
+    "pt": "Eu estava em casa quando você ligou.",
+    "es": "Estaba en casa cuando llamaste."
+   },
+   {
+    "pt": "Eu queria um café, por favor.",
+    "es": "Quería un café, por favor."
+   }
+  ],
+  "errores": [
+   {
+    "mal": "Eu hablaba com ela.",
+    "bien": "Eu falava com ela.",
+    "nota": "Se escribe con v."
+   },
+   {
+    "mal": "Eu tenía fome.",
+    "bien": "Eu estava com fome.",
+    "nota": "El hambre va con estar com."
+   }
+  ],
+  "seOye": "Al hablar, estava es casi siempre «tava»: «eu tava em casa».",
+  "notas": [
+   "Los demás son regulares, también ir: ia, iam."
+  ],
+  "fuente": "de memoria",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
+ },
+ {
+  "id": "g22",
+  "titulo": "Había hablado: eu tinha falado",
+  "linea": "Para lo que pasó antes que otra cosa. Es tinha, y no «había», y detrás el verbo en -ado o -ido.",
+  "punto": 4,
+  "tablas": [
+   {
+    "cabecera": [
+     "Quién",
+     "Había hablado"
+    ],
+    "filas": [
+     [
+      "eu, você, ele, ela, a gente",
+      "tinha falado"
+     ],
+     [
+      "nós",
+      "tínhamos falado"
+     ],
+     [
+      "vocês, eles, elas",
+      "tinham falado"
+     ]
+    ]
+   },
+   {
+    "cabecera": [
+     "Verbo",
+     "Irregular",
+     "En español"
+    ],
+    "filas": [
+     [
+      "fazer",
+      "feito",
+      "hecho"
+     ],
+     [
+      "dizer",
+      "dito",
+      "dicho"
+     ],
+     [
+      "ver",
+      "visto",
+      "visto"
+     ],
+     [
+      "abrir",
+      "aberto",
+      "abierto"
+     ],
+     [
+      "escrever",
+      "escrito",
+      "escrito"
+     ],
+     [
+      "pôr",
+      "posto",
+      "puesto"
+     ],
+     [
+      "vir",
+      "vindo",
+      "venido"
+     ]
+    ]
+   }
+  ],
+  "ejemplos": [
+   {
+    "pt": "Quando eu cheguei, ela já tinha saído.",
+    "es": "Cuando llegué, ella ya había salido."
+   },
+   {
+    "pt": "Eu nunca tinha visto isso.",
+    "es": "Nunca había visto eso."
+   }
+  ],
+  "errores": [
+   {
+    "mal": "Eu havia falado com ela, al hablar.",
+    "bien": "Eu tinha falado com ela.",
+    "nota": "Con havia es correcto, pero suena a libro."
+   },
+   {
+    "mal": "Ela tinha hecho o jantar.",
+    "bien": "Ela tinha feito o jantar.",
+    "nota": "La h del español muchas veces es f."
+   }
+  ],
+  "seOye": "Tinha suena «chiña».",
+  "notas": [],
+  "fuente": "de memoria",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
  }
 ]

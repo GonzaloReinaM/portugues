@@ -1,4 +1,5 @@
 import type { Entera } from '../../core/frases';
+import { deGlosa } from '../../core/mias';
 import { traduccion } from '../../core/texto';
 import type { MotivoDeFallo, Palabra } from '../../core/tipos';
 import { t } from '../../i18n/t';
@@ -12,9 +13,7 @@ export function trozosTocables(
   let n = -1;
   return trozos.map(({ texto, de, glosa }) => {
     if (/\p{L}/u.test(texto)) n += 1;
-    if (glosa) return el('button', { type: 'button', className: ['palabra', ...clase(n, '')].filter(Boolean).join(' '), textContent: texto, onclick: () => {
-      fichas.mostrar(texto, el('h1', { lang: 'pt-BR', textContent: texto.toLowerCase() }), el('p', { textContent: glosa }));
-    } });
+    if (glosa) return el('button', { type: 'button', className: ['palabra', ...clase(n, '')].filter(Boolean).join(' '), textContent: texto, onclick: () => { fichas.abrir(deGlosa(texto, [glosa])); } });
     if (!de) return texto;
     const pieza = el('button', { type: 'button', textContent: texto, onclick: () => { if ('pt' in de) tocar(de); else fichas.abrir(de); } });
     pieza.className = ['palabra', ...clase(n, de.id)].filter(Boolean).join(' ');

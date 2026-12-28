@@ -23,7 +23,7 @@ export const MATERIAL = {
     'forma_hablada', 'se_dice', 'ya_esta_en', 'fuente', 'estado',
   ],
   'huecos-gramatica': ['id', 'estructura', 'frase_pt_con_hueco', 'respuesta', 'es'],
-  'huecos-verbos': ['id', 'verbo', 'frase_pt_con_hueco', 'respuesta', 'es'],
+  'huecos-verbos': ['id', 'verbo', 'tiempo', 'frase_pt_con_hueco', 'respuesta', 'es'],
   textos: ['id', 'tipo', 'titulo', 'punto', 'nivel', 'tema', 'glosas', 'estado'],
   'textos-frases': ['id', 'texto', 'quien', 'pt', 'es'],
 };
@@ -66,11 +66,11 @@ function convertirPalabras(tablas) {
   return { palabras, ejemplos };
 }
 
-/** Los huecos de una estructura y los de un verbo van juntos. Los de un verbo son de su presente. */
+/** Los huecos de una estructura y los de un verbo van juntos. Los de un verbo son de uno de sus tiempos. */
 function convertirHuecos(tablas, verbos) {
-  const deVerbo = (verbo) => {
-    const id = verbos.find((v) => v.verbo === verbo && v.tiempo === 'presente')?.id;
-    if (!id) throw new Error(`huecos-verbos: no hay presente de "${verbo}"`);
+  const deVerbo = ({ verbo, tiempo }) => {
+    const id = verbos.find((v) => v.verbo === verbo && v.tiempo === tiempo)?.id;
+    if (!id) throw new Error(`huecos-verbos: no hay ${tiempo} de "${verbo}"`);
     return id;
   };
   const hueco = (elemento, { id, frase_pt_con_hueco: pt, respuesta, es }) => {
@@ -79,7 +79,7 @@ function convertirHuecos(tablas, verbos) {
   };
   return [
     ...tablas['huecos-gramatica'].map((h) => hueco(h.estructura, h)),
-    ...tablas['huecos-verbos'].map((h) => hueco(deVerbo(h.verbo), h)),
+    ...tablas['huecos-verbos'].map((h) => hueco(deVerbo(h), h)),
   ];
 }
 

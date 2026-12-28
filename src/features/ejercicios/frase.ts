@@ -173,6 +173,15 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string; o
     } });
   }
 
+  /** Un párrafo como se escribió, con lo que falla señalado. Si falla más de la mitad es que se dijo de otra forma, y señalarlo todo no ayuda. */
+  function loEscrito(escrito: string, suyas: Comparada['suyas']): (Node | string)[] {
+    if (suyas.filter((x) => x.como === 'falla').length > suyas.length / 2) return [escrito];
+    // Los signos no cuentan como palabra: si no casan una a una, van como se comparan.
+    const tuyas = escrito.split(/\s+/).filter((x) => normalizar(x));
+    const casan = tuyas.length === suyas.length;
+    return suyas.flatMap(({ texto, como }, i) => [el('span', { className: CLASES[como], textContent: casan ? tuyas[i] ?? texto : texto }), ' ']);
+  }
+
   function ensenar({ otraManera, comparada: { buenas, suyas, resultado }, respuesta: { escrito } }: Contestada): void {
     const mal = resultado === 'mal' && !arreglo.vale;
     const suMarca = marcadas(arreglo);
@@ -187,7 +196,7 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string; o
     ok.textContent = t('ejercicio.siguiente');
     salida.replaceChildren(
       el('p', { className: mal ? 'etiqueta' : 'etiqueta bien', textContent: t(mal ? (escrito ? (largo ? 'frase.compara' : 'frase.casi') : 'correccion.vacio') : otraManera && resultado !== 'mal' ? 'frase.entiende' : 'correccion.buena') }),
-      ...(escrito && (largo || otraManera) ? [el('p', { className: 'gris', lang: 'pt-BR', textContent: escrito })] : []),
+      ...(escrito && (largo || otraManera) ? [el('p', { className: 'gris', lang: 'pt-BR' }, ...(otraManera ? [escrito] : loEscrito(escrito, suyas)))] : []),
       ...(!largo && !otraManera && escrito && resultado !== 'bien' ? [el('p', { lang: 'pt-BR' }, ...suyas.flatMap(({ texto, como }) => [el('span', { className: CLASES[como], textContent: texto }), ' ']))] : []),
       el('div', { className: 'palabra-y-puntos' }, el('p', { className: largo ? 'entera larga' : 'entera', lang: 'pt-BR' }, ...buena), altavoz(pt)),
       ...(mal ? [el('p', { className: 'gris', textContent: t('frase.toca') })] : []),
