@@ -5,7 +5,7 @@ import { expect, type Page } from '@playwright/test';
 import { importar } from '../src/core/importar';
 import type { Contenido } from '../src/core/tipos';
 import generado from '../src/generado/contenido.json' with { type: 'json' };
-import { bajarCopia, test } from './comun';
+import { bajarCopia, hastaLaPregunta, test } from './comun';
 import { servir } from './servidor';
 
 const campo = (page: Page) => page.getByRole('textbox', { name: 'Escribe en portugués' });
@@ -22,6 +22,7 @@ async function dosToques(page: Page, x: number, y: number): Promise<void> {
 async function abrir(page: Page): Promise<void> {
   await page.goto('./');
   await boton(page, 'Ejercicios').click();
+  await hastaLaPregunta(page);
   await expect(boton(page, 'Comprobar')).toBeEnabled();
 }
 
@@ -175,6 +176,7 @@ test('actualizar en una pestaña no toca lo escrito en la otra', async ({ page, 
     await page.evaluate(() => navigator.serviceWorker.ready);
     await page.reload();
     await boton(page, 'Ejercicios').click();
+    await hastaLaPregunta(page);
     await campo(page).fill('a medias');
     await marcar(page);
 

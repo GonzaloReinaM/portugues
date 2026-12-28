@@ -1,40 +1,52 @@
 import { corregirPalabra } from '../../core/corregir';
+import type { Diccionario } from '../../core/diccionario';
+import { ordenar, type Paso } from '../../core/orden';
 import { detalleDe, traduccion } from '../../core/texto';
 import type { Palabra } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
 import type { Fichas } from '../../ui/ficha';
-import { botonIcono } from '../../ui/icono';
 import { filaTeclas } from '../../ui/teclas';
-
-/** Los botones cambian en el mismo sitio. Sin esta pausa, un doble toque pulsaría también el que viene. */
-const PAUSA = 400;
+import { crearCabecera, pausar } from './cabecera';
+import { verPalabra } from './ver';
 
 interface Entorno {
   palabras: Palabra[];
+  diccionario: Diccionario;
   almacen: Almacen;
   fichas: Fichas;
   /** Va arriba a la derecha, junto a Salir. */
   nota: HTMLElement;
   salir: () => void;
+  alFallar: (e: unknown) => void;
 }
 
-export function pantallaEscribir({ palabras, almacen, fichas, nota, salir }: Entorno): HTMLElement {
+export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
+  const { palabras, diccionario, almacen, fichas, alFallar } = entorno;
   const caja = el('section');
+  const cabecera = crearCabecera(entorno.nota, entorno.salir);
 
-  const cabecera = (centro: string, ...hijos: Node[]) => el('header', { className: 'cabecera' },
-    el('div', { className: 'entre' }, botonIcono('cerrar', t('ejercicio.salir'), salir), el('span', { textContent: centro }), nota),
-    ...hijos);
+  async function empezar(): Promise<void> {
+    const vistas = new Set((await almacen.estados()).map((e) => e.id));
+    pintar(ordenar(palabras, vistas), 0);
+  }
 
-  function pintar(i: number): void {
-    const palabra = palabras[i];
-    if (!palabra) {
+  function pintar(pasos: Paso[], i: number): void {
+    const paso = pasos[i];
+    if (!paso) {
       caja.replaceChildren(
-        cabecera('', el('h1', { textContent: t('ejercicio.fin') })), boton(t('ejercicio.otra'), () => { pintar(0); }, 'uno'));
+        cabecera('', el('h1', { textContent: t('ejercicio.fin') })), boton(t('ejercicio.otra'), () => { empezar().catch(alFallar); }, 'uno'));
       return;
     }
-    const quedan = palabras.length - i;
+    const n = pasos.slice(i).filter((p) => !p.ver).length;
+    const quedan = t(n === 1 ? 'ejercicio.queda' : 'ejercicio.quedan', { n });
+    const siguiente = (): void => { pintar(pasos, i + 1); };
+    if (paso.ver) caja.replaceChildren(...verPalabra(diccionario.abrir(paso.palabra), quedan, cabecera, fichas, siguiente));
+    else preguntar(paso.palabra, quedan, siguiente);
+  }
+
+  function preguntar(palabra: Palabra, quedan: string, siguiente: () => void): void {
     const campo = el('input', {
       type: 'text', lang: 'pt-BR', autocomplete: 'off', spellcheck: false,
       ariaLabel: t('ejercicio.empezar'), placeholder: t('ejercicio.empezar'),
@@ -43,26 +55,17 @@ export function pantallaEscribir({ palabras, almacen, fichas, nota, salir }: Ent
     campo.setAttribute('autocapitalize', 'none');
     const teclas = filaTeclas(campo);
     const salida = el('div', { role: 'status' });
-    const noSe = boton(t('ejercicio.nose'), () => { contestar(palabra, true); });
+    const noSe = boton(t('ejercicio.nose'), () => { contestar(true); });
     const ok = el('button', { type: 'submit', className: 'uno', textContent: t('ejercicio.comprobar') });
     const formulario = el('form', {}, campo, teclas, salida, el('div', { className: 'acciones' }, noSe, ok));
     let visto = false;
 
-    function apagar(si: boolean): void {
-      ok.disabled = si;
-      noSe.disabled = si;
-    }
-    function pausa(): void {
-      apagar(true);
-      setTimeout(() => { apagar(false); }, PAUSA);
-    }
-
-    async function guardar(p: Palabra, enBlanco: boolean): Promise<void> {
+    async function guardar(enBlanco: boolean): Promise<void> {
       const escrito = enBlanco ? '' : campo.value;
-      const { resultado, forma } = corregirPalabra(escrito, p, palabras);
+      const { resultado, forma } = corregirPalabra(escrito, palabra, palabras);
       await almacen.guardar({ respuesta: {
         ...almacen.origen(__VERSION__),
-        ejercicio: 'escribir', elemento: p.id, es: traduccion(p), escrito, buena: p.pt, resultado,
+        ejercicio: 'escribir', elemento: palabra.id, es: traduccion(palabra), escrito, buena: palabra.pt, resultado,
       } });
       campo.value = escrito;
       campo.readOnly = true;
@@ -70,36 +73,36 @@ export function pantallaEscribir({ palabras, almacen, fichas, nota, salir }: Ent
       noSe.hidden = true;
       salida.replaceChildren(
         ...(enBlanco ? [] : [el('p', { textContent: t(`ejercicio.${resultado}`) })]),
-        el('p', {}, t('ejercicio.buena'), fichas.texto(p.pt)),
+        el('p', {}, t('ejercicio.buena'), fichas.texto(palabra.pt)),
         ...(forma ? [el('p', {}, t('ejercicio.tambien'), fichas.texto(forma))] : []),
       );
       ok.textContent = t('ejercicio.siguiente');
       visto = true;
     }
 
-    function contestar(p: Palabra, enBlanco: boolean): void {
+    function contestar(enBlanco: boolean): void {
       if (ok.disabled) return;
-      apagar(true);
-      guardar(p, enBlanco)
+      ok.disabled = true;
+      noSe.disabled = true;
+      guardar(enBlanco)
         .catch((e: unknown) => { salida.replaceChildren(el('p', { textContent: t('error.guardar', { detalle: detalleDe(e) }) })); })
-        .finally(pausa);
+        .finally(() => { pausar([ok, noSe]); });
     }
 
     formulario.onsubmit = (e) => {
       e.preventDefault();
-      if (visto) pintar(i + 1);
-      else contestar(palabra, false);
+      if (visto) siguiente();
+      else contestar(false);
     };
 
     caja.replaceChildren(
-      cabecera(t(quedan === 1 ? 'ejercicio.queda' : 'ejercicio.quedan', { n: quedan }),
-        el('h1', { textContent: traduccion(palabra) }), el('p', { textContent: palabra.pista })),
+      cabecera(quedan, el('h1', { textContent: traduccion(palabra) }), el('p', { textContent: palabra.pista })),
       formulario,
     );
-    pausa();
+    pausar([ok, noSe]);
     queueMicrotask(() => { campo.focus(); });
   }
 
-  pintar(0);
+  await empezar();
   return caja;
 }

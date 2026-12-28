@@ -46,7 +46,8 @@ async function arrancar(): Promise<void> {
       estado: () => pantallaEstado(almacen),
       libro: () => pantallaLibro(datos, diccionario, fichas),
       ejercicios: () => pantallaEscribir({
-        palabras: datos.palabras, almacen, fichas, nota: nota.icono, salir: () => { ir('estado').catch(alFallar); },
+        palabras: datos.palabras, diccionario, almacen, fichas, nota: nota.icono, alFallar,
+        salir: () => { ir('estado').catch(alFallar); },
       }),
       ajustes: () => pantallaAjustes(almacen, alFallar),
     };

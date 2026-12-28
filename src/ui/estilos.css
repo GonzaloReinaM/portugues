@@ -58,6 +58,9 @@ nav button[aria-current='page'] { color: var(--enlace); font-weight: 600; }
 .cabecera { margin: -4px calc(-1 * var(--borde)) var(--hueco); padding: 4px var(--borde) var(--hueco); border-radius: 0 0 var(--radio-panel) var(--radio-panel); background: var(--marca); color: var(--sobre-marca); }
 .cabecera h1 { margin: 0; overflow-wrap: anywhere; }
 .cabecera p { margin: 0; }
+.cabecera .grande { padding-top: 0; }
+.traduccion { margin: 0; font-size: 20px; font-weight: 600; }
+.traduccion + .gris { margin: 0; }
 .cabecera button.icono { color: inherit; }
 .cabecera button:focus-visible { outline-color: var(--sobre-marca); }
 .entre { display: flex; align-items: center; justify-content: space-between; }

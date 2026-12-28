@@ -12,9 +12,22 @@ export const test = base.extend<{ sinErrores: undefined }>({
   }, { auto: true }],
 });
 
+/** Pasa las palabras nuevas que se enseñan hasta llegar a una pregunta. Las versiones de antes de la 0.6.6 no las enseñaban. */
+export async function hastaLaPregunta(page: Page): Promise<void> {
+  const seguir = page.getByRole('button', { name: 'Seguir', exact: true });
+  const campo = page.getByRole('textbox', { name: 'Escribe en portugués' });
+  await expect(seguir.or(campo)).toBeVisible();
+  while (await seguir.isVisible()) {
+    const antes = await page.locator('h1').textContent();
+    await seguir.click();
+    await expect(page.locator('h1')).not.toHaveText(antes ?? '');
+  }
+}
+
 /** La primera palabra es *oi*. Las versiones publicadas de antes empezaban por *noite*. */
 export async function acertarLaPrimera(page: Page, palabra = 'oi'): Promise<void> {
   await page.getByRole('button', { name: 'Ejercicios' }).click();
+  await hastaLaPregunta(page);
   await page.getByRole('textbox', { name: 'Escribe en portugués' }).fill(palabra);
   // Hasta la 0.6.4 el botón se llamaba de otra manera.
   await page.getByRole('button', { name: /^(Comprobar|Ver traducción)$/ }).click();
