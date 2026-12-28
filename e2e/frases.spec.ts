@@ -2,7 +2,7 @@ import { expect, type Page } from '@playwright/test';
 import { crearPreguntas } from '../src/core/preguntas';
 import type { Contenido } from '../src/core/tipos';
 import generado from '../src/generado/contenido.json' with { type: 'json' };
-import { boton, campo, conProgreso, pocoContraste, test } from './comun';
+import { boton, campo, conProgreso, pocoContraste, responder, test } from './comun';
 
 const curso = generado as Contenido;
 const preguntas = crearPreguntas(curso);
@@ -27,12 +27,17 @@ const estrellasEn = async (page: Page) => new Map(await page.evaluate(async () =
   return todos.map((e): [string, number] => [e.id, e.estrellas]);
 }));
 
-test('una frase entera: suben las que están bien y baja solo la que toco', async ({ page }) => {
+/** «Ele fala com o meu pai», con todas sus palabras en una estrella. */
+async function abrirLaFrase(page: Page): Promise<void> {
   const p = entera('Ele fala com o meu pai');
   await conProgreso(page, p.entera.palabras.map((w) => ({ id: w.id, estrellas: 1, aMano: false, aciertoEnFrase: false })), {
     tandas: [{ id: 't', ejercicio: 'frases', cola: [p.id], posicion: 0, aciertos: {}, falladas: [], inicio: '2027-01-01T10:00:00.000Z' }],
   });
   await boton(page, /Seguir donde ibas/).click();
+}
+
+test('una frase entera: suben las que están bien y baja solo la que toco', async ({ page }) => {
+  await abrirLaFrase(page);
   await expect(page.locator('h1')).toHaveText('Él habla con mi padre');
   await campo(page).pressSequentially('ele fala com meu mãe');
   await expect(boton(page, 'Comprobar')).toBeEnabled();
@@ -77,4 +82,27 @@ test('al acabar de memorizar salen frases con esas palabras', async ({ page }) =
   await campo(page).fill('Ele fala com o meu pai');
   await boton(page, 'Comprobar').click();
   await expect(page.getByText('Bien', { exact: true })).toBeVisible();
+});
+
+test('las estrellas que pongo en la ficha no se pierden al marcar otra palabra', async ({ page }) => {
+  await abrirLaFrase(page);
+  await responder(page, 'ele fala com o meu mãe');
+  const tocar = (nombre: RegExp) => page.locator('.entera').getByRole('button', { name: nombre }).click();
+  await tocar(/^Ele$/);
+  const panel = page.getByRole('dialog');
+  await panel.getByRole('button', { name: 'Ver su ficha' }).click();
+  const estrellas = panel.getByRole('button', { name: /Tocar para cambiar/ });
+  await estrellas.click();
+  await expect(estrellas).toHaveAccessibleName(/Me la sé/);
+  await panel.getByRole('button', { name: 'Cerrar' }).click();
+  await tocar(/^pai$/);
+  await boton(page, 'Puse otra palabra').click();
+  await expect(page.locator('.entera .marcada')).toHaveText(['pai']);
+  const tras = await estrellasEn(page);
+  expect([tras.get(idDe('ele')), tras.get(idDe('pai'))]).toEqual([3, 0]);
+  // Lo último que digo de una palabra es lo que vale.
+  await tocar(/^Ele$/);
+  await boton(page, 'Puse otra palabra').click();
+  await expect(page.locator('.entera .marcada')).toHaveText(['Ele', 'pai']);
+  expect((await estrellasEn(page)).get(idDe('ele'))).toBe(0);
 });

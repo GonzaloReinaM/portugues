@@ -16,6 +16,15 @@ const enCaja = (page: Page, texto: Texto) => page.locator('.caja').filter({ hasT
 const estrellasDe = (copia: string): Map<string, number> => new Map(copia.split('\n').filter((l) => l.includes('"estrellas"'))
   .map((l) => JSON.parse(l) as Estado).map((e) => [e.id, e.estrellas]));
 
+/** El chat, ya en un mensaje. */
+async function abrirElChat(page: Page, posicion: number): Promise<void> {
+  const texto = uno('chat');
+  await conProgreso(page, [], {
+    tandas: [{ id: 't', ejercicio: 'chats', material: texto.id, cola: pasosDe(texto).map((p) => p.id), posicion, aciertos: {}, falladas: [], inicio: '2027-01-01T10:00:00.000Z' }],
+  });
+  await page.getByRole('button', { name: /Seguir donde ibas/ }).click();
+}
+
 test('un texto al portugués se deja a medias, se hace otra cosa y se sigue en la misma frase', async ({ page }) => {
   const texto = uno('texto');
   const [primera, segunda] = texto.frases;
@@ -121,10 +130,7 @@ test('un chat: contesto, marco lo que no sabía, salgo y sigo en el mismo mensaj
 test('con el teclado abierto se ve el último mensaje, y el chat acaba leyendo la despedida', async ({ page }) => {
   const texto = uno('chat');
   const pasos = pasosDe(texto);
-  await conProgreso(page, [], {
-    tandas: [{ id: 't', ejercicio: 'chats', material: texto.id, cola: pasos.map((p) => p.id), posicion: pasos.length - 2, aciertos: {}, falladas: [], inicio: '2027-01-01T10:00:00.000Z' }],
-  });
-  await page.getByRole('button', { name: /Seguir donde ibas/ }).click();
+  await abrirElChat(page, pasos.length - 2);
   await expect(campo(page)).toBeVisible();
   const { width } = page.viewportSize() ?? { width: 400 };
   await page.setViewportSize({ width, height: 440 });
@@ -138,4 +144,48 @@ test('con el teclado abierto se ve el último mensaje, y el chat acaba leyendo l
   await expect(page.locator('.globo')).toHaveCount(texto.frases.length);
   await boton(page, 'Ver la lista').click();
   await expect(enCaja(page, texto)).toContainText('Hecho');
+});
+
+test('en un chat manda «No la sabía», aunque la escriba bien o la marque después de comprobar', async ({ page }) => {
+  const pasos = pasosDe(uno('chat'));
+  /** Un mensaje en el que una palabra leída también se escribe y otra no. */
+  const posicion = pasos.findIndex((p) => {
+    const escritas = p.escribe?.entera.palabras.map((x) => x.id) ?? [];
+    const leidas = p.leidas.flatMap((f) => f.entera.palabras).map((x) => x.id);
+    return leidas.includes(idDe('sogra')) && escritas.includes(idDe('sogra')) && leidas.some((id) => !escritas.includes(id));
+  });
+  const paso = pasos[posicion];
+  const escritas = paso?.escribe?.entera.palabras.map((x) => x.id) ?? [];
+  const sola = paso?.leidas.flatMap((f) => f.entera.trozos).find((x) => x.de && 'pt' in x.de && !escritas.includes(x.de.id));
+  await abrirElChat(page, posicion);
+  const leida = (nombre: string) => page.locator('.leyendo').getByRole('button', { name: nombre, exact: true });
+  await leida('sogra').first().click();
+  await boton(page, 'No la sabía').click();
+  await responder(page, paso?.escribe?.pt ?? '');
+  await expect(page.getByText('Bien', { exact: true })).toBeVisible();
+  // También se ve en la que se ha escrito.
+  await expect(page.locator('.entera .marcada')).toHaveText(['sogra']);
+  await leida(sola?.texto ?? '').first().click();
+  await boton(page, 'No la sabía').click();
+  await expect(boton(page, 'Siguiente')).toBeEnabled();
+  await boton(page, 'Siguiente').click();
+  const marcas = (copia: string) => copia.split('\n').filter((l) => l.includes('"tipo":"marca"')).map((l) => (JSON.parse(l) as { elemento: string }).elemento).toSorted();
+  const copia = await bajarCopia(page);
+  const estrellas = estrellasDe(copia);
+  const solaId = sola?.de?.id ?? '';
+  expect([estrellas.get(idDe('sogra')), estrellas.get(solaId)]).toEqual([0, 0]);
+  expect(marcas(copia)).toEqual([idDe('sogra'), solaId].toSorted());
+});
+
+test('en un chat, decir que la tuve bien quita también la marca de lo leído', async ({ page }) => {
+  const pasos = pasosDe(uno('chat'));
+  const posicion = pasos.findIndex((p) => [p.escribe?.entera, ...p.leidas.map((f) => f.entera)].every((x) => x?.palabras.some((y) => y.id === idDe('sogra'))));
+  await abrirElChat(page, posicion);
+  await page.locator('.leyendo').getByRole('button', { name: 'sogra', exact: true }).first().click();
+  await boton(page, 'No la sabía').click();
+  await responder(page, pasos[posicion]?.escribe?.pt ?? '');
+  await page.locator('.entera .marcada').click();
+  await boton(page, 'Esta la tuve bien').click();
+  await expect(page.locator('.marcada')).toHaveCount(0);
+  expect(estrellasDe(await bajarCopia(page)).get(idDe('sogra'))).toBe(1);
 });

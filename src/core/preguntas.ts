@@ -64,7 +64,7 @@ function deNormas({ normas, palabras }: Contenido, frases: readonly Pregunta[]):
       return [
         { ...comun, id: par, elemento: delCurso?.id ?? par, otras, palabra, deNorma: { ...deNorma, como: 'palabra' } },
         { ...comun, id: `${par}-es`, elemento: `${par}-es`, otras: otrasEs, palabra: { ...palabra, pt: enEspanol, es: [buena] }, deNorma: { ...deNorma, como: 'espanol' } },
-        ...frases.filter((f) => f.elemento === delCurso?.id && f.palabra.pt === buena).map((f): Pregunta => ({ ...f, deNorma: { ...deNorma, como: 'frase' } })),
+        ...frases.filter((f) => f.elemento === delCurso?.id && f.palabra.pt === buena).map((f): Pregunta => ({ ...f, ensenar: false, deNorma: { ...deNorma, como: 'frase' } })),
       ];
     })));
 }
@@ -84,7 +84,7 @@ export function crearPreguntas(c: Contenido): Record<Suelto, Pregunta[]> {
     const partida = p && partir(e.pt, [p.pt, ...p.formas, ...conjugadas]);
     // Lo que falta es esa forma y no otra: ni su plural ni su femenino valen.
     return partida ? [{
-      ...dePalabra(p), id: e.id, ensenar: false, hueco: partida.trozos, palabra: { ...p, pt: partida.falta, es: [e.es], pista: '', formas: [] },
+      ...dePalabra(p), id: e.id, hueco: partida.trozos, palabra: { ...p, pt: partida.falta, es: [e.es], pista: '', formas: [] },
     }] : [];
   });
   // Las formas de un tiempo y una página de gramática son estructuras, cada una con sus estrellas.
@@ -131,7 +131,7 @@ export function cuantasHay(preguntas: readonly Pregunta[], filtro: Filtro, { est
   return elementos(filtrar(preguntas, filtro, new Set(de.keys()))).filter((x) => nivelesDe(filtro).includes(nivelDe(de.get(x.id), ahora))).length;
 }
 
-/** Qué palabras o estructuras tocan en un ejercicio. Los huecos de palabras solo llevan las que ya se han visto. */
+/** Qué palabras o estructuras tocan en un ejercicio. Los huecos de palabras solo llevan las que ya se han visto, salvo que se elijan a mano: entonces se enseñan antes. */
 export function tocan(modo: Exclude<Suelto, 'normas'>, que: Que, preguntas: readonly Pregunta[], progreso: Progreso, ahora: string, filtro?: Filtro): string[] {
   if (filtro) return elegir('seguir', elementos(preguntas), progreso, ahora, nivelesDe(filtro)).map((p) => p.id);
   const de = (q: Que): string[] => elegir(q, elementos(preguntas), progreso, ahora).map((p) => p.id);

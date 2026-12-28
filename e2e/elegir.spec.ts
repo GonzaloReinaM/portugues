@@ -42,3 +42,18 @@ test('en las frases se elige con hueco o enteras, y un punto se practica desde e
   await expect(page.getByRole('textbox', { name: 'Escribe en portugués' })).toBeVisible();
   await expect(page.locator('h1')).not.toContainText('_');
 });
+
+test('en las frases, una palabra distinta del español y sin ver se enseña antes de preguntarla', async ({ page }) => {
+  await page.goto('./');
+  await boton(page, 'Elegir qué practicar').click();
+  await boton(page, 'Frases').click();
+  await boton(page, 'Con hueco').click();
+  await page.getByRole('button', { name: /^Empezar, hay/ }).click();
+  // *Oi* es la primera del curso.
+  await expect(page.locator('section h1')).toHaveText('oi');
+  await expect(page.getByText('Palabra nueva')).toBeVisible();
+  await expect(campo(page)).toHaveCount(0);
+  await expect(page.locator('section table')).toHaveCount(0);
+  await boton(page, 'Seguir').click();
+  await expect(page.locator('section h1')).not.toHaveText('oi');
+});

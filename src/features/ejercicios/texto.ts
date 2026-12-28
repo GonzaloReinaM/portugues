@@ -67,7 +67,12 @@ export async function pantallaTexto(entorno: Entorno): Promise<HTMLElement> {
     const n = tanda.cola.length - tanda.posicion;
     const quedan = t(n === 1 ? 'ejercicio.queda' : 'ejercicio.quedan', { n });
     const { leidas, escribe } = paso;
-    const leido = { palabras: [...new Map(leidas.flatMap((f) => f.entera.palabras).map((p) => [p.id, p])).values()], tocadas, noSabidas: new Set<string>() };
+    const leido: Leido = {
+      palabras: [...new Map(leidas.flatMap((f) => f.entera.palabras).map((p) => [p.id, p])).values()], tocadas, noSabidas: new Set(),
+      repintar: () => {
+        for (const b of caja.querySelectorAll<HTMLElement>('.leyendo .palabra')) b.classList.toggle('marcada', leido.noSabidas.has(b.dataset['de'] ?? ''));
+      },
+    };
     const tocar = (p: Palabra): void => { preguntarSiLaSabia(p, leido); };
     const charla = esChat ? [conversacion(texto.frases, leidas.at(-1) ?? escribe, new Set(leidas), { fichas, tocar, suyo, alFallar })] : [];
     if (escribe) {
@@ -80,15 +85,17 @@ export async function pantallaTexto(entorno: Entorno): Promise<HTMLElement> {
   }
 
   /** Al tocar una palabra leída se ve qué es, y se dice si no se sabía. */
-  function preguntarSiLaSabia(p: Palabra, { tocadas, noSabidas }: { tocadas: Set<string>; noSabidas: Set<string> }): void {
+  function preguntarSiLaSabia(p: Palabra, leido: Leido): void {
+    const { noSabidas } = leido;
     tocadas.add(p.id);
     panelDe(fichas, p, {
       motivos: ['no-la-sabia'], marcada: noSabidas.has(p.id) ? 'no-la-sabia' : undefined, bien: t('leer.sabia'),
       marcar: (m) => {
         if (m) noSabidas.add(p.id);
         else noSabidas.delete(p.id);
-        for (const b of caja.querySelectorAll<HTMLElement>('.leyendo .palabra')) b.classList.toggle('marcada', noSabidas.has(b.dataset['de'] ?? ''));
+        leido.repintar();
         fichas.cerrar();
+        leido.alMarcar?.(p.id);
       },
     });
   }

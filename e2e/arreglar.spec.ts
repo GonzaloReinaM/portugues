@@ -192,3 +192,31 @@ test('mientras guarda un cambio no admite otro', async ({ page }) => {
   await expect(boton(page, 'Siguiente')).toBeEnabled();
   expect(await resumen(page)).toMatchObject({ resultado: 'mal', estrellas: 2, valen: 0 });
 });
+
+test('las estrellas que pongo en su ficha se ven en la corrección y no se pierden', async ({ page }) => {
+  await contestar(page, 'corazao');
+  const estrellas = (p: Page) => p.locator('.ejercicio button.puntos');
+  await expect(estrellas(page)).toHaveAccessibleName(/^Casi/);
+  await page.locator('.pedida').click();
+  const panel = page.getByRole('dialog');
+  const suyas = panel.getByRole('button', { name: /Tocar para cambiar/ });
+  await suyas.click();
+  await expect(suyas).toHaveAccessibleName(/^Me la sé/);
+  await panel.getByRole('button', { name: 'Cerrar' }).click();
+  await expect(estrellas(page)).toHaveAccessibleName(/^Me la sé/);
+  // Se sigue desde ahí: del verde se vuelve a empezar.
+  await estrellas(page).tap();
+  await expect(estrellas(page)).toHaveAccessibleName(/^Ni idea/);
+  await page.locator('.pedida').click();
+  await suyas.click();
+  await expect(suyas).toHaveAccessibleName(/^Me suena/);
+  await panel.getByRole('button', { name: 'Cerrar' }).click();
+  await expect(estrellas(page)).toHaveAccessibleName(/^Me suena/);
+  // Reescribirla bien no las cambia.
+  await boton(page, 'Se me fue el dedo').click();
+  await campo(page).fill('coração');
+  await boton(page, 'Comprobar').click();
+  await expect(page.getByText('Bien', { exact: true })).toBeVisible();
+  await expect(estrellas(page)).toHaveAccessibleName(/^Me suena/);
+  expect((await guardado(page)).estados).toMatchObject([{ estrellas: 1, aMano: true }]);
+});

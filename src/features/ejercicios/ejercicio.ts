@@ -1,27 +1,21 @@
-import { cambiosDe, empezarTanda, type Arreglo } from '../../core/contestar';
-import { corregirPregunta, type Deteccion, type Detector } from '../../core/detectar';
+import { cambiosDe, empezarTanda, type Cambios } from '../../core/contestar';
+import type { Detector } from '../../core/detectar';
 import type { Diccionario } from '../../core/diccionario';
-import { siguienteNivel, type Estrellas } from '../../core/estrellas';
 import { contar, type Que } from '../../core/elegir';
 import { MEMORIZAR } from '../../core/ajustes';
-import { resultadoDeNorma } from '../../core/normas';
 import { pasoDe, retomar } from '../../core/orden';
-import { conEstrellas, type Modo, type Pregunta } from '../../core/preguntas';
-import { detalleDe, traduccion } from '../../core/texto';
-import type { Contenido, Estado, MotivoDeFallo, Palabra, Respuesta, Tanda, Vale } from '../../core/tipos';
+import type { Modo, Pregunta } from '../../core/preguntas';
+import { traduccion } from '../../core/texto';
+import type { Contenido, Palabra, Respuesta, Tanda, Vale } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
-import { boton, el } from '../../ui/el';
+import { el } from '../../ui/el';
 import type { Fichas } from '../../ui/ficha';
-import { puntos } from '../../ui/puntos';
-import { filaTeclas } from '../../ui/teclas';
-import { crearCabecera, pausar } from './cabecera';
-import { correccion } from './correccion';
+import { crearCabecera } from './cabecera';
 import { cuatro } from './cuatro';
-import { enunciado } from './enunciado';
 import { preguntarFrase } from './frase';
+import { preguntarPalabra } from './palabra';
 import { finDeTanda, sinNada } from './fin';
-import { mandos } from './mandos';
 import { nuevaTanda, type Pedido } from './tandas';
 import { ver as ensenarAntes } from './ver';
 
@@ -47,14 +41,6 @@ interface Entorno extends Pick<Pedido, 'de' | 'filtro'> {
   enFrases: (de: string[]) => void;
   flojas: () => void;
   alFallar: (e: unknown) => void;
-}
-
-/** Una respuesta dada, con lo que había antes de darla. */
-interface Contestada {
-  respuesta: Respuesta;
-  motivo: MotivoDeFallo | undefined;
-  previo: Estado | undefined;
-  tanda: Tanda;
 }
 
 export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> {
@@ -122,12 +108,20 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
       caja.replaceChildren(...cuatro({
         pregunta, palabras, quedan, cabecera, alFallar, delPortugues: aciertos === 0, seguir: pintar, guardar: (elegida) => guardarElegida(pregunta, elegida),
       }));
-    } else if (pregunta.entera) {
-      caja.replaceChildren(...preguntarFrase({ id: pregunta.id, pt: pregunta.palabra.pt, es: traduccion(pregunta.palabra) }, pregunta.entera, {
-        quedan, cabecera, almacen, valen, parejas: entorno.parejas, fichas, alFallar, tanda, respuestaDe: (escrito, resultado) => respuestaDe(pregunta, escrito, resultado), seguir: pintar,
-        guardada: (cambio) => { ({ tanda } = cambio); if (cambio.vale) valen.push(cambio.vale); },
-      }));
-    } else preguntar(pregunta, quedan);
+    } else {
+      const con = {
+        quedan, cabecera, almacen, valen, fichas, alFallar, tanda, seguir: pintar,
+        respuestaDe: (escrito: string, resultado: Respuesta['resultado']) => respuestaDe(pregunta, escrito, resultado),
+        guardada: ({ tanda: nueva, vale, respuesta }: Cambios) => {
+          tanda = nueva;
+          vistas.add(pregunta.elemento);
+          valen = [...valen.filter((v) => v.id !== respuesta.id), ...(vale ? [vale] : [])];
+        },
+      };
+      caja.replaceChildren(...(pregunta.entera
+        ? preguntarFrase({ id: pregunta.id, pt: pregunta.palabra.pt, es: traduccion(pregunta.palabra) }, pregunta.entera, { ...con, parejas: entorno.parejas })
+        : preguntarPalabra(pregunta, { ...con, diccionario, detectar })));
+    }
   }
 
   /** En las rondas las palabras vuelven, así que se cuentan las sabidas y no las preguntas. */
@@ -160,136 +154,6 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
       enFrases: modo === 'memorizar' && tanda.fase === 'final' ? () => { entorno.enFrases([...new Set(tanda.cola)]); } : undefined,
       otra: () => { empezar(queSeguir).catch(alFallar); },
     }));
-  }
-
-  function preguntar(pregunta: Pregunta, quedan: string): void {
-    const { elemento, deNorma } = pregunta;
-    const alEspanol = deNorma?.como === 'espanol';
-    const corregir = (texto: string): Deteccion => corregirPregunta(detectar, valen, texto, pregunta);
-    const pide = t(alEspanol ? 'ejercicio.en-espanol' : 'ejercicio.empezar');
-    const campo = el('input', {
-      type: 'text', lang: alEspanol ? 'es' : 'pt-BR', autocomplete: 'off', spellcheck: false, ariaLabel: pide, placeholder: pide,
-    });
-    campo.setAttribute('autocorrect', 'off');
-    campo.setAttribute('autocapitalize', 'none');
-    const teclas = filaTeclas(campo);
-    teclas.hidden = alEspanol;
-    const salida = el('div', { role: 'status' });
-    const noSe = boton(t('ejercicio.nose'), () => { contestar(true); });
-    const ok = el('button', { type: 'submit', className: 'uno', textContent: t('ejercicio.comprobar') });
-    // El campo sigue activo al comprobar, y así en un acierto el teclado no se cierra.
-    ok.onmousedown = (e) => { e.preventDefault(); };
-    const acciones = el('div', { className: 'acciones' }, noSe, ok);
-    const formulario = el('form', { className: 'pregunta' }, campo, teclas, salida, acciones);
-    /** Lo contestado y cómo estaba todo antes. Sin ello, aún se está preguntando. */
-    let contestada: Contestada | undefined;
-    let arreglo: Arreglo = {};
-    let estrellas: Estrellas | undefined;
-    /** Se ha pulsado «se me fue el dedo» y se está escribiendo otra vez. */
-    let reescribiendo = false;
-
-    /** Guarda lo que cambie y solo entonces lo enseña. */
-    async function guardar(c: Contestada, nuevo?: Arreglo): Promise<void> {
-      const cambio = cambiosDe(c.respuesta, c.motivo, c.previo, c.tanda, nuevo);
-      await almacen.guardar(cambio);
-      tanda = cambio.tanda;
-      vistas.add(elemento);
-      valen = [...valen.filter((v) => v.id !== c.respuesta.id), ...(cambio.vale ? [cambio.vale] : [])];
-      contestada = c;
-      arreglo = nuevo ?? {};
-      reescribiendo = false;
-      estrellas = cambio.estados[0]?.estrellas ?? c.previo?.estrellas;
-      ensenar(c);
-    }
-
-    function ensenar(c: Contestada): void {
-      const { reescrito } = arreglo;
-      const cuenta = reescrito && (arreglo.vale || reescrito.resultado !== 'mal') ? reescrito.texto : c.respuesta.escrito;
-      const vista = corregir(cuenta);
-      // En un acierto el campo se queda, sin verse, para que siga el teclado. En un fallo se quita y se cierra.
-      if (vista.resultado === 'mal') campo.remove();
-      else campo.classList.add('fantasma');
-      teclas.hidden = true;
-      noSe.hidden = true;
-      acciones.classList.add('pie');
-      const lasSuyas = puntos(estrellas, () => { cambiar({ ...arreglo, estrellas: siguienteNivel(estrellas) }); });
-      lasSuyas.onmousedown = (e) => { e.preventDefault(); };
-      salida.replaceChildren(
-        ...correccion(vista, pregunta, diccionario, fichas, lasSuyas),
-        ...mandos(vista, c.motivo, arreglo, cambiar, reescribir, conEstrellas(pregunta)));
-      ok.textContent = t('ejercicio.siguiente');
-    }
-
-    function reescribir(): void {
-      if (ok.disabled) return;
-      reescribiendo = true;
-      campo.value = '';
-      campo.classList.remove('fantasma');
-      formulario.prepend(campo);
-      teclas.hidden = alEspanol;
-      acciones.classList.remove('pie');
-      salida.replaceChildren();
-      ok.textContent = t('ejercicio.comprobar');
-      pausar([ok]);
-      campo.focus();
-    }
-
-    /** Mientras guarda no se puede tocar nada más. Si falla, lo dice y todo sigue como estaba. */
-    function esperar(trabajo: Promise<void>, alAcabar: () => void): void {
-      ok.disabled = true;
-      noSe.disabled = true;
-      salida.querySelector('.error')?.remove();
-      trabajo
-        .catch((e: unknown) => {
-          // Si ya se ha salido, se dice en la pantalla en la que se esté.
-          if (!caja.isConnected) alFallar(e);
-          if (contestada && !reescribiendo) ensenar(contestada);
-          salida.append(el('p', { className: 'error', textContent: t('error.guardar', { detalle: detalleDe(e) }) }));
-        })
-        .finally(alAcabar);
-    }
-    const conPausa = (): void => { pausar([ok, noSe], () => { if (contestada && !campo.isConnected) ok.focus(); }); };
-
-    function contestar(enBlanco: boolean): void {
-      if (ok.disabled) return;
-      esperar((async () => {
-        const escrito = enBlanco ? '' : campo.value;
-        const { resultado, motivo } = corregir(escrito);
-        const norma = deNorma && resultadoDeNorma(escrito, resultado !== 'mal', deNorma);
-        await guardar({ respuesta: { ...respuestaDe(pregunta, escrito, resultado), ...(norma && { norma }) }, motivo, previo: await almacen.estado(elemento), tanda });
-      })(), conPausa);
-    }
-
-    function cambiar(nuevo: Arreglo): void {
-      if (ok.disabled || !contestada) return;
-      esperar(guardar(contestada, nuevo), () => {
-        ok.disabled = false;
-        // Lo que se ha tocado se pinta de nuevo y pierde el foco. Así Intro sigue pasando a la siguiente.
-        if (!campo.isConnected) ok.focus();
-      });
-    }
-
-    /** Sin escribir nada vuelve a la corrección, y aún se puede reescribir. */
-    function comprobarReescrita(c: Contestada): void {
-      if (ok.disabled) return;
-      const texto = campo.value.trim();
-      const reescrito = { texto, resultado: corregir(texto).resultado };
-      esperar(guardar(c, texto ? { ...arreglo, reescrito } : arreglo), conPausa);
-    }
-
-    formulario.onsubmit = (e) => {
-      e.preventDefault();
-      if (!contestada) contestar(false);
-      else if (reescribiendo) comprobarReescrita(contestada);
-      else if (!ok.disabled) pintar();
-    };
-
-    caja.replaceChildren(
-      cabecera(quedan, ...enunciado(pregunta, tanda)),
-      formulario,
-    );
-    pausar([ok, noSe]);
-    queueMicrotask(() => { campo.focus(); });
   }
 
   const { que } = entorno;

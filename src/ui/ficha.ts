@@ -18,6 +18,7 @@ interface Vivo {
 
 export function crearFichas(diccionario: Diccionario, vivo: Vivo, alFallar: (e: unknown) => void, practicar: (id: string) => (() => void) | undefined) {
   const panel = crearPanel();
+  let alPoner: ((e: Estado) => void) | undefined;
   const caja = (...hijos: Node[]) => el('div', { className: 'caja' }, ...hijos);
 
   function abrir(p: Palabra | Estructura | Norma): void {
@@ -57,7 +58,7 @@ export function crearFichas(diccionario: Diccionario, vivo: Vivo, alFallar: (e: 
     // En Memorizar hay test, y ahí no se escribe. En un hueco lo escrito es otra forma.
     const ultima = respuestas.findLast((r) => r.escrito && r.ejercicio === 'escribir');
     sitio.replaceChildren(
-      estrellasDe(id, estado, (e) => vivo.guardar({ estados: [e] }), alFallar),
+      estrellasDe(id, estado, async (e) => { await vivo.guardar({ estados: [e] }); alPoner?.(e); }, alFallar),
       ...(ultima ? [el('p', { className: 'gris', textContent: t('ficha.ultimo', {
         escrito: ultima.escrito, fecha: new Date(ultima.fecha).toLocaleDateString('es', { day: 'numeric', month: 'short' }),
       }) })] : []));
@@ -78,7 +79,9 @@ export function crearFichas(diccionario: Diccionario, vivo: Vivo, alFallar: (e: 
   const ejemplo = (e: Pick<Ejemplo, 'pt' | 'es'>): HTMLElement => caja(el('p', {}, texto(e.pt)), el('p', { className: 'gris', textContent: e.es }));
 
   const mostrar = (nombre: string, ...hijos: Node[]): void => { panel.abrir(nombre, ...hijos); };
-  return { abrir, mostrar, texto, norma, ejemplo, cerrar: panel.cerrar };
+  /** Quien esté corrigiendo se entera de las estrellas puestas a mano, para no pisarlas. Solo el último. */
+  const alPonerEstrellas = (hacer: (e: Estado) => void): void => { alPoner = hacer; };
+  return { abrir, alPonerEstrellas, mostrar, texto, norma, ejemplo, cerrar: panel.cerrar };
 }
 
 export type Fichas = ReturnType<typeof crearFichas>;

@@ -30,6 +30,10 @@ describe('contestar una frase entera', () => {
     expect(con({ marcadas: {} }).quitar).toMatchObject({ marcas: ['r/a', 'r/b', 'r/c'], vale: 'r' });
     expect(con({ marcadas: { b: 'otra' } }).quitar?.marcas).toEqual(['r/a', 'r/c']);
   });
+  it('las estrellas puestas a mano mandan sobre las que salgan, y siguen al cambiar otra', () => {
+    const { estados } = con({ marcadas: { b: 'otra' }, puestas: { a: 3, c: 2 } });
+    expect(estados).toMatchObject([{ id: 'a', estrellas: 3, aMano: true }, { id: 'b', estrellas: 1 }, { id: 'c', estrellas: 2, aMano: true }]);
+  });
   it('también vale cuenta como acierto de todas y se recuerda para esa frase', () => {
     const { estados, respuesta, vale, tanda: t, quitar } = con({ marcadas: {}, vale: true });
     expect(respuesta.resultado).toBe('bien');

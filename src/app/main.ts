@@ -56,7 +56,13 @@ const nav = el('nav');
 const arriba = el('div', { className: 'arriba' });
 document.body.append(el('main', {}, arriba, versionNueva, aviso, contenido), nav);
 
+class SinDiccionario extends Error {}
+
 function alFallar(e: unknown): void {
+  if (e instanceof SinDiccionario) {
+    aviso.textContent = t('error.diccionario');
+    return;
+  }
   aviso.textContent = t(e instanceof NoGuardado ? 'error.guardar' : 'error.otro', { detalle: detalleDe(e) });
 }
 
@@ -109,7 +115,7 @@ async function arrancar(): Promise<void> {
         // Si no carga, al volver a buscar se intenta otra vez.
         grande: () => (grande ??= import('../generado/diccionario.json').then((d) => crearGrande(d.default)).catch((e: unknown) => {
           grande = undefined;
-          throw e;
+          throw new SinDiccionario('', { cause: e });
         })),
         practicarPagina: practicarSolo,
         practicar: (punto) => {
@@ -140,6 +146,8 @@ async function arrancar(): Promise<void> {
       ajustes: () => pantallaAjustes({ almacen, nota: nota.icono, alApuntar: (hacer) => { nota.alGuardar(hacer); }, nombre, buscarVersion, actualizar, alFallar }),
     };
     actual = pantalla;
+    // Lo que falló en la pantalla de antes ya no va con esta.
+    aviso.textContent = '';
     turno += 1;
     const mio = turno;
     fichas.cerrar();

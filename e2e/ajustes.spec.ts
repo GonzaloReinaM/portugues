@@ -1,4 +1,4 @@
-import { expect } from '@playwright/test';
+import { expect, test as sinVigilar } from '@playwright/test';
 import { abrirSinRed, anotar, boton, conProgreso, darPorVistas, practicar, test } from './comun';
 import { servirDosVersiones } from './servidor';
 
@@ -75,4 +75,36 @@ test('sin red, buscar actualización lo dice', async ({ page }) => {
   await boton(page, 'Buscar actualización').click();
   await expect(page.getByText('No se ha podido buscar. Mira si tienes internet')).toBeVisible();
   await expect(boton(page, 'Buscar actualización')).toBeEnabled();
+});
+
+test('un aviso de error se va al cambiar de pantalla', async ({ page }) => {
+  await page.goto('./');
+  await boton(page, 'Libro').click();
+  await page.evaluate(() => {
+    const antes = Object.getOwnPropertyDescriptor(IDBObjectStore.prototype, 'put') ?? {};
+    Object.defineProperty(IDBObjectStore.prototype, 'put', { ...antes, value: () => {
+      Object.defineProperty(IDBObjectStore.prototype, 'put', antes);
+      throw new Error('de prueba');
+    } });
+  });
+  await page.getByRole('button', { name: /Tocar para cambiar/ }).first().click();
+  const error = page.getByText('No se ha podido guardar', { exact: false });
+  await expect(error).toBeVisible();
+  await boton(page, 'Inicio').click();
+  await expect(error).toBeHidden();
+});
+
+// Aquí el navegador sí apunta un error, el de la descarga que se corta.
+sinVigilar.describe('sin diccionario', () => {
+  sinVigilar.use({ serviceWorkers: 'block' });
+  sinVigilar('dice qué hacer', async ({ page }) => {
+    let cortes = 0;
+    await page.route(/diccionario-/, (ruta) => { cortes += 1; return ruta.abort(); }, { times: 1 });
+    await page.goto('./');
+    await boton(page, 'Libro').click();
+    await page.getByRole('searchbox').fill('cuchillo');
+    const error = page.getByText('No se ha podido cargar el diccionario. Cierra la app y vuelve a abrirla');
+    await expect(error).toBeVisible();
+    expect(cortes).toBe(1);
+  });
 });

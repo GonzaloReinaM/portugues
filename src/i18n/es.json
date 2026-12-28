@@ -134,6 +134,7 @@
   "ficha.practicar": "Practicar",
   "version.nueva": "Hay una versión nueva. Toca para actualizar",
   "error.guardar": "No se ha podido guardar. {detalle}",
+  "error.diccionario": "No se ha podido cargar el diccionario. Cierra la app y vuelve a abrirla",
   "error.otro": "Algo ha fallado. {detalle}",
   "emergencia.titulo": "No se han podido abrir tus datos",
   "emergencia.que": "La app no los ha borrado. Ciérrala y vuelve a abrirla.",

@@ -2,6 +2,7 @@ import { cambiosDeFrase, type ArregloDeFrase, type DeLaFrase } from '../../core/
 import type { Cambios } from '../../core/contestar';
 import { normalizar } from '../../core/corregir';
 import { acertadas, compararFrase, type Comparada, type Entera } from '../../core/frases';
+import type { Estrellas } from '../../core/estrellas';
 import type { Contenido, Palabra, Respuesta, Tanda, Vale } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
@@ -13,12 +14,12 @@ import { pausar, type Cabecera } from './cabecera';
 import { MOTIVOS } from './mandos';
 import { panelDe, trozosTocables } from './trozos';
 
-interface Con {
+/** Lo que hace falta para preguntar algo y guardar la respuesta. */
+export interface AlPreguntar {
   quedan: string;
   cabecera: Cabecera;
   almacen: Almacen;
   valen: readonly Vale[];
-  parejas: Contenido['parejas'];
   fichas: Fichas;
   /** La de antes de responder. */
   tanda: Tanda;
@@ -26,6 +27,10 @@ interface Con {
   guardada: (cambio: Cambios) => void;
   seguir: () => void;
   alFallar: (e: unknown) => void;
+}
+
+interface Con extends AlPreguntar {
+  parejas: Contenido['parejas'];
   /** En un chat, lo que se ha leído antes de contestar. */
   leido?: Leido;
 }
@@ -34,7 +39,11 @@ interface Con {
 export interface Leido {
   palabras: Palabra[];
   tocadas: ReadonlySet<string>;
-  noSabidas: ReadonlySet<string>;
+  noSabidas: Set<string>;
+  /** Señala en lo leído las que no se sabían. */
+  repintar: () => void;
+  /** Se ha marcado o quitado una. */
+  alMarcar?: (id: string) => void;
 }
 
 /** Cómo estaban las palabras leídas, para guardarlo. */
@@ -56,7 +65,7 @@ const CLASES = { igual: '', libre: '', tilde: 'buena', falla: 'falla' };
 export function preguntarFrase(pregunta: { id: string; pt: string; es: string }, entera: Entera, con: Con): [HTMLElement, HTMLElement] {
   const { almacen, fichas, alFallar } = con;
   const { pt } = pregunta;
-  // Una que se ha leído y también se escribe se juzga por lo escrito.
+  // Una que se ha leído y también se escribe se juzga por lo escrito, salvo que se marque que no se sabía.
   const leido = con.leido && { ...con.leido, palabras: con.leido.palabras.filter((p) => !entera.palabras.some((x) => x.id === p.id)) };
   const campo = el('textarea', { rows: 2, lang: 'pt-BR', autocomplete: 'off', spellcheck: false, ariaLabel: t('ejercicio.empezar'), placeholder: t('ejercicio.empezar') });
   campo.setAttribute('autocorrect', 'off');
@@ -70,6 +79,11 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string },
   let arreglo: ArregloDeFrase = { marcadas: {} };
   /** Aparte de la pausa del botón: en ella ya se puede tocar una palabra. */
   let guardando = false;
+  /** Ha cambiado una marca mientras se guardaba. */
+  let pendiente = false;
+  const puestas: Partial<Record<string, Estrellas>> = {};
+  fichas.alPonerEstrellas(({ id, estrellas }) => { if (contestada || guardando) puestas[id] = estrellas; });
+  const marcadas = (de: ArregloDeFrase): ArregloDeFrase['marcadas'] => ({ ...(con.leido && marcasDe(con.leido)), ...de.marcadas });
 
   /** Guarda y solo entonces lo enseña. Mientras, no se puede tocar nada. */
   function guardar(preparar: () => Promise<Contestada>, nuevo: ArregloDeFrase): void {
@@ -78,7 +92,7 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string },
     ok.disabled = true;
     noSe.disabled = true;
     preparar().then(async (c) => {
-      const cambio = cambiosDeFrase(c.respuesta, c.palabras, con.tanda, { ...nuevo, marcadas: { ...(leido && marcasDe(leido)), ...nuevo.marcadas } });
+      const cambio = cambiosDeFrase(c.respuesta, c.palabras, con.tanda, { ...nuevo, puestas, marcadas: marcadas(nuevo) });
       await almacen.guardar(cambio);
       con.guardada(cambio);
       const primera = !contestada;
@@ -91,7 +105,10 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string },
       ok.disabled = false;
       noSe.disabled = false;
       alFallar(e);
-    }).finally(() => { guardando = false; });
+    }).finally(() => {
+      guardando = false;
+      if (pendiente) otraVez();
+    });
   }
 
   async function comparar(escrito: string): Promise<Contestada> {
@@ -115,17 +132,36 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string },
     if (c) guardar(() => Promise.resolve(c), nuevo);
   };
 
+  /** Guarda otra vez lo mismo, con las marcas de ahora. */
+  function otraVez(): void {
+    pendiente = guardando;
+    if (!guardando) cambiar(arreglo);
+  }
+  if (con.leido) con.leido.alMarcar = (id) => {
+    puestas[id] = undefined;
+    if (contestada || guardando) otraVez();
+  };
+
   /** Lo que se puede decir de una palabra: por qué se falló, o que estaba bien. */
   function porQue(p: Palabra): void {
-    const { [p.id]: marcada, ...otras } = arreglo.marcadas;
-    panelDe(fichas, p, { motivos: MOTIVOS, marcada, marcar: (m) => { cambiar({ marcadas: m ? { ...arreglo.marcadas, [p.id]: m } : otras }); } });
+    panelDe(fichas, p, { motivos: MOTIVOS, marcada: marcadas(arreglo)[p.id], marcar: (m) => {
+      // Lo último que se dice de una palabra es lo que vale, también si antes se le pusieron estrellas.
+      puestas[p.id] = undefined;
+      if (!m) {
+        con.leido?.noSabidas.delete(p.id);
+        con.leido?.repintar();
+      }
+      const otras = Object.entries(arreglo.marcadas).filter(([id]) => id !== p.id);
+      cambiar({ marcadas: { ...Object.fromEntries(otras), ...(m && { [p.id]: m }) } });
+    } });
   }
 
   function ensenar({ comparada: { buenas, suyas, resultado }, respuesta: { escrito } }: Contestada): void {
     const mal = resultado === 'mal' && !arreglo.vale;
+    const suMarca = marcadas(arreglo);
     const buena = trozosTocables(entera, fichas, porQue, (n, id) => {
       const como = buenas[n] ?? 'igual';
-      return [mal || como === 'tilde' ? CLASES[como].replace('falla', 'buena') : '', id in arreglo.marcadas ? 'marcada' : ''];
+      return [mal || como === 'tilde' ? CLASES[como].replace('falla', 'buena') : '', id in suMarca ? 'marcada' : ''];
     });
     campo.remove();
     formulario.querySelector('.teclas')?.remove();
