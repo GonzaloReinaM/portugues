@@ -17,6 +17,6 @@ test('contesto sin conexión, se conserva y lo descargo', async ({ page, context
   await expect(page.getByText('Respuestas guardadas: 1')).toBeVisible();
 
   const texto = await bajarCopia(page);
-  expect(texto).toContain('"escrito":"noite"');
+  expect(texto).toContain('"escrito":"oi"');
   expect(texto).toContain('prueba de nota');
 });

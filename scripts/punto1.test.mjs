@@ -1,0 +1,38 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { crearDiccionario } from '../src/core/diccionario';
+import { leerCsv } from './csv.mjs';
+import { paraLaApp } from './para-la-app.mjs';
+import { COLUMNAS } from './validar.mjs';
+
+const app = paraLaApp({
+  ...Object.fromEntries(Object.keys(COLUMNAS).map((n) => [n, leerCsv(readFileSync(`content/${n}.csv`, 'utf8'))])),
+  gramatica: JSON.parse(readFileSync('content/gramatica.json', 'utf8')),
+});
+const diccionario = crearDiccionario(app);
+const punto1 = app.palabras.filter((p) => p.punto === 1);
+
+describe('el punto 1 publicado', () => {
+  it('tiene sus 226 palabras, cada una con su frase', () => {
+    expect(punto1).toHaveLength(226);
+    const conFrase = new Set(app.ejemplos.map((e) => e.palabra));
+    expect(punto1.filter((p) => !conFrase.has(p.id)).map((p) => p.pt)).toEqual([]);
+  });
+
+  it('va delante de las palabras de prueba de otros puntos, que siguen', () => {
+    expect(app.palabras.slice(0, punto1.length).every((p) => p.punto === 1)).toBe(true);
+    expect(app.palabras.slice(punto1.length).map((p) => p.pt)).toEqual(expect.arrayContaining(['coração', 'ônibus', 'amanhã', 'copo', 'trabalho']));
+    expect(new Set(app.palabras.map((p) => p.orden)).size).toBe(app.palabras.length);
+  });
+
+  it('en las 100 primeras no repite traducción dentro de la misma decena', () => {
+    const repetidas = Array.from({ length: 10 }, (_, i) => punto1.slice(i * 10, i * 10 + 10).flatMap((p) => p.es))
+      .flatMap((es, i) => es.filter((e, j) => es.indexOf(e) !== j).map((e) => `decena ${i + 1}: ${e}`));
+    expect(repetidas).toEqual([]);
+  });
+
+  it('abre lo que se busca y lo que se toca', () => {
+    expect(diccionario.buscar('obrigada').map((p) => p.pt)).toContain('obrigado');
+    expect(diccionario.ficha('conta')?.es).toContain('cuenta');
+  });
+});

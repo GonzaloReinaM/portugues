@@ -12,9 +12,10 @@ export const test = base.extend<{ sinErrores: undefined }>({
   }, { auto: true }],
 });
 
-export async function acertarLaPrimera(page: Page): Promise<void> {
+/** La primera palabra es *oi*. Las versiones publicadas de antes empezaban por *noite*. */
+export async function acertarLaPrimera(page: Page, palabra = 'oi'): Promise<void> {
   await page.getByRole('button', { name: 'Ejercicios' }).click();
-  await page.getByRole('textbox', { name: 'Escribe en portugués' }).fill('noite');
+  await page.getByRole('textbox', { name: 'Escribe en portugués' }).fill(palabra);
   await page.getByRole('button', { name: 'Ver traducción' }).click();
   await expect(page.getByText('Bien', { exact: true })).toBeVisible();
 }

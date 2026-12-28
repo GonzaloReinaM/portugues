@@ -26,7 +26,7 @@ export function pantallaLibro(contenido: Contenido, diccionario: Diccionario, fi
     ]),
     gramatica: () => contenido.gramatica.map((g) => paginaGramatica(g, fichas)),
     verbos: () => contenido.verbos.map(paginaVerbo),
-    vocabulario: () => [listaFichas(vocabulario(), fichas)],
+    vocabulario: () => [el('p', { className: 'gris', textContent: t('libro.sinRevisar') }), listaFichas(vocabulario(), fichas)],
   };
 
   function pintar(): void {

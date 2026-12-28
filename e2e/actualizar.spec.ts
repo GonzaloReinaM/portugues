@@ -25,7 +25,7 @@ for (const { version, base } of PUBLICADAS) {
         await elegirCopia(page, exportar(LLENO, version, '2027-01-05T10:00:00.000Z'));
         await sustituir(page);
       }
-      await acertarLaPrimera(page);
+      await acertarLaPrimera(page, 'noite');
       await anotar(page, 'de antes de actualizar');
       const antes = importar(await bajarCopia(page));
       await expect(page.getByText(`Versión ${version}`)).toBeVisible();

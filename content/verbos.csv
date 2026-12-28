@@ -3,3 +3,37 @@ v0001,w0003,ser,ser,presente,sou,é,são,somos,si,1,,sin revisar,,retirada
 v0002,w0007,estar,estar,presente,estou,está,estão,estamos,si,1,,sin revisar,,retirada
 w0003-presente,w0003,ser,ser,presente,sou,é,são,somos,si,1,memoria; formas presentes en palabras.csv,sin revisar,,activa
 w0007-presente,w0007,estar,estar,presente,estou,está,estão,estamos,si,1,memoria; formas presentes en palabras.csv,sin revisar,,activa
+w0008-presente,w0008,ir,ir,presente,vou,vai,vão,vamos,si,1,memoria; formas presentes en palabras.csv,sin revisar,,activa
+w0016-presente,w0016,ter,tener,presente,tenho,tem,têm,temos,si,1,memoria; formas presentes en palabras.csv,sin revisar,,activa
+w0021-presente,w0021,falar,hablar,presente,falo,fala,falam,falamos,no,1,regla regular (script),sin revisar,,activa
+w0023-presente,w0023,comer,comer,presente,como,come,comem,comemos,no,1,regla regular (script),sin revisar,,activa
+w0026-presente,w0026,abrir,abrir,presente,abro,abre,abrem,abrimos,no,1,regla regular (script),sin revisar,,activa
+w0045-presente,w0045,esperar,esperar,presente,espero,espera,esperam,esperamos,no,1,regla regular (script),sin revisar,,activa
+w0056-presente,w0056,ficar,quedarse,presente,fico,fica,ficam,ficamos,no,1,regla regular (script),sin revisar,,activa
+w0061-presente,w0061,conseguir,conseguir,presente,consigo,consegue,conseguem,conseguimos,si,2,https://www.conjugacao.com.br/verbo-conseguir/,sin revisar,,activa
+w0065-presente,w0065,precisar,necesitar,presente,preciso,precisa,precisam,precisamos,no,1,regla regular (script),sin revisar,,activa
+w0069-presente,w0069,entender,entender,presente,entendo,entende,entendem,entendemos,no,1,regla regular (script),sin revisar,,activa
+w0076-presente,w0076,encontrar,encontrar,presente,encontro,encontra,encontram,encontramos,no,1,regla regular (script),sin revisar,,activa
+w0077-presente,w0077,acabar,acabar,presente,acabo,acaba,acabam,acabamos,no,1,regla regular (script),sin revisar,,activa
+w0080-presente,w0080,levar,llevar,presente,levo,leva,levam,levamos,no,1,regla regular (script),sin revisar,,activa
+w0085-presente,w0085,dever,deber,presente,devo,deve,devem,devemos,no,1,regla regular (script),sin revisar,,activa
+w0086-presente,w0086,conhecer,conocer,presente,conheço,conhece,conhecem,conhecemos,no,1,regla regular (script),sin revisar,"conheço lleva ç, se oye regular",activa
+w0088-presente,w0088,amar,amar,presente,amo,ama,amam,amamos,no,1,regla regular (script),sin revisar,,activa
+w0091-presente,w0091,passar,pasar,presente,passo,passa,passam,passamos,no,1,regla regular (script),sin revisar,,activa
+w0092-presente,w0092,pedir,pedir,presente,peço,pede,pedem,pedimos,si,2,memoria; formas presentes en palabras.csv,sin revisar,,activa
+w0093-presente,w0093,entrar,entrar,presente,entro,entra,entram,entramos,no,1,regla regular (script),sin revisar,,activa
+w0094-presente,w0094,contar,contar,presente,conto,conta,contam,contamos,no,1,regla regular (script),sin revisar,,activa
+w0096-presente,w0096,ajudar,ayudar,presente,ajudo,ajuda,ajudam,ajudamos,no,1,regla regular (script),sin revisar,,activa
+w0099-presente,w0099,tomar,tomar,presente,tomo,toma,tomam,tomamos,no,1,regla regular (script),sin revisar,,activa
+w0104-presente,w0104,sair,salir,presente,saio,sai,saem,saímos,si,2,https://www.conjugacao.com.br/verbo-sair/,sin revisar,,activa
+w0110-presente,w0110,pensar,pensar,presente,penso,pensa,pensam,pensamos,no,1,regla regular (script),sin revisar,,activa
+w0116-presente,w0116,olhar,mirar,presente,olho,olha,olham,olhamos,no,1,regla regular (script),sin revisar,,activa
+w0120-presente,w0120,mandar,mandar|enviar,presente,mando,manda,mandam,mandamos,no,1,regla regular (script),sin revisar,,activa
+w0122-presente,w0122,andar,andar,presente,ando,anda,andam,andamos,no,1,regla regular (script),sin revisar,,activa
+w0123-presente,w0123,dormir,dormir,presente,durmo,dorme,dormem,dormimos,si,2,https://www.conjugacao.com.br/verbo-dormir/,sin revisar,,activa
+w0124-presente,w0124,sentir,sentir,presente,sinto,sente,sentem,sentimos,si,2,memoria; formas presentes en palabras.csv,sin revisar,,activa
+w0125-presente,w0125,pagar,pagar,presente,pago,paga,pagam,pagamos,no,1,regla regular (script),sin revisar,,activa
+w0126-presente,w0126,ouvir,oír,presente,ouço,ouve,ouvem,ouvimos,si,2,https://www.conjugacao.com.br/verbo-ouvir/,sin revisar,,activa
+w1032-presente,w1032,aproveitar,aprovechar,presente,aproveito,aproveita,aproveitam,aproveitamos,no,1,regla regular (script),sin revisar,,activa
+w0772-presente,w0772,provar,probar|demostrar,presente,provo,prova,provam,provamos,no,1,regla regular (script),sin revisar,,activa
+w0128-presente,w0128,voltar,volver,presente,volto,volta,voltam,voltamos,no,1,regla regular (script),sin revisar,,activa

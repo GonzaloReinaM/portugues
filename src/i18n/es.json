@@ -46,6 +46,7 @@
   "libro.vocabulario": "Vocabulario",
   "libro.buscar": "Buscar en español o portugués",
   "libro.nada": "No aparece",
+  "libro.sinRevisar": "Nadie de Brasil ha revisado estas palabras",
   "libro.punto": "Punto {n}",
   "libro.error": "Mal. {mal} Bien. {bien} {nota}",
   "libro.seOye": "Cómo se oye. {texto}",

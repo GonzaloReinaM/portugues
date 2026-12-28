@@ -1,6 +1,6 @@
 {
- "palabrasHastaPunto": 0,
- "palabras": ["w0003", "w0007"],
- "normas": ["n05"],
- "gramatica": ["g01"]
+  "palabrasHastaPunto": 1,
+  "palabras": ["w0003", "w0007"],
+  "normas": ["n01", "n02", "n03", "n04", "n05"],
+  "gramatica": ["g01"]
 }
