@@ -1,5 +1,5 @@
 // Qué palabras entran en una tanda (especificación, apartado 9) y cuántas hay de cada color.
-import { DIAS_SIN_COPIA, NUEVAS_POR_TANDA, POR_TANDA } from './ajustes';
+import { DESCANSA, DIAS_SIN_COPIA, NUEVAS_POR_TANDA, POR_TANDA } from './ajustes';
 import { dia } from './dias';
 import { alDia } from './estrellas';
 import type { Estado, Marca, Palabra } from './tipos';
@@ -66,6 +66,10 @@ function flojasPorOrden<P extends Elegible>(palabras: readonly P[], { estados, m
     .sort((a, b) => a.lugar.map((x, i) => x - (b.lugar[i] ?? 0)).find((x) => x !== 0) ?? 0);
 }
 
+/** Le toca ya, o se acertó hace poco y aún descansa. Una fallada después no descansa. */
+const descansada = ({ estrellas, ultimoAcierto, ultimoFallo = '' }: Estado, ahora: string): boolean =>
+  !ultimoAcierto || ultimoFallo > ultimoAcierto || dia(ahora) - dia(ultimoAcierto) >= DESCANSA[estrellas];
+
 /**
  * Las que tocan. Las nuevas van repartidas entre las flojas. Dos con la misma traducción no van juntas.
  * Con `niveles` van solo las de esas estrellas, y entonces también las que ya se acertaron hoy, las últimas.
@@ -92,9 +96,11 @@ export function elegir<P extends Elegible>(que: Que, palabras: readonly P[], pro
 
   if (que === 'nuevas') return tomar(nuevas, POR_TANDA);
   if (que === 'flojas') return tomar([...pendientes, ...deHoy], POR_TANDA);
-  const primeras = tomar(pendientes, POR_TANDA - NUEVAS_POR_TANDA);
+  // Las que aún descansan solo completan la tanda si no hay otra cosa.
+  const listas = niveles ? pendientes : flojas.filter((f) => !acertadaHoy(f) && descansada(f.estado, ahora)).map((f) => f.palabra);
+  const primeras = tomar(listas, POR_TANDA - NUEVAS_POR_TANDA);
   const deNuevas = tomar(nuevas, POR_TANDA - primeras.length);
-  const tanda = [...primeras, ...tomar(pendientes.filter((p) => !primeras.includes(p)), POR_TANDA - primeras.length - deNuevas.length)];
+  const tanda = [...primeras, ...tomar([...listas, ...pendientes.filter((p) => !listas.includes(p))].filter((p) => !primeras.includes(p)), POR_TANDA - primeras.length - deNuevas.length)];
   for (const [i, p] of deNuevas.entries()) tanda.splice(2 + 3 * i, 0, p);
   return tanda;
 }

@@ -43,7 +43,7 @@ export async function pantallaTexto(entorno: Entorno): Promise<HTMLElement> {
   const pasos = pasosDe(texto, fase);
   const caja = el('section', { className: esChat ? 'ejercicio chat' : 'ejercicio' });
   const cabecera = crearCabecera(entorno.nota, entorno.salir, fase === LEER ? undefined : () => tanda.posicion / tanda.cola.length);
-  const [tandas, { valen }] = await Promise.all([almacen.tandas(), almacen.progreso()]);
+  const [tandas, valen] = await Promise.all([almacen.tandas(), almacen.valen()]);
   const { id, fecha } = almacen.origen(__VERSION__);
   const dejada = aMedias(tandas, texto.id, fase);
   let tanda: Tanda = dejada ? retomar(reabrir(dejada, fecha), pasos)

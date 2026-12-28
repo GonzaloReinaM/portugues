@@ -37,6 +37,10 @@ test('sin red busco una que no está en el curso, y sale marcada como sin revisa
   // Las del curso van antes, también con una forma en español.
   await page.getByRole('searchbox').fill('tengo');
   await expect(page.getByRole('listitem').first()).toContainText('ter');
+  // Varias palabras seguidas se buscan también en las frases del curso.
+  await page.getByRole('searchbox').fill('tengo hambre');
+  await expect(page.getByRole('heading', { name: 'En frases del curso' })).toBeVisible();
+  await expect(page.getByText('Tengo hambre, ¿vamos a comer?')).toBeVisible();
   await page.getByRole('searchbox').fill('xyzxyz');
   await expect(page.getByText('No aparece')).toBeVisible();
   await page.getByRole('searchbox').fill('ca');

@@ -3,6 +3,7 @@ import { openDB } from 'idb';
 import { describe, expect, it, vi } from 'vitest';
 import { LLENO } from '../core/datos-de-prueba';
 import { sinDatos } from '../core/formato';
+import { laAbierta } from '../core/orden';
 import { idMarca, type Estado, type Tanda } from '../core/tipos';
 import { abrirAlmacen, type Cambio } from './db';
 
@@ -119,9 +120,9 @@ describe('guardar', () => {
     await a.guardar({ tanda });
     await a.cerrar();
     const b = await abrirAlmacen('tandas');
-    expect(await b.tandaAbierta()).toEqual(tanda);
+    expect(laAbierta(await b.tandas())).toEqual(tanda);
     await b.guardar({ tanda: { ...tanda, fin: '2027-01-02' } });
-    expect(await b.tandaAbierta()).toBeUndefined();
+    expect(laAbierta(await b.tandas())).toBeUndefined();
     await b.cerrar();
   });
 
@@ -131,7 +132,7 @@ describe('guardar', () => {
     await a.guardar({ tanda: { ...tanda, id: 'otra' } });
     const nueva = { ...tanda, id: 'nueva', inicio: '2027-02-02' };
     await a.abrirTanda(nueva);
-    expect(await a.tandaAbierta()).toEqual(nueva);
+    expect(laAbierta(await a.tandas())).toEqual(nueva);
     expect((await a.todo()).tandas.map((x) => [x.id, x.fin]).toSorted()).toEqual([['nueva', undefined], ['otra', '2027-02-02'], [tanda.id, '2027-02-02']].toSorted());
     await a.cerrar();
   });
@@ -193,7 +194,7 @@ describe('actualizar desde una versión anterior', () => {
     expect(datos.estados.map((e) => [e.id, e.estrellas, e.vistaEl])).toEqual(
       version >= 2 ? [['w0005', 3, '2026-12-27'], ['w0011', 3, '2026-12-27'], ['w0214', 3, '2026-12-27']] : [],
     );
-    expect((await nueva.tandaAbierta())?.cola).toEqual(version >= 3 ? ['w0214', 'w0910'] : undefined);
+    expect(laAbierta(await nueva.tandas())?.cola).toEqual(version >= 3 ? ['w0214', 'w0910'] : undefined);
     await nueva.cerrar();
   });
 

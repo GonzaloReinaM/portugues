@@ -74,6 +74,7 @@ test('si no contesta, buscar actualización también lo dice', async ({ page }) 
 test('sin red, buscar actualización lo dice', async ({ page }) => {
   await abrirSinRed(page);
   await boton(page, 'Ajustes').click();
+  await expect(page.getByText('Lista para usarla sin conexión')).toBeVisible();
   await boton(page, 'Buscar actualización').click();
   await expect(page.getByText('No se ha podido buscar. Mira si tienes internet')).toBeVisible();
   await expect(boton(page, 'Buscar actualización')).toBeEnabled();

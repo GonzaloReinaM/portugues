@@ -1,13 +1,15 @@
 import { leido } from '../../core/texto';
 import type { Almacen } from '../../storage/db';
 
-/** Lo que se lleva hecho de una parte de un texto y todavía no es una respuesta. */
+/** Lo que se lleva hecho de una parte de un texto, o de una pregunta, y todavía no es una respuesta. */
 interface Borrador {
   escrito: string;
   noSabidas: string[];
   tocadas: string[];
   /** Por dónde se iba leyendo. */
   donde: number;
+  /** En un ejercicio, de qué tanda es. Solo hay una abierta. */
+  tanda?: string;
 }
 
 /** Cuántas partes a medias se guardan. */

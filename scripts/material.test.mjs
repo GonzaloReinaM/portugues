@@ -47,6 +47,7 @@ const material = () => ({
   'por-norma': [fila('por-norma', { pt: 'dente', norma: 'ie->e' })],
   'huecos-normas': [fila('huecos-normas', { id: 'nh1', norma: 'ue->o', es: 'muerte', respuesta_pt: 'morte' }), fila('huecos-normas', { id: 'nh2', norma: 'ue->o', es: 'nuevo', respuesta_pt: 'novo' })],
   expresiones: [fila('expresiones', { id: 'e1', expresion: 'Oi!', traduccion: '¡Hola!', punto: '1', con_quien: 'todos', region: 'una ciudad', fuente: 'una web', estado: 'dudosa' }), fila('expresiones', { id: 'e2', expresion: 'Falou', traduccion: 'Chao', punto: '10', con_quien: 'amigos', estado: 'sin revisar' })],
+  segundas: [fila('segundas', { id_palabra: 'w1', pt: 'conta', frase_pt: 'Traz a conta', frase_es: 'Trae la cuenta', estado: 'sin revisar' })],
   'huecos-gramatica': [fila('huecos-gramatica', { id: 'h1', estructura: 'g01', frase_pt_con_hueco: '___ moro aqui.', respuesta: 'Eu', es: 'Vivo aquí.' })],
   'huecos-verbos': [fila('huecos-verbos', { id: 'hv1', verbo: 'ser', tiempo: 'presente', frase_pt_con_hueco: 'Eu ___ novo aqui', respuesta: 'sou', es: 'Soy nuevo aquí' })],
   textos: [fila('textos', { id: 'c1', tipo: 'chat', titulo: 'La cuenta', punto: '1', nivel: '1', tema: 'Comida', glosas: 'conta=cuenta', estado: 'sin revisar' }), fila('textos', { id: 't9', tipo: 'texto', titulo: 'Otro', punto: '9', nivel: '1', tema: 'Comida', estado: 'sin revisar' })],
@@ -69,7 +70,7 @@ describe('convertir el material', () => {
       parecido: 'con norma', punto: 1, orden: NaN, norma: ['ue → o', '-ón → -ão'], seDice: 'cõta', revision: 'dudosa',
       bloques: [{ pt: 'a conta', es: 'la cuenta' }, { pt: 'por conta', es: 'por cuenta' }],
     });
-    expect(ejemplos).toEqual([{ id: 'w1-f1', palabra: 'w1', pt: 'A conta, por favor', es: 'La cuenta, por favor', hablada: 'A conta, faz favor' }]);
+    expect(ejemplos).toEqual([{ id: 'w1-f1', palabra: 'w1', pt: 'A conta, por favor', es: 'La cuenta, por favor', hablada: 'A conta, faz favor' }, { id: 'w1-f2', palabra: 'w1', pt: 'Traz a conta', es: 'Trae la cuenta', hablada: '' }]);
     expect(verbos).toEqual([{
       id: 'w2-presente', palabra: 'w2', verbo: 'ser', es: ['ser'], tiempo: 'presente', eu: 'sou', voce: 'é', voces: 'são', nos: 'somos',
       irregular: true, punto: 1, revision: 'sin revisar',

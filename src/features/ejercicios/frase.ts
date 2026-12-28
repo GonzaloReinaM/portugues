@@ -28,12 +28,12 @@ export interface AlPreguntar {
   guardada: (cambio: Cambios) => void;
   seguir: () => void;
   alFallar: (e: unknown) => void;
+  /** Lo que se dejó a medio escribir. */
+  borrador?: { escrito: string; apuntar: (que: { escrito: string }) => void };
 }
 
 interface Con extends AlPreguntar {
   parejas: Contenido['parejas'];
-  /** Lo que se dejó a medio escribir. */
-  borrador?: { escrito: string; apuntar: (que: { escrito: string }) => void };
   /** En un chat, lo que se ha leído antes de contestar. */
   leido?: Leido;
 }

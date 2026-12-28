@@ -24,6 +24,7 @@ export const MATERIAL = {
   ],
   'huecos-gramatica': ['id', 'estructura', 'frase_pt_con_hueco', 'respuesta', 'es'],
   'huecos-verbos': ['id', 'verbo', 'tiempo', 'frase_pt_con_hueco', 'respuesta', 'es'],
+  segundas: ['id_palabra', 'pt', 'frase_pt', 'frase_es', 'fuente', 'estado'],
   textos: ['id', 'tipo', 'titulo', 'punto', 'nivel', 'tema', 'glosas', 'estado'],
   'textos-frases': ['id', 'texto', 'quien', 'pt', 'es'],
 };
@@ -64,6 +65,15 @@ function convertirPalabras(tablas) {
     if (pt) ejemplos.push({ id: `${id}-f1`, palabra: id, pt, es, hablada, estado: 'activa' });
   }
   return { palabras, ejemplos };
+}
+
+/** Una segunda frase para las palabras que solo tenían la suya. */
+function convertirSegundas({ segundas }, palabras) {
+  return segundas.map(({ id_palabra, pt: palabra, frase_pt: pt, frase_es: es }) => {
+    const id = idPalabra(id_palabra);
+    if (palabras.find((p) => p.id === id)?.pt !== palabra || !pt || !es) throw new Error(`segundas.csv: ${id_palabra} no es "${palabra}", o le falta la frase`);
+    return { id: `${id}-f2`, palabra: id, pt, es, hablada: '', estado: 'activa' };
+  });
 }
 
 /** Los huecos de una estructura y los de un verbo van juntos. Los de un verbo son de uno de sus tiempos. */
@@ -166,7 +176,7 @@ export function convertirMaterial(tablas, paginas) {
     })),
   };
   comprobarVuelta(tablas, convertido);
-  return { ...convertido, normas: conPractica(convertido.normas, tablas['huecos-normas']), huecos: convertirHuecos(tablas, convertido.verbos), expresiones: convertirExpresiones(tablas),
+  return { ...convertido, ejemplos: [...convertido.ejemplos, ...convertirSegundas(tablas, convertido.palabras)], normas: conPractica(convertido.normas, tablas['huecos-normas']), huecos: convertirHuecos(tablas, convertido.verbos), expresiones: convertirExpresiones(tablas),
     textos: tablas.textos.map(({ estado, ...x }) => ({ ...x, revision: partirRevision(estado, x.id).revision, estado: 'activa' })),
     dichos: tablas['textos-frases'].map((f) => ({ ...f, estado: 'activa' })),
     gramatica: tablas.estructuras.map((e) => convertirEstructura(e, paginas)) };

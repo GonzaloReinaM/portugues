@@ -1,5 +1,5 @@
 import { COLORES, contar, tocaCopia, type Color, type Que } from '../../core/elegir';
-import { retomar } from '../../core/orden';
+import { laAbierta, retomar } from '../../core/orden';
 import type { Modo } from '../../core/preguntas';
 import { LEER, listar, paraHoy, type Texto } from '../../core/textos';
 import type { Estado, Material, Palabra, Tanda } from '../../core/tipos';
@@ -43,7 +43,8 @@ const tarjeta = (encima: string, titulo: string, detalle: string, alTocar: () =>
 
 export async function pantallaInicio({ palabras, queHay, flojasDe, almacen, nota, practicar, retomarla, textos, lecturas, leer, normas, expresiones, escuchar, elegir, libro, ajustes }: Entorno): Promise<HTMLElement> {
   const ahora = new Date().toISOString();
-  const [estados, abierta, copia, tandas] = await Promise.all([almacen.estados(), almacen.tandaAbierta(), almacen.ultimaCopia(), almacen.tandas()]);
+  const [estados, copia, tandas] = await Promise.all([almacen.estados(), almacen.ultimaCopia(), almacen.tandas()]);
+  const abierta = laAbierta(tandas);
   const cuenta = contar(palabras, estados, ahora);
   const flojas = flojasDe(estados);
   const aMedias = abierta && retomar(abierta, queHay(abierta));

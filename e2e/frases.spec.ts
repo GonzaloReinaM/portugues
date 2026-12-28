@@ -36,6 +36,30 @@ async function abrirLaFrase(page: Page): Promise<void> {
   await boton(page, /Seguir donde ibas/).click();
 }
 
+test('lo que se deja a medio escribir sigue ahí al volver, y no pasa a la siguiente pregunta', async ({ page }) => {
+  await abrirLaFrase(page);
+  await campo(page).pressSequentially('ele fala');
+  await boton(page, 'Salir').click();
+  await page.reload();
+  await boton(page, /Seguir donde ibas/).click();
+  await expect(campo(page)).toHaveValue('ele fala');
+  await boton(page, 'Salir').click();
+  // Al escribir palabras, igual.
+  await conProgreso(page, [], {
+    tandas: [{ id: 'u', ejercicio: 'escribir', cola: [idDe('ele'), idDe('com')], posicion: 0, aciertos: {}, falladas: [], inicio: '2027-01-02T10:00:00.000Z' }],
+  });
+  await boton(page, /Seguir donde ibas/).click();
+  await expect(campo(page)).toHaveValue('');
+  await campo(page).pressSequentially('el');
+  await boton(page, 'Salir').click();
+  await boton(page, /Seguir donde ibas/).click();
+  await expect(campo(page)).toHaveValue('el');
+  await campo(page).pressSequentially('e');
+  await boton(page, 'Comprobar').click();
+  await boton(page, 'Siguiente').click();
+  await expect(campo(page)).toHaveValue('');
+});
+
 test('una frase entera: suben las que están bien y baja solo la que toco', async ({ page }) => {
   await abrirLaFrase(page);
   await expect(page.locator('h1')).toHaveText('Él habla con mi padre');

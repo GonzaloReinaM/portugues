@@ -1095,3 +1095,222 @@ w1088-f1,w1088,Essa camiseta é minha.,Esta camiseta es mía.,,activa
 w1089-f1,w1089,"Um quilo de carne, por favor.","Un kilo de carne, por favor.",,activa
 w1090-f1,w1090,"Dormi muito mal, tem muito mosquito.","He dormido muy mal, hay muchos mosquitos.",,activa
 w1091-f1,w1091,Tem um caixa eletrônico aqui perto?,¿Hay un cajero aquí cerca?,,activa
+w1007-f2,w1007,"Bom dia, como você está?","Buenos días, ¿cómo estás?",,activa
+w1005-f2,w1005,"Fala mais devagar, por favor","Habla más despacio, por favor",,activa
+w1009-f2,w1009,Está tudo bem com a sua mãe?,¿Está todo bien con tu madre?,,activa
+w0221-f2,w0221,"Tchau, até amanhã","Adiós, hasta mañana",,activa
+w1008-f2,w1008,"Boa noite, vou dormir","Buenas noches, me voy a dormir",,activa
+w1006-f2,w1006,"De nada, meu amigo","De nada, amigo mío",,activa
+w0937-f2,w0937,Quanto fica a corrida até o hotel?,¿Cuánto cuesta el trayecto hasta el hotel?,,activa
+w1068-f2,w1068,Você tem cardápio em espanhol?,¿Tienes la carta en español?,,activa
+w0951-f2,w0951,"Tá bom, a gente vai com você","Vale, vamos contigo",,activa
+w0493-f2,w0493,O meu cartão não funciona,Mi tarjeta no funciona,,activa
+w0105-f2,w0105,Somos três pessoas,Somos tres personas,,activa
+w0921-f2,w0921,"Foi mal, não é essa a porta","Perdona, no es esta la puerta",,activa
+w1067-f2,w1067,O motorista fala espanhol,El conductor habla español,,activa
+w0580-f2,w0580,"Come devagar, está quente","Come despacio, está caliente",,activa
+w1076-f2,w1076,Feliz Ano-Novo para todos,Feliz Año Nuevo a todos,,activa
+w1077-f2,w1077,A que horas são os fogos?,¿A qué hora son los fuegos?,,activa
+w0085-f2,w0085,Você deve dormir mais,Debes dormir más,,activa
+w0205-f2,w0205,O voo sai às quatro,El vuelo sale a las cuatro,,activa
+w1069-f2,w1069,O garçom traz a conta,El camarero trae la cuenta,,activa
+w0945-f2,w0945,"Obrigado, só estou olhando","Gracias, solo estoy mirando",,activa
+w0367-f2,w0367,São cinco minutos a pé,Son cinco minutos a pie,,activa
+w0939-f2,w0939,Que delícia essa comida,Qué rica está esta comida,,activa
+w1071-f2,w1071,Não lembro a minha senha,No me acuerdo de mi contraseña,,activa
+w1064-f2,w1064,O meu passaporte está na mala,Mi pasaporte está en la maleta,,activa
+w0904-f2,w0904,O chuveiro não tem água quente,La ducha no tiene agua caliente,,activa
+w1081-f2,w1081,Você tem esse aplicativo?,¿Tienes esta aplicación?,,activa
+w0837-f2,w0837,Parabéns pelo seu trabalho,Enhorabuena por tu trabajo,,activa
+w0047-f2,w0047,Não vou porque estou cansado,No voy porque estoy cansado,,activa
+w0840-f2,w0840,O meu pé esquerdo dói,Me duele el pie izquierdo,,activa
+w1039-f2,w1039,Tenho cinquenta reais,Tengo cincuenta reales,,activa
+w0118-f2,w0118,Tem algo para comer?,¿Hay algo para comer?,,activa
+w0839-f2,w0839,Tem areia no meu sapato,Tengo arena en el zapato,,activa
+w0054-f2,w0054,Ela nunca come carne,Ella nunca come carne,,activa
+w0124-f2,w0124,Você vai sentir frio,Vas a sentir frío,,activa
+w1034-f2,w1034,São quarenta minutos de carro,Son cuarenta minutos en coche,,activa
+w0569-f2,w0569,Você conhece um hotel barato?,¿Conoces un hotel barato?,,activa
+w0600-f2,w0600,Eu vou descer aqui,Me voy a bajar aquí,,activa
+w0321-f2,w0321,Eu gosto de escutar música,Me gusta escuchar música,,activa
+w0906-f2,w0906,Quero tomar café da manhã,Quiero desayunar,,activa
+w0817-f2,w0817,Que saudade da minha casa,Cómo echo de menos mi casa,,activa
+w1065-f2,w1065,Posso deixar a bagagem aqui?,¿Puedo dejar el equipaje aquí?,,activa
+w0346-f2,w0346,O marido dela é médico,Su marido es médico,,activa
+w0064-f2,w0064,"Talvez amanhã, hoje não","Quizá mañana, hoy no",,activa
+w0916-f2,w0916,"E aí, vamos comer?","¿Qué, vamos a comer?",,activa
+w1042-f2,w1042,O meu pai tem sessenta anos,Mi padre tiene sesenta años,,activa
+w0915-f2,w0915,Você tem algo para dor de cabeça?,¿Tienes algo para el dolor de cabeza?,,activa
+w0971-f2,w0971,Tem uma lanchonete perto do hotel,Hay una cafetería cerca del hotel,,activa
+w0102-f2,w0102,Você fala a verdade?,¿Dices la verdad?,,activa
+w0799-f2,w0799,A minha avó está doente,Mi abuela está enferma,,activa
+w0559-f2,w0559,Você é casado?,¿Estás casado?,,activa
+w1072-f2,w1072,Quanto custa o ingresso?,¿Cuánto cuesta la entrada?,,activa
+w1082-f2,w1082,"Leva o guarda-chuva, vai chover","Llévate el paraguas, va a llover",,activa
+w1089-f2,w1089,"Um quilo de tomate, por favor","Un kilo de tomates, por favor",,activa
+w1031-f2,w1031,A minha avó tem noventa anos,Mi abuela tiene noventa años,,activa
+w0077-f2,w0077,A festa acaba às dez,La fiesta acaba a las diez,,activa
+w0958-f2,w0958,Preciso de outro travesseiro,Necesito otra almohada,,activa
+w0668-f2,w0668,Quero um abraço,Quiero un abrazo,,activa
+w0582-f2,w0582,"Me passa o sal, por favor","Pásame la sal, por favor",,activa
+w0088-f2,w0088,Eu amo essa cidade,Me encanta esta ciudad,,activa
+w1083-f2,w1083,Quanto você dá de gorjeta?,¿Cuánto das de propina?,,activa
+w1090-f2,w1090,Tem um mosquito no quarto,Hay un mosquito en la habitación,,activa
+w0380-f2,w0380,O voo custa mil reais,El vuelo cuesta mil reales,,activa
+w0792-f2,w0792,Você pode ligar o ar-condicionado?,¿Puedes encender el aire acondicionado?,,activa
+w1024-f2,w1024,Quero convidar os meus amigos,Quiero invitar a mis amigos,,activa
+w0108-f2,w0108,"Olá, eu tenho uma reserva","Hola, tengo una reserva",,activa
+w0793-f2,w0793,A farmácia fica do lado do banco,La farmacia está al lado del banco,,activa
+w0696-f2,w0696,O meu vizinho tem um cachorro,Mi vecino tiene un perro,,activa
+w0746-f2,w0746,O meu celular está morto,Mi móvil está muerto,,activa
+w0242-f2,w0242,O hotel fica entre a praia e o mercado,El hotel está entre la playa y el mercado,,activa
+w1074-f2,w1074,Quero uma água de coco,Quiero un agua de coco,,activa
+w1084-f2,w1084,Ela tem alergia a leite,Tiene alergia a la leche,,activa
+w1091-f2,w1091,Preciso de um caixa eletrônico,Necesito un cajero automático,,activa
+w0947-f2,w0947,O voo é na terça-feira,El vuelo es el martes,,activa
+w0359-f2,w0359,Que merda de dia,Qué mierda de día,,activa
+w0978-f2,w0978,Você me dá um guardanapo?,¿Me das una servilleta?,,activa
+w0794-f2,w0794,A praia fica em frente ao hotel,La playa está enfrente del hotel,,activa
+w0717-f2,w0717,O trem sai às cinco,El tren sale a las cinco,,activa
+w0565-f2,w0565,A sopa está muito quente,La sopa está muy caliente,,activa
+w1029-f2,w1029,Você está com sede?,¿Tienes sed?,,activa
+w1075-f2,w1075,Hoje não tem onda,Hoy no hay olas,,activa
+w0283-f2,w0283,Estou aqui desde segunda,Estoy aquí desde el lunes,,activa
+w0938-f2,w0938,A gente viaja na quarta-feira,Viajamos el miércoles,,activa
+w0387-f2,w0387,Não tenha medo do cachorro,No tengas miedo del perro,,activa
+w0345-f2,w0345,A gente precisa conversar,Tenemos que hablar,,activa
+w0842-f2,w0842,Quero um sorvete de chocolate,Quiero un helado de chocolate,,activa
+w0293-f2,w0293,Hoje o Brasil joga contra a Espanha,Hoy Brasil juega contra España,,activa
+w0682-f2,w0682,Falta uma faca na mesa,Falta un cuchillo en la mesa,,activa
+w0833-f2,w0833,É um filme sobre a morte,Es una película sobre la muerte,,activa
+w0814-f2,w0814,Eu não gosto de dirigir,No me gusta conducir,,activa
+w0414-f2,w0414,O meu corpo todo dói,Me duele todo el cuerpo,,activa
+w1052-f2,w1052,Quero carne com batata,Quiero carne con patatas,,activa
+w0417-f2,w0417,Eu tenho muita sorte,Tengo mucha suerte,,activa
+w1078-f2,w1078,Esse é o meu assento,Este es mi asiento,,activa
+w0442-f2,w0442,A minha terra é muito bonita,Mi tierra es muy bonita,,activa
+w1086-f2,w1086,Vou comprar uma sunga,Voy a comprar un bañador,,activa
+w0919-f2,w0919,A festa é na quinta-feira,La fiesta es el jueves,,activa
+w0955-f2,w0955,Quero um refrigerante com gelo,Quiero un refresco con hielo,,activa
+w0977-f2,w0977,Você me traz um garfo?,¿Me traes un tenedor?,,activa
+w0604-f2,w0604,A panela está no fogo,La olla está al fuego,,activa
+w0607-f2,w0607,O encontro é às sete,El encuentro es a las siete,,activa
+w1047-f2,w1047,Eu como uma banana todo dia,Me como un plátano todos los días,,activa
+w0622-f2,w0622,Obrigado pela sua atenção,Gracias por su atención,,activa
+w0632-f2,w0632,Preciso de uma informação,Necesito una información,,activa
+w1079-f2,w1079,Desculpa o atraso,Perdona el retraso,,activa
+w0651-f2,w0651,Eu não sei a resposta,No sé la respuesta,,activa
+w1087-f2,w1087,"Duas caipirinhas, por favor","Dos caipiriñas, por favor",,activa
+w0920-f2,w0920,Sexta-feira eu não trabalho,El viernes no trabajo,,activa
+w0708-f2,w0708,Que situação difícil,Qué situación más difícil,,activa
+w0412-f2,w0412,A que horas fecha o mercado?,¿A qué hora cierra el supermercado?,,activa
+w0962-f2,w0962,Domingo tem churrasco,El domingo hay barbacoa,,activa
+w0812-f2,w0812,A gente tem a mesma idade,Tenemos la misma edad,,activa
+w0611-f2,w0611,Estou com dor de barriga,Me duele la barriga,,activa
+w0729-f2,w0729,Eu gosto de filme de ação,Me gustan las películas de acción,,activa
+w0563-f2,w0563,O meu sobrinho tem três anos,Mi sobrino tiene tres años,,activa
+w0973-f2,w0973,Quero um suco de morango,Quiero un zumo de fresa,,activa
+w0754-f2,w0754,A nossa relação é muito boa,Nuestra relación es muy buena,,activa
+w0594-f2,w0594,Isso não é justo,Eso no es justo,,activa
+w0761-f2,w0761,O governo não ajuda,El gobierno no ayuda,,activa
+w1080-f2,w1080,Esse ônibus vai para a rodoviária?,¿Este autobús va a la estación?,,activa
+w0764-f2,w0764,Ela certamente vai gostar,Seguro que le va a gustar,,activa
+w0846-f2,w0846,Eu quero só a metade,Solo quiero la mitad,,activa
+w0771-f2,w0771,Preciso de uma tradução,Necesito una traducción,,activa
+w0772-f2,w0772,Você quer provar a minha comida?,¿Quieres probar mi comida?,,activa
+w0787-f2,w0787,Tem uma pedra no meu sapato,Tengo una piedra en el zapato,,activa
+w0789-f2,w0789,Essa posição não é boa,Esta posición no es buena,,activa
+w0791-f2,w0791,É um sentimento muito bom,Es un sentimiento muy bueno,,activa
+w0805-f2,w0805,É uma oportunidade única,Es una oportunidad única,,activa
+w0811-f2,w0811,Essa é a direção certa?,¿Es esta la dirección correcta?,,activa
+wn0001-f2,wn0001,Hoje tem muito movimento na rua,Hoy hay mucho movimiento en la calle,,activa
+wn0002-f2,wn0002,Eu gosto da minha liberdade,Me gusta mi libertad,,activa
+wn0004-f2,wn0004,Só tenho uma condição,Solo tengo una condición,,activa
+wn0005-f2,wn0005,Estou com dor no peito,Me duele el pecho,,activa
+wn0006-f2,wn0006,A realidade é outra,La realidad es otra,,activa
+w1040-f2,w1040,A estação fica longe daqui,La estación está lejos de aquí,,activa
+wn0007-f2,wn0007,Não tem outra opção,No hay otra opción,,activa
+wn0008-f2,wn0008,A água da fonte está fria,El agua de la fuente está fría,,activa
+w1004-f2,w1004,Eu quero ficar contigo,Quiero quedarme contigo,,activa
+wn0009-f2,wn0009,É só um pensamento,Es solo un pensamiento,,activa
+wn0010-f2,wn0010,Tem um posto perto daqui?,¿Hay una gasolinera cerca de aquí?,,activa
+w1050-f2,w1050,O vento está frio,El viento está frío,,activa
+wn0011-f2,wn0011,A ponte é muito bonita,El puente es muy bonito,,activa
+w0743-f2,w0743,"Estou satisfeito, obrigado","Estoy lleno, gracias",,activa
+w1041-f2,w1041,Ela tem um parente na Espanha,Tiene un pariente en España,,activa
+w1046-f2,w1046,O neto dela mora longe,Su nieto vive lejos,,activa
+w0967-f2,w0967,O hotel fica a cem metros,El hotel está a cien metros,,activa
+w0802-f2,w0802,A menina está com febre,La niña tiene fiebre,,activa
+wn0013-f2,wn0013,A cerveja está em promoção,La cerveza está de oferta,,activa
+w0982-f2,w0982,Em novembro faz calor,En noviembre hace calor,,activa
+w0988-f2,w0988,A gente viaja em dezembro,Viajamos en diciembre,,activa
+w0888-f2,w0888,Você faz um desconto para mim?,¿Me haces un descuento?,,activa
+w1022-f2,w1022,O meu avô tem oitenta anos,Mi abuelo tiene ochenta años,,activa
+w1032-f2,w1032,Vamos aproveitar o sol,Vamos a aprovechar el sol,,activa
+w0857-f2,w0857,Preciso comprar pasta de dente,Tengo que comprar pasta de dientes,,activa
+wn0015-f2,wn0015,Eu gosto de café com leite condensado,Me gusta el café con leche condensada,,activa
+wn0016-f2,wn0016,A neta dela se chama Ana,Su nieta se llama Ana,,activa
+w1062-f2,w1062,Preciso comprar um remédio,Tengo que comprar una medicina,,activa
+w0040-f2,w0040,"Quero ir, mas estou cansado","Quiero ir, pero estoy cansado",,activa
+w0060-f2,w0060,Então vamos embora,Entonces vámonos,,activa
+w1038-f2,w1038,O táxi está na porta,El taxi está en la puerta,,activa
+w0037-f2,w0037,Quando é o seu aniversário?,¿Cuándo es tu cumpleaños?,,activa
+w0424-f2,w0424,Você trabalha no sábado?,¿Trabajas el sábado?,,activa
+w0036-f2,w0036,Eu te espero aqui,Te espero aquí,,activa
+w0041-f2,w0041,Você conhece algum restaurante bom?,¿Conoces algún restaurante bueno?,,activa
+w0038-f2,w0038,Ela trabalha nos domingos,Trabaja los domingos,,activa
+w0603-f2,w0603,O que tem para o almoço?,¿Qué hay para comer?,,activa
+w0045-f2,w0045,Você pode esperar um minuto?,¿Puedes esperar un minuto?,,activa
+w0110-f2,w0110,Preciso pensar um pouco,Necesito pensar un poco,,activa
+w0593-f2,w0593,A gente vai nadar no mar,Vamos a nadar en el mar,,activa
+w1070-f2,w1070,O elevador não funciona,El ascensor no funciona,,activa
+w0072-f2,w0072,Você tem tempo amanhã?,¿Tienes tiempo mañana?,,activa
+w0501-f2,w0501,Ele mora sozinho,Vive solo,,activa
+w0055-f2,w0055,É assim que se faz,Se hace así,,activa
+w0820-f2,w0820,Quero arroz com frango,Quiero arroz con pollo,,activa
+w0323-f2,w0323,A gente vai jantar às oito,Vamos a cenar a las ocho,,activa
+w0360-f2,w0360,O vinho aqui é caro,El vino aquí es caro,,activa
+w0103-f2,w0103,Quem é esse cara?,¿Quién es ese tío?,,activa
+w0954-f2,w0954,O carregador está na mala,El cargador está en la maleta,,activa
+w0061-f2,w0061,Eu não consigo abrir a porta,No consigo abrir la puerta,,activa
+w0126-f2,w0126,Você pode me ouvir?,¿Me puedes oír?,,activa
+w0128-f2,w0128,Eu quero voltar ao Brasil,Quiero volver a Brasil,,activa
+w0075-f2,w0075,Tem alguém na porta,Hay alguien en la puerta,,activa
+w0070-f2,w0070,Claro que eu quero ir,Claro que quiero ir,,activa
+w0887-f2,w0887,Você quer salada ou sopa?,¿Quieres ensalada o sopa?,,activa
+w0332-f2,w0332,O restaurante abre às sete,El restaurante abre a las siete,,activa
+w1028-f2,w1028,Domingo a gente vai passear,El domingo vamos a pasear,,activa
+w0175-f2,w0175,Não tem ninguém em casa,No hay nadie en casa,,activa
+w1002-f2,w1002,Você quer ir comigo?,¿Quieres venir conmigo?,,activa
+w0092-f2,w0092,Vamos pedir a conta,Vamos a pedir la cuenta,,activa
+w0364-f2,w0364,Essa camisa é muito cara,Esta camisa es muy cara,,activa
+w0093-f2,w0093,Posso entrar?,¿Puedo entrar?,,activa
+w0094-f2,w0094,Vou te contar uma coisa,Te voy a contar una cosa,,activa
+w0700-f2,w0700,Quero um pedaço de bolo,Quiero un trozo de tarta,,activa
+w0112-f2,w0112,Vamos sentar todos juntos,Vamos a sentarnos todos juntos,,activa
+w0349-f2,w0349,A compra já está paga,La compra ya está pagada,,activa
+w0779-f2,w0779,Amanhã preciso acordar cedo,Mañana tengo que despertarme pronto,,activa
+w0120-f2,w0120,Você pode me mandar a foto?,¿Me puedes mandar la foto?,,activa
+w1085-f2,w1085,Eu gosto de nadar no mar,Me gusta nadar en el mar,,activa
+w0407-f2,w0407,A que horas começa o jogo?,¿A qué hora empieza el partido?,,activa
+w0676-f2,w0676,As minhas férias são em agosto,Mis vacaciones son en agosto,,activa
+w0343-f2,w0343,Você pode escrever aqui?,¿Puedes escribir aquí?,,activa
+w0504-f2,w0504,O vento está muito forte,El viento está muy fuerte,,activa
+w0750-f2,w0750,"Pode virar aqui, por favor","Puede girar aquí, por favor",,activa
+w0329-f2,w0329,Você me dá o seu número?,¿Me das tu número?,,activa
+w0398-f2,w0398,Cuidado para não quebrar o copo,"Cuidado, no rompas el vaso",,activa
+w0801-f2,w0801,O céu está azul,El cielo está azul,,activa
+w0903-f2,w0903,Quero um lanche e um suco,Quiero algo de merendar y un zumo,,activa
+w0327-f2,w0327,Estou com dor na perna,Me duele la pierna,,activa
+w0344-f2,w0344,O meu primo mora em Madri,Mi primo vive en Madrid,,activa
+w0420-f2,w0420,Estou com vontade de comer,Tengo ganas de comer,,activa
+w1088-f2,w1088,Quanto custa essa camiseta?,¿Cuánto cuesta esta camiseta?,,activa
+w0617-f2,w0617,"Quero dois ovos, por favor","Quiero dos huevos, por favor",,activa
+w1057-f2,w1057,Quanto custa um táxi até o aeroporto?,¿Cuánto cuesta un taxi hasta el aeropuerto?,,activa
+wn0012-f2,wn0012,Eu não gosto do inverno,No me gusta el invierno,,activa
+w0984-f2,w0984,Em setembro eu volto,En septiembre vuelvo,,activa
+wn0014-f2,wn0014,"Sem pimenta, por favor","Sin picante, por favor",,activa
+w0898-f2,w0898,O meu sogro gosta de vinho,A mi suegro le gusta el vino,,activa
+w0861-f2,w0861,A sogra dele mora no Rio,Su suegra vive en Río,,activa
+w1056-f2,w1056,Estou com muito sono,Tengo mucho sueño,,activa
+w0439-f2,w0439,"Estou com fome, vamos comer?","Tengo hambre, ¿vamos a comer?",,activa

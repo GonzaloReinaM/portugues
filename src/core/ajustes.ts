@@ -1,6 +1,9 @@
 /** Plazos de las estrellas, en días. */
 export const PLAZOS = { paraVerde: 7, seEnfria: 21, recuperada: 60 };
 
+/** Días que descansa una acertada, según sus estrellas, antes de volver al seguir practicando. */
+export const DESCANSA = [0, 1, 3, 0] as const;
+
 /** Hora del móvil a la que empieza el día. Antes de esa hora sigue siendo el día anterior. */
 export const EMPIEZA_EL_DIA = 4;
 
@@ -13,8 +16,16 @@ export const POR_TANDA = 10;
 /** De ellas, las que no se han visto nunca al seguir practicando. */
 export const NUEVAS_POR_TANDA = 3;
 
+/** Al practicar gramática, las páginas y tiempos nuevos que se enseñan en una tanda. */
+export const PAGINAS_NUEVAS = 3;
+
+/** Huecos de cada palabra que salen de las frases de otras. */
+export const FRASES_DE_OTRAS = 4;
+
 /** Del diccionario, cuántas se enseñan al buscar. */
 export const HALLADAS = 30;
+/** Y cuántas frases del curso. */
+export const EJEMPLOS = 10;
 
 /** Días sin bajar la copia tras los que se recuerda. */
 export const DIAS_SIN_COPIA = 7;

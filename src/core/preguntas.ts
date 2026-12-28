@@ -1,4 +1,5 @@
 // Lo que se puede preguntar en cada ejercicio, sacado del contenido.
+import { FRASES_DE_OTRAS } from './ajustes';
 import { elegir, NIVELES, nivelDe, type Nivel, type Progreso, type Que } from './elegir';
 import { crearEnteras, type Entera } from './frases';
 import { enGrupo, type DeNorma } from './normas';
@@ -103,6 +104,20 @@ export function crearPreguntas(c: Contenido): Record<Suelto, Pregunta[]> {
       ...dePalabra(p), id: e.id, hueco: partida.trozos, palabra: { ...p, pt: partida.falta, es: [e.es], pista: '', formas: [] },
     }] : [];
   });
+  // Una palabra que sale en la frase de otra también se practica en ella, si es de su punto o de uno anterior.
+  const ajenos = new Map<string, Pregunta[]>();
+  for (const e of c.ejemplos) {
+    const suya = porId.get(e.palabra);
+    for (const { texto, de } of (suya && entera(e.pt)?.trozos) ?? []) {
+      if (!suya || !de || !('pt' in de) || de.id === suya.id || de.punto < suya.punto) continue;
+      const lista = ajenos.get(de.id) ?? [];
+      const falta = texto.toLowerCase();
+      const trozos = separar(e.pt, falta);
+      const id = `${e.id}-${de.id}`;
+      if (lista.length >= FRASES_DE_OTRAS || trozos.length !== 2 || lista.some((x) => x.id === id)) continue;
+      ajenos.set(de.id, [...lista, { ...dePalabra(de), id, hueco: trozos, palabra: { ...de, pt: falta, es: [e.es], pista: '', formas: [] } }]);
+    }
+  }
   // Las formas de un tiempo y una página de gramática son estructuras, cada una con sus estrellas.
   const estructuras = [
     ...c.gramatica.map((g) => ({ id: g.id, de: g, punto: g.punto })),
@@ -121,7 +136,7 @@ export function crearPreguntas(c: Contenido): Record<Suelto, Pregunta[]> {
       palabra: suelta({ id: de.id, pt: h.respuesta, es: [h.es], tipo: esVerbo ? 'verbo' : '', punto, orden, revision }),
     }];
   });
-  return { escribir: palabras, memorizar: palabras, frases: [...huecos, ...enteras], gramatica, normas: deNormas(c, huecos) };
+  return { escribir: palabras, memorizar: palabras, frases: [...huecos, ...[...ajenos.values()].flat(), ...enteras], gramatica, normas: deNormas(c, huecos) };
 }
 
 /** Cada palabra o estructura una vez, para elegir entre ellas. */

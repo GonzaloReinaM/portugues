@@ -156,6 +156,10 @@ export async function abrirAlmacen(nombre = 'portugues', alBloquear: () => void 
       ]);
       return { estados, marcas, valen };
     },
+    /** Lo que se dio por bueno. Aparte, porque las marcas pueden ser miles. */
+    async valen(): Promise<Vale[]> {
+      return (await conBase()).getAll('valen');
+    },
     /** Guarda una tanda nueva y cierra las que estuvieran a medias. Lo contestado en ellas cuenta. */
     async abrirTanda(nueva: Tanda): Promise<void> {
       await guardando(async () => {
@@ -167,11 +171,6 @@ export async function abrirAlmacen(nombre = 'portugues', alBloquear: () => void 
     },
     async tandas(): Promise<Tanda[]> {
       return (await conBase()).getAll('tandas');
-    },
-    /** La tanda sin terminar más reciente, si la hay. */
-    async tandaAbierta(): Promise<Tanda | undefined> {
-      const abiertas = (await (await conBase()).getAll('tandas')).filter((t) => !t.fin);
-      return abiertas.sort((a, b) => a.inicio.localeCompare(b.inicio)).at(-1);
     },
     /** Sustituye todo por la copia. Lo propio de este móvil se queda. */
     async reemplazar(datos: Datos): Promise<void> {

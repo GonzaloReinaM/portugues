@@ -1,4 +1,4 @@
-import { HALLADAS } from '../../core/ajustes';
+import { EJEMPLOS, HALLADAS } from '../../core/ajustes';
 import { conEsasPalabras, type Grande } from '../../core/buscar';
 import { COLORES, colorDe, type Color } from '../../core/elegir';
 import type { Diccionario } from '../../core/diccionario';
@@ -100,11 +100,14 @@ export async function pantallaLibro({ contenido, mias, diccionario, fichas, alma
     const delCurso = diccionario.buscar(consulta, cargado?.lemas(consulta));
     const otras = cargado?.buscar(consulta) ?? [];
     const frases = consulta.length > 1 ? conEsasPalabras(contenido.expresiones, consulta).slice(0, HALLADAS) : [];
-    if (!delCurso.length && !otras.length && !frases.length) return cargado ? [el('p', { className: 'gris', textContent: t('libro.nada') })] : [];
+    // Con una sola palabra del curso, sus frases ya están en su ficha.
+    const ejemplos = consulta.includes(' ') || !delCurso.length ? conEsasPalabras(contenido.ejemplos, consulta).slice(0, EJEMPLOS) : [];
+    if (!delCurso.length && !otras.length && !frases.length && !ejemplos.length) return cargado ? [el('p', { className: 'gris', textContent: t('libro.nada') })] : [];
     return [
       ...(delCurso.length ? [lista(delCurso)] : []),
       ...(otras.length ? [el('h2', { textContent: t('libro.diccionario') }), el('p', { className: 'gris', textContent: t('libro.delDiccionario') }), listaDiccionario(otras.slice(0, HALLADAS))] : []),
       ...(otras.length > HALLADAS ? [el('p', { className: 'gris', textContent: t('libro.hayMas') })] : []),
+      ...(ejemplos.length ? [el('h2', { textContent: t('libro.ejemplos') }), ...ejemplos.map(fichas.ejemplo)] : []),
       ...(frases.length ? [el('h2', { textContent: t('libro.expresiones') }), ...listaExpresiones(frases, fichas.texto)] : []),
     ];
   }

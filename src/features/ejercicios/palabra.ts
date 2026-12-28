@@ -41,6 +41,8 @@ export function preguntarPalabra(pregunta: Pregunta, con: Con): [HTMLElement, HT
   const campo = el('input', {
     type: 'text', lang: alEspanol ? 'es' : 'pt-BR', autocomplete: 'off', spellcheck: false, ariaLabel: pide, placeholder: pide,
   });
+  campo.value = con.borrador?.escrito ?? '';
+  campo.addEventListener('input', () => { con.borrador?.apuntar({ escrito: campo.value }); });
   campo.setAttribute('autocorrect', 'off');
   campo.setAttribute('autocapitalize', 'none');
   const teclas = filaTeclas(campo);

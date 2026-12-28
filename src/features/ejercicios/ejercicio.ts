@@ -11,6 +11,7 @@ import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
 import { el } from '../../ui/el';
 import type { Fichas } from '../../ui/ficha';
+import { abrirBorrador } from './borrador';
 import { crearCabecera } from './cabecera';
 import { cuatro } from './cuatro';
 import { preguntarFrase } from './frase';
@@ -52,6 +53,12 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
   /** Solo avanza cuando la respuesta ya está guardada. */
   let tanda = empezarTanda('', 'escribir', [], '');
   let valen: Vale[] = [];
+  /** Lo que se deja a medio escribir. Vale si es de esta tanda y de por dónde va. Si no se puede guardar, lo dirá la respuesta. */
+  const borrador = await abrirBorrador(almacen, 'ejercicio', () => undefined);
+  const aMedioEscribir = ({ id, posicion }: Tanda) => ({
+    escrito: borrador.tanda === id && borrador.donde === posicion ? borrador.escrito : '',
+    apuntar: ({ escrito }: { escrito: string }) => { borrador.apuntar({ escrito, donde: posicion, tanda: id }); },
+  });
   /** Las que ya no hace falta enseñar: tienen estrellas o se acaban de enseñar. */
   let vistas = new Set<string>();
 
@@ -111,7 +118,7 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
       }));
     } else {
       const con = {
-        quedan, cabecera, almacen, valen, fichas, alFallar, tanda, seguir: pintar,
+        quedan, cabecera, almacen, valen, fichas, alFallar, tanda, seguir: pintar, borrador: aMedioEscribir(tanda),
         respuestaDe: (escrito: string, resultado: Respuesta['resultado']) => respuestaDe(pregunta, escrito, resultado),
         guardada: ({ tanda: nueva, vale, respuesta }: Cambios) => {
           tanda = nueva;

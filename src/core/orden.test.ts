@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { empezarTanda } from './contestar';
-import { ordenar, pasoDe, retomar, type EnTanda } from './orden';
+import { ordenar, pasoDe, pocasNuevas, retomar, type EnTanda } from './orden';
 
 const palabra = (id: string, parecido: string): EnTanda => ({ id, elemento: id, ensenar: parecido === 'distinta' });
 /** Las pantallas de una tanda entera, una tras otra. */
@@ -35,6 +35,28 @@ describe('ver la palabra antes de preguntarla', () => {
   });
   it.each(['igual', 'casi igual', 'con norma'])('«%s» se pregunta directamente', (parecido) => {
     expect(recorrer([palabra('A', parecido)], new Set())).toEqual([{ palabra: palabra('A', parecido), ver: false }]);
+  });
+  it('con dos preguntas de lo mismo se enseña una vez, y antes de las dos', () => {
+    const dos = ['A1', 'B', 'A2', 'C'].map((id) => ({ id, elemento: id.charAt(0), ensenar: id.startsWith('A') }));
+    let tanda = empezarTanda('t', 'gramatica', ordenar(dos, new Set()).map((p) => p.id), '');
+    const vistas = new Set<string>();
+    const sale: string[] = [];
+    for (let paso = pasoDe(tanda, dos, vistas); paso; paso = pasoDe(tanda, dos, vistas)) {
+      sale.push(paso.ver ? 'ver' : paso.palabra.id);
+      if (paso.ver) vistas.add(paso.palabra.elemento);
+      else tanda = { ...tanda, posicion: tanda.posicion + 1 };
+    }
+    expect(sale.filter((x) => x === 'ver')).toHaveLength(1);
+    expect(sale[0]).toBe('ver');
+    expect(sale.slice(1).toSorted()).toEqual(['A1', 'A2', 'B', 'C']);
+  });
+  it('de lo nuevo solo caben unas pocas, y el sitio de las demás lo llenan más preguntas de esas', () => {
+    const todas = ['a', 'b', 'c', 'd', 'e'].flatMap((e) => [1, 2, 3].map((n) => ({ id: e + String(n), elemento: e, ensenar: true })));
+    const primeras = todas.filter((p) => p.id.endsWith('1'));
+    const van = (...vistas: string[]) => pocasNuevas(primeras, todas, new Set(vistas), 2).map((p) => p.id).join(' ');
+    expect(van()).toBe('a1 b1 a2 b2 a3');
+    expect(van('c')).toBe('a1 b1 c1 a2 b2');
+    expect(van('a', 'b', 'c')).toBe('a1 b1 c1 d1 e1');
   });
   it('sin palabras no sale nada', () => { expect(recorrer([], new Set())).toEqual([]); });
 

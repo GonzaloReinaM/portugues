@@ -17,6 +17,8 @@ interface Entorno {
 
 export async function pantallaAjustes({ almacen, nota, alApuntar, nombre, buscarVersion, actualizar, alFallar }: Entorno): Promise<HTMLElement> {
   const protegido = await navigator.storage.persisted();
+  // La activa ya lo tiene todo guardado en el móvil.
+  const sinRed = Boolean((await navigator.serviceWorker.getRegistration())?.active);
   const aviso = el('p', { className: 'gris' });
   const ultima = el('p', { className: 'gris' });
 
@@ -51,6 +53,7 @@ export async function pantallaAjustes({ almacen, nota, alApuntar, nombre, buscar
     recuperar(almacen, alFallar, () => { aviso.textContent = t('ajustes.recuperado'); notas.refrescar(); }),
     aviso,
     ultima,
+    el('p', { className: 'gris', textContent: t(sinRed ? 'ajustes.sinRed.si' : 'ajustes.sinRed.no') }),
     el('p', { className: 'gris', textContent: t(protegido ? 'ajustes.protegido.si' : 'ajustes.protegido.no') }),
     notas.caja,
     el('p', { className: 'gris', textContent: t('ajustes.version', { v: __VERSION__ }) }),

@@ -1,8 +1,8 @@
-import { MEMORIZAR, POR_TANDA } from '../../core/ajustes';
+import { MEMORIZAR, PAGINAS_NUEVAS, POR_TANDA } from '../../core/ajustes';
 import { empezarTanda } from '../../core/contestar';
 import type { Progreso, Que } from '../../core/elegir';
 import { candidatas, cualesFlojas, elegirFlojas } from '../../core/flojas';
-import { ordenar } from '../../core/orden';
+import { ordenar, pocasNuevas } from '../../core/orden';
 import { deFrases, filtrar, laMasAntigua, tocan, tocanDeNormas, ultimaDe, type Filtro, type Modo, type Pregunta } from '../../core/preguntas';
 import type { Tanda } from '../../core/tipos';
 import type { Almacen } from '../../storage/db';
@@ -36,7 +36,8 @@ async function lasQueTocan(modo: Exclude<Modo, 'flojas'>, { preguntas, almacen, 
     const cuales = modo === 'frases' && !(filtro?.forma && !de) ? deFrases(todas, de ? 3 : estrellas.get(id) ?? 0, vistas) : todas;
     return laMasAntigua(cuales, await almacen.respuestasDe(id));
   });
-  return (await Promise.all(suyas)).filter((p) => p !== undefined);
+  const tanda = (await Promise.all(suyas)).filter((p) => p !== undefined);
+  return modo === 'gramatica' ? pocasNuevas(tanda, van, vistas, PAGINAS_NUEVAS) : tanda;
 }
 
 /** De lo flojo, o de lo que sigue, a cada una lo suyo. */

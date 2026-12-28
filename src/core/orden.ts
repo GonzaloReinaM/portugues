@@ -34,6 +34,15 @@ export function ordenar<P extends EnTanda>(tanda: readonly P[], vistas: Readonly
   return cola;
 }
 
+/** Las primeras cosas nuevas que caben y, en el sitio de las que no, más preguntas de las que sí, alternándolas. */
+export function pocasNuevas<P extends EnTanda>(tanda: readonly P[], todas: readonly P[], vistas: ReadonlySet<string>, caben: number): P[] {
+  const sobran = new Set(tanda.filter((p) => hayQueEnsenar(p, vistas)).slice(caben));
+  const van = tanda.filter((p) => !sobran.has(p));
+  const mas = van.map((v) => todas.filter((p) => p.elemento === v.elemento && !van.includes(p)));
+  const enRueda = Array.from({ length: Math.max(0, ...mas.map((m) => m.length)) }, (_, i) => mas.flatMap((m) => m[i] ?? [])).flat();
+  return [...van, ...enRueda.slice(0, sobran.size)];
+}
+
 /** Una pantalla de la tanda: enseñar algo o preguntarlo. */
 interface Paso<P> {
   palabra: P;
@@ -47,6 +56,10 @@ export function pasoDe<P extends EnTanda>({ cola, posicion }: Tanda, palabras: r
   const palabra = nueva ?? esta;
   return palabra && { palabra, ver: nueva !== undefined };
 }
+
+/** La tanda sin terminar más reciente, si la hay. */
+export const laAbierta = (tandas: readonly Tanda[]): Tanda | undefined =>
+  tandas.filter((x) => !x.fin).sort((a, b) => a.inicio.localeCompare(b.inicio)).at(-1);
 
 /** Al retomarla, lo que queda por preguntar y ya no está en el curso se salta. */
 export const retomar = (tanda: Tanda, palabras: readonly { id: string }[]): Tanda =>

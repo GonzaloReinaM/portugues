@@ -220,3 +220,8 @@ it('*a* es el artículo o la preposición según lo que venga detrás, y en «a 
   expect(de('Começo a comer.')).toEqual(['a']);
   expect(de('A gente come.')).toEqual(['gente', 'gente']);
 });
+
+it('cada palabra del punto 1 se practica en dos frases o más', () => {
+  const solas = curso.palabras.filter((p) => p.punto === 1 && preguntas.frases.filter((x) => x.elemento === p.id && x.hueco).length < 2);
+  expect(solas.map((p) => p.pt)).toEqual([]);
+});
