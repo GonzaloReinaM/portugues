@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { corregir } from './corregir';
 import { exportar } from './exportar';
+import { crearDiccionario } from './diccionario';
+import { importar } from './importar';
 
 describe('corregir', () => {
   it('quita espacios y mayúsculas antes de comparar', () => {
@@ -25,5 +27,36 @@ describe('exportar', () => {
     const lineas = exportar({ respuestas: [], notas: [] }, '1', '2027-01-01').trim().split('\n');
     expect(JSON.parse(lineas[0] ?? '')).toMatchObject({ tipo: 'meta', formato: 1 });
     expect(JSON.parse(lineas.at(-1) ?? '')).toEqual({ tipo: 'fin', respuestas: 0, notas: 0 });
+  });
+});
+
+describe('copia', () => {
+  const origen = { id: '1', dispositivo: 'd', perfil: 'p', fecha: 'f', version: 'v' };
+  const datos = { respuestas: [], notas: [{ ...origen, pantalla: 'libro', texto: 'hola' }] };
+  const texto = exportar(datos, 'v', 'f');
+
+  it('lo que se exporta se vuelve a leer igual', () => {
+    expect(importar(texto)).toEqual(datos);
+  });
+  it('rechaza un fichero cortado', () => {
+    expect(() => importar(texto.split('\n').slice(0, 2).join('\n'))).toThrow('incompleta');
+  });
+  it('rechaza un fichero que no es una copia', () => {
+    expect(() => importar('hola')).toThrow('formato');
+  });
+});
+
+describe('diccionario', () => {
+  const d = crearDiccionario({
+    palabras: [{ id: 'w', es: 'corazón', pt: 'coração', punto: 1, norma: '' }],
+    normas: [], ejemplos: [], gramatica: [],
+    verbos: [{ id: 'v', es: 'ser', pt: 'ser', eu: 'sou', voce: 'é', nos: 'somos', voces: 'são', punto: 1 }],
+  });
+  it('busca en los dos idiomas sin tildes', () => {
+    expect(d.buscar('corac')[0]?.pt).toBe('coração');
+    expect(d.buscar('corazon')[0]?.pt).toBe('coração');
+  });
+  it('encuentra un verbo por una forma conjugada', () => {
+    expect(d.ficha('São')?.pt).toBe('ser');
   });
 });

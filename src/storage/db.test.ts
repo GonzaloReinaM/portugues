@@ -13,4 +13,12 @@ describe('almacén', () => {
     expect(dos.origen('1').dispositivo).toBe(origen.dispositivo);
     dos.cerrar();
   });
+
+  it('recuperar una copia sustituye lo que había', async () => {
+    const a = await abrirAlmacen('copia');
+    await a.guardarNota({ ...a.origen('1'), pantalla: 'libro', texto: 'vieja' });
+    await a.reemplazar({ respuestas: [], notas: [{ ...a.origen('1'), pantalla: 'libro', texto: 'de la copia' }] });
+    expect((await a.todo()).notas.map((n) => n.texto)).toEqual(['de la copia']);
+    a.cerrar();
+  });
 });

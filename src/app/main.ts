@@ -3,11 +3,13 @@ import { pantallaAjustes } from '../features/ajustes/ajustes';
 import { pantallaEscribir } from '../features/ejercicios/escribir';
 import { pantallaEstado } from '../features/estado/estado';
 import { pantallaLibro } from '../features/libro/libro';
-import palabras from '../generado/palabras.json';
+import { crearDiccionario } from '../core/diccionario';
+import datos from '../generado/contenido.json';
 import { t } from '../i18n/t';
 import { abrirAlmacen } from '../storage/db';
 import '../ui/estilos.css';
 import { boton, el } from '../ui/el';
+import { crearFichas } from '../ui/ficha';
 import { cajaNota } from './nota';
 
 const PANTALLAS = ['estado', 'libro', 'ejercicios', 'ajustes'] as const;
@@ -24,14 +26,17 @@ function alFallar(e: unknown): void {
 
 async function arrancar(): Promise<void> {
   const almacen = await abrirAlmacen();
+  const diccionario = crearDiccionario(datos);
+  const fichas = crearFichas(diccionario);
 
   async function ir(pantalla: Pantalla): Promise<void> {
     const vistas: Record<Pantalla, () => HTMLElement | Promise<HTMLElement>> = {
       estado: () => pantallaEstado(almacen),
-      libro: () => pantallaLibro(palabras),
-      ejercicios: () => pantallaEscribir(palabras, almacen, alFallar),
+      libro: () => pantallaLibro(datos, diccionario, fichas),
+      ejercicios: () => pantallaEscribir(datos.palabras, almacen, fichas, alFallar),
       ajustes: () => pantallaAjustes(almacen, alFallar),
     };
+    fichas.cerrar();
     contenido.replaceChildren(await vistas[pantalla](), cajaNota(almacen, pantalla, alFallar));
     for (const b of nav.querySelectorAll('button')) {
       b.ariaCurrent = b.dataset['pantalla'] === pantalla ? 'page' : null;

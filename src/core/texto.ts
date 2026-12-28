@@ -1,0 +1,11 @@
+// La cedilla y la virgulilla de la ñ son parte de la letra, no una tilde.
+const CEDILLA = String.fromCharCode(0x327);
+const VIRGULILLA = String.fromCharCode(0x303);
+
+export const sinTildes = (s: string): string =>
+  s.normalize('NFD').replace(/\p{M}/gu, (marca: string, i: number, todo: string) =>
+    marca === CEDILLA || (marca === VIRGULILLA && todo[i - 1] === 'n') ? marca : '',
+  );
+
+/** Para buscar: sin mayúsculas ni ninguna marca, tampoco ç ni ñ. */
+export const paraBuscar = (s: string): string => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();

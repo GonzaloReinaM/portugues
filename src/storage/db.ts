@@ -1,6 +1,6 @@
 // Única puerta a la base de datos del móvil.
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
-import type { Nota, Origen, Respuesta } from '../core/tipos';
+import type { Datos, Nota, Origen, Respuesta } from '../core/tipos';
 
 interface Esquema extends DBSchema {
   respuestas: { key: string; value: Respuesta };
@@ -55,6 +55,25 @@ export async function abrirAlmacen(nombre = 'portugues') {
     },
     async guardarNota(n: Nota): Promise<void> {
       await db.add('notas', n);
+    },
+    /** Sustituye todo por la copia en una sola operación: o entra entera o no entra. */
+    async reemplazar(datos: Datos): Promise<void> {
+      const tx = db.transaction(['respuestas', 'notas'], 'readwrite', { durability: 'strict' });
+      const respuestas = tx.objectStore('respuestas');
+      const notas = tx.objectStore('notas');
+      await Promise.all([
+        respuestas.clear(),
+        notas.clear(),
+        ...datos.respuestas.map((r) => respuestas.put(r)),
+        ...datos.notas.map((n) => notas.put(n)),
+        tx.done,
+      ]);
+    },
+    async ultimaCopia(): Promise<string | undefined> {
+      return db.get('ajustes', 'ultimaCopia');
+    },
+    async anotarCopia(fecha: string): Promise<void> {
+      await db.put('ajustes', fecha, 'ultimaCopia');
     },
     async todo() {
       const porFecha = <T extends Origen>(l: T[]) => l.sort((a, b) => a.fecha.localeCompare(b.fecha));

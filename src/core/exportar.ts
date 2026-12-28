@@ -1,9 +1,4 @@
-import type { Nota, Respuesta } from './tipos';
-
-export interface Datos {
-  respuestas: Respuesta[];
-  notas: Nota[];
-}
+import type { Datos } from './tipos';
 
 /**
  * Un registro JSON por línea. La primera describe el fichero y la última

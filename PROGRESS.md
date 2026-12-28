@@ -3,8 +3,8 @@
 | Fase | Estado |
 |---|---|
 | 1. Prueba del móvil | Hecha |
-| Esqueleto (0.1.0) | Construido. Falta que el usuario lo pruebe en el móvil |
-| 2. Libro, buscador y copia de seguridad | Sin empezar |
+| Esqueleto (0.1.0) | Publicado. Falta que el usuario lo pruebe en el móvil |
+| 2. Libro, buscador, ficha y copia (0.2.0) | Construida. Falta la prueba en el móvil |
 | 3. Estrellas y Estado | Sin empezar |
 | 4. Memorizar y frases | Sin empezar |
 | 5. Flujo de repaso | Sin empezar |

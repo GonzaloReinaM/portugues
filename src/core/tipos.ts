@@ -2,6 +2,49 @@ export interface Palabra {
   id: string;
   es: string;
   pt: string;
+  punto: number;
+  norma: string;
+}
+
+export interface Norma {
+  id: string;
+  regla: string;
+  explicacion: string;
+}
+
+export interface Ejemplo {
+  id: string;
+  palabra: string;
+  pt: string;
+  es: string;
+}
+
+export interface Verbo {
+  id: string;
+  es: string;
+  pt: string;
+  eu: string;
+  voce: string;
+  nos: string;
+  voces: string;
+  punto: number;
+}
+
+export interface Estructura {
+  id: string;
+  titulo: string;
+  linea: string;
+  tabla: string[][];
+  error: string;
+  punto: number;
+}
+
+export interface Contenido {
+  palabras: Palabra[];
+  normas: Norma[];
+  ejemplos: Ejemplo[];
+  verbos: Verbo[];
+  gramatica: Estructura[];
 }
 
 /** Identifica cada dato para poder juntar móviles o personas más adelante. */
@@ -25,4 +68,9 @@ export interface Respuesta extends Origen {
 export interface Nota extends Origen {
   pantalla: string;
   texto: string;
+}
+
+export interface Datos {
+  respuestas: Respuesta[];
+  notas: Nota[];
 }

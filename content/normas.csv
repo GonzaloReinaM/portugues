@@ -1,0 +1,5 @@
+id,regla,explicacion,estado
+n0001,-ón → -ão,Muchas palabras acabadas en -ón en español acaban en -ão.,activa
+n0002,ch → it,La ch española suele ser it (ocho → oito).,activa
+n0003,j → lh,La j española suele ser lh (hijo → filho).,activa
+n0004,ñ → nh,La ñ se escribe nh (España → Espanha).,activa

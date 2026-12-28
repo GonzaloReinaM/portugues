@@ -3,10 +3,12 @@ import type { Palabra } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
+import type { Fichas } from '../../ui/ficha';
 
 export function pantallaEscribir(
   palabras: Palabra[],
   almacen: Almacen,
+  fichas: Fichas,
   alFallar: (e: unknown) => void,
 ): HTMLElement {
   const caja = el('section');
@@ -34,7 +36,7 @@ export function pantallaEscribir(
       campo.readOnly = true;
       salida.replaceChildren(
         el('p', { textContent: t(`ejercicio.${resultado}`) }),
-        el('p', { textContent: t('ejercicio.buena', { texto: p.pt }) }),
+        el('p', {}, t('ejercicio.buena'), fichas.texto(p.pt)),
       );
       ok.textContent = t('ejercicio.siguiente');
       visto = true;
