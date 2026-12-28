@@ -17,7 +17,7 @@ const TABLAS = {
   gramatica: (g) => g,
   huecos: (h) => h,
   expresiones: ({ con_quien: conQuien, dialogo_es: dialogoEs, se_dice: seDice, ...e }) => ({ ...e, conQuien, dialogoEs, seDice, punto: Number(e.punto) }),
-  textos: (x) => ({ ...x, punto: Number(x.punto) }),
+  textos: (x) => ({ ...x, punto: Number(x.punto), nivel: Number(x.nivel), glosas: Object.fromEntries(pares(x.glosas, '=')) }),
   dichos: (f) => f,
 };
 

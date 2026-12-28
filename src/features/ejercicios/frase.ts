@@ -59,15 +59,20 @@ interface Contestada {
   palabras: DeLaFrase[];
 }
 
+/** Letras a partir de las que se trata como un párrafo. */
+const PARRAFO = 80;
+
 const CLASES = { igual: '', libre: '', tilde: 'buena', falla: 'falla' };
 
 /** Una frase para escribirla entera. Al corregirla se tocan en la buena las palabras que se tuvieron mal. */
-export function preguntarFrase(pregunta: { id: string; pt: string; es: string }, entera: Entera, con: Con): [HTMLElement, HTMLElement] {
+export function preguntarFrase(pregunta: { id: string; pt: string; es: string; otras?: readonly string[] | undefined }, entera: Entera, con: Con): [HTMLElement, HTMLElement] {
   const { almacen, fichas, alFallar } = con;
   const { pt } = pregunta;
+  /** Un párrafo: la letra va más pequeña, para que quepa con el teclado abierto. */
+  const largo = pt.length > PARRAFO;
   // Una que se ha leído y también se escribe se juzga por lo escrito, salvo que se marque que no se sabía.
   const leido = con.leido && { ...con.leido, palabras: con.leido.palabras.filter((p) => !entera.palabras.some((x) => x.id === p.id)) };
-  const campo = el('textarea', { rows: 2, lang: 'pt-BR', autocomplete: 'off', spellcheck: false, ariaLabel: t('ejercicio.empezar'), placeholder: t('ejercicio.empezar') });
+  const campo = el('textarea', { rows: largo ? 4 : 2, lang: 'pt-BR', autocomplete: 'off', spellcheck: false, ariaLabel: t('ejercicio.empezar'), placeholder: t('ejercicio.empezar') });
   campo.setAttribute('autocorrect', 'off');
   campo.setAttribute('autocapitalize', 'none');
   const noSe = boton(t('ejercicio.nose'), () => { contestar(''); });
@@ -112,7 +117,8 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string },
   }
 
   async function comparar(escrito: string): Promise<Contestada> {
-    const recordada = con.valen.some((v) => v.elemento === pregunta.id && normalizar(v.escrito) === normalizar(escrito));
+    const vale = [...con.valen.filter((v) => v.elemento === pregunta.id).map((v) => v.escrito), ...(pregunta.otras ?? [])];
+    const recordada = vale.some((v) => normalizar(v) === normalizar(escrito));
     const comparada = compararFrase(recordada ? pt : escrito, pt, con.parejas);
     const bien = acertadas(entera, comparada);
     return {
@@ -171,7 +177,7 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string },
     salida.replaceChildren(
       el('p', { className: mal ? 'etiqueta' : 'etiqueta bien', textContent: t(mal ? (escrito ? 'frase.casi' : 'correccion.vacio') : 'correccion.buena') }),
       ...(escrito && resultado !== 'bien' ? [el('p', { lang: 'pt-BR' }, ...suyas.flatMap(({ texto, como }) => [el('span', { className: CLASES[como], textContent: texto }), ' ']))] : []),
-      el('div', { className: 'palabra-y-puntos' }, el('p', { className: 'entera', lang: 'pt-BR' }, ...buena), altavoz(pt)),
+      el('div', { className: 'palabra-y-puntos' }, el('p', { className: largo ? 'entera larga' : 'entera', lang: 'pt-BR' }, ...buena), altavoz(pt)),
       ...(mal ? [el('p', { className: 'gris', textContent: t('frase.toca') })] : []),
       ...(mal && escrito ? [boton(t('arreglo.vale'), () => { cambiar({ marcadas: {}, vale: true }); })] : []),
       ...(arreglo.vale ? [boton(t('arreglo.deshacer'), () => { cambiar({ marcadas: {} }); })] : []));
@@ -191,5 +197,5 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string },
   };
   pausar([ok, noSe]);
   queueMicrotask(() => { campo.focus(); });
-  return [con.cabecera(con.quedan, el('h1', { textContent: pregunta.es })), formulario];
+  return [con.cabecera(con.quedan, el('h1', { className: largo ? 'largo' : '', textContent: pregunta.es })), formulario];
 }

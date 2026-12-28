@@ -1,6 +1,11 @@
+import type { Verbo } from './tipos';
+
 // La cedilla y la virgulilla de la ñ son parte de la letra, no una tilde.
 const CEDILLA = String.fromCharCode(0x327);
 const VIRGULILLA = String.fromCharCode(0x303);
+
+/** Las formas de un tiempo. *Chover* solo tiene una. */
+export const conjugadas = (v: Verbo): string[] => [v.eu, v.voce, v.voces, v.nos].filter(Boolean);
 
 export const sinTildes = (s: string): string =>
   s.normalize('NFD').replace(/\p{M}/gu, (marca: string, i: number, todo: string) =>

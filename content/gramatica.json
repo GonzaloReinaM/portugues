@@ -4,35 +4,39 @@
   "titulo": "Pronombres",
   "linea": "Para hablar de tú se usa você, con el verbo como él.",
   "punto": 1,
-  "cabecera": [
-   "Español",
-   "Portugués"
-  ],
-  "filas": [
-   [
-    "yo",
-    "eu"
-   ],
-   [
-    "tú",
-    "você"
-   ],
-   [
-    "él",
-    "ele"
-   ],
-   [
-    "ella",
-    "ela"
-   ],
-   [
-    "nosotros",
-    "nós"
-   ],
-   [
-    "ustedes",
-    "vocês"
-   ]
+  "tablas": [
+   {
+    "cabecera": [
+     "Español",
+     "Portugués"
+    ],
+    "filas": [
+     [
+      "yo",
+      "eu"
+     ],
+     [
+      "tú",
+      "você"
+     ],
+     [
+      "él",
+      "ele"
+     ],
+     [
+      "ella",
+      "ela"
+     ],
+     [
+      "nosotros",
+      "nós"
+     ],
+     [
+      "ustedes",
+      "vocês"
+     ]
+    ]
+   }
   ],
   "ejemplos": [],
   "errores": [],
@@ -50,52 +54,56 @@
   "titulo": "Yo, tú, usted: pronombres y tratamientos",
   "linea": "Para decir quién hace algo. «Tú» es você y «usted» es o senhor o a senhora, con el verbo como el de «él».",
   "punto": 1,
-  "cabecera": [
-   "Español",
-   "Portugués",
-   "Con falar (hablar)"
-  ],
-  "filas": [
-   [
-    "yo",
-    "eu",
-    "eu falo"
-   ],
-   [
-    "tú",
-    "você",
-    "você fala"
-   ],
-   [
-    "usted",
-    "o senhor, a senhora",
-    "o senhor fala"
-   ],
-   [
-    "él, ella",
-    "ele, ela",
-    "ela fala"
-   ],
-   [
-    "nosotros",
-    "a gente, nós",
-    "a gente fala, nós falamos"
-   ],
-   [
-    "vosotros, ustedes",
-    "vocês",
-    "vocês falam"
-   ],
-   [
-    "ustedes (con mucho respeto)",
-    "os senhores, as senhoras",
-    "os senhores falam"
-   ],
-   [
-    "ellos, ellas",
-    "eles, elas",
-    "eles falam"
-   ]
+  "tablas": [
+   {
+    "cabecera": [
+     "Español",
+     "Portugués",
+     "Con falar (hablar)"
+    ],
+    "filas": [
+     [
+      "yo",
+      "eu",
+      "eu falo"
+     ],
+     [
+      "tú",
+      "você",
+      "você fala"
+     ],
+     [
+      "usted",
+      "o senhor, a senhora",
+      "o senhor fala"
+     ],
+     [
+      "él, ella",
+      "ele, ela",
+      "ela fala"
+     ],
+     [
+      "nosotros",
+      "a gente, nós",
+      "a gente fala, nós falamos"
+     ],
+     [
+      "vosotros, ustedes",
+      "vocês",
+      "vocês falam"
+     ],
+     [
+      "ustedes (con mucho respeto)",
+      "os senhores, as senhoras",
+      "os senhores falam"
+     ],
+     [
+      "ellos, ellas",
+      "eles, elas",
+      "eles falam"
+     ]
+    ]
+   }
   ],
   "ejemplos": [
    {
@@ -135,42 +143,46 @@
   "titulo": "A gente: nosotros al hablar",
   "linea": "A gente quiere decir «nosotros». El verbo va como con «él», en singular.",
   "punto": 1,
-  "cabecera": [
-   "Español",
-   "Al hablar (lo normal)",
-   "También"
-  ],
-  "filas": [
-   [
-    "nosotros somos",
-    "a gente é",
-    "nós somos"
-   ],
-   [
-    "nosotros estamos",
-    "a gente está",
-    "nós estamos"
-   ],
-   [
-    "nosotros vamos",
-    "a gente vai",
-    "nós vamos"
-   ],
-   [
-    "nosotros comemos",
-    "a gente come",
-    "nós comemos"
-   ],
-   [
-    "con nosotros",
-    "com a gente",
-    "conosco (más formal)"
-   ],
-   [
-    "nuestra casa",
-    "a nossa casa",
-    "a casa da gente"
-   ]
+  "tablas": [
+   {
+    "cabecera": [
+     "Español",
+     "Al hablar (lo normal)",
+     "También"
+    ],
+    "filas": [
+     [
+      "nosotros somos",
+      "a gente é",
+      "nós somos"
+     ],
+     [
+      "nosotros estamos",
+      "a gente está",
+      "nós estamos"
+     ],
+     [
+      "nosotros vamos",
+      "a gente vai",
+      "nós vamos"
+     ],
+     [
+      "nosotros comemos",
+      "a gente come",
+      "nós comemos"
+     ],
+     [
+      "con nosotros",
+      "com a gente",
+      "conosco (más formal)"
+     ],
+     [
+      "nuestra casa",
+      "a nossa casa",
+      "a casa da gente"
+     ]
+    ]
+   }
   ],
   "ejemplos": [
    {
@@ -210,42 +222,46 @@
   "titulo": "El, la, un, una: artículos",
   "linea": "Van delante del nombre, casi como en español.",
   "punto": 1,
-  "cabecera": [
-   "",
-   "Masculino",
-   "Femenino"
-  ],
-  "filas": [
-   [
-    "el, la",
-    "o amigo",
-    "a casa"
-   ],
-   [
-    "los, las",
-    "os amigos",
-    "as casas"
-   ],
-   [
-    "un, una",
-    "um dia",
-    "uma noite"
-   ],
-   [
-    "unos, unas",
-    "uns dias",
-    "umas noites"
-   ],
-   [
-    "cambian de género",
-    "o leite (la leche)",
-    "a ponte (el puente)"
-   ],
-   [
-    "con nombres (al hablar, se puede)",
-    "o João",
-    "a Ana"
-   ]
+  "tablas": [
+   {
+    "cabecera": [
+     "",
+     "Masculino",
+     "Femenino"
+    ],
+    "filas": [
+     [
+      "el, la",
+      "o amigo",
+      "a casa"
+     ],
+     [
+      "los, las",
+      "os amigos",
+      "as casas"
+     ],
+     [
+      "un, una",
+      "um dia",
+      "uma noite"
+     ],
+     [
+      "unos, unas",
+      "uns dias",
+      "umas noites"
+     ],
+     [
+      "cambian de género",
+      "o leite (la leche)",
+      "a ponte (el puente)"
+     ],
+     [
+      "con nombres (al hablar, se puede)",
+      "o João",
+      "a Ana"
+     ]
+    ]
+   }
   ],
   "ejemplos": [
    {
@@ -285,47 +301,51 @@
   "titulo": "Mi, tu, su: posesivos",
   "linea": "Meu, seu y nosso cambian según la cosa, no según el dueño. Dele y dela van detrás y cambian según el dueño.",
   "punto": 1,
-  "cabecera": [
-   "Español",
-   "Portugués (masc. / fem.)",
-   "Ejemplo"
-  ],
-  "filas": [
-   [
-    "mi",
-    "meu / minha",
-    "meu pai, minha mãe"
-   ],
-   [
-    "tu (de você)",
-    "seu / sua",
-    "seu pai, sua mãe"
-   ],
-   [
-    "su (de usted)",
-    "seu / sua. También: ... do senhor, da senhora",
-    "a casa da senhora"
-   ],
-   [
-    "vuestro (de ustedes)",
-    "... de vocês",
-    "a casa de vocês"
-   ],
-   [
-    "nuestro",
-    "nosso / nossa",
-    "nossa casa"
-   ],
-   [
-    "su (de él, de ella)",
-    "... dele / ... dela",
-    "a casa dela"
-   ],
-   [
-    "su (de ellos, de ellas)",
-    "... deles / ... delas",
-    "a casa deles"
-   ]
+  "tablas": [
+   {
+    "cabecera": [
+     "Español",
+     "Portugués (masc. / fem.)",
+     "Ejemplo"
+    ],
+    "filas": [
+     [
+      "mi",
+      "meu / minha",
+      "meu pai, minha mãe"
+     ],
+     [
+      "tu (de você)",
+      "seu / sua",
+      "seu pai, sua mãe"
+     ],
+     [
+      "su (de usted)",
+      "seu / sua. También: ... do senhor, da senhora",
+      "a casa da senhora"
+     ],
+     [
+      "vuestro (de ustedes)",
+      "... de vocês",
+      "a casa de vocês"
+     ],
+     [
+      "nuestro",
+      "nosso / nossa",
+      "nossa casa"
+     ],
+     [
+      "su (de él, de ella)",
+      "... dele / ... dela",
+      "a casa dela"
+     ],
+     [
+      "su (de ellos, de ellas)",
+      "... deles / ... delas",
+      "a casa deles"
+     ]
+    ]
+   }
   ],
   "ejemplos": [
    {
@@ -367,57 +387,61 @@
   "titulo": "Las preposiciones",
   "linea": "Las palabras cortas que unen: de dónde, a dónde, con quién, para quién.",
   "punto": 1,
-  "cabecera": [
-   "Portugués",
-   "Español",
-   "Ejemplo"
-  ],
-  "filas": [
-   [
-    "de",
-    "de",
-    "sou da Espanha"
-   ],
-   [
-    "em",
-    "en",
-    "estou em casa"
-   ],
-   [
-    "para (hablado: pra)",
-    "para, a",
-    "vou para casa"
-   ],
-   [
-    "a",
-    "a",
-    "a pé (a pie)"
-   ],
-   [
-    "com / sem",
-    "con / sin",
-    "com leite, sem açúcar"
-   ],
-   [
-    "por",
-    "por",
-    "por aqui"
-   ],
-   [
-    "até",
-    "hasta",
-    "até amanhã (hasta mañana)"
-   ],
-   [
-    "desde",
-    "desde",
-    "desde janeiro"
-   ],
-   [
-    "entre / sobre / contra",
-    "entre / sobre / contra",
-    "entre nós (entre nosotros)"
-   ]
+  "tablas": [
+   {
+    "cabecera": [
+     "Portugués",
+     "Español",
+     "Ejemplo"
+    ],
+    "filas": [
+     [
+      "de",
+      "de",
+      "sou da Espanha"
+     ],
+     [
+      "em",
+      "en",
+      "estou em casa"
+     ],
+     [
+      "para (hablado: pra)",
+      "para, a",
+      "vou para casa"
+     ],
+     [
+      "a",
+      "a",
+      "a pé (a pie)"
+     ],
+     [
+      "com / sem",
+      "con / sin",
+      "com leite, sem açúcar"
+     ],
+     [
+      "por",
+      "por",
+      "por aqui"
+     ],
+     [
+      "até",
+      "hasta",
+      "até amanhã (hasta mañana)"
+     ],
+     [
+      "desde",
+      "desde",
+      "desde janeiro"
+     ],
+     [
+      "entre / sobre / contra",
+      "entre / sobre / contra",
+      "entre nós (entre nosotros)"
+     ]
+    ]
+   }
   ],
   "ejemplos": [
    {
@@ -457,37 +481,41 @@
   "titulo": "Las contracciones",
   "linea": "De, em, a y por se pegan con el artículo y forman una sola palabra. Es obligatorio (con um se puede elegir).",
   "punto": 1,
-  "cabecera": [
-   "",
-   "+ o / a",
-   "+ os / as"
-  ],
-  "filas": [
-   [
-    "de (de)",
-    "do / da",
-    "dos / das"
-   ],
-   [
-    "em (en)",
-    "no / na",
-    "nos / nas"
-   ],
-   [
-    "a (a)",
-    "ao / à",
-    "aos / às"
-   ],
-   [
-    "por (por)",
-    "pelo / pela",
-    "pelos / pelas"
-   ],
-   [
-    "para, hablado",
-    "pro / pra",
-    "pros / pras"
-   ]
+  "tablas": [
+   {
+    "cabecera": [
+     "",
+     "+ o / a",
+     "+ os / as"
+    ],
+    "filas": [
+     [
+      "de (de)",
+      "do / da",
+      "dos / das"
+     ],
+     [
+      "em (en)",
+      "no / na",
+      "nos / nas"
+     ],
+     [
+      "a (a)",
+      "ao / à",
+      "aos / às"
+     ],
+     [
+      "por (por)",
+      "pelo / pela",
+      "pelos / pelas"
+     ],
+     [
+      "para, hablado",
+      "pro / pra",
+      "pros / pras"
+     ]
+    ]
+   }
   ],
   "ejemplos": [
    {
@@ -527,52 +555,56 @@
   "titulo": "Decir que no",
   "linea": "Não va delante del verbo. Para contestar que no, suele salir dos veces: «Não, não sou».",
   "punto": 1,
-  "cabecera": [
-   "Español",
-   "Portugués",
-   "Ejemplo"
-  ],
-  "filas": [
-   [
-    "no",
-    "não",
-    "Não sou daqui."
-   ],
-   [
-    "no, no soy",
-    "não, não ...",
-    "Não, não sou."
-   ],
-   [
-    "nunca",
-    "nunca",
-    "Nunca como carne."
-   ],
-   [
-    "nada",
-    "não ... nada",
-    "Não entendo nada."
-   ],
-   [
-    "nadie",
-    "ninguém",
-    "Não entendo ninguém. / Ninguém entende."
-   ],
-   [
-    "ningún",
-    "nenhum, nenhuma",
-    "Não tenho nenhum problema."
-   ],
-   [
-    "tampoco",
-    "também não",
-    "Eu também não."
-   ],
-   [
-    "todavía no",
-    "ainda não",
-    "Ainda não."
-   ]
+  "tablas": [
+   {
+    "cabecera": [
+     "Español",
+     "Portugués",
+     "Ejemplo"
+    ],
+    "filas": [
+     [
+      "no",
+      "não",
+      "Não sou daqui."
+     ],
+     [
+      "no, no soy",
+      "não, não ...",
+      "Não, não sou."
+     ],
+     [
+      "nunca",
+      "nunca",
+      "Nunca como carne."
+     ],
+     [
+      "nada",
+      "não ... nada",
+      "Não entendo nada."
+     ],
+     [
+      "nadie",
+      "ninguém",
+      "Não entendo ninguém. / Ninguém entende."
+     ],
+     [
+      "ningún",
+      "nenhum, nenhuma",
+      "Não tenho nenhum problema."
+     ],
+     [
+      "tampoco",
+      "também não",
+      "Eu também não."
+     ],
+     [
+      "todavía no",
+      "ainda não",
+      "Ainda não."
+     ]
+    ]
+   }
   ],
   "ejemplos": [
    {
@@ -617,42 +649,46 @@
   "titulo": "Me, te, mí, conmigo",
   "linea": "Me, te y nos van delante del verbo. Después de una preposición cambian algunas formas.",
   "punto": 1,
-  "cabecera": [
-   "Quién",
-   "Delante del verbo",
-   "Con «para» / con «com»"
-  ],
-  "filas": [
-   [
-    "yo",
-    "me",
-    "para mim / comigo"
-   ],
-   [
-    "tú",
-    "te",
-    "para você / com você, contigo"
-   ],
-   [
-    "usted",
-    "(se pone detrás: ajudo a senhora)",
-    "para a senhora / com a senhora"
-   ],
-   [
-    "él, ella",
-    "(punto 3)",
-    "para ele / com ela"
-   ],
-   [
-    "nosotros",
-    "nos (o ajuda a gente, detrás)",
-    "para a gente / com a gente"
-   ],
-   [
-    "vosotros, ustedes",
-    "(detrás: ajudo vocês)",
-    "para vocês / com vocês"
-   ]
+  "tablas": [
+   {
+    "cabecera": [
+     "Quién",
+     "Delante del verbo",
+     "Con «para» / con «com»"
+    ],
+    "filas": [
+     [
+      "yo",
+      "me",
+      "para mim / comigo"
+     ],
+     [
+      "tú",
+      "te",
+      "para você / com você, contigo"
+     ],
+     [
+      "usted",
+      "(se pone detrás: ajudo a senhora)",
+      "para a senhora / com a senhora"
+     ],
+     [
+      "él, ella",
+      "(punto 3)",
+      "para ele / com ela"
+     ],
+     [
+      "nosotros",
+      "nos (o ajuda a gente, detrás)",
+      "para a gente / com a gente"
+     ],
+     [
+      "vosotros, ustedes",
+      "(detrás: ajudo vocês)",
+      "para vocês / com vocês"
+     ]
+    ]
+   }
   ],
   "ejemplos": [
    {
@@ -683,6 +719,830 @@
   "seOye": "Te suena «chi», me «mi» y mim «mĩ». Con você se usa mucho te: «eu te amo». Con o senhor y a senhora no uses te.",
   "notas": [],
   "fuente": "https://en.wikipedia.org/wiki/Personal_pronouns_in_Portuguese ; https://elon.io/grammar/portuguese-brazil/register/tu-voce-o-senhor",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
+ },
+ {
+  "id": "g09",
+  "titulo": "Preguntar y contestar que sí (y que no)",
+  "linea": "Para preguntar, di la frase y sube la voz al final. Para decir que sí, repite el verbo de la pregunta, cambiado a quien contesta.",
+  "punto": 2,
+  "tablas": [
+   {
+    "cabecera": [
+     "Pregunta",
+     "Sí",
+     "No"
+    ],
+    "filas": [
+     [
+      "Você quer água?",
+      "Quero. / Quero, sim.",
+      "Não, não quero."
+     ],
+     [
+      "Você está bem?",
+      "Estou. (hablado: Tô.)",
+      "Não, não estou."
+     ],
+     [
+      "Vocês vão?",
+      "Vamos. (o Vai, si dices «a gente»)",
+      "Não, não vamos."
+     ],
+     [
+      "Tem café?",
+      "Tem.",
+      "Não, não tem."
+     ],
+     [
+      "Ela é daqui?",
+      "É, sim.",
+      "Não, não é."
+     ],
+     [
+      "Você vai sair? (dos verbos)",
+      "Vou. (solo el primero)",
+      "Não, não vou."
+     ],
+     [
+      "Você vem? (venir)",
+      "Vou. (voy, no «venho»)",
+      "Não, não vou."
+     ]
+    ]
+   },
+   {
+    "cabecera": [
+     "Para preguntar",
+     "Español"
+    ],
+    "filas": [
+     [
+      "o que / quem",
+      "qué / quién"
+     ],
+     [
+      "onde / quando",
+      "dónde / cuándo"
+     ],
+     [
+      "como / quanto / qual",
+      "cómo / cuánto / cuál"
+     ],
+     [
+      "por que",
+      "por qué (se contesta con porque; al final de la frase se escribe por quê)"
+     ]
+    ]
+   }
+  ],
+  "ejemplos": [
+   {
+    "pt": "Cê sabe onde é a padaria? Sei, sim.",
+    "es": "¿Sabes dónde está la panadería? Sí."
+   },
+   {
+    "pt": "A senhora quer um cafezinho? Quero, sim, obrigada.",
+    "es": "¿Quiere un cafelito? Sí, gracias."
+   },
+   {
+    "pt": "Por que você não vai? Porque estou cansado.",
+    "es": "¿Por qué no vas? Porque estoy cansado."
+   }
+  ],
+  "errores": [
+   {
+    "mal": "Você quer café? Sim.",
+    "bien": "Quero.",
+    "nota": "El «sim» solo no es falso, pero suena seco."
+   },
+   {
+    "mal": "Você gosta? Gosta.",
+    "bien": "Gosto.",
+    "nota": "Contestas por ti."
+   }
+  ],
+  "seOye": "Muchas preguntas acaban en né? (¿no?, ¿verdad?): «Você vem, né?». Para decir que sí a un né, muchas veces basta con «É».",
+  "notas": [],
+  "fuente": "https://elon.io/grammar/portuguese-brazil/questions/yes-no-intonation ; tabla de preguntas, por que / porque y né: de memoria",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
+ },
+ {
+  "id": "g10",
+  "titulo": "Este, ese, aquel: este, esse, aquele, isso",
+  "linea": "Para señalar. Al hablar, esse vale para «este» y para «ese». Este se usa sobre todo al escribir y en fechas: este mês, esta semana.",
+  "punto": 2,
+  "tablas": [
+   {
+    "cabecera": [
+     "",
+     "este, ese",
+     "aquel",
+     "sin nombre (una cosa)"
+    ],
+    "filas": [
+     [
+      "masculino",
+      "esse (escrito también: este)",
+      "aquele",
+      "isso (escrito también: isto)"
+     ],
+     [
+      "femenino",
+      "essa (esta)",
+      "aquela",
+      "aquilo (aquello)"
+     ],
+     [
+      "plural",
+      "esses, essas",
+      "aqueles, aquelas",
+      "no tiene"
+     ]
+    ]
+   },
+   {
+    "cabecera": [
+     "Pegado con",
+     "+ esse",
+     "+ aquele",
+     "+ isso"
+    ],
+    "filas": [
+     [
+      "em (en)",
+      "nesse, nessa",
+      "naquele, naquela, naquilo",
+      "nisso"
+     ],
+     [
+      "de (de)",
+      "desse, dessa",
+      "daquele, daquela, daquilo",
+      "disso"
+     ]
+    ]
+   }
+  ],
+  "ejemplos": [
+   {
+    "pt": "Esse aqui é o meu irmão.",
+    "es": "Este de aquí es mi hermano."
+   },
+   {
+    "pt": "A gente come nesse bar?",
+    "es": "¿Comemos en ese bar?"
+   },
+   {
+    "pt": "O que é isso?",
+    "es": "¿Qué es eso?"
+   }
+  ],
+  "errores": [
+   {
+    "mal": "Em esse bar.",
+    "bien": "Nesse bar.",
+    "nota": "Se pegan siempre."
+   },
+   {
+    "mal": "Essa carro.",
+    "bien": "Esse carro.",
+    "nota": "Carro es masculino: va con esse, no con essa."
+   }
+  ],
+  "seOye": "Para distinguir, se añade aqui o aí: «esse aqui» (este de aquí), «esse aí» (ese de ahí). Ojo: **esta** (esta) no es **está** (está).",
+  "notas": [
+   "Con este e isto igual: neste, deste, nisto, disto."
+  ],
+  "fuente": "https://elon.io/grammar/portuguese-brazil/pronouns/demonstrative-pronouns ; contracciones de la segunda tabla: de memoria",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
+ },
+ {
+  "id": "g11",
+  "titulo": "Unir frases: conectores",
+  "linea": "Palabras que pegan una idea con otra.",
+  "punto": 2,
+  "tablas": [
+   {
+    "cabecera": [
+     "Portugués",
+     "Español"
+    ],
+    "filas": [
+     [
+      "e",
+      "y"
+     ],
+     [
+      "ou",
+      "o"
+     ],
+     [
+      "mas",
+      "pero"
+     ],
+     [
+      "porque",
+      "porque"
+     ],
+     [
+      "então",
+      "entonces"
+     ],
+     [
+      "por isso",
+      "por eso"
+     ],
+     [
+      "quando",
+      "cuando (algo que pasa normalmente)"
+     ],
+     [
+      "depois / antes",
+      "después / antes. Con verbo, depois de / antes de: antes de sair"
+     ],
+     [
+      "também",
+      "también"
+     ],
+     [
+      "só que (hablado)",
+      "pero, lo que pasa es que"
+     ]
+    ]
+   }
+  ],
+  "ejemplos": [
+   {
+    "pt": "Eu quero ir, mas estou com sono.",
+    "es": "Quiero ir, pero tengo sueño."
+   },
+   {
+    "pt": "Hoje está chovendo, por isso a gente vai ficar em casa.",
+    "es": "Hoy llueve, por eso nos vamos a quedar en casa."
+   },
+   {
+    "pt": "Quando eu chego em casa, eu tomo um café.",
+    "es": "Cuando llego a casa, me tomo un café."
+   }
+  ],
+  "errores": [
+   {
+    "mal": "Quero ir, mais não posso.",
+    "bien": "Quero ir, mas não posso.",
+    "nota": "Mais es «más»."
+   },
+   {
+    "mal": "Por eso.",
+    "bien": "Por isso.",
+    "nota": ""
+   }
+  ],
+  "seOye": "Mas suena a veces igual que mais. Para hablar de algo que aún no ha pasado («cuando llegue», «si vienes»), el portugués usa otra forma del verbo. Se ve en el punto 5. De momento, aprende entera «se você quiser» (si quieres).",
+  "notas": [],
+  "fuente": "de memoria",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
+ },
+ {
+  "id": "g12",
+  "titulo": "Gustar: gostar de",
+  "linea": "Funciona al revés que en español. La persona manda en el verbo, y después va de.",
+  "punto": 2,
+  "tablas": [
+   {
+    "cabecera": [
+     "Quién",
+     "gostar de",
+     "Ejemplo"
+    ],
+    "filas": [
+     [
+      "eu",
+      "gosto de",
+      "Eu gosto de música."
+     ],
+     [
+      "você, ele, ela, a gente",
+      "gosta de",
+      "A gente gosta de praia."
+     ],
+     [
+      "vocês, eles, elas",
+      "gostam de",
+      "Eles gostam de ler."
+     ]
+    ]
+   },
+   {
+    "cabecera": [
+     "de +",
+     "Queda"
+    ],
+    "filas": [
+     [
+      "o, a",
+      "do, da"
+     ],
+     [
+      "esse, isso",
+      "desse, disso"
+     ],
+     [
+      "ele, ela",
+      "dele, dela"
+     ]
+    ]
+   }
+  ],
+  "ejemplos": [
+   {
+    "pt": "Eu gosto muito da comida daqui.",
+    "es": "Me gusta mucho la comida de aquí."
+   },
+   {
+    "pt": "Você gosta de tomar sol? Gosto.",
+    "es": "¿Te gusta tomar el sol? Sí."
+   },
+   {
+    "pt": "Eu gosto de você.",
+    "es": "Me gustas (también «te quiero»)."
+   }
+  ],
+  "errores": [
+   {
+    "mal": "Me gosta o café.",
+    "bien": "Eu gosto de café.",
+    "nota": ""
+   },
+   {
+    "mal": "Gosto essa música.",
+    "bien": "Gosto dessa música.",
+    "nota": "Si dices qué te gusta, el «de» no se quita. Si no dices nada detrás, no se pone: **Gosto.**"
+   }
+  ],
+  "seOye": "«Gosto de» suena «góstu yi». El verbo gosto se dice con la o abierta.",
+  "notas": [],
+  "fuente": "https://brasilescola.uol.com.br/gramatica/funcoes-sintaticas-palavra-que.htm (extracto de buscador: gostar pide «de») ; el resto y el sonido: de memoria",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
+ },
+ {
+  "id": "g13",
+  "titulo": "Creo que: achar que",
+  "linea": "Para dar tu opinión. Es el «creo que» de todos los días.",
+  "punto": 2,
+  "tablas": [
+   {
+    "cabecera": [
+     "Español",
+     "Portugués"
+    ],
+    "filas": [
+     [
+      "creo que...",
+      "eu acho que..."
+     ],
+     [
+      "creo que sí",
+      "acho que sim"
+     ],
+     [
+      "creo que no",
+      "acho que não"
+     ],
+     [
+      "¿qué te parece?",
+      "o que você acha?"
+     ]
+    ]
+   }
+  ],
+  "ejemplos": [
+   {
+    "pt": "Eu acho que a sua mãe está cansada.",
+    "es": "Creo que tu madre está cansada."
+   },
+   {
+    "pt": "Esse ônibus vai para a praia? Acho que sim.",
+    "es": "¿Ese autobús va a la playa? Creo que sí."
+   },
+   {
+    "pt": "A gente janta fora, o que você acha?",
+    "es": "Cenamos fuera, ¿qué te parece?"
+   }
+  ],
+  "errores": [
+   {
+    "mal": "Acho de que é longe.",
+    "bien": "Acho que é longe.",
+    "nota": "Sin «de»."
+   },
+   {
+    "mal": "Acho que no.",
+    "bien": "Acho que não.",
+    "nota": ""
+   }
+  ],
+  "seOye": "Se dice casi pegado: «áshu qui». Para suavizar, se pone delante de muchas frases.",
+  "notas": [
+   "Achar también es «encontrar»: Não acho a chave (no encuentro la llave)."
+  ],
+  "fuente": "de memoria",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
+ },
+ {
+  "id": "g14",
+  "titulo": "Hay y tener: tem",
+  "linea": "Tem es «tiene» y también «hay». Cuando es «hay», se queda en tem aunque sean varias cosas.",
+  "punto": 2,
+  "tablas": [
+   {
+    "cabecera": [
+     "Uso",
+     "Portugués",
+     "Español"
+    ],
+    "filas": [
+     [
+      "hay una cosa",
+      "Tem um banco aqui.",
+      "Aquí hay un banco."
+     ],
+     [
+      "hay varias",
+      "Tem muitas pessoas.",
+      "Hay muchas personas."
+     ],
+     [
+      "no hay",
+      "Não tem pão.",
+      "No hay pan."
+     ],
+     [
+      "¿hay?",
+      "Tem café? Tem.",
+      "¿Hay café? Sí."
+     ],
+     [
+      "él tiene",
+      "Ele tem um carro.",
+      "Él tiene un coche."
+     ],
+     [
+      "ellos tienen",
+      "Eles têm um carro.",
+      "Ellos tienen un coche."
+     ]
+    ]
+   }
+  ],
+  "ejemplos": [
+   {
+    "pt": "Hoje tem feira perto de casa.",
+    "es": "Hoy hay mercadillo cerca de casa."
+   },
+   {
+    "pt": "Tem um hospital aqui perto? Tem, sim.",
+    "es": "¿Hay un hospital cerca? Sí."
+   },
+   {
+    "pt": "Não tem problema.",
+    "es": "No pasa nada."
+   }
+  ],
+  "errores": [
+   {
+    "mal": "Têm muitas pessoas.",
+    "bien": "Tem muitas pessoas.",
+    "nota": "El «hay» no tiene plural."
+   },
+   {
+    "mal": "Ai um banco.",
+    "bien": "Tem um banco.",
+    "nota": "«Hay» no se traduce por el sonido."
+   }
+  ],
+  "seOye": "Tem suena «tẽi». **Há** también es «hay», pero es más de escrito.",
+  "notas": [],
+  "fuente": "https://elon.io/grammar/portuguese-brazil/verbs/ter-haver/ter-existential",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
+ },
+ {
+  "id": "g15",
+  "titulo": "Tengo hambre: estar com",
+  "linea": "Para hambre, sueño, frío o prisa se dice «estar con».",
+  "punto": 2,
+  "tablas": [
+   {
+    "cabecera": [
+     "Español",
+     "Portugués",
+     "Hablado"
+    ],
+    "filas": [
+     [
+      "tengo hambre",
+      "estou com fome",
+      "tô com fome"
+     ],
+     [
+      "tengo sueño",
+      "estou com sono",
+      "tô com sono"
+     ],
+     [
+      "tengo sed",
+      "estou com sede",
+      "tô com sede"
+     ],
+     [
+      "tengo frío / calor",
+      "estou com frio / calor",
+      "tô com frio / calor"
+     ],
+     [
+      "tengo prisa",
+      "estou com pressa",
+      "tô com pressa"
+     ],
+     [
+      "tengo ganas de salir",
+      "estou com vontade de sair",
+      "tô com vontade de sair"
+     ]
+    ]
+   }
+  ],
+  "ejemplos": [
+   {
+    "pt": "A sua filha está com sono.",
+    "es": "Tu hija tiene sueño."
+   },
+   {
+    "pt": "Você está com fome? Estou, sim.",
+    "es": "¿Tienes hambre? Sí."
+   },
+   {
+    "pt": "Hoje estou com muita preguiça.",
+    "es": "Hoy tengo mucha pereza."
+   }
+  ],
+  "errores": [
+   {
+    "mal": "Estou fome.",
+    "bien": "Estou com fome.",
+    "nota": "El «com» no se quita."
+   },
+   {
+    "mal": "Estou com muito fome.",
+    "bien": "Estou com muita fome.",
+    "nota": "Fome es femenino."
+   }
+  ],
+  "seOye": "«Tô com fome» suena «to cõ fómi». «Tenho fome» se entiende, pero se dice menos.",
+  "notas": [
+   "«Mucho» concuerda: muita fome, sede, pressa, vontade. Muito sono, frio, calor."
+  ],
+  "fuente": "https://elon.io/grammar/portuguese-brazil/expressions/feelings-emotions",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
+ },
+ {
+  "id": "g16",
+  "titulo": "Muy y mucho: muito",
+  "linea": "Las dos son muito. Solo cambia cuando va con un nombre: muita chuva. También si el nombre se calla: Pessoas? Tem muitas.",
+  "punto": 2,
+  "tablas": [
+   {
+    "cabecera": [
+     "Dónde va",
+     "Forma",
+     "Ejemplo"
+    ],
+    "filas": [
+     [
+      "delante de una cualidad, o de bem o cedo (muy)",
+      "muito, no cambia",
+      "Ela é muito bonita. Muito bem."
+     ],
+     [
+      "detrás de un verbo (mucho)",
+      "muito, no cambia",
+      "Eles falam muito."
+     ],
+     [
+      "delante de nombre masculino",
+      "muito, muitos",
+      "muito trabalho, muitos carros"
+     ],
+     [
+      "delante de nombre femenino",
+      "muita, muitas",
+      "muita chuva, muitas vezes"
+     ]
+    ]
+   }
+  ],
+  "ejemplos": [
+   {
+    "pt": "Essa praia é muito bonita.",
+    "es": "Esta playa es muy bonita."
+   },
+   {
+    "pt": "Hoje eu tenho muito trabalho.",
+    "es": "Hoy tengo mucho trabajo."
+   },
+   {
+    "pt": "O meu tio gosta muito de falar.",
+    "es": "A mi tío le gusta mucho hablar."
+   }
+  ],
+  "errores": [
+   {
+    "mal": "Muy bom.",
+    "bien": "Muito bom.",
+    "nota": "«Muy» no existe."
+   },
+   {
+    "mal": "Ela é muita bonita.",
+    "bien": "Ela é muito bonita.",
+    "nota": "Delante de una cualidad no cambia."
+   }
+  ],
+  "seOye": "Muito suena por la nariz: «muĩtu», aunque no lleve tilde de nariz.",
+  "notas": [],
+  "fuente": "https://portuguesclaro.blog/2023/10/02/muito-e-muitos-adverbio-e-pronome/ ; sonido: de memoria",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
+ },
+ {
+  "id": "g17",
+  "titulo": "Voy a hablar: vou falar",
+  "linea": "Para lo que vas a hacer. El verbo ir y detrás el otro verbo sin cambiar. Sin «a».",
+  "punto": 2,
+  "tablas": [
+   {
+    "cabecera": [
+     "Quién",
+     "ir + verbo"
+    ],
+    "filas": [
+     [
+      "eu",
+      "vou falar"
+     ],
+     [
+      "você, ele, ela, a gente",
+      "vai falar"
+     ],
+     [
+      "vocês, eles, elas",
+      "vão falar"
+     ],
+     [
+      "nós",
+      "vamos falar"
+     ]
+    ]
+   }
+  ],
+  "ejemplos": [
+   {
+    "pt": "Hoje eu vou fazer o jantar.",
+    "es": "Hoy voy a hacer la cena."
+   },
+   {
+    "pt": "A gente vai sair? Vamos, sim.",
+    "es": "¿Vamos a salir? Sí."
+   },
+   {
+    "pt": "Não vou tomar café.",
+    "es": "No voy a tomar café."
+   }
+  ],
+  "errores": [
+   {
+    "mal": "Vou a falar com ela.",
+    "bien": "Vou falar com ela.",
+    "nota": ""
+   },
+   {
+    "mal": "A gente vamos comer.",
+    "bien": "A gente vai comer.",
+    "nota": ""
+   }
+  ],
+  "seOye": "Vou suena «vo» y falar, «falá». Con un sitio es otra cosa: «vou pra praia» (voy a la playa).",
+  "notas": [],
+  "fuente": "https://elon.io/grammar/portuguese-brazil/verbs/periphrastic/ir-infinitivo",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
+ },
+ {
+  "id": "g18",
+  "titulo": "Estoy hablando: estou falando",
+  "linea": "Para lo que pasa ahora. Estar y el verbo acabado en -ndo. La parte en -ndo no cambia.",
+  "punto": 2,
+  "tablas": [
+   {
+    "cabecera": [
+     "Verbo",
+     "Termina en",
+     "Ejemplo"
+    ],
+    "filas": [
+     [
+      "falar",
+      "-ando",
+      "estou falando"
+     ],
+     [
+      "comer",
+      "-endo",
+      "está comendo"
+     ],
+     [
+      "abrir",
+      "-indo",
+      "estão abrindo"
+     ],
+     [
+      "pôr",
+      "-ondo",
+      "estou pondo"
+     ]
+    ]
+   },
+   {
+    "cabecera": [
+     "Quién",
+     "estar",
+     "Hablado"
+    ],
+    "filas": [
+     [
+      "eu",
+      "estou",
+      "tô"
+     ],
+     [
+      "você, ele, ela, a gente",
+      "está",
+      "tá"
+     ],
+     [
+      "vocês, eles, elas",
+      "estão",
+      "tão"
+     ]
+    ]
+   }
+  ],
+  "ejemplos": [
+   {
+    "pt": "O filho dela está dormindo agora.",
+    "es": "Su hijo está durmiendo ahora."
+   },
+   {
+    "pt": "O que você está fazendo? Estou lendo.",
+    "es": "¿Qué estás haciendo? Estoy leyendo."
+   },
+   {
+    "pt": "Tá chovendo muito.",
+    "es": "Está lloviendo mucho."
+   }
+  ],
+  "errores": [
+   {
+    "mal": "Estou a falar.",
+    "bien": "Estou falando.",
+    "nota": "Con «a» es de Portugal."
+   },
+   {
+    "mal": "Estoy comiendo.",
+    "bien": "Estou comendo.",
+    "nota": "Sin «ie»."
+   }
+  ],
+  "seOye": "«Tô indo» es «ya voy». El -ando suena «ãdu».",
+  "notas": [],
+  "fuente": "https://elon.io/grammar/portuguese-brazil/verbs/gerund/with-estar ; «tô indo» y sonido: de memoria",
   "revision": "sin revisar",
   "nota": "",
   "estado": "activa"

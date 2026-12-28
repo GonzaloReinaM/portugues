@@ -173,9 +173,9 @@ test('las expresiones del punto 1 están en el Libro, con a quién se le dicen',
   await page.goto('./');
   await boton(page, 'Libro').click();
   await boton(page, 'Puntos').click();
-  await page.locator('summary', { hasText: 'Expresiones' }).click();
+  await page.locator('summary', { hasText: 'Expresiones' }).first().click();
   const una = page.locator('details[open] .caja');
-  await expect(una).toHaveCount(curso.expresiones.length);
+  await expect(una).toHaveCount(curso.expresiones.filter((e) => e.punto === 1).length);
   await expect(una.first()).toContainText('Con todos');
   expect(await pocoContraste(page)).toEqual([]);
 });

@@ -1,7 +1,7 @@
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
-import { descargar, recuperar } from './copia';
+import { compartir, descargar, puedeCompartir, recuperar } from './copia';
 import { misNotas } from './notas';
 
 interface Entorno {
@@ -47,6 +47,7 @@ export async function pantallaAjustes({ almacen, nota, alApuntar, nombre, buscar
     boton(t('ajustes.descargar'), () => {
       descargar(almacen).then(async () => { aviso.textContent = t('ajustes.descargado'); await pintarUltima(); }).catch(alFallar);
     }, 'uno'),
+    ...(puedeCompartir() ? [boton(t('ajustes.compartir'), () => { compartir(almacen).then(pintarUltima).catch(alFallar); })] : []),
     recuperar(almacen, alFallar, () => { aviso.textContent = t('ajustes.recuperado'); notas.refrescar(); }),
     aviso,
     ultima,

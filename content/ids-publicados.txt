@@ -230,6 +230,317 @@ wn0013,promoção
 wn0014,pimenta
 wn0015,leite condensado
 wn0016,neta
+w0151,poder
+w0152,isso
+w0153,fazer
+w0154,saber
+w0155,querer
+w0156,dizer
+w0158,ver
+w0159,achar
+w0160,esse
+w0162,dar
+w0163,vir
+w0164,gostar
+w0223,filho
+w0188,irmão
+w0165,trazer
+w0166,ler
+w0423,seis
+w0167,pôr
+w0610,azul
+w0878,vinte
+w0881,zero
+w0974,onze
+w0856,filha
+w0924,irmã
+w1010,às vezes
+w1011,fim de semana
+w0855,dar uma volta
+w0795,nada a ver
+w0768,tomar sol
+w0129,pegar
+w0132,perguntar
+w0133,preocupar
+w0134,pequeno
+w0135,parecer
+w0136,mostrar
+w0137,mês
+w0139,depois
+w0141,água
+w0142,esposa
+w0143,quase
+w0144,nem
+w0145,bonito
+w0146,vida
+w0148,caminho
+w0149,comprar
+w0150,cuidado
+w0168,tão
+w0169,música
+w0170,tal
+w0171,palavra
+w0172,papai
+w0173,ali
+w0174,hoje
+w0177,cair
+w0178,foto
+w0180,antes
+w0181,beber
+w0182,boca
+w0183,mamãe
+w0184,fácil
+w0186,tio
+w0187,bastante
+w0189,tentar
+w0190,café
+w0193,ligar
+w0195,parar
+w0196,certeza
+w0197,aquele
+w0198,tocar
+w0199,carro
+w0200,tirar
+w0201,problema
+w0202,comida
+w0203,telefone
+w0204,cama
+w0206,calma
+w0207,criança
+w0208,lembrar
+w0209,mundo
+w0210,aprender
+w0212,perder
+w0215,usar
+w0216,hospital
+w0217,procurar
+w0219,meio
+w0220,pronto
+w0222,querido
+w0224,tipo
+w0226,desculpar
+w0228,último
+w0229,realmente
+w0230,menos
+w0231,qualquer
+w0232,legal
+w0233,bebida
+w0234,tanto
+w0235,banco
+w0237,importar
+w0238,parte
+w0084,melhor
+w0101,chegar
+w0121,mulher
+w0270,chamar
+w0131,dinheiro
+w0138,trabalhar
+w0250,primeiro
+w0357,velho
+w0374,olho
+w0393,peixe
+w0457,coragem
+w0507,maneira
+w0522,beijo
+w0535,incrível
+w0537,possível
+w0544,provavelmente
+w0623,chuva
+w0638,mensagem
+w0660,chave
+w0667,verdadeiro
+w0674,viagem
+w0697,inteiro
+w0727,horrível
+w0736,conselho
+w0745,chorar
+w0748,terrível
+w0758,chamada
+w0778,impossível
+w0785,chover
+w0806,terceiro
+w0850,feira
+w1051,passagem
+w1045,queijo
+w0268,tudo
+w0269,mais
+w0305,estranho
+w0213,manhã
+w0585,fato
+w0341,banho
+w0356,cheio
+w0986,janeiro
+w0439,fome
+w0975,fevereiro
+w0469,banheiro
+w0728,sonho
+w0901,carinhoso
+w0818,carinho
+w0663,companhia
+w0949,tomar banho
+w1054,cunhado
+wn2001,melhorar
+wn2002,responsável
+wn2003,carreira
+wn2004,queimar
+wn2005,carteira
+wn2006,espelho
+wn2007,orelha
+wn2008,receita
+wn2009,manteiga
+wn2010,forno
+wn2011,caseiro
+wn2012,molhado
+wn2013,farinha
+wn2014,alho
+wn2015,fazer as pazes
+wn2016,peixe frito
+w0147,dois
+w0841,vermelho
+w0963,doze
+w0966,trinta
+w1012,dezesseis
+w1013,setenta
+w0942,segunda-feira
+w1014,de novo
+w1015,daqui a pouco
+w0907,com certeza
+w0908,com licença
+w0912,de boa
+w0239,frio
+w0240,sério
+w0241,logo
+w0243,semana
+w0244,minuto
+w0245,jeito
+w0246,pessoal
+w0247,sol
+w0248,amor
+w0249,continuar
+w0251,hotel
+w0252,ideia
+w0253,único
+w0254,cansado
+w0255,acontecer
+w0256,atrás
+w0257,perto
+w0258,caso
+w0259,demais
+w0260,momento
+w0261,ainda
+w0262,cortar
+w0263,próximo
+w0265,lindo
+w0266,apartamento
+w0271,gato
+w0272,triste
+w0273,história
+w0274,dentro
+w0275,rápido
+w0276,bar
+w0277,guardar
+w0278,deus
+w0279,mal
+w0281,dedo
+w0282,buscar
+w0284,cabeça
+w0285,carne
+w0286,forma
+w0287,cada
+w0288,longe
+w0289,pois
+w0290,tv
+w0291,ontem
+w0292,sentado
+w0294,viver
+w0295,limpar
+w0296,pedaço
+w0297,vivo
+w0298,seguir
+w0299,filme
+w0300,ganhar
+w0301,importante
+w0302,brincar
+w0303,descobrir
+w0304,visita
+w0306,terminar
+w0308,sapato
+w0309,próprio
+w0310,cerveja
+w0311,namorado
+w0312,bolsa
+w0313,garoto
+w0314,cozinha
+w0315,significar
+w0316,começar
+w0317,diferente
+w0318,descansar
+w0319,cuidar
+w1016,delicioso
+w1017,fruta
+w1018,gastar
+w0059,ou
+w0066,outro
+w0068,deixar
+w0095,pouco
+w0211,homem
+w0264,roupa
+w0326,prazer
+w0280,nome
+w0320,mão
+w0328,avião
+w0361,relaxar
+w0422,razão
+w0432,louco
+w0447,perdão
+w0487,praia
+w0495,prato
+w0550,baixo
+w0561,perfeito
+w0568,aceitar
+w0573,milhão
+w0636,pão
+w0669,maravilhoso
+w0684,caixa
+w0687,emprego
+w0711,decisão
+w0719,reunião
+w0721,estrela
+w0733,portão
+w0741,regra
+w0757,baixar
+w0782,direto
+w0784,loucura
+w0790,imagem
+w0807,toalha
+w0858,protetor solar
+w0859,pão de queijo
+w0860,seguir reto
+w0871,praça
+wn3001,verão
+wn3002,exemplo
+wn3003,pressão
+wn3004,opinião
+wn3005,detalhe
+wn3006,brilhante
+wn3007,alemão
+wn3008,correto
+wn3009,visão
+wn3010,ladrão
+wn3011,exame
+wn3012,efeito
+wn3013,milhar
+wn3014,caminhão
+wn3015,abaixo
+wn3016,ombro
+wn3017,galinha
+wn3018,outono
+wn3019,limão
+wn3020,cebola
+wn3021,colchão
+wn3022,melão
+wn3023,pimentão
+wn3024,pedágio
 n0001,-ón → -ão
 n0002,ch → it
 n0003,j → lh
@@ -239,6 +550,13 @@ n01,ue → o
 n02,ie → e
 n03,-ción → -ção
 n04,-dad → -dade
+n06,h → f
+n07,ll → ch
+n08,j → lh
+n09,ñ → nh
+n10,-ble → -vel
+n11,-aje → -agem
+n12,-ero → -eiro
 e0001,w0214
 e0002,w0214
 e0003,w0214
@@ -495,6 +813,320 @@ wn0013-f1,wn0013
 wn0014-f1,wn0014
 wn0015-f1,wn0015
 wn0016-f1,wn0016
+w0151-f1,w0151
+w0152-f1,w0152
+w0153-f1,w0153
+w0154-f1,w0154
+w0155-f1,w0155
+w0156-f1,w0156
+w0158-f1,w0158
+w0159-f1,w0159
+w0160-f1,w0160
+w0162-f1,w0162
+w0163-f1,w0163
+w0164-f1,w0164
+w0223-f1,w0223
+w0188-f1,w0188
+w0165-f1,w0165
+w0166-f1,w0166
+w0423-f1,w0423
+w0167-f1,w0167
+w0610-f1,w0610
+w0878-f1,w0878
+w0881-f1,w0881
+w0974-f1,w0974
+w0856-f1,w0856
+w0924-f1,w0924
+w1010-f1,w1010
+w1011-f1,w1011
+w0855-f1,w0855
+w0795-f1,w0795
+w0768-f1,w0768
+w0129-f1,w0129
+w0132-f1,w0132
+w0133-f1,w0133
+w0134-f1,w0134
+w0135-f1,w0135
+w0136-f1,w0136
+w0137-f1,w0137
+w0139-f1,w0139
+w0141-f1,w0141
+w0142-f1,w0142
+w0143-f1,w0143
+w0144-f1,w0144
+w0145-f1,w0145
+w0146-f1,w0146
+w0148-f1,w0148
+w0149-f1,w0149
+w0150-f1,w0150
+w0168-f1,w0168
+w0169-f1,w0169
+w0170-f1,w0170
+w0171-f1,w0171
+w0172-f1,w0172
+w0173-f1,w0173
+w0174-f1,w0174
+w0177-f1,w0177
+w0178-f1,w0178
+w0180-f1,w0180
+w0181-f1,w0181
+w0182-f1,w0182
+w0183-f1,w0183
+w0184-f1,w0184
+w0186-f1,w0186
+w0187-f1,w0187
+w0189-f1,w0189
+w0190-f1,w0190
+w0193-f1,w0193
+w0195-f1,w0195
+w0196-f1,w0196
+w0197-f1,w0197
+w0198-f1,w0198
+w0199-f1,w0199
+w0200-f1,w0200
+w0201-f1,w0201
+w0202-f1,w0202
+w0203-f1,w0203
+w0204-f1,w0204
+w0206-f1,w0206
+w0207-f1,w0207
+w0208-f1,w0208
+w0209-f1,w0209
+w0210-f1,w0210
+w0212-f1,w0212
+w0215-f1,w0215
+w0216-f1,w0216
+w0217-f1,w0217
+w0219-f1,w0219
+w0220-f1,w0220
+w0222-f1,w0222
+w0224-f1,w0224
+w0226-f1,w0226
+w0228-f1,w0228
+w0229-f1,w0229
+w0230-f1,w0230
+w0231-f1,w0231
+w0232-f1,w0232
+w0233-f1,w0233
+w0234-f1,w0234
+w0235-f1,w0235
+w0237-f1,w0237
+w0238-f1,w0238
+w0084-f1,w0084
+w0101-f1,w0101
+w0115-f1,w0115
+w0121-f1,w0121
+w0270-f1,w0270
+w0131-f1,w0131
+w0138-f1,w0138
+w0250-f1,w0250
+w0357-f1,w0357
+w0374-f1,w0374
+w0393-f1,w0393
+w0457-f1,w0457
+w0507-f1,w0507
+w0522-f1,w0522
+w0535-f1,w0535
+w0537-f1,w0537
+w0544-f1,w0544
+w0623-f1,w0623
+w0638-f1,w0638
+w0660-f1,w0660
+w0667-f1,w0667
+w0674-f1,w0674
+w0697-f1,w0697
+w0727-f1,w0727
+w0736-f1,w0736
+w0745-f1,w0745
+w0748-f1,w0748
+w0758-f1,w0758
+w0778-f1,w0778
+w0785-f1,w0785
+w0806-f1,w0806
+w0850-f1,w0850
+w1051-f1,w1051
+w1045-f1,w1045
+w0268-f1,w0268
+w0269-f1,w0269
+w0305-f1,w0305
+w0192-f1,w0192
+w0213-f1,w0213
+w0585-f1,w0585
+w0341-f1,w0341
+w0356-f1,w0356
+w0986-f1,w0986
+w0439-f1,w0439
+w0975-f1,w0975
+w0469-f1,w0469
+w0728-f1,w0728
+w0901-f1,w0901
+w0818-f1,w0818
+w0663-f1,w0663
+w0949-f1,w0949
+w1054-f1,w1054
+w0427-f1,w0427
+wn2001-f1,wn2001
+wn2002-f1,wn2002
+wn2003-f1,wn2003
+wn2004-f1,wn2004
+wn2005-f1,wn2005
+wn2006-f1,wn2006
+wn2007-f1,wn2007
+wn2008-f1,wn2008
+wn2009-f1,wn2009
+wn2010-f1,wn2010
+wn2011-f1,wn2011
+wn2012-f1,wn2012
+wn2013-f1,wn2013
+wn2014-f1,wn2014
+wn2015-f1,wn2015
+wn2016-f1,wn2016
+w0147-f1,w0147
+w0841-f1,w0841
+w0963-f1,w0963
+w0966-f1,w0966
+w1012-f1,w1012
+w1013-f1,w1013
+w0942-f1,w0942
+w1014-f1,w1014
+w1015-f1,w1015
+w0907-f1,w0907
+w0908-f1,w0908
+w0912-f1,w0912
+w0239-f1,w0239
+w0240-f1,w0240
+w0241-f1,w0241
+w0243-f1,w0243
+w0244-f1,w0244
+w0245-f1,w0245
+w0246-f1,w0246
+w0247-f1,w0247
+w0248-f1,w0248
+w0249-f1,w0249
+w0251-f1,w0251
+w0252-f1,w0252
+w0253-f1,w0253
+w0254-f1,w0254
+w0255-f1,w0255
+w0256-f1,w0256
+w0257-f1,w0257
+w0258-f1,w0258
+w0259-f1,w0259
+w0260-f1,w0260
+w0261-f1,w0261
+w0262-f1,w0262
+w0263-f1,w0263
+w0265-f1,w0265
+w0266-f1,w0266
+w0271-f1,w0271
+w0272-f1,w0272
+w0273-f1,w0273
+w0274-f1,w0274
+w0275-f1,w0275
+w0276-f1,w0276
+w0277-f1,w0277
+w0278-f1,w0278
+w0279-f1,w0279
+w0281-f1,w0281
+w0282-f1,w0282
+w0284-f1,w0284
+w0285-f1,w0285
+w0286-f1,w0286
+w0287-f1,w0287
+w0288-f1,w0288
+w0289-f1,w0289
+w0290-f1,w0290
+w0291-f1,w0291
+w0292-f1,w0292
+w0294-f1,w0294
+w0295-f1,w0295
+w0296-f1,w0296
+w0297-f1,w0297
+w0298-f1,w0298
+w0299-f1,w0299
+w0300-f1,w0300
+w0301-f1,w0301
+w0302-f1,w0302
+w0303-f1,w0303
+w0304-f1,w0304
+w0306-f1,w0306
+w0308-f1,w0308
+w0309-f1,w0309
+w0310-f1,w0310
+w0311-f1,w0311
+w0312-f1,w0312
+w0313-f1,w0313
+w0314-f1,w0314
+w0315-f1,w0315
+w0316-f1,w0316
+w0317-f1,w0317
+w0318-f1,w0318
+w0319-f1,w0319
+w1016-f1,w1016
+w1017-f1,w1017
+w1018-f1,w1018
+w0059-f1,w0059
+w0066-f1,w0066
+w0068-f1,w0068
+w0095-f1,w0095
+w0211-f1,w0211
+w0264-f1,w0264
+w0326-f1,w0326
+w0280-f1,w0280
+w0320-f1,w0320
+w0328-f1,w0328
+w0361-f1,w0361
+w0422-f1,w0422
+w0432-f1,w0432
+w0447-f1,w0447
+w0487-f1,w0487
+w0495-f1,w0495
+w0550-f1,w0550
+w0561-f1,w0561
+w0568-f1,w0568
+w0573-f1,w0573
+w0636-f1,w0636
+w0669-f1,w0669
+w0684-f1,w0684
+w0687-f1,w0687
+w0711-f1,w0711
+w0719-f1,w0719
+w0721-f1,w0721
+w0733-f1,w0733
+w0741-f1,w0741
+w0757-f1,w0757
+w0782-f1,w0782
+w0784-f1,w0784
+w0790-f1,w0790
+w0807-f1,w0807
+w0858-f1,w0858
+w0859-f1,w0859
+w0860-f1,w0860
+w0871-f1,w0871
+wn3001-f1,wn3001
+wn3002-f1,wn3002
+wn3003-f1,wn3003
+wn3004-f1,wn3004
+wn3005-f1,wn3005
+wn3006-f1,wn3006
+wn3007-f1,wn3007
+wn3008-f1,wn3008
+wn3009-f1,wn3009
+wn3010-f1,wn3010
+wn3011-f1,wn3011
+wn3012-f1,wn3012
+wn3013-f1,wn3013
+wn3014-f1,wn3014
+wn3015-f1,wn3015
+wn3016-f1,wn3016
+wn3017-f1,wn3017
+wn3018-f1,wn3018
+wn3019-f1,wn3019
+wn3020-f1,wn3020
+wn3021-f1,wn3021
+wn3022-f1,wn3022
+wn3023-f1,wn3023
+wn3024-f1,wn3024
 v0001,ser
 v0002,estar
 w0003-presente,ser
@@ -533,6 +1165,45 @@ w0126-presente,ouvir
 w1032-presente,aproveitar
 w0772-presente,provar
 w0128-presente,voltar
+w0101-presente,chegar
+w0149-presente,comprar
+w0162-presente,dar
+w0151-presente,poder
+w0153-presente,fazer
+w0154-presente,saber
+w0155-presente,querer
+w0156-presente,dizer
+w0158-presente,ver
+w0159-presente,achar
+w0163-presente,vir
+w0164-presente,gostar
+w0165-presente,trazer
+w0166-presente,ler
+w0167-presente,pôr
+w0129-presente,pegar
+w0132-presente,perguntar
+w0133-presente,preocupar
+w0135-presente,parecer
+w0136-presente,mostrar
+w0177-presente,cair
+w0181-presente,beber
+w0189-presente,tentar
+w0193-presente,ligar
+w0195-presente,parar
+w0198-presente,tocar
+w0200-presente,tirar
+w0208-presente,lembrar
+w0210-presente,aprender
+w0212-presente,perder
+w0215-presente,usar
+w0217-presente,procurar
+w0226-presente,desculpar
+w0237-presente,importar
+w0270-presente,chamar
+w0138-presente,trabalhar
+w0745-presente,chorar
+w0785-presente,chover
+w0294-presente,viver
 g0001,Pronombres
 g01,Yo, tú, usted: pronombres y tratamientos
 g02,A gente: nosotros al hablar
@@ -542,6 +1213,16 @@ g05,Las preposiciones
 g06,Las contracciones
 g07,Decir que no
 g08,Me, te, mí, conmigo
+g09,Preguntar y contestar que sí (y que no)
+g10,Este, ese, aquel: este, esse, aquele, isso
+g11,Unir frases: conectores
+g12,Gustar: gostar de
+g13,Creo que: achar que
+g14,Hay y tener: tem
+g15,Tengo hambre: estar com
+g16,Muy y mucho: muito
+g17,Voy a hablar: vou falar
+g18,Estoy hablando: estou falando
 e001,Oi, tudo bem?
 e002,Tudo, e você?
 e003,E aí?
@@ -584,6 +1265,47 @@ e039,blz
 e040,obg
 e041,bjs
 e042,kkkk
+e043,Quanto tempo!
+e044,Tudo joia?
+e045,Opa!
+e046,Fica à vontade
+e047,Só um pouquinho
+e048,Posso repetir?
+e049,Que cheiro bom!
+e050,meu bem
+e051,vida
+e052,linda / lindo
+e053,vó / vô
+e054,tu (tu vai)
+e055,tipo
+e056,sabe?
+e057,na verdade
+e058,Poxa!
+e059,Eita!
+e060,Que fofo!
+e061,Foi mal
+e062,Nada a ver
+e063,Peraí
+e064,Me vê um...
+e065,Quanto fica?
+e066,Fecha a conta
+e067,Vai com Deus
+e068,Dorme com Deus
+e069,Manda um abraço pra...
+e070,Bom, já vou indo
+e071,Pode deixar
+e072,Deixa que eu ajudo
+e073,Não precisa se incomodar
+e074,Seja bem-vindo
+e075,Falou
+e076,Fechou
+e077,mano
+e078,dar um rolê
+e079,padoca
+e080,média
+e081,mango / conto
+e082,Deixa pra lá
+e083,sdds
 h001,Eu
 h002,você
 h003,a senhora
@@ -658,10 +1380,140 @@ hv_abrir_2,abro
 hv_abrir_3,abrem
 hv_abrir_4,abre
 hv_abrir_5,abrem
+h041,Quero
+h042,Sei
+h043,Moramos
+h044,Por que
+h045,Vamos
+h046,Essa
+h047,Aquele
+h048,nesse
+h049,dessa
+h050,isso
+h051,mas
+h052,porque
+h053,Então
+h054,por isso
+h055,ou
+h056,de
+h057,gosta
+h058,do
+h059,gostam
+h060,disso
+h061,acho
+h062,que
+h063,acha
+h064,não
+h065,acham
+h066,Tem
+h067,tem
+h068,têm
+h069,tem
+h070,tem
+h071,com
+h072,está
+h073,muita
+h074,muito
+h075,estão
+h076,muito
+h077,muita
+h078,muitos
+h079,Muitas
+h080,muito
+h081,vou
+h082,vai
+h083,vão
+h084,trabalhar
+h085,Vou
+h086,falando
+h087,comendo
+h088,dormindo
+h089,estão
+h090,estou
+hv036,Quero
+hv037,querem
+hv038,quer
+hv039,posso
+hv040,podem
+hv041,sei
+hv042,sabe
+hv043,sabem
+hv044,sabe
+hv045,sabem
+hv046,faço
+hv047,faz
+hv048,trago
+hv049,diz
+hv050,dizem
+hv051,vejo
+hv052,veem
+hv053,vem
+hv054,vêm
+hv055,venho
+hv056,dou
+hv057,dá
+hv058,dão
+hv059,leio
+hv060,lê
+hv061,ponho
+hv062,põe
+hv063,põem
+hv064,põe
+hv065,ponho
+hv066,peço
+hv067,pede
+hv068,consigo
+hv069,conseguem
+hv070,perco
+hv071,saio
+hv072,sai
+hv073,saem
+hv074,cai
+hv075,caio
+hv076,durmo
+hv077,dormem
+hv078,sinto
+hv079,ouço
+hv080,ouve
+hv081,gosto
+hv082,acha
+hv083,bebem
+hv084,lembro
+hv085,perguntam
 t01,La fiesta de mi abuela
 t02,El señor del autobús
 c01,La fiesta en casa de la suegra
 c02,¿Quién paga?
+l01,El pan que no es pan
+l02,El plato que se pesa
+l03,La leyenda de la feijoada
+l04,Una cama en el aire
+l05,Dos horas de espera
+l06,Las lagunas que no estaban
+l07,La silla que falta
+l08,El filtro de barro
+l09,La casa sin tejado
+l10,El hombre de los paraguas
+l11,Está ahí al lado
+l12,El saxofón del domingo
+l13,El compañero de setenta años
+l14,La mujer del ascensor
+l15,Un empleo para toda la vida
+l16,Las dueñas del parque
+l17,Dos ríos que no se mezclan
+l18,Los ríos que vuelan
+l19,El novio que sale corriendo
+l20,Pásate por casa
+l21,El baile que fue delito
+l22,El tercer plato
+l23,La foto dentro del libro
+l24,El piano de arriba
+c03,El café sin azúcar
+c04,¿Dónde está la llave?
+c05,El autobús equivocado
+c06,El perro que no quiere andar
+c07,La reunión sin pantalón
+c08,El fantasma del tercer piso
 t01-01,t01
 t01-02,t01
 t01-03,t01
@@ -733,3 +1585,264 @@ c02-25,c02
 c02-26,c02
 c02-27,c02
 c02-28,c02
+l01-01,l01
+l01-02,l01
+l01-03,l01
+l02-01,l02
+l02-02,l02
+l02-03,l02
+l02-04,l02
+l03-01,l03
+l03-02,l03
+l03-03,l03
+l03-04,l03
+l03-05,l03
+l04-01,l04
+l04-02,l04
+l04-03,l04
+l05-01,l05
+l05-02,l05
+l05-03,l05
+l05-04,l05
+l06-01,l06
+l06-02,l06
+l06-03,l06
+l06-04,l06
+l06-05,l06
+l07-01,l07
+l07-02,l07
+l07-03,l07
+l08-01,l08
+l08-02,l08
+l08-03,l08
+l08-04,l08
+l09-01,l09
+l09-02,l09
+l09-03,l09
+l09-04,l09
+l09-05,l09
+l10-01,l10
+l10-02,l10
+l10-03,l10
+l11-01,l11
+l11-02,l11
+l11-03,l11
+l11-04,l11
+l12-01,l12
+l12-02,l12
+l12-03,l12
+l12-04,l12
+l12-05,l12
+l13-01,l13
+l13-02,l13
+l13-03,l13
+l13-04,l13
+l14-01,l14
+l14-02,l14
+l14-03,l14
+l14-04,l14
+l15-01,l15
+l15-02,l15
+l15-03,l15
+l15-04,l15
+l15-05,l15
+l16-01,l16
+l16-02,l16
+l16-03,l16
+l16-04,l16
+l17-01,l17
+l17-02,l17
+l17-03,l17
+l17-04,l17
+l18-01,l18
+l18-02,l18
+l18-03,l18
+l18-04,l18
+l18-05,l18
+l19-01,l19
+l19-02,l19
+l19-03,l19
+l19-04,l19
+l20-01,l20
+l20-02,l20
+l20-03,l20
+l20-04,l20
+l21-01,l21
+l21-02,l21
+l21-03,l21
+l21-04,l21
+l21-05,l21
+l22-01,l22
+l22-02,l22
+l22-03,l22
+l22-04,l22
+l23-01,l23
+l23-02,l23
+l23-03,l23
+l23-04,l23
+l24-01,l24
+l24-02,l24
+l24-03,l24
+l24-04,l24
+l24-05,l24
+c03-01,c03
+c03-02,c03
+c03-03,c03
+c03-04,c03
+c03-05,c03
+c03-06,c03
+c03-07,c03
+c03-08,c03
+c03-09,c03
+c03-10,c03
+c03-11,c03
+c03-12,c03
+c03-13,c03
+c03-14,c03
+c03-15,c03
+c03-16,c03
+c03-17,c03
+c03-18,c03
+c03-19,c03
+c03-20,c03
+c03-21,c03
+c03-22,c03
+c03-23,c03
+c03-24,c03
+c03-25,c03
+c03-26,c03
+c04-01,c04
+c04-02,c04
+c04-03,c04
+c04-04,c04
+c04-05,c04
+c04-06,c04
+c04-07,c04
+c04-08,c04
+c04-09,c04
+c04-10,c04
+c04-11,c04
+c04-12,c04
+c04-13,c04
+c04-14,c04
+c04-15,c04
+c04-16,c04
+c04-17,c04
+c04-18,c04
+c04-19,c04
+c04-20,c04
+c04-21,c04
+c04-22,c04
+c04-23,c04
+c04-24,c04
+c04-25,c04
+c04-26,c04
+c05-01,c05
+c05-02,c05
+c05-03,c05
+c05-04,c05
+c05-05,c05
+c05-06,c05
+c05-07,c05
+c05-08,c05
+c05-09,c05
+c05-10,c05
+c05-11,c05
+c05-12,c05
+c05-13,c05
+c05-14,c05
+c05-15,c05
+c05-16,c05
+c05-17,c05
+c05-18,c05
+c05-19,c05
+c05-20,c05
+c05-21,c05
+c05-22,c05
+c05-23,c05
+c05-24,c05
+c05-25,c05
+c05-26,c05
+c05-27,c05
+c05-28,c05
+c06-01,c06
+c06-02,c06
+c06-03,c06
+c06-04,c06
+c06-05,c06
+c06-06,c06
+c06-07,c06
+c06-08,c06
+c06-09,c06
+c06-10,c06
+c06-11,c06
+c06-12,c06
+c06-13,c06
+c06-14,c06
+c06-15,c06
+c06-16,c06
+c06-17,c06
+c06-18,c06
+c06-19,c06
+c06-20,c06
+c06-21,c06
+c06-22,c06
+c06-23,c06
+c06-24,c06
+c06-25,c06
+c06-26,c06
+c07-01,c07
+c07-02,c07
+c07-03,c07
+c07-04,c07
+c07-05,c07
+c07-06,c07
+c07-07,c07
+c07-08,c07
+c07-09,c07
+c07-10,c07
+c07-11,c07
+c07-12,c07
+c07-13,c07
+c07-14,c07
+c07-15,c07
+c07-16,c07
+c07-17,c07
+c07-18,c07
+c07-19,c07
+c07-20,c07
+c07-21,c07
+c07-22,c07
+c07-23,c07
+c07-24,c07
+c07-25,c07
+c07-26,c07
+c07-27,c07
+c08-01,c08
+c08-02,c08
+c08-03,c08
+c08-04,c08
+c08-05,c08
+c08-06,c08
+c08-07,c08
+c08-08,c08
+c08-09,c08
+c08-10,c08
+c08-11,c08
+c08-12,c08
+c08-13,c08
+c08-14,c08
+c08-15,c08
+c08-16,c08
+c08-17,c08
+c08-18,c08
+c08-19,c08
+c08-20,c08
+c08-21,c08
+c08-22,c08
+c08-23,c08
+c08-24,c08
+c08-25,c08
+c08-26,c08
+c08-27,c08
+c08-28,c08

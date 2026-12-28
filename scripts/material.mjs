@@ -29,6 +29,11 @@ const actual = {
 };
 const seleccion = JSON.parse(readFileSync('content/seleccion.json', 'utf8'));
 const nuevo = seleccionar(todo, actual, seleccion, leerRegistro(readFileSync(FICHERO, 'utf8')));
+// Lo que no puede salir de casa lo dice el material, no este repositorio.
+const lista = join(carpeta, 'no-publicar.txt');
+const secretas = existsSync(lista) ? readFileSync(lista, 'utf8').split('\n').filter(Boolean) : [];
+const dicha = Object.values(nuevo).flat().find((f) => secretas.some((x) => JSON.stringify(f).includes(x)));
+if (dicha) throw new Error(`${dicha.id}: lleva algo de no-publicar.txt`);
 for (const [n, columnas] of Object.entries(COLUMNAS)) writeFileSync(`content/${n}.csv`, escribirCsv(columnas, nuevo[n]));
 writeFileSync('content/gramatica.json', JSON.stringify(nuevo.gramatica, null, 1) + '\n');
 console.log(`En la app: ${Object.entries(nuevo).map(([n, f]) => `${f.filter((x) => x.estado === 'activa').length} ${n}`).join(', ')}`);

@@ -59,7 +59,8 @@ describe('los huecos del curso', () => {
 it('al rellenar el hueco sale la frase tal como está en el curso', () => {
   for (const e of curso.ejemplos) {
     const p = preguntas.frases.find((x) => x.id === e.id);
-    if (p) expect(enLista(p).pt).toBe(e.pt);
+    // *Deus* va con mayúscula en la frase, y la palabra no.
+    if (p) expect(enLista(p).pt.toLowerCase()).toBe(e.pt.toLowerCase());
   }
 });
 
@@ -110,8 +111,10 @@ describe('las frases enteras', () => {
   it('lo que el material da como forma hablada también vale', () => {
     const habladas = curso.ejemplos.filter((e) => e.hablada && enteras.some((p) => p.id === `${e.id}-entera`));
     expect(habladas.length).toBeGreaterThan(20);
+    expect(habladas.filter((e) => !enteras.find((p) => p.id === `${e.id}-entera`)?.otras?.includes(e.hablada))).toEqual([]);
+    // Casi todas valen ya al comparar: lo que cambia es *tá*, *cê* o *pra*.
     const fallan = habladas.filter((e) => compararFrase(e.hablada, e.pt, curso.parejas).resultado === 'mal').map((e) => `${e.pt} | ${e.hablada}`);
-    expect(fallan).toEqual([]);
+    expect(fallan).toEqual(['— A gente vai ao bar hoje? — Vamos, sim! | — A gente vai no bar hoje? — Vamo, sim!', 'Milhares de pessoas foram à praia ontem. | Milhares de pessoas foram na praia ontem.']);
   });
   it('la entera sale desde dos estrellas, y nunca con una distinta sin ver', () => {
     const p = enteras.find((x) => x.entera?.palabras.some((w) => w.parecido === 'distinta' && w.id !== x.elemento));

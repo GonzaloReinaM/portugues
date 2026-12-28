@@ -1,15 +1,18 @@
 // Lee las páginas de gramática del material. Una línea que no sabe leer lo para: nada se pierde en silencio.
-const celdas = (l) => l.split('|').slice(1, -1).map((c) => c.trim());
-const sinNegrita = (s) => s.replaceAll('**', '').trim();
+export const sinNegrita = (s) => s.replaceAll('**', '').trim();
+const celdas = (l) => l.split('|').slice(1, -1).map(sinNegrita);
 
 function leerPagina(titulo, lineas) {
-  const p = { titulo, linea: '', cabecera: [], filas: [], ejemplos: [], errores: [], seOye: '', notas: [], fuente: '' };
+  const p = { titulo, linea: '', tablas: [], ejemplos: [], errores: [], seOye: '', notas: [], fuente: '' };
   let enErrores = false;
+  let anterior = '';
   for (const l of lineas) {
     if (l.startsWith('|')) {
-      if (/^\|[\s|:-]+\|$/.test(l) && p.cabecera.length) continue;
-      if (!p.cabecera.length) p.cabecera = celdas(l);
-      else p.filas.push(celdas(l));
+      // La raya va debajo de una cabecera: lo de encima empieza una tabla.
+      if (/^\|[\s|:-]+\|$/.test(l)) {
+        p.tablas.at(-1)?.filas.pop();
+        p.tablas.push({ cabecera: celdas(anterior), filas: [] });
+      } else p.tablas.at(-1)?.filas.push(celdas(l));
     } else if (l === '**Error típico**') enErrores = true;
     else if (l.startsWith('**Cómo se oye.**')) p.seOye = l.slice(16).trim();
     else if (l.startsWith('Fuente: ')) p.fuente = l.slice(8);
@@ -18,12 +21,15 @@ function leerPagina(titulo, lineas) {
       if (!e) throw new Error(`${titulo}: no sé leer "${l}"`);
       if (enErrores) p.errores.push({ mal: e[1], bien: e[2], nota: e[3].replace(/^\. /, '').trim().replace(/^\.$/, '') });
       else p.ejemplos.push({ pt: e[1], es: e[2].trim() });
-    } else if (!p.linea) p.linea = l;
-    else if (!/^[*#>]/.test(l)) p.notas.push(sinNegrita(l));
+    } else if (!p.linea) p.linea = sinNegrita(l);
+    else if (!/^[#>]|^\*(?!\*)|^\*\*[^*]+\*\*$/.test(l)) p.notas.push(sinNegrita(l));
     else throw new Error(`${titulo}: no sé leer "${l}"`);
+    anterior = l;
   }
-  const torcida = p.filas.find((f) => f.length !== p.cabecera.length);
-  if (torcida) throw new Error(`${titulo}: la fila "${torcida.join(' | ')}" no tiene ${p.cabecera.length} columnas`);
+  for (const { cabecera, filas } of p.tablas) {
+    const torcida = filas.find((f) => f.length !== cabecera.length);
+    if (torcida) throw new Error(`${titulo}: la fila "${torcida.join(' | ')}" no tiene ${cabecera.length} columnas`);
+  }
   return p;
 }
 

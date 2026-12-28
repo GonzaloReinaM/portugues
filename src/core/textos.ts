@@ -13,20 +13,20 @@ export interface Texto extends Material {
   palabras: Palabra[];
 }
 
-/** Lo que se hace de una vez: leer unas frases y, si toca, escribir una. */
+/** Lo que se hace de una vez: leer unas frases y, si toca, escribir una. Un texto se lee entero. */
 interface PasoDeTexto {
   id: string;
   leidas: Frase[];
   escribe?: Frase;
 }
 
-/** `leer` es del portugués al español. Sin ella se escribe en portugués. */
+/** `leer` es leerlo en portugués. Sin ella se escribe en portugués. */
 export const LEER = 'leer';
 
 export function crearTextos(c: Contenido): Texto[] {
   const entera = crearEnteras(c);
   return c.textos.map((x) => {
-    const frases = x.frases.map((f) => ({ ...f, entera: entera(f.pt) ?? { trozos: [{ texto: f.pt }], palabras: [] } }));
+    const frases = x.frases.map((f) => ({ ...f, entera: entera(f.pt, x.glosas) ?? { trozos: [{ texto: f.pt }], palabras: [] } }));
     const palabras = [...new Map(frases.flatMap((f) => f.entera.palabras).map((p) => [p.id, p])).values()];
     return { ...x, frases, palabras };
   });
@@ -34,7 +34,8 @@ export function crearTextos(c: Contenido): Texto[] {
 
 /** En un chat, cada paso es un mensaje propio con lo que han dicho antes. Lo que digan al final se lee aparte. */
 export function pasosDe({ tipo, frases }: Pick<Texto, 'tipo' | 'frases'>, fase?: string): PasoDeTexto[] {
-  if (tipo === 'texto') return frases.map((f) => (fase === LEER ? { id: f.id, leidas: [f] } : { id: f.id, leidas: [], escribe: f }));
+  if (tipo === 'texto' && fase === LEER) return frases.slice(-1).map(({ id }) => ({ id, leidas: frases }));
+  if (tipo === 'texto') return frases.map((f) => ({ id: f.id, leidas: [], escribe: f }));
   const pasos: PasoDeTexto[] = [];
   let leidas: Frase[] = [];
   for (const f of frases) {
@@ -62,20 +63,27 @@ export function reabrir(tanda: Tanda, inicio: string): Tanda {
   return abierta;
 }
 
-interface EnLista {
+/** Las palabras que tiene, contando las repetidas. */
+export const largo = ({ frases }: Pick<Material, 'frases'>): number => frases.flatMap((f) => f.pt.match(/\p{L}+/gu) ?? []).length;
+
+export interface EnLista {
   texto: Texto;
   nuevas: number;
   flojas: number;
   hecho: boolean;
 }
 
-/** Primero los que llevan más palabras flojas. */
+/** De fácil a difícil, y dentro de cada nivel primero los que llevan más palabras flojas. */
 export function listar(textos: readonly Texto[], tandas: readonly Tanda[], estados: readonly Estado[], ahora: string): EnLista[] {
   return textos.map((texto) => {
     const { rojo, amarillo, gris } = contar(texto.palabras, estados, ahora);
     return { texto, nuevas: gris, flojas: rojo + amarillo, hecho: tandas.some((x) => x.material === texto.id && entera(x)) };
-  }).sort((a, b) => b.flojas - a.flojas);
+  }).sort((a, b) => a.texto.nivel - b.texto.nivel || b.flojas - a.flojas);
 }
+
+/** El que toca leer: el primero sin hacer. Si están todos hechos, el que más flojas lleve. */
+export const paraHoy = (lista: readonly EnLista[]): EnLista | undefined =>
+  lista.find((x) => !x.hecho) ?? lista.toSorted((a, b) => b.flojas - a.flojas)[0];
 
 /** Lo que se marcó en una tanda: las marcas llevan la respuesta, y la respuesta su tanda. */
 export function marcadasEn(tanda: string, respuestas: readonly Respuesta[], marcas: readonly Marca[]): Set<string> {

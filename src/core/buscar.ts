@@ -31,9 +31,12 @@ export function ordenarHalladas<T>(entradas: readonly Buscable<T>[], consulta: s
   return grupos.flat();
 }
 
+/** Cada traducción también sin lo que aclara el paréntesis, para que *llamo* encuentre «llamar (por teléfono)». */
+export const clavesDe = (formas: Iterable<string>, es: readonly string[]): string[] =>
+  [...formas, ...es, ...es.map((x) => x.replace(/ \(.*/, ''))].map(paraBuscar);
+
 export function crearGrande({ entradas, formas }: Generado) {
-  // Sin lo que aclara el paréntesis, para que *llamo* encuentre «llamar (por teléfono)».
-  const buscables = entradas.map((de) => ({ de, claves: [de.pt, ...de.formas, ...de.es, ...de.es.map((x) => x.replace(/ \(.*/, ''))].map(paraBuscar) }));
+  const buscables = entradas.map((de) => ({ de, claves: clavesDe([de.pt, ...de.formas], de.es) }));
   const lemasDe = new Map<string, string[]>();
   for (const [lema, suyas] of Object.entries(formas)) {
     for (const f of suyas.map(paraBuscar)) lemasDe.set(f, [...(lemasDe.get(f) ?? []), paraBuscar(lema)]);

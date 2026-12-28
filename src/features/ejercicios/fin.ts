@@ -14,8 +14,8 @@ interface Salidas {
   ficha: (p: Pregunta) => void;
   repasar: () => void;
   otra: () => void;
-  /** Tras memorizar, las mismas en frases. */
-  enFrases?: (() => void) | undefined;
+  /** Con qué se sigue: tras memorizar, las mismas en frases; tras leer un texto, traducirlo. */
+  tras?: { texto: string; hacer: () => void } | undefined;
   volver: () => void;
   /** Lo que se acaba de hacer, entero. */
   entero?: Node[];
@@ -26,9 +26,8 @@ interface Salidas {
 export function finDeTanda(falladas: { pregunta: Pregunta; estado: Estado | undefined }[], salidas: Salidas): Node[] {
   const otra = boton(salidas.textoOtra ?? t('fin.otra'), salidas.otra);
   const volver = boton(t('fin.volver'), salidas.volver);
-  const { enFrases } = salidas;
-  const frases = enFrases ? [boton(t('fin.frases'), enFrases, 'uno')] : [];
-  const repasar = [...frases, ...(falladas.length ? [boton(t('fin.repasar'), salidas.repasar, enFrases ? '' : 'uno')] : [])];
+  const { tras } = salidas;
+  const repasar = [...(tras ? [boton(tras.texto, tras.hacer, 'uno')] : []), ...(falladas.length ? [boton(t('fin.repasar'), salidas.repasar, tras ? '' : 'uno')] : [])];
   if (!repasar.length) otra.className = 'uno';
   // Están donde estaba Siguiente.
   const botones = [...repasar, otra, volver];

@@ -3,7 +3,7 @@ import { elegir, NIVELES, nivelDe, type Nivel, type Progreso, type Que } from '.
 import { crearEnteras, type Entera } from './frases';
 import { enGrupo, type DeNorma } from './normas';
 import type { EnTanda } from './orden';
-import { traduccion } from './texto';
+import { conjugadas, traduccion } from './texto';
 import type { Contenido, Estructura, Norma, Palabra, Respuesta, Tanda } from './tipos';
 
 export type Modo = 'escribir' | 'memorizar' | 'frases' | 'gramatica' | 'normas' | 'flojas';
@@ -31,13 +31,29 @@ export interface Pregunta extends EnTanda {
   orden: number;
 }
 
+const LETRA = /\p{L}/u;
+
+/** Lo que queda al quitar unas palabras de una frase. Sin crear una expresión por palabra, que al abrir la app tarda. */
+function separar(frase: string, falta: string): string[] {
+  const minusculas = frase.toLowerCase();
+  const trozos: string[] = [];
+  let desde = 0;
+  for (let i = minusculas.indexOf(falta); i >= 0; i = minusculas.indexOf(falta, i + 1)) {
+    const fin = i + falta.length;
+    if (i < desde || LETRA.test(frase[i - 1] ?? '') || LETRA.test(frase[fin] ?? '')) continue;
+    trozos.push(frase.slice(desde, i));
+    desde = fin;
+  }
+  return [...trozos, frase.slice(desde)];
+}
+
 /** La frase partida por la primera forma de la palabra que lleve. Si se repite igual, se quitan todas. */
 export function partir(frase: string, formas: readonly string[]): { trozos: string[]; falta: string } | undefined {
   const suyas = new Set(formas.map((f) => f.toLowerCase()));
   const varias = formas.find((f) => f.includes(' ') && frase.toLowerCase().includes(f.toLowerCase()));
   const falta = varias ?? frase.match(/\p{L}+/gu)?.find((x) => suyas.has(x.toLowerCase()));
   if (!falta) return undefined;
-  return { trozos: frase.split(new RegExp(`(?<!\\p{L})${falta}(?!\\p{L})`, 'giu')), falta: falta.toLowerCase() };
+  return { trozos: separar(frase, falta.toLowerCase()), falta: falta.toLowerCase() };
 }
 
 const dePalabra = (p: Palabra): Pregunta => ({
@@ -76,12 +92,12 @@ export function crearPreguntas(c: Contenido): Record<Suelto, Pregunta[]> {
   const enteras = c.ejemplos.flatMap((e): Pregunta[] => {
     const p = porId.get(e.palabra);
     const trozos = entera(e.pt);
-    return p && trozos ? [{ ...dePalabra(p), id: `${e.id}-entera`, ensenar: false, entera: trozos, palabra: { ...p, pt: e.pt, es: [e.es], pista: '', formas: [] } }] : [];
+    return p && trozos ? [{ ...dePalabra(p), id: `${e.id}-entera`, ensenar: false, entera: trozos, otras: e.hablada ? [e.hablada] : [], palabra: { ...p, pt: e.pt, es: [e.es], pista: '', formas: [] } }] : [];
   });
   const huecos = c.ejemplos.flatMap((e): Pregunta[] => {
     const p = porId.get(e.palabra);
-    const conjugadas = c.verbos.filter((v) => v.palabra === e.palabra).flatMap((v) => [v.eu, v.voce, v.voces, v.nos]);
-    const partida = p && partir(e.pt, [p.pt, ...p.formas, ...conjugadas]);
+    const delVerbo = c.verbos.filter((v) => v.palabra === e.palabra).flatMap(conjugadas);
+    const partida = p && partir(e.pt, [p.pt, ...p.formas, ...delVerbo]);
     // Lo que falta es esa forma y no otra: ni su plural ni su femenino valen.
     return partida ? [{
       ...dePalabra(p), id: e.id, hueco: partida.trozos, palabra: { ...p, pt: partida.falta, es: [e.es], pista: '', formas: [] },

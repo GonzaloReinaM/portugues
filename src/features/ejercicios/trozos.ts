@@ -10,8 +10,11 @@ export function trozosTocables(
   { trozos }: Entera, fichas: Fichas, tocar: (p: Palabra) => void, clase: (n: number, id: string) => string[] = () => [],
 ): (Node | string)[] {
   let n = -1;
-  return trozos.map(({ texto, de }) => {
+  return trozos.map(({ texto, de, glosa }) => {
     if (/\p{L}/u.test(texto)) n += 1;
+    if (glosa) return el('button', { type: 'button', className: ['palabra', ...clase(n, '')].filter(Boolean).join(' '), textContent: texto, onclick: () => {
+      fichas.mostrar(texto, el('h1', { lang: 'pt-BR', textContent: texto.toLowerCase() }), el('p', { textContent: glosa }));
+    } });
     if (!de) return texto;
     const pieza = el('button', { type: 'button', textContent: texto, onclick: () => { if ('pt' in de) tocar(de); else fichas.abrir(de); } });
     pieza.className = ['palabra', ...clase(n, de.id)].filter(Boolean).join(' ');

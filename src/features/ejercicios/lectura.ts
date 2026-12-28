@@ -1,0 +1,22 @@
+import type { Fichas } from '../../ui/ficha';
+import { trozosTocables } from './trozos';
+import { boton, el } from '../../ui/el';
+import { altavoz } from '../../ui/altavoz';
+import { t } from '../../i18n/t';
+import type { Frase } from '../../core/textos';
+import type { Palabra } from '../../core/tipos';
+
+/** Un texto entero para leerlo seguido. Cada párrafo se escucha y enseña su traducción si se pide. */
+export function lectura(frases: readonly Frase[], fichas: Fichas, tocar: (p: Palabra) => void): HTMLElement[] {
+  return frases.map((f) => {
+    const es = el('p', { className: 'gris', textContent: f.es, hidden: true });
+    const ver = boton(t('leer.traduccion'), () => {
+      es.hidden = !es.hidden;
+      ver.ariaExpanded = String(!es.hidden);
+    }, 'linea');
+    ver.ariaExpanded = 'false';
+    return el('div', { className: 'parrafo' },
+      el('p', { className: 'leyendo', lang: 'pt-BR' }, ...trozosTocables(f.entera, fichas, tocar)), es,
+      el('div', { className: 'entre' }, ver, altavoz(f.pt)));
+  });
+}

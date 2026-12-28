@@ -12,7 +12,7 @@ const uno = (tipo: Texto['tipo']): Texto => {
   return x;
 };
 const idDe = (pt: string): string => curso.palabras.find((p) => p.pt === pt)?.id ?? '';
-const enCaja = (page: Page, texto: Texto) => page.locator('.caja').filter({ hasText: texto.titulo });
+const enCaja = (page: Page, texto: Texto) => page.locator('.fila').filter({ hasText: texto.titulo });
 const estrellasDe = (copia: string): Map<string, number> => new Map(copia.split('\n').filter((l) => l.includes('"estrellas"'))
   .map((l) => JSON.parse(l) as Estado).map((e) => [e.id, e.estrellas]));
 
@@ -30,7 +30,7 @@ test('un texto al portugués se deja a medias, se hace otra cosa y se sigue en l
   const [primera, segunda] = texto.frases;
   await page.goto('./');
   await boton(page, 'Textos').click();
-  await enCaja(page, texto).getByRole('button', { name: 'Al portugués' }).click();
+  await enCaja(page, texto).getByRole('button', { name: 'Traducir' }).click();
   await expect(page.locator('h1')).toHaveText(primera?.es ?? '');
   await responder(page, primera?.pt ?? '');
   await expect(page.getByText('Bien', { exact: true })).toBeVisible();
@@ -42,7 +42,7 @@ test('un texto al portugués se deja a medias, se hace otra cosa y se sigue en l
   await boton(page, 'Seguir practicando').click();
   await boton(page, 'Salir').click();
   await boton(page, 'Textos').click();
-  await enCaja(page, texto).getByRole('button', { name: 'Al portugués, quedan 6' }).click();
+  await enCaja(page, texto).getByRole('button', { name: 'Traducir, quedan 6' }).click();
   await expect(page.locator('h1')).toHaveText(segunda?.es ?? '');
   await boton(page, 'Salir').click();
   await page.getByRole('button', { name: /Seguir donde ibas/ }).click();
@@ -53,24 +53,26 @@ test('leer un texto: lo que no toco pasa a 1, lo que toco no, y lo marcado sale 
   const texto = uno('texto');
   await page.goto('./');
   await boton(page, 'Textos').click();
-  await enCaja(page, texto).getByRole('button', { name: 'Al español' }).click();
+  await enCaja(page, texto).locator('.abre').click();
   await expect(page.getByText('Mi abuela está feliz.')).toBeHidden();
   const palabra = (nombre: string) => page.locator('.leyendo').getByRole('button', { name: nombre, exact: true });
   await palabra('feliz').click();
   await boton(page, 'No la sabía').click();
   await expect(page.locator('.leyendo .marcada')).toHaveText(['feliz']);
   expect(await pocoContraste(page)).toEqual([]);
-  await palabra('avó').click();
+  await palabra('avó').first().click();
   await page.getByRole('dialog').getByRole('button', { name: 'Cerrar' }).click();
-  for (const { es } of texto.frases) {
-    await boton(page, 'Ver traducción').click();
-    await expect(page.getByText(es, { exact: true })).toBeVisible();
-    await boton(page, 'Siguiente').click();
-    if (es === texto.frases[0]?.es) await expect(page.locator('.leyendo')).toContainText('Amanhã');
-  }
-  // Al final sale entero, con lo marcado.
+  // Está entero, y cada párrafo enseña y esconde su traducción.
+  await expect(page.locator('.leyendo')).toHaveText(texto.frases.map((f) => f.pt));
+  const primera = boton(page, 'Traducción').first();
+  await primera.click();
+  await expect(page.locator('.parrafo > .gris:visible')).toHaveText([texto.frases[0]?.es ?? '']);
+  await primera.click();
+  await expect(page.locator('.parrafo > .gris:visible')).toHaveCount(0);
+  await boton(page, 'Terminar').click();
+  // Al final, lo marcado y traducirlo.
   await expect(page.getByRole('heading', { name: 'Hecho' })).toBeVisible();
-  await expect(page.locator('.caja')).toHaveCount(texto.frases.length);
+  await expect(boton(page, 'Traducir este texto')).toBeVisible();
   await expect(page.locator('.fila')).toHaveCount(1);
   await expect(page.locator('.fila')).toContainText('feliz');
   await boton(page, 'Repasar estas').click();
@@ -93,12 +95,25 @@ test('leer un texto: lo que no toco pasa a 1, lo que toco no, y lo marcado sale 
   expect([estrellas.get(idDe('feliz')), estrellas.get(idDe('festa')), estrellas.get(idDe('avó'))]).toEqual([0, 1, undefined]);
 });
 
+test('desde Inicio se lee el que toca, y al acabar se traduce ese mismo', async ({ page }) => {
+  const texto = uno('texto');
+  await page.goto('./');
+  await page.getByRole('button', { name: /^Para leer/ }).click();
+  await expect(page.locator('h1')).toHaveText(texto.titulo);
+  await boton(page, 'Terminar').click();
+  await boton(page, 'Traducir este texto').click();
+  await expect(page.locator('h1')).toHaveText(texto.frases[0]?.es ?? '');
+  await boton(page, 'Salir').click();
+  // Ya está hecho, así que se propone otro.
+  await expect(page.getByRole('button', { name: /^Para leer/ })).not.toContainText(texto.titulo);
+});
+
 test('un chat: contesto, marco lo que no sabía, salgo y sigo en el mismo mensaje', async ({ page }) => {
   const texto = uno('chat');
   const [uno1, dos] = pasosDe(texto);
   await page.goto('./');
   await boton(page, 'Chats').click();
-  await enCaja(page, texto).getByRole('button', { name: 'Empezar' }).click();
+  await enCaja(page, texto).locator('.abre').click();
   await expect(page.locator('h1')).toHaveText(uno1?.escribe?.es ?? '');
   await expect(page.locator('.globo')).toHaveCount(1);
   await responder(page, 'oi');
@@ -188,4 +203,34 @@ test('en un chat, decir que la tuve bien quita también la marca de lo leído', 
   await boton(page, 'Esta la tuve bien').click();
   await expect(page.locator('.marcada')).toHaveCount(0);
   expect(estrellasDe(await bajarCopia(page)).get(idDe('sogra'))).toBe(1);
+});
+
+test('elijo nivel y tema, leo un texto largo y toco una palabra que no es del curso', async ({ page }) => {
+  const texto = textos.find((x) => x.tipo === 'texto' && x.nivel === 3 && x.tema === 'Viajes');
+  if (!texto) throw new Error('falta');
+  await page.goto('./');
+  await boton(page, 'Textos').click();
+  await expect(page.locator('.fila')).toHaveCount(textos.filter((x) => x.tipo === 'texto').length);
+  await boton(page, 'Difícil').click();
+  await page.getByRole('combobox', { name: 'Tema' }).selectOption('Viajes');
+  await expect(page.locator('.fila')).toHaveCount(1);
+  expect(await pocoContraste(page)).toEqual([]);
+  await enCaja(page, texto).locator('.abre').click();
+  const [glosada = '', dice = ''] = Object.entries(texto.glosas)[0] ?? [];
+  await page.locator('.leyendo').getByRole('button', { name: new RegExp(`^${glosada}$`, 'i') }).first().click();
+  await expect(page.getByRole('dialog')).toContainText(dice);
+  await page.getByRole('dialog').getByRole('button', { name: 'Cerrar' }).click();
+  await boton(page, 'Terminar').click();
+  // Se traduce párrafo a párrafo, y cabe con el teclado abierto.
+  await boton(page, 'Traducir este texto').click();
+  const { width } = page.viewportSize() ?? { width: 400 };
+  await page.setViewportSize({ width, height: 460 });
+  for (const pieza of [page.locator('section h1'), campo(page), boton(page, 'Comprobar')]) await expect(pieza).toBeInViewport({ ratio: 1 });
+  await responder(page, texto.frases[0]?.pt ?? '');
+  await expect(page.getByText('Bien', { exact: true })).toBeVisible();
+  await boton(page, 'Salir').click();
+  // Se acuerda de lo elegido.
+  await boton(page, 'Textos').click();
+  await expect(boton(page, 'Difícil')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.fila')).toHaveCount(1);
 });

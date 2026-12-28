@@ -1,5 +1,5 @@
-import { ordenarHalladas } from './buscar';
-import { paraBuscar } from './texto';
+import { clavesDe, ordenarHalladas } from './buscar';
+import { conjugadas } from './texto';
 import type { Contenido, Ejemplo, Norma, Palabra, Verbo } from './tipos';
 
 export interface Ficha extends Palabra {
@@ -16,7 +16,7 @@ export function crearDiccionario(c: Contenido) {
   const tiemposDe = (p: Palabra) => c.verbos.filter((v) => v.palabra === p.id);
   const entradas = c.palabras.map((palabra) => ({
     palabra,
-    formas: new Set([palabra.pt, ...palabra.formas, ...tiemposDe(palabra).flatMap((v) => [v.eu, v.voce, v.voces, v.nos])].map(clave)),
+    formas: new Set([palabra.pt, ...palabra.formas, ...tiemposDe(palabra).flatMap(conjugadas)].map(clave)),
   }));
   // Al tocar una palabra se respetan las tildes: "e" y "é" son distintas.
   const porForma = new Map<string, Palabra[]>();
@@ -30,17 +30,23 @@ export function crearDiccionario(c: Contenido) {
     formaDe: (porForma.get(clave(p.pt)) ?? []).filter((otra) => otra !== p),
   });
 
+  /** De qué palabra del curso es una forma. Si es una palabra por sí misma, gana la suya. */
+  const palabraDe = (forma: string): Palabra | undefined => {
+    const candidatas = porForma.get(clave(forma)) ?? [];
+    return candidatas.find((x) => clave(x.pt) === clave(forma)) ?? candidatas[0];
+  };
+
   return {
     abrir,
-    /** La ficha de lo que se toca. Si la forma es una palabra por sí misma, gana la suya. */
+    palabraDe,
+    /** La ficha de lo que se toca. */
     ficha(forma: string): Ficha | undefined {
-      const candidatas = porForma.get(clave(forma)) ?? [];
-      const p = candidatas.find((x) => clave(x.pt) === clave(forma)) ?? candidatas[0];
+      const p = palabraDe(forma);
       return p && abrir(p);
     },
     /** En los dos idiomas, sin tildes, con formas y con cualquiera de las traducciones. `lemas` son de qué palabra española viene lo buscado. */
     buscar(consulta: string, lemas: readonly string[] = []): Palabra[] {
-      return ordenarHalladas(entradas.map((e) => ({ de: e.palabra, claves: [...e.formas, ...e.palabra.es].map(paraBuscar) })), consulta, lemas);
+      return ordenarHalladas(entradas.map((e) => ({ de: e.palabra, claves: clavesDe(e.formas, e.palabra.es) })), consulta, lemas);
     },
   };
 }

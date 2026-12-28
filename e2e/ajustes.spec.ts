@@ -63,6 +63,8 @@ test('si no contesta, buscar actualización también lo dice', async ({ page }) 
   const servidor = await servirDosVersiones();
   await page.goto(servidor.url);
   await page.evaluate(() => navigator.serviceWorker.ready);
+  // Que no quede nada bajando al cerrarlo.
+  await page.waitForLoadState('networkidle');
   await servidor.cerrar();
   await boton(page, 'Ajustes').click();
   await boton(page, 'Buscar actualización').click();
@@ -75,6 +77,32 @@ test('sin red, buscar actualización lo dice', async ({ page }) => {
   await boton(page, 'Buscar actualización').click();
   await expect(page.getByText('No se ha podido buscar. Mira si tienes internet')).toBeVisible();
   await expect(boton(page, 'Buscar actualización')).toBeEnabled();
+});
+
+test('compartir manda el fichero entero a otra app, y cerrar el menú sin elegir no es un fallo', async ({ page }) => {
+  await page.addInitScript(() => {
+    const mandados: string[] = [];
+    Object.assign(window, { mandados });
+    let veces = 0;
+    Object.assign(navigator, {
+      canShare: () => true,
+      share: async ({ files }: { files: File[] }) => {
+        veces += 1;
+        if (veces === 1) throw new DOMException('', 'AbortError');
+        for (const f of files) mandados.push(`${f.name} ${await f.text()}`);
+      },
+    });
+  });
+  await page.goto('./');
+  await boton(page, 'Ajustes').click();
+  await boton(page, 'Compartir mis respuestas').click();
+  await expect(page.getByText('Sin copia todavía')).toBeVisible();
+  await expect(page.locator('.aviso').last()).toBeEmpty();
+  await boton(page, 'Compartir mis respuestas').click();
+  await expect(page.getByText('Última copia', { exact: false })).toBeVisible();
+  const [mandado = ''] = await page.evaluate(() => (window as unknown as { mandados: string[] }).mandados);
+  expect(mandado).toMatch(/^portugues-\d{12}\.txt /);
+  expect(mandado.split('\n').length).toBeGreaterThan(1);
 });
 
 test('un aviso de error se va al cambiar de pantalla', async ({ page }) => {

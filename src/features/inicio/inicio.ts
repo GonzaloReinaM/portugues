@@ -1,10 +1,12 @@
 import { COLORES, contar, tocaCopia, type Color, type Que } from '../../core/elegir';
 import { retomar } from '../../core/orden';
 import type { Modo } from '../../core/preguntas';
+import { listar, paraHoy, type Texto } from '../../core/textos';
 import type { Estado, Material, Palabra, Tanda } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
+import { resumen } from '../../ui/material';
 
 interface Entorno {
   palabras: Palabra[];
@@ -17,6 +19,9 @@ interface Entorno {
   practicar: (modo: Modo, que: Que) => void;
   retomarla: (tanda: Tanda) => void;
   textos: (tipo: Material['tipo']) => void;
+  /** Los textos, para proponer uno. */
+  lecturas: readonly Texto[];
+  leer: (texto: Texto) => void;
   normas: () => void;
   elegir: () => void;
   libro: (color?: Color) => void;
@@ -25,13 +30,20 @@ interface Entorno {
 
 const DIBUJOS = { memorizar: '🧠', frases: '✍️', textos: '📖', chats: '💬', normas: '🔁', gramatica: '🧩' };
 
-export async function pantallaInicio({ palabras, queHay, flojasDe, almacen, nota, practicar, retomarla, textos, normas, elegir, libro, ajustes }: Entorno): Promise<HTMLElement> {
+/** Algo por lo que seguir, con lo que es debajo. */
+const tarjeta = (titulo: string, detalle: string, alTocar: () => void, encima = ''): HTMLElement =>
+  el('button', { type: 'button', className: 'tarjeta', onclick: alTocar },
+    ...(encima ? [el('span', { className: 'encima', textContent: encima })] : []),
+    el('span', { className: 'fuerte', textContent: titulo }), el('span', { className: 'gris', textContent: detalle }));
+
+export async function pantallaInicio({ palabras, queHay, flojasDe, almacen, nota, practicar, retomarla, textos, lecturas, leer, normas, elegir, libro, ajustes }: Entorno): Promise<HTMLElement> {
   const ahora = new Date().toISOString();
-  const [estados, abierta, copia] = await Promise.all([almacen.estados(), almacen.tandaAbierta(), almacen.ultimaCopia()]);
+  const [estados, abierta, copia, tandas] = await Promise.all([almacen.estados(), almacen.tandaAbierta(), almacen.ultimaCopia(), almacen.tandas()]);
   const cuenta = contar(palabras, estados, ahora);
   const flojas = flojasDe(estados);
   const aMedias = abierta && retomar(abierta, queHay(abierta));
   const quedan = aMedias ? aMedias.cola.length - aMedias.posicion : 0;
+  const lectura = paraHoy(listar(lecturas, tandas, estados, ahora));
   const abrir = {
     normas, textos: () => { textos('texto'); }, chats: () => { textos('chat'); },
     memorizar: () => { practicar('memorizar', 'seguir'); }, frases: () => { practicar('frases', 'seguir'); }, gramatica: () => { practicar('gramatica', 'seguir'); },
@@ -41,18 +53,19 @@ export async function pantallaInicio({ palabras, queHay, flojasDe, almacen, nota
     el('b', { textContent: String(cuenta[color]) }),
     el('span', { className: `color ${color}`, textContent: t(`color.${color}`) })));
 
+  const vistas = el('progress', { max: palabras.length, value: palabras.length - cuenta.gris, ariaLabel: t('inicio.vistas') });
+
   return el('section', { className: 'inicio' },
     el('header', { className: 'cabecera' },
       el('h1', { className: 'oculto', textContent: t('tab.inicio') }),
       el('div', { className: 'entre' }, boton(t('inicio.buscar'), () => { libro(); }, 'lupa'), nota)),
-    el('div', { className: 'contadores' }, ...contadores),
-    el('div', { className: 'modos' }, ...(['memorizar', 'frases', 'textos', 'chats', 'normas', 'gramatica'] as const).map((m) =>
+    ...(aMedias && quedan ? [tarjeta(t('inicio.donde-ibas'), aMedias.fase === 'rondas' ? t('modo.memorizar') : t(quedan === 1 ? 'ejercicio.queda' : 'ejercicio.quedan', { n: quedan }), () => { retomarla(aMedias); })] : []),
+    ...(lectura && lectura.texto.id !== (quedan && aMedias?.material) ? [tarjeta(lectura.texto.titulo, resumen(lectura), () => { leer(lectura.texto); }, t('inicio.leer'))] : []),
+    el('div', { className: 'modos' }, ...(['textos', 'chats', 'frases', 'memorizar', 'normas', 'gramatica'] as const).map((m) =>
       el('button', { type: 'button', className: 'modo', onclick: abrir[m] },
         el('span', { className: 'dibujo', ariaHidden: 'true', textContent: DIBUJOS[m] }), el('span', { textContent: t(`modo.${m}`) })))),
     boton(t('elegir.titulo'), elegir, 'linea'),
-    ...(aMedias && quedan ? [el('button', { type: 'button', className: 'seguir', onclick: () => { retomarla(aMedias); } },
-      el('span', { className: 'fuerte', textContent: t('inicio.donde-ibas') }),
-      el('span', { className: 'gris', textContent: aMedias.fase === 'rondas' ? t('modo.memorizar') : t(quedan === 1 ? 'ejercicio.queda' : 'ejercicio.quedan', { n: quedan }) }))] : []),
+    vistas, el('div', { className: 'contadores' }, ...contadores),
     ...(estados.length ? [] : [el('p', { textContent: t('inicio.primera') })]),
     ...(tocaCopia(estados, copia, ahora) ? [boton(t('inicio.copia'), ajustes, 'linea')] : []),
     el('div', { className: 'pie' },

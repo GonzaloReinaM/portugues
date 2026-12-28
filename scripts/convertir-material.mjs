@@ -1,5 +1,6 @@
 // Pasa las tablas del material a las de la app, y comprueba campo a campo que no se pierde nada.
 import { isDeepStrictEqual } from 'node:util';
+import { sinNegrita } from './gramatica-md.mjs';
 import { nombreDePagina, nombresDeNorma } from './normas.mjs';
 
 /** Columnas de cada tabla. Si el material trae otra, hay que decidir qué se hace con ella. */
@@ -23,7 +24,7 @@ export const MATERIAL = {
   ],
   'huecos-gramatica': ['id', 'estructura', 'frase_pt_con_hueco', 'respuesta', 'es'],
   'huecos-verbos': ['id', 'verbo', 'frase_pt_con_hueco', 'respuesta', 'es'],
-  textos: ['id', 'tipo', 'titulo', 'punto', 'estado'],
+  textos: ['id', 'tipo', 'titulo', 'punto', 'nivel', 'tema', 'glosas', 'estado'],
   'textos-frases': ['id', 'texto', 'quien', 'pt', 'es'],
 };
 const REVISIONES = ['sin revisar', 'dudosa', 'revisada por otro agente', 'revisada por un brasileño'];
@@ -142,9 +143,10 @@ function convertirEstructura(e, paginas) {
   const [, fichero, numero] = /^(.+), página (\d+)$/.exec(e.pagina) ?? [];
   const p = paginas[fichero]?.get(Number(numero));
   if (!p) throw new Error(`${e.id}: no encuentro la página "${e.pagina}"`);
-  const errores = p.errores.map((x) => `mal${letras(x.mal)}bien${letras(x.bien)}`).join('');
-  if (p.titulo !== e.nombre || p.linea !== e.linea_uso) throw new Error(`${e.id}: el título o la línea no son los de su página`);
-  if (letras(e.error_tipico) !== errores) throw new Error(`${e.id}: los errores típicos no son los de su página`);
+  // La tabla los lleva con su explicación o sin ella.
+  const errores = ['', 'nota'].map((con) => p.errores.map((x) => `mal${letras(x.mal)}bien${letras(x.bien)}${letras(x[con] ?? '')}`).join(''));
+  if (p.titulo !== e.nombre || p.linea !== sinNegrita(e.linea_uso)) throw new Error(`${e.id}: el título o la línea no son los de su página`);
+  if (!errores.includes(letras(e.error_tipico))) throw new Error(`${e.id}: los errores típicos no son los de su página`);
   const { titulo, linea, ...pagina } = p;
   return { id: e.id, titulo, linea, punto: Number(e.punto), ...pagina, fuente: e.fuente, ...partirRevision(e.estado, e.id), estado: 'activa' };
 }

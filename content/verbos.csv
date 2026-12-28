@@ -37,3 +37,42 @@ w0126-presente,w0126,ouvir,oír,presente,ouço,ouve,ouvem,ouvimos,si,2,https://w
 w1032-presente,w1032,aproveitar,aprovechar,presente,aproveito,aproveita,aproveitam,aproveitamos,no,1,regla regular (script),sin revisar,,activa
 w0772-presente,w0772,provar,probar|demostrar,presente,provo,prova,provam,provamos,no,1,regla regular (script),sin revisar,,activa
 w0128-presente,w0128,voltar,volver,presente,volto,volta,voltam,voltamos,no,1,regla regular (script),sin revisar,,activa
+w0101-presente,w0101,chegar,llegar,presente,chego,chega,chegam,chegamos,no,1,regla regular (script),sin revisar,"solo sale en frases del punto 1, como palabra es del punto 2",activa
+w0149-presente,w0149,comprar,comprar,presente,compro,compra,compram,compramos,no,1,regla regular (script),sin revisar,"solo sale en frases del punto 1, como palabra es del punto 2",activa
+w0162-presente,w0162,dar,dar,presente,dou,dá,dão,damos,si,2,memoria; formas presentes en palabras.csv,sin revisar,"solo sale en frases del punto 1, como palabra es del punto 2",activa
+w0151-presente,w0151,poder,poder,presente,posso,pode,podem,podemos,si,2,https://www.conjugacao.com.br/verbo-poder/,sin revisar,,activa
+w0153-presente,w0153,fazer,hacer,presente,faço,faz,fazem,fazemos,si,2,https://www.conjugacao.com.br/verbo-fazer/,sin revisar,,activa
+w0154-presente,w0154,saber,saber,presente,sei,sabe,sabem,sabemos,si,2,https://www.conjugacao.com.br/verbo-saber/,sin revisar,,activa
+w0155-presente,w0155,querer,querer,presente,quero,quer,querem,queremos,si,2,https://www.conjugacao.com.br/verbo-querer/,sin revisar,,activa
+w0156-presente,w0156,dizer,decir,presente,digo,diz,dizem,dizemos,si,2,https://www.conjugacao.com.br/verbo-dizer/,sin revisar,,activa
+w0158-presente,w0158,ver,ver,presente,vejo,vê,veem,vemos,si,2,https://www.conjugacao.com.br/verbo-ver/,sin revisar,,activa
+w0159-presente,w0159,achar,creer|encontrar,presente,acho,acha,acham,achamos,no,2,regla regular (script),sin revisar,,activa
+w0163-presente,w0163,vir,venir,presente,venho,vem,vêm,vimos,si,2,https://www.conjugacao.com.br/verbo-vir/,sin revisar,,activa
+w0164-presente,w0164,gostar,gustar,presente,gosto,gosta,gostam,gostamos,no,2,regla regular (script),sin revisar,,activa
+w0165-presente,w0165,trazer,traer,presente,trago,traz,trazem,trazemos,si,2,https://www.conjugacao.com.br/verbo-trazer/,sin revisar,,activa
+w0166-presente,w0166,ler,leer,presente,leio,lê,leem,lemos,si,2,https://www.conjugacao.com.br/verbo-ler/,sin revisar,,activa
+w0167-presente,w0167,pôr,poner,presente,ponho,põe,põem,pomos,si,2,https://www.conjugacao.com.br/verbo-por/,sin revisar,,activa
+w0129-presente,w0129,pegar,coger,presente,pego,pega,pegam,pegamos,no,2,regla regular (script),sin revisar,,activa
+w0132-presente,w0132,perguntar,preguntar,presente,pergunto,pergunta,perguntam,perguntamos,no,2,regla regular (script),sin revisar,,activa
+w0133-presente,w0133,preocupar,preocupar,presente,preocupo,preocupa,preocupam,preocupamos,no,2,regla regular (script),sin revisar,,activa
+w0135-presente,w0135,parecer,parecer,presente,pareço,parece,parecem,parecemos,no,2,regla regular (script),sin revisar,"pareço lleva ç, se oye regular",activa
+w0136-presente,w0136,mostrar,mostrar|enseñar,presente,mostro,mostra,mostram,mostramos,no,2,regla regular (script),sin revisar,,activa
+w0177-presente,w0177,cair,caer,presente,caio,cai,caem,caímos,si,2,https://www.conjugacao.com.br/verbo-cair/,sin revisar,"irregular fuera de los 17, enseñar en el punto 2 (con sair)",activa
+w0181-presente,w0181,beber,beber,presente,bebo,bebe,bebem,bebemos,no,2,regla regular (script),sin revisar,,activa
+w0189-presente,w0189,tentar,intentar,presente,tento,tenta,tentam,tentamos,no,2,regla regular (script),sin revisar,,activa
+w0193-presente,w0193,ligar,llamar (por teléfono)|encender,presente,ligo,liga,ligam,ligamos,no,2,regla regular (script),sin revisar,,activa
+w0195-presente,w0195,parar,parar,presente,paro,para,param,paramos,no,2,regla regular (script),sin revisar,,activa
+w0198-presente,w0198,tocar,tocar,presente,toco,toca,tocam,tocamos,no,2,regla regular (script),sin revisar,,activa
+w0200-presente,w0200,tirar,quitar|sacar,presente,tiro,tira,tiram,tiramos,no,2,regla regular (script),sin revisar,,activa
+w0208-presente,w0208,lembrar,recordar,presente,lembro,lembra,lembram,lembramos,no,2,regla regular (script),sin revisar,,activa
+w0210-presente,w0210,aprender,aprender,presente,aprendo,aprende,aprendem,aprendemos,no,2,regla regular (script),sin revisar,,activa
+w0212-presente,w0212,perder,perder,presente,perco,perde,perdem,perdemos,si,2,https://www.conjugacao.com.br/verbo-perder/,sin revisar,"irregular fuera de los 17, enseñar en el punto 2 (con pedir y conseguir)",activa
+w0215-presente,w0215,usar,usar,presente,uso,usa,usam,usamos,no,2,regla regular (script),sin revisar,,activa
+w0217-presente,w0217,procurar,buscar,presente,procuro,procura,procuram,procuramos,no,2,regla regular (script),sin revisar,,activa
+w0226-presente,w0226,desculpar,perdonar|disculpar,presente,desculpo,desculpa,desculpam,desculpamos,no,2,regla regular (script),sin revisar,,activa
+w0237-presente,w0237,importar,importar,presente,importo,importa,importam,importamos,no,2,regla regular (script),sin revisar,,activa
+w0270-presente,w0270,chamar,llamar,presente,chamo,chama,chamam,chamamos,no,2,regla regular (script),sin revisar,,activa
+w0138-presente,w0138,trabalhar,trabajar,presente,trabalho,trabalha,trabalham,trabalhamos,no,2,regla regular (script),sin revisar,,activa
+w0745-presente,w0745,chorar,llorar,presente,choro,chora,choram,choramos,no,2,regla regular (script),sin revisar,,activa
+w0785-presente,w0785,chover,llover,presente,,chove,,,no,2,regla regular (script),sin revisar,"impersonal, solo 3.a persona",activa
+w0294-presente,w0294,viver,vivir,presente,vivo,vive,vivem,vivemos,no,1,regla regular (script),sin revisar,"solo sale en frases del punto 1, como palabra es del punto 3",activa

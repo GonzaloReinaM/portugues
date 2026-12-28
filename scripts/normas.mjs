@@ -9,13 +9,16 @@ const DISTINTOS = {
 const IGUALES = [
   'ue->o', 'ie->e', 'e->ei', '-ción->-ção', 'ch->it', 'j->lh', 'll->ch', '-ón->-ão', '-ble->-vel', 'o->ou', 'pl->pr', '-aje->-agem',
   'j->ix', '-dad->-dade', 'h->f', '-ana->-ã', '-an->-ão', 'll->lh', 'll->l', '-mbre->-mbro', '-mbre->-mem', '-mbre->-me', '-ano->-ão',
-  'j->x', '-ce->-cei', 'ch->t', 'l->r', '-en->-em', '-en->-e', 'ct->t', 'ct->ut', 'ñ->nh', '-aje->-ágio',
+  'j->x', '-ce->-cei', 'ch->t', 'l->r', '-en->-em', '-en->-e', 'ct->t', 'ct->ut', 'ñ->nh', '-aje->-ágio', '-ero->-eiro',
 ];
 const NOMBRES = new Map([...IGUALES.map((n) => [n, n.replace('->', ' → ')]), ...Object.entries(DISTINTOS)]);
 export const NORMAS = new Set(NOMBRES.values());
 
 /** Página de normas del material a la que corresponde cada nombre. */
-const DE_PAGINA = { n01: 'ue → o', n02: 'ie → e', n03: '-ción → -ção', n04: '-dad → -dade', n05: 'ch → it' };
+const DE_PAGINA = {
+  n01: 'ue → o', n02: 'ie → e', n03: '-ción → -ção', n04: '-dad → -dade', n05: 'ch → it',
+  n06: 'h → f', n07: 'll → ch', n08: 'j → lh', n09: 'ñ → nh', n10: '-ble → -vel', n11: '-aje → -agem', n12: '-ero → -eiro',
+};
 
 /** Nombres unificados. Una palabra puede seguir dos normas, separadas por coma. */
 export function nombresDeNorma(texto) {

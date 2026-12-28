@@ -2,7 +2,7 @@ import { corregir, corregirPalabra, formasQueValen, normalizar, type Resultado }
 import type { Diccionario } from './diccionario';
 import { comparar, tildesDistintas } from './letras';
 import type { Pregunta } from './preguntas';
-import { traduccion } from './texto';
+import { conjugadas, traduccion } from './texto';
 import type { Contenido, MotivoDeFallo, Palabra, Vale } from './tipos';
 
 /** Un texto con los sitios de las letras que hay que señalar. */
@@ -81,7 +81,7 @@ export function crearDetector({ palabras, parejas, plurales, equivalentes }: Con
       return { ...casi, que: 'tilde', resultado: 'tildes', suyo: { texto, marcas }, buena: { texto: buena, marcas } };
     }
 
-    const delVerbo = [...p.formas, ...diccionario.abrir(p).tiempos.flatMap((v) => [v.eu, v.voce, v.nos, v.voces])];
+    const delVerbo = [...p.formas, ...diccionario.abrir(p).tiempos.flatMap(conjugadas)];
     if (p.tipo === 'verbo' && delVerbo.some((f) => corregir(texto, f) !== 'mal')) return { ...sinMarcas, que: 'verbo', resultado: 'mal' };
 
     const otra = otraDelCurso(texto, p);

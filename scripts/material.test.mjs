@@ -49,7 +49,7 @@ const material = () => ({
   expresiones: [fila('expresiones', { id: 'e1', expresion: 'Oi!', traduccion: '¡Hola!', punto: '1', con_quien: 'todos', region: 'una ciudad', fuente: 'una web', estado: 'dudosa' }), fila('expresiones', { id: 'e2', expresion: 'Falou', traduccion: 'Chao', punto: '10', con_quien: 'amigos', estado: 'sin revisar' })],
   'huecos-gramatica': [fila('huecos-gramatica', { id: 'h1', estructura: 'g01', frase_pt_con_hueco: '___ moro aqui.', respuesta: 'Eu', es: 'Vivo aquí.' })],
   'huecos-verbos': [fila('huecos-verbos', { id: 'hv1', verbo: 'ser', frase_pt_con_hueco: 'Eu ___ novo aqui', respuesta: 'sou', es: 'Soy nuevo aquí' })],
-  textos: [fila('textos', { id: 'c1', tipo: 'chat', titulo: 'La cuenta', punto: '1', estado: 'sin revisar' }), fila('textos', { id: 't9', tipo: 'texto', titulo: 'Otro', punto: '9', estado: 'sin revisar' })],
+  textos: [fila('textos', { id: 'c1', tipo: 'chat', titulo: 'La cuenta', punto: '1', nivel: '1', tema: 'Comida', glosas: 'conta=cuenta', estado: 'sin revisar' }), fila('textos', { id: 't9', tipo: 'texto', titulo: 'Otro', punto: '9', nivel: '1', tema: 'Comida', estado: 'sin revisar' })],
   'textos-frases': [
     fila('textos-frases', { id: 'c1-1', texto: 'c1', quien: 'otro', pt: 'Oi', es: 'Hola' }), fila('textos-frases', { id: 'c1-2', texto: 'c1', quien: 'yo', pt: 'A conta', es: 'La cuenta' }),
     fila('textos-frases', { id: 't9-1', texto: 't9', pt: 'Copo', es: 'Vaso' }),
@@ -80,7 +80,7 @@ describe('convertir el material', () => {
     }]);
     expect(gramatica).toEqual([{
       id: 'g01', titulo: 'Pronombres', linea: 'Para decir quién.', punto: 1, revision: 'sin revisar',
-      cabecera: ['Quién', 'Delante', 'Con com'], filas: [['yo', 'me', 'comigo'], ['', 'te', 'contigo']],
+      tablas: [{ cabecera: ['Quién', 'Delante', 'Con com'], filas: [['yo', 'me', 'comigo'], ['', 'te', 'contigo']] }],
       ejemplos: [{ pt: 'Eu te ajudo.', es: 'Te ayudo.' }], seOye: 'Te suena «chi».', notas: ['Otra nota.'],
       errores: [{ mal: 'Com mim.', bien: 'Comigo.', nota: 'Va junto.' }, { mal: 'Ajudo-te', bien: 'Eu te ajudo', nota: '' }],
     }]);
@@ -155,7 +155,7 @@ describe('validar y escribir', () => {
   });
   it('un chat llega con sus mensajes en orden y quién los dice', () => {
     expect(paraLaApp(elegido()).textos[0]).toEqual({
-      id: 'c1', tipo: 'chat', titulo: 'La cuenta', punto: 1, revision: 'sin revisar',
+      id: 'c1', tipo: 'chat', titulo: 'La cuenta', punto: 1, nivel: 1, tema: 'Comida', glosas: { conta: 'cuenta' }, revision: 'sin revisar',
       frases: [{ id: 'c1-1', quien: 'otro', pt: 'Oi', es: 'Hola' }, { id: 'c1-2', quien: 'yo', pt: 'A conta', es: 'La cuenta' }],
     });
   });
@@ -173,11 +173,12 @@ describe('validar y escribir', () => {
     ['verbo sin su palabra', (t) => { t.verbos[0].palabra = 'w99'; }, 'la palabra w99 no existe'],
     ['hueco de algo que no existe', (t) => { t.huecos[0].elemento = 'g99'; }, 'no hay verbo ni gramática g99'],
     ['frase sin hueco', (t) => { t.huecos[0].pt = 'Eu moro aqui.'; }, 'tiene que haber un hueco'],
+    ['un nivel que no existe', (t) => { t.textos[0].nivel = '4'; }, 'el nivel "4" no existe'],
     ['un tipo que no es texto ni chat', (t) => { t.textos[0].tipo = 'carta'; }, 'el tipo "carta" no existe'],
     ['un mensaje sin quién', (t) => { t.dichos[0].quien = ''; }, 'no se sabe quién las dice'],
     ['un texto sin frases', (t) => { t.dichos = []; }, 'c1: le faltan frases'],
     ['una frase de un texto que no existe', (t) => { t.dichos[0].texto = 'c9'; }, 'el texto c9 no existe'],
-    ['fila de gramática corta', (t) => { t.gramatica[0].filas[0] = ['yo']; }, 'otro número de columnas'],
+    ['fila de gramática corta', (t) => { t.gramatica[0].tablas[0].filas[0] = ['yo']; }, 'otro número de columnas'],
   ])('avisa de %s', (_caso, romper, mensaje) => {
     const t = Object.fromEntries(Object.entries(COLUMNAS).map(([n, c]) => [n, leerCsv(escribirCsv(c, elegido()[n]))]));
     const tablas = { ...t, gramatica: structuredClone(elegido().gramatica) };

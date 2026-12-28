@@ -66,8 +66,7 @@ export interface Estructura {
   titulo: string;
   linea: string;
   punto: number;
-  cabecera: string[];
-  filas: string[][];
+  tablas: { cabecera: string[]; filas: string[][] }[];
   ejemplos: Par[];
   errores: { mal: string; bien: string; nota: string }[];
   seOye: string;
@@ -109,6 +108,11 @@ export interface Material {
   tipo: 'texto' | 'chat';
   titulo: string;
   punto: number;
+  /** De 1, fácil, a 3, difícil. */
+  nivel: 1 | 2 | 3;
+  tema: string;
+  /** Lo que quieren decir ahí las palabras que no son del curso. */
+  glosas: Record<string, string | undefined>;
   revision: Revision;
   frases: Dicho[];
 }

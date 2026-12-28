@@ -73,3 +73,103 @@ hv_abrir_2,w0026-presente,Eu ___ a porta para a senhora,abro,Le abro la puerta a
 hv_abrir_3,w0026-presente,Os meus pais ___ a porta,abrem,Mis padres abren la puerta,activa
 hv_abrir_4,w0026-presente,A gente ___ a porta cedo,abre,Abrimos la puerta temprano,activa
 hv_abrir_5,w0026-presente,Vocês ___ amanhã?,abrem,¿Abrís mañana?,activa
+h041,g09,"Você quer água? ___, sim.",Quero,¿Quieres agua? Sí.,activa
+h042,g09,"Você sabe onde é a padaria? ___, sim.",Sei,¿Sabes dónde está la panadería? Sí.,activa
+h043,g09,"Vocês moram aqui? ___, sim. (contestas con «nosotros»: nós)",Moramos,¿Vivís aquí? Sí.,activa
+h044,g09,"___ você não vai hoje? (por qué, dos palabras)",Por que,¿Por qué no vas hoy?,activa
+h045,g09,"Vocês vão com a gente? ___, sim. (contestas con «nosotros»: nós)",Vamos,¿Venís con nosotros? Sí.,activa
+h046,g10,___ casa é do seu pai? (esa),Essa,¿Esa casa es de tu padre?,activa
+h047,g10,___ prédio lá é o hospital. (aquel),Aquele,Aquel edificio de allí es el hospital.,activa
+h048,g10,A gente come ___ bar? (em + esse),nesse,¿Comemos en ese bar?,activa
+h049,g10,Eu gosto ___ música. (de + essa),dessa,Me gusta esa canción.,activa
+h050,g10,"O que é ___? (eso, al hablar)",isso,¿Qué es eso?,activa
+h051,g11,"Eu quero ir, ___ não posso. (pero, una palabra)",mas,"Quiero ir, pero no puedo.",activa
+h052,g11,"Não vou sair ___ está chovendo. (porque, una palabra)",porque,No voy a salir porque está lloviendo.,activa
+h053,g11,"___, vamos para casa? (entonces)",Então,"Entonces, ¿nos vamos a casa?",activa
+h054,g11,"Estou com sono, ___ vou dormir. (por eso, dos palabras)",por isso,"Tengo sueño, por eso me voy a dormir.",activa
+h055,g11,Você quer café ___ água? (o),ou,¿Quieres café o agua?,activa
+h056,g12,Eu gosto ___ falar com você.,de,Me gusta hablar contigo.,activa
+h057,g12,A gente ___ de praia. (gostar),gosta,Nos gusta la playa.,activa
+h058,g12,Eu gosto muito ___ seu irmão. (de + o),do,Me cae muy bien tu hermano.,activa
+h059,g12,Os meus pais ___ de você. (gostar),gostam,A mis padres les caes bien.,activa
+h060,g12,Eu não gosto ___. (de + isso),disso,No me gusta eso.,activa
+h061,g13,Eu ___ que ela está em casa. (achar),acho,Creo que ella está en casa.,activa
+h062,g13,É longe? Acho ___ sim.,que,¿Está lejos? Creo que sí.,activa
+h063,g13,O que você ___? (achar),acha,¿Qué te parece?,activa
+h064,g13,Ele vem hoje? Acho que ___. (no),não,¿Viene hoy? Creo que no.,activa
+h065,g13,Os seus pais ___ que é longe. (achar),acham,Tus padres creen que está lejos.,activa
+h066,g14,"___ muita gente na praia. (hay, al hablar)",Tem,Hay mucha gente en la playa.,activa
+h067,g14,"Não ___ pão em casa. (hay, al hablar)",tem,No hay pan en casa.,activa
+h068,g14,Os meus pais ___ um carro. (ter),têm,Mis padres tienen un coche.,activa
+h069,g14,A senhora ___ filhos? (ter),tem,¿Tiene usted hijos?,activa
+h070,g14,"Aqui ___ muitos bancos. (hay, al hablar)",tem,Aquí hay muchos bancos.,activa
+h071,g15,Eu estou ___ fome.,com,Tengo hambre.,activa
+h072,g15,A criança ___ com sono. (estar),está,El niño tiene sueño.,activa
+h073,g15,Estou com ___ pressa. (mucha),muita,Tengo mucha prisa.,activa
+h074,g15,Estou com ___ calor. (mucho),muito,Tengo mucho calor.,activa
+h075,g15,Vocês ___ com frio? (estar),estão,¿Tenéis frío?,activa
+h076,g16,Ela é ___ bonita. (muy),muito,Ella es muy guapa.,activa
+h077,g16,Hoje tem ___ gente aqui. (mucha),muita,Hoy hay mucha gente aquí.,activa
+h078,g16,Ele tem ___ amigos. (muchos),muitos,Él tiene muchos amigos.,activa
+h079,g16,___ vezes eu como em casa. (muchas),Muitas,Muchas veces como en casa.,activa
+h080,g16,Vocês falam ___. (mucho),muito,Habláis mucho.,activa
+h081,g17,Eu ___ fazer o jantar. (ir),vou,Voy a hacer la cena.,activa
+h082,g17,A gente ___ sair hoje. (ir),vai,Vamos a salir hoy.,activa
+h083,g17,Os seus pais ___ comer aqui? (ir),vão,¿Tus padres van a comer aquí?,activa
+h084,g17,Amanhã eu vou ___ muito. (trabajar),trabalhar,Mañana voy a trabajar mucho.,activa
+h085,g17,"Você vai ligar para ela? ___, sim.",Vou,¿Vas a llamarla? Sí.,activa
+h086,g18,Ela está ___ com a mãe. (falar),falando,Está hablando con su madre.,activa
+h087,g18,A gente está ___. (comer),comendo,Estamos comiendo.,activa
+h088,g18,O meu filho está ___. (dormir),dormindo,Mi hijo está durmiendo.,activa
+h089,g18,Os meus pais ___ vendo um filme. (estar),estão,Mis padres están viendo una peli.,activa
+h090,g18,Eu ___ lendo na cama. (estar),estou,Estoy leyendo en la cama.,activa
+hv036,w0155-presente,"— Quer um café? — ___, sim, obrigado.",Quero,"— ¿Quieres un café? — Sí, gracias.",activa
+hv037,w0155-presente,Os meus pais ___ ver você,querem,Mis padres quieren verte,activa
+hv038,w0155-presente,A gente ___ ir à praia,quer,Queremos ir a la playa,activa
+hv039,w0151-presente,Eu não ___ ir amanhã,posso,Mañana no puedo ir,activa
+hv040,w0151-presente,Vocês ___ esperar um pouco?,podem,¿Podéis esperar un poco?,activa
+hv041,w0154-presente,Eu não ___ o nome dele,sei,No sé su nombre (de él),activa
+hv042,w0154-presente,A sua mãe ___ cozinhar muito bem,sabe,Tu madre sabe cocinar muy bien,activa
+hv043,w0154-presente,Vocês ___ onde é o banco?,sabem,¿Sabéis dónde está el banco?,activa
+hv044,w0154-presente,A gente não ___ falar português,sabe,No sabemos hablar portugués,activa
+hv045,w0154-presente,Os meus pais não ___ onde eu estou,sabem,Mis padres no saben dónde estoy,activa
+hv046,w0153-presente,Hoje eu ___ o jantar,faço,Hoy hago yo la cena,activa
+hv047,w0153-presente,O que você ___ no fim de semana?,faz,¿Qué haces el fin de semana?,activa
+hv048,w0165-presente,Eu sempre ___ pão de queijo,trago,Siempre traigo pan de queso,activa
+hv049,w0156-presente,Como se ___ isso em português?,diz,¿Cómo se dice eso en portugués?,activa
+hv050,w0156-presente,Os meus pais sempre ___ isso,dizem,Mis padres siempre dicen eso,activa
+hv051,w0158-presente,Eu não ___ o ônibus,vejo,No veo el autobús,activa
+hv052,w0158-presente,Vocês ___ o mar daqui?,veem,¿Veis el mar desde aquí?,activa
+hv053,w0163-presente,A sua irmã ___ com a gente?,vem,¿Tu hermana viene con nosotros?,activa
+hv054,w0163-presente,Os seus pais ___ amanhã?,vêm,¿Tus padres vienen mañana?,activa
+hv055,w0163-presente,Eu sempre ___ aqui,venho,Siempre vengo aquí,activa
+hv056,w0162-presente,Amanhã eu ___ uma passada aí,dou,Mañana me paso por ahí,activa
+hv057,w0162-presente,Daqui ___ para ir a pé,dá,Desde aquí se puede ir andando,activa
+hv058,w0162-presente,Os meus sogros ___ muitos conselhos,dão,Mis suegros dan muchos consejos,activa
+hv059,w0166-presente,Eu ___ a mensagem depois,leio,Leo el mensaje luego,activa
+hv060,w0166-presente,O meu pai ___ muito,lê,Mi padre lee mucho,activa
+hv061,w0167-presente,Eu ___ a mesa para o jantar,ponho,Yo pongo la mesa para la cena,activa
+hv062,w0167-presente,O meu tio ___ queijo em tudo,põe,Mi tío le pone queso a todo,activa
+hv063,w0167-presente,Vocês ___ água na mesa?,põem,¿Ponéis agua en la mesa?,activa
+hv064,w0167-presente,A gente ___ a mesa,põe,Ponemos la mesa,activa
+hv065,w0167-presente,Eu não ___ alho na comida,ponho,No le pongo ajo a la comida,activa
+hv066,w0092-presente,Eu sempre ___ peixe frito,peço,Siempre pido pescado frito,activa
+hv067,w0092-presente,Ele ___ um copo de água,pede,Él pide un vaso de agua,activa
+hv068,w0061-presente,Eu não ___ abrir a porta,consigo,No consigo abrir la puerta,activa
+hv069,w0061-presente,Vocês ___ ouvir a música?,conseguem,¿Conseguís oír la música?,activa
+hv070,w0212-presente,Eu sempre ___ o ônibus,perco,Siempre pierdo el autobús,activa
+hv071,w0104-presente,Eu ___ de casa cedo,saio,Salgo de casa temprano,activa
+hv072,w0104-presente,A que horas você ___ do trabalho?,sai,¿A qué hora sales del trabajo?,activa
+hv073,w0104-presente,Os meus irmãos ___ no fim de semana,saem,Mis hermanos salen el fin de semana,activa
+hv074,w0177-presente,A criança ___ muito,cai,El niño se cae mucho,activa
+hv075,w0177-presente,"Quando chove, eu sempre ___ aqui",caio,"Cuando llueve, siempre me caigo aquí",activa
+hv076,w0123-presente,Eu ___ depois do almoço,durmo,Duermo después de comer,activa
+hv077,w0123-presente,As crianças ___ cedo,dormem,Los niños se duermen temprano,activa
+hv078,w0124-presente,"Eu ___ muito, amor",sinto,"Lo siento mucho, cariño",activa
+hv079,w0126-presente,Eu não ___ bem,ouço,No oigo bien,activa
+hv080,w0126-presente,A gente ___ música no carro,ouve,Escuchamos música en el coche,activa
+hv081,w0164-presente,Eu ___ muito de você,gosto,Me gustas mucho,activa
+hv082,w0159-presente,O que você ___ da praia?,acha,¿Qué te parece la playa?,activa
+hv083,w0181-presente,Vocês ___ café?,bebem,¿Bebéis café?,activa
+hv084,w0208-presente,Eu não ___ o nome dela,lembro,No me acuerdo de su nombre (de ella),activa
+hv085,w0132-presente,Os seus pais sempre ___ de você,perguntam,Tus padres siempre preguntan por ti,activa

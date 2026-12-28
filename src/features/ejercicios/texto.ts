@@ -2,18 +2,18 @@ import { cambiosDeFrase } from '../../core/contestar-frase';
 import { empezarTanda, type Cambios } from '../../core/contestar';
 import { retomar } from '../../core/orden';
 import type { Pregunta } from '../../core/preguntas';
-import { aMedias, marcadasEn, pasosDe, reabrir, type Frase, type Texto } from '../../core/textos';
+import { aMedias, largo, LEER, marcadasEn, pasosDe, reabrir, type Frase, type Texto } from '../../core/textos';
 import type { Contenido, Palabra, Respuesta, Tanda } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
-import { altavoz } from '../../ui/altavoz';
 import { boton, el } from '../../ui/el';
 import type { Fichas } from '../../ui/ficha';
 import { crearCabecera, pausar } from './cabecera';
 import { conversacion } from './conversacion';
 import { finDeTanda } from './fin';
 import { deLoLeido, marcasDe, preguntarFrase, type Leido } from './frase';
-import { panelDe, trozosTocables } from './trozos';
+import { lectura } from './lectura';
+import { panelDe } from './trozos';
 
 interface Entorno {
   texto: Texto;
@@ -28,6 +28,8 @@ interface Entorno {
   delante: (id?: string) => void;
   salir: () => void;
   lista: () => void;
+  /** El mismo texto, para escribirlo en portugués. */
+  traducir: () => void;
   /** Repasa escribiendo las palabras que se marcaron. */
   repasar: (ids: string[]) => void;
   alFallar: (e: unknown) => void;
@@ -81,7 +83,7 @@ export async function pantallaTexto(entorno: Entorno): Promise<HTMLElement> {
         respuestaDe: (escrito, resultado) => respuestaDe(escribe, escrito, resultado),
       });
       caja.replaceChildren(arriba, ...charla, formulario);
-    } else caja.replaceChildren(cabecera(quedan, el('h1', { textContent: texto.titulo })), ...(esChat ? charla : []), ...leer(leidas, leido, tocar));
+    } else caja.replaceChildren(cabecera(esChat ? quedan : t('textos.palabras', { n: largo(texto) }), el('h1', { textContent: texto.titulo })), ...(esChat ? charla : []), ...leer(leidas, leido, tocar));
   }
 
   /** Al tocar una palabra leída se ve qué es, y se dice si no se sabía. */
@@ -100,31 +102,15 @@ export async function pantallaTexto(entorno: Entorno): Promise<HTMLElement> {
     });
   }
 
-  /** Lo que solo se lee. En un texto, la traducción sale cuando se pide. */
+  /** Lo que solo se lee. */
   function leer(leidas: Frase[], leido: Leido, tocar: (p: Palabra) => void): Node[] {
-    const seguir = boton(t('ejercicio.siguiente'), () => {
+    const seguir = boton(t(esChat ? 'ejercicio.siguiente' : 'leer.terminar'), () => {
       if (seguir.disabled) return;
       seguir.disabled = true;
       pasar(leidas, leido).catch((e: unknown) => { seguir.disabled = false; alFallar(e); });
     }, 'uno');
-    if (esChat) {
-      pausar([seguir]);
-      return [el('div', { className: 'pie' }, seguir)];
-    }
-    const traducciones = leidas.map((f) => el('p', { className: 'traduccion', textContent: f.es }));
-    const ver = boton(t('leer.traduccion'), () => {
-      ver.replaceWith(seguir);
-      for (const x of traducciones) x.hidden = false;
-      pausar([seguir], () => { seguir.focus(); });
-    }, 'uno');
-    for (const x of traducciones) x.hidden = true;
-    pausar([ver]);
-    return [
-      ...leidas.map((f) => el('div', { className: 'palabra-y-puntos' },
-        el('p', { className: 'entera leyendo', lang: 'pt-BR' }, ...trozosTocables(f.entera, fichas, tocar)), altavoz(f.pt))),
-      el('p', { className: 'gris', textContent: t('leer.toca') }),
-      ...traducciones, el('div', { className: 'pie' }, ver),
-    ];
+    pausar([seguir]);
+    return [...(esChat ? [] : [el('p', { className: 'gris', textContent: t('leer.toca') }), ...lectura(leidas, fichas, tocar)]), el('div', { className: 'pie' }, seguir)];
   }
 
   async function pasar(leidas: Frase[], leido: Leido): Promise<void> {
@@ -155,7 +141,8 @@ export async function pantallaTexto(entorno: Entorno): Promise<HTMLElement> {
     caja.replaceChildren(...finDeTanda(falladas, {
       cabecera, almacen, alFallar, volver: entorno.salir, ficha: (p) => { fichas.abrir(p.de); },
       otra: entorno.lista, textoOtra: t('textos.lista'), repasar: () => { entorno.repasar([...marcadas]); },
-      entero: [el('h2', { textContent: texto.titulo }), ...(esChat
+      ...(fase === LEER && { tras: { texto: t('leer.traducir'), hacer: entorno.traducir } }),
+      entero: fase === LEER ? [] : [el('h2', { textContent: texto.titulo }), ...(esChat
         ? [conversacion(texto.frases, undefined, new Set(), { fichas, tocar: fichas.abrir, suyo, alFallar })]
         : texto.frases.map((f) => fichas.ejemplo(f)))],
     }));

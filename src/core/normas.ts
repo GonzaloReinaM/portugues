@@ -24,16 +24,20 @@ export function enGrupo({ norma, irregular, como }: DeNorma, grupo: string): boo
   return grupo === (irregular ? norma.id + GRUPO.irregulares : norma.id);
 }
 
-/** Finales del español que siguen la misma norma que otro. */
-const TAMBIEN: Record<string, string> = { '-dad': '-tad' };
+/** Finales que siguen la misma norma que otro. */
+const TAMBIEN: Record<string, string> = { '-dad': '-tad', '-ero': '-era', '-eiro': '-eira' };
+/** Solo cambian al empezar la palabra: *filho* también lleva una h. */
+const AL_PRINCIPIO = ['h', 'll'];
 
 /** Si en la última palabra está lo que pone la norma y ya no está lo que quita. Las tildes no cuentan, la ç sí. */
 function aplicada(escrito: string, { norma: { regla }, como }: DeNorma): boolean {
   const palabra = sinTildes(normalizar(escrito).split(' ').at(-1) ?? '');
   const [quita = '', pone = ''] = sinTildes(regla).split(' → ');
+  const acaba = (final: string): boolean => [final, TAMBIEN[final] ?? final].some((f) => palabra.endsWith(f.slice(1)));
   // Al español basta con que esté lo suyo: *respuesta* lleva ue y también una o.
-  if (como === 'espanol') return [quita, TAMBIEN[quita] ?? quita].some((q) => (q.startsWith('-') ? palabra.endsWith(q.slice(1)) : palabra.includes(q)));
-  if (quita.startsWith('-')) return palabra.endsWith(pone.slice(1));
+  if (como === 'espanol') return quita.startsWith('-') ? acaba(quita) : palabra.includes(quita);
+  if (quita.startsWith('-')) return acaba(pone);
+  if (AL_PRINCIPIO.includes(quita)) return palabra.startsWith(pone);
   return palabra.includes(pone) && !palabra.includes(quita);
 }
 

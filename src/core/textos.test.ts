@@ -8,10 +8,10 @@ const frase = (id: string, quien: Frase['quien'] = ''): Frase => ({ id, quien, p
 const ver = (pasos: ReturnType<typeof pasosDe>) => pasos.map((p) => [p.id, p.leidas.map((f) => f.id).join(), p.escribe?.id]);
 
 describe('por dónde se va', () => {
-  it('un texto va frase a frase, para escribirla o para leerla', () => {
+  it('un texto se escribe parte a parte y se lee entero de una vez', () => {
     const texto = { tipo: 'texto' as const, frases: [frase('1'), frase('2')] };
     expect(ver(pasosDe(texto))).toEqual([['1', '', '1'], ['2', '', '2']]);
-    expect(ver(pasosDe(texto, LEER))).toEqual([['1', '1', undefined], ['2', '2', undefined]]);
+    expect(ver(pasosDe(texto, LEER))).toEqual([['2', '1,2', undefined]]);
   });
   it('en un chat se lee lo que dicen y se contesta, y lo último que digan también se lee', () => {
     const frases = [frase('1', 'otro'), frase('2', 'otro'), frase('3', 'yo'), frase('4', 'yo'), frase('5', 'otro')];

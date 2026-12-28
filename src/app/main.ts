@@ -15,7 +15,7 @@ import { crearFlojas } from '../core/flojas';
 import { crearNombres } from '../core/nombres';
 import { crearPreguntas, cuantasHay, modoDe, type Filtro, type Modo } from '../core/preguntas';
 import { detalleDe } from '../core/texto';
-import { crearTextos, pasosDe, type Texto } from '../core/textos';
+import { crearTextos, LEER, pasosDe, type Texto } from '../core/textos';
 import generado from '../generado/contenido.json';
 import type { Contenido, Material, Tanda } from '../core/tipos';
 import { t } from '../i18n/t';
@@ -91,7 +91,8 @@ async function arrancar(): Promise<void> {
     const { palabras } = datos;
     const vistas: Record<Pantalla, () => HTMLElement | Promise<HTMLElement>> = {
       inicio: () => pantallaInicio({
-        palabras, almacen, nota: nota.icono,
+        palabras, almacen, nota: nota.icono, lecturas: textos.filter((x) => x.tipo === 'texto'),
+        leer: (cual) => { ir({ pantalla: 'texto', texto: cual, fase: LEER }); },
         flojasDe: (estados) => cuantasHay(preguntas.flojas, { puntos: [], niveles: FLOJAS }, { estados }, new Date().toISOString()),
         queHay: (tanda) => {
           const suyo = textoDe(tanda);
@@ -134,6 +135,7 @@ async function arrancar(): Promise<void> {
       texto: () => (texto ? pantallaTexto({
         texto, fase, preguntas: preguntas.escribir, parejas: datos.parejas, almacen, fichas, nota: nota.icono, delante: (id) => { nota.delante(id); }, alFallar,
         salir: () => { ir({ pantalla: 'inicio' }); }, lista: () => { ir({ pantalla: 'textos', tipo: texto.tipo }); },
+        traducir: () => { pintar({ pantalla: 'texto', texto }).catch(alFallar); },
         repasar: (de) => { ir({ pantalla: 'ejercicios', modo: 'escribir', de }); },
       }) : el('section')),
       ejercicios: () => pantallaEjercicio({

@@ -2,12 +2,14 @@
 import { normalizar } from './corregir';
 import { crearDiccionario } from './diccionario';
 import { sinTildes } from './texto';
-import type { Contenido, Estructura, Palabra } from './tipos';
+import type { Contenido, Estructura, Material, Palabra } from './tipos';
 
 /** Un trozo de la frase. Si es una palabra, de quién es: del curso o de una página de gramática. */
 interface Trozo {
   texto: string;
   de?: Palabra | Estructura;
+  /** Si no es de nadie, lo que quiere decir en ese texto. */
+  glosa?: string;
 }
 
 export interface Entera {
@@ -21,25 +23,29 @@ const LETRAS = /(\p{L}+)/u;
 const LIBRES = ['ah'];
 
 /** Solo valen las frases en las que todo es del curso o sale en una página de gramática. */
-export function crearEnteras(c: Contenido): (pt: string) => Entera | undefined {
+export function crearEnteras(c: Contenido): (pt: string, glosas?: Material['glosas']) => Entera | undefined {
   const diccionario = crearDiccionario(c);
   const enPagina = new Map<string, Estructura>();
   for (const g of c.gramatica) {
-    const todo = [...g.filas.flat(), ...g.ejemplos.map((e) => e.pt)].join(' ').toLowerCase().split(LETRAS);
+    const todo = [...g.tablas.flatMap((x) => x.filas.flat()), ...g.ejemplos.map((e) => e.pt)].join(' ').toLowerCase().split(LETRAS);
     for (const palabra of todo) if (LETRAS.test(palabra) && !enPagina.has(palabra)) enPagina.set(palabra, g);
   }
   // *Tudo* no está suelta en el curso, pero sí dentro de «tudo bem».
-  const deVarias = c.palabras.filter((p) => p.pt.includes(' '));
+  const deVarias = new Map<string, Palabra[]>();
+  for (const p of c.palabras) if (p.pt.includes(' ')) for (const parte of p.pt.split(' ')) deVarias.set(parte, [...(deVarias.get(parte) ?? []), p]);
   const dentroDe = (forma: string, frase: string): Palabra | undefined =>
-    deVarias.find((p) => p.pt.split(' ').includes(forma) && ` ${normalizar(frase)} `.includes(` ${p.pt} `));
-  return (pt) => {
+    deVarias.get(forma)?.find((p) => ` ${normalizar(frase)} `.includes(` ${p.pt} `));
+  return (pt, glosas = {}) => {
     const trozos = pt.split(LETRAS).filter(Boolean).map((texto): Trozo => {
       const forma = texto.toLowerCase();
-      const de = diccionario.ficha(texto) ?? enPagina.get(forma) ?? dentroDe(forma, pt) ?? diccionario.ficha(HABLADO[forma] ?? '');
+      const suya = diccionario.palabraDe(texto);
+      const glosa = glosas[forma];
+      if (!suya && glosa) return { texto, glosa };
+      const de = suya ?? enPagina.get(forma) ?? dentroDe(forma, pt) ?? diccionario.palabraDe(HABLADO[forma] ?? '');
       return de && LETRAS.test(texto) ? { texto, de } : { texto };
     });
     // Una cifra tampoco se puede señalar.
-    if (trozos.some(({ texto, de }) => !de && /[\p{L}\d]/u.test(texto) && !LIBRES.includes(texto.toLowerCase()))) return undefined;
+    if (trozos.some(({ texto, de, glosa }) => !de && !glosa && /[\p{L}\d]/u.test(texto) && !LIBRES.includes(texto.toLowerCase()))) return undefined;
     const suyas = trozos.flatMap(({ de }) => (de && 'pt' in de ? [de] : []));
     return { trozos, palabras: [...new Map(suyas.map((p) => [p.id, p])).values()] };
   };

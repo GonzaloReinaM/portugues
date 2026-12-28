@@ -119,7 +119,7 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
         },
       };
       caja.replaceChildren(...(pregunta.entera
-        ? preguntarFrase({ id: pregunta.id, pt: pregunta.palabra.pt, es: traduccion(pregunta.palabra) }, pregunta.entera, { ...con, parejas: entorno.parejas })
+        ? preguntarFrase({ id: pregunta.id, pt: pregunta.palabra.pt, es: traduccion(pregunta.palabra), otras: pregunta.otras }, pregunta.entera, { ...con, parejas: entorno.parejas })
         : preguntarPalabra(pregunta, { ...con, diccionario, detectar })));
     }
   }
@@ -151,7 +151,7 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
       cabecera, almacen, alFallar, volver: entorno.salir,
       ficha: (p) => { fichas.abrir(p.de); },
       repasar: () => { empezar(queSeguir, falladas).catch(alFallar); },
-      enFrases: modo === 'memorizar' && tanda.fase === 'final' ? () => { entorno.enFrases([...new Set(tanda.cola)]); } : undefined,
+      tras: modo === 'memorizar' && tanda.fase === 'final' ? { texto: t('fin.frases'), hacer: () => { entorno.enFrases([...new Set(tanda.cola)]); } } : undefined,
       otra: () => { empezar(queSeguir).catch(alFallar); },
     }));
   }

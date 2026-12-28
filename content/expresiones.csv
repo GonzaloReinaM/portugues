@@ -41,3 +41,44 @@ e039,blz,vale (escrito),1,"amigos, pareja",AVISO suegros: no.,blz,Amanhã na pra
 e040,obg,gracias (escrito),1,informales,AVISO suegros: escribe obrigado.,de nada,O endereço é aqui. - obg!,La dirección es esta. - ¡gracias!,obrigado,obrigádu,sin revisar,activa
 e041,bjs,besos (cierre de mensaje),1,"pareja, conocidos",Con suegros mejor beijo o um abraço escrito entero.,bjs,"Até amanhã, bjs! - bjs!","Hasta mañana, besos. - ¡Besos!",beijos,béizhus,sin revisar,activa
 e042,kkkk,jajaja,1,informales,AVISO suegros: con medida.,kkkk,Eu falo português. - kkkk,Hablo portugués. - jajaja,,cacacacá,sin revisar,activa
+e043,Quanto tempo!,¡Cuánto tiempo!,2,todos,,"Pois é, quanto tempo!",Oi! Quanto tempo! - Pois é!,¡Hola! ¡Cuánto tiempo! - ¡Ya ves!,,cuãtu tẽpu,sin revisar,activa
+e044,Tudo joia?,¿Todo bien?,2,todos,,Tudo joia!,"Tudo joia? - Tudo, e você?","¿Todo bien? - Sí, ¿y tú?",,túdu zhóia,sin revisar,activa
+e045,Opa!,¡Ey! / ¡Uy!,2,"calle, amigos",AVISO suegros: mejor oi o bom dia.,"Opa, tudo bem?","Opa, tudo bom? - Tudo joia!",¡Ey! ¿qué tal? - ¡Muy bien!,,,dudosa,activa
+e046,Fica à vontade,Estás en tu casa,2,te lo dicen los suegros,,Obrigado!,Fica à vontade! - Muito obrigado.,¡Estás en tu casa! - Muchas gracias.,,fíca a võtáyi,sin revisar,activa
+e047,Só um pouquinho,Solo un poquito,2,"suegros, mesa",,Só isso?,Você quer mais? - Só um pouquinho.,¿Quieres más? - Solo un poquito.,,só ũ pouquĩñu,sin revisar,activa
+e048,Posso repetir?,¿Puedo repetir?,2,"suegros, mesa",Se considera un elogio.,Claro!,"Posso repetir? - Claro, fica à vontade!","¿Puedo repetir? - ¡Claro, sírvete!",,pósu jepechír,sin revisar,activa
+e049,Que cheiro bom!,¡Qué bien huele!,2,suegros,,É o jantar.,Que cheiro bom! - É a comida da minha mãe.,¡Qué bien huele! - Es la comida de mi madre.,,qui shéiru bõ,sin revisar,activa
+e050,meu bem,"cielo, mi amor",2,pareja,En tiendas lo oirás de señoras; tú úsalo solo con tu pareja.,"Oi, meu bem.","Você quer café, meu bem? - Quero, sim.","¿Quieres café, cielo? - Sí.",,méu bẽi,sin revisar,activa
+e051,vida,mi vida,2,pareja,,"Oi, vida.","Vida, você vem hoje? - Vou, sim.","Mi vida, ¿vienes hoy? - Sí.",,,dudosa,activa
+e052,linda / lindo,guapa / guapo,2,pareja,A desconocidas suena a ligar.,Obrigada! / Você que é.,"Você está linda. - Obrigada, amor.","Estás guapa. - Gracias, cariño.",,lĩda / lĩdu,sin revisar,activa
+e053,vó / vô,abuela / abuelo,2,abuelos de la pareja,"AVISO: pregunta si puedes llamarlos así; si no, a senhora / o senhor. vó abierta, vô cerrada.","Oi, meu filho!","Vó, a senhora quer água? - Quero, sim.","Abuela, ¿quiere agua? - Sí.",,,dudosa,activa
+e054,tu (tu vai),tú,2,"pareja, amigos en algunas ciudades",AVISO suegros: a ellos o senhor / a senhora. Para entenderlo; no hace falta usarlo.,(contestan con eu),"Tu vai na praia? - Vou, sim.",¿Vas a la playa? - Sí.,,,dudosa,activa
+e055,tipo,en plan / como,2,"pareja, amigos",AVISO suegros: abusar suena adolescente.,Sei.,Que horas? - Tipo umas oito.,¿A qué hora? - Sobre las ocho.,,chípu,sin revisar,activa
+e056,sabe?,¿sabes?,2,todos,,Sei.,"Eu estou cansado, sabe? - Sei.","Estoy cansado, ¿sabes? - Ya.",,sábi?,sin revisar,activa
+e057,na verdade,en realidad,2,todos,,"Ah, tá.","Você é italiano? - Na verdade, sou da Espanha.",¿Eres italiano? - En realidad soy de España.,,na vejdáyi,sin revisar,activa
+e058,Poxa!,¡Jo! / ¡Vaya!,2,todos,,Pois é...,Hoje eu não posso ir. - Poxa!,Hoy no puedo ir. - ¡Jo!,,pósha,sin revisar,activa
+e059,Eita!,¡Uy! / ¡Anda!,2,"pareja, amigos",,Que foi?,"Eita, está chovendo! - Pois é.","¡Uy, está lloviendo! - Ya ves.",,,sin revisar,activa
+e060,Que fofo!,¡Qué mono!,2,"pareja, familia",,Né?,Olha o meu gato. - Que fofo!,Mira mi gato. - ¡Qué mono!,,qui fófu,sin revisar,activa
+e061,Foi mal,"Perdona, culpa mía",2,"amigos, pareja",AVISO suegros: di desculpa. Pieza fija (es un pasado).,Tranquilo.,"Foi mal, amor. - Tudo bem.","Perdona, cariño. - No pasa nada.",,fói máu,sin revisar,activa
+e062,Nada a ver,Qué va / No tiene nada que ver,2,"pareja, amigos",AVISO suegros: brusco con mayores.,"Ah, tá.",Ele é seu irmão? - Nada a ver!,¿Es tu hermano? - ¡Qué va!,,,sin revisar,activa
+e063,Peraí,Espera un momento,2,"pareja, amigos","A suegros: um momento, por favor. Pieza fija.",Tá.,"Vamos? - Peraí, já vou.","¿Vamos? - Espera, ya voy.",peraí,,sin revisar,activa
+e064,Me vê um...,Ponme un...,2,"padaria, bar",Pieza fija (me + verbo se estudia en el punto 3).,É pra já!,"Me vê um café, por favor. - É pra já!","Ponme un café, por favor. - ¡Marchando!",,mi ve ũ,dudosa,activa
+e065,Quanto fica?,¿Cuánto es?,2,calle,,Fica dez reais.,Quanto fica? - Fica vinte reais.,¿Cuánto es? - Son veinte reales.,,cuãtu fíca?,sin revisar,activa
+e066,Fecha a conta,"La cuenta, por favor",2,"bar, restaurante",Pieza fija.,"Claro, um minuto.","Fecha a conta, por favor? - Claro!","¿La cuenta, por favor? - ¡Claro!",,fésha a cõta,sin revisar,activa
+e067,Vai com Deus,Que te vaya bien,3,te lo dirán los suegros,,"Amém, fica com Deus.","Vai com Deus! - Amém, fica com Deus.","¡Que te vaya bien! - Gracias, queda con Dios.",,vái cõ déus,sin revisar,activa
+e068,Dorme com Deus,Que descanses,3,"pareja, familia",,Você também.,"Boa noite, dorme com Deus. - Você também.","Buenas noches, que descanses. - Tú también.",,dójmi cõ déus,sin revisar,activa
+e069,Manda um abraço pra...,Recuerdos a tu madre,3,"pareja, amigos",Pieza fija (manda es orden).,Pode deixar!,Manda um abraço pra sua mãe. - Pode deixar!,Dale recuerdos a tu madre. - ¡Descuida!,pra sua mãe,mãda ũ abrásu pra,sin revisar,activa
+e070,"Bom, já vou indo","Bueno, me voy yendo",3,"todos, suegros","Empieza la despedida, que en Brasil es larga.",Já? Fica mais um pouco!,"Bom, já vou indo. - Já? Fica mais!","Bueno, me voy. - ¿Ya? ¡Quédate más!",,"bõ, zhá vou ĩdu",sin revisar,activa
+e071,Pode deixar,Descuida / Yo me encargo,3,todos,,Obrigado!,Você traz o pão? - Pode deixar!,¿Traes el pan? - ¡Descuida!,,póyi deishár,sin revisar,activa
+e072,Deixa que eu ajudo,"Deja, que ayudo",3,"suegros, al recoger",Pieza fija.,Não precisa!,Deixa que eu ajudo. - Não precisa!,"Deje, que ayudo. - ¡No hace falta!",,déisha qui éu azhúdu,sin revisar,activa
+e073,Não precisa se incomodar,No se moleste,3,suegros,,Imagina!,"Não precisa se incomodar. - Imagina, é um prazer!","No se moleste. - ¡Qué va, es un placer!",,nãũ presísa si ĩcomodár,sin revisar,activa
+e074,Seja bem-vindo,Bienvenido,3,te lo dirán al llegar,A una mujer: bem-vinda.,Muito obrigado!,Seja bem-vindo! - Muito obrigado.,¡Bienvenido! - Muchas gracias.,,sézha bẽi-vĩdu,sin revisar,activa
+e075,Falou,"Venga, chao",3,amigos,AVISO suegros: no. Pieza fija.,Falou! / Valeu!,"Falou, cara! - Falou!","¡Venga, tío! - ¡Venga!",,faló,sin revisar,activa
+e076,Fechou,Hecho,3,amigos,AVISO suegros: di combinado o tá bom. Pieza fija.,Fechou!,Praia amanhã? - Fechou!,¿Playa mañana? - ¡Hecho!,,feshó,sin revisar,activa
+e077,mano,tío,3,amigos,AVISO suegros: nunca. Para reconocerlo.,"E aí, mano!","E aí, mano? - Tudo suave.","¿Qué pasa, tío? - Todo tranquilo.",,mãnu,sin revisar,activa
+e078,dar um rolê,dar una vuelta,3,"pareja, amigos",AVISO suegros: di dar uma volta.,Bora!,Vamos dar um rolê? - Vamos!,¿Damos una vuelta? - ¡Vamos!,,dar ũ jolé,sin revisar,activa
+e079,padoca,panadería (la «pana»),3,"pareja, amigos",,Bora!,Vamos na padoca? - Vamos!,¿Vamos a la panadería? - ¡Vamos!,,,sin revisar,activa
+e080,média,barra pequeña de pan (pan francés),3,panadería de algunas ciudades,Solo en algunas ciudades; en otros sitios es un café con leche.,Quantas?,Me vê seis médias. - É pra já!,Ponme seis barritas. - ¡Marchando!,,méyia,dudosa,activa
+e081,mango / conto,pavos (reales),3,"amigos, calle",AVISO suegros: di reais.,Só isso?,São dez mangos. - Só isso?,Son diez pavos. - ¿Solo?,,mãgu / cõtu,dudosa,activa
+e082,Deixa pra lá,Olvídalo / Da igual,3,"pareja, amigos",AVISO: según el tono suena a enfado.,Tá bom.,O que você quer falar? - Deixa pra lá.,¿Qué quieres decir? - Olvídalo.,deixa pra lá,déisha pra lá,sin revisar,activa
+e083,sdds,te echo de menos (escrito),3,"pareja, amigos",AVISO suegros: escribe saudade.,sdds tb,sdds de vc. - Eu também!,Te echo de menos. - ¡Yo también!,saudades,saudáyis,sin revisar,activa

@@ -6,12 +6,14 @@ import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
 
+const nombreDe = (fecha: string): string => `portugues-${fecha.slice(0, 16).replace(/[-:T]/g, '')}.txt`;
+
 /** Baja la copia al móvil y devuelve su fecha. */
 export function bajar(datos: Datos, resto?: Crudos): string {
   const ahora = new Date().toISOString();
   const texto = exportar(datos, __VERSION__, ahora, resto);
   const url = URL.createObjectURL(new Blob([texto], { type: 'text/plain' }));
-  el('a', { href: url, download: `portugues-${ahora.slice(0, 16).replace(/[-:T]/g, '')}.txt` }).click();
+  el('a', { href: url, download: nombreDe(ahora) }).click();
   // Se da un margen: en el móvil la descarga puede tardar en empezar.
   setTimeout(() => { URL.revokeObjectURL(url); }, 60_000);
   return ahora;
@@ -19,6 +21,22 @@ export function bajar(datos: Datos, resto?: Crudos): string {
 
 export async function descargar(almacen: Almacen): Promise<void> {
   await almacen.anotarCopia(bajar(await almacen.todo()));
+}
+
+/** Lo manda a otra app, como la de Claude, sin pasar por Descargas. Si el móvil no puede compartir ficheros, no sale. */
+export const puedeCompartir = (): boolean => 'canShare' in navigator && navigator.canShare({ files: [new File([''], nombreDe(''), { type: 'text/plain' })] });
+
+export async function compartir(almacen: Almacen): Promise<void> {
+  const ahora = new Date().toISOString();
+  const texto = exportar(await almacen.todo(), __VERSION__, ahora);
+  try {
+    await navigator.share({ files: [new File([texto], nombreDe(ahora), { type: 'text/plain' })] });
+  } catch (e) {
+    // Cerrar el menú sin elegir nada no es un fallo.
+    if (e instanceof DOMException && e.name === 'AbortError') return;
+    throw e;
+  }
+  await almacen.anotarCopia(ahora);
 }
 
 /** Elegir fichero, comprobarlo entero y pedir confirmación antes de tocar nada. */
