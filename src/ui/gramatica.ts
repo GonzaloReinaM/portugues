@@ -12,7 +12,7 @@ export function paginaGramatica(g: Estructura, texto: (frase: string) => HTMLEle
         el('tr', {}, el('td', { className: 'gris', textContent: primera }), ...resto.map((c) => el('td', {}, texto(c)))))))),
     ...g.notas.map((n) => el('p', { textContent: n })),
     ...g.ejemplos.map((e) => el('p', {}, texto(e.pt), el('br'), el('span', { className: 'gris', textContent: e.es }))),
-    ...g.errores.map((e) => el('p', { className: 'gris', textContent: t('libro.error', e) })),
+    ...g.errores.map((e) => el('p', { className: 'gris' }, t('libro.mal', e), el('br'), t('libro.bien', e), ...(e.nota ? [el('br'), e.nota] : []))),
     ...(g.seOye ? [el('p', { textContent: t('libro.seOye', { texto: g.seOye }) })] : []),
   );
 }

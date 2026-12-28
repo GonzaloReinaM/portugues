@@ -14,12 +14,12 @@ function leerPagina(titulo, lineas) {
         p.tablas.push({ cabecera: celdas(anterior), filas: [] });
       } else p.tablas.at(-1)?.filas.push(celdas(l));
     } else if (l === '**Error típico**') enErrores = true;
-    else if (l.startsWith('**Cómo se oye.**')) p.seOye = l.slice(16).trim();
+    else if (l.startsWith('**Cómo se oye.**')) p.seOye = sinNegrita(l.slice(16));
     else if (l.startsWith('Fuente: ')) p.fuente = l.slice(8);
     else if (l.startsWith('- ')) {
       const e = enErrores ? /^- Mal: (.+?) · Bien: \*\*(.+?)\*\*(.*)$/.exec(l) : /^- \*\*(.+?)\*\*(.+)$/.exec(l);
       if (!e) throw new Error(`${titulo}: no sé leer "${l}"`);
-      if (enErrores) p.errores.push({ mal: e[1], bien: e[2], nota: e[3].replace(/^\. /, '').trim().replace(/^\.$/, '') });
+      if (enErrores) p.errores.push({ mal: e[1], bien: e[2], nota: sinNegrita(e[3].replace(/^\. /, '')).replace(/^\.$/, '') });
       else p.ejemplos.push({ pt: e[1], es: e[2].trim() });
     } else if (!p.linea) p.linea = sinNegrita(l);
     else if (!/^[#>]|^\*(?!\*)|^\*\*[^*]+\*\*$/.test(l)) p.notas.push(sinNegrita(l));

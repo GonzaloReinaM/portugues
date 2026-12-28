@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { corregirPregunta, crearDetector } from '../core/detectar';
 import { crearDiccionario } from '../core/diccionario';
-import { compararFrase } from '../core/frases';
+import { compararFrase, crearEnteras } from '../core/frases';
 import { enGrupo, resultadoDeNorma } from '../core/normas';
 import { conEstrellas, crearPreguntas, deFrases, enLista, laMasAntigua, opciones, partir, tocan, tocanDeNormas } from '../core/preguntas';
 import type { Contenido, Estado, Respuesta } from '../core/tipos';
@@ -211,4 +211,12 @@ describe('las normas', () => {
 
 it.each([['vem', 'Eles vêm hoje.'], ['tem', 'Eles têm fome.']])('*%s* y su plural solo cambian en la tilde, y no valen el uno por el otro', (una, frase) => {
   expect(compararFrase(`eles ${una} ${frase.split(' ')[2] ?? ''}`, frase, curso.parejas).resultado).toBe('mal');
+});
+
+it('*a* es el artículo o la preposición según lo que venga detrás, y en «a gente» va entera', () => {
+  const de = (pt: string): (string | undefined)[] => (crearEnteras(curso)(pt)?.trozos ?? []).flatMap(({ texto, de: suya }) => (/^(?:a|gente)$/i.test(texto) ? [suya && 'pt' in suya ? suya.pt : undefined] : []));
+  expect(de('A casa é boa.')).toEqual(['o']);
+  expect(de('Vou a pé.')).toEqual(['a']);
+  expect(de('Começo a comer.')).toEqual(['a']);
+  expect(de('A gente come.')).toEqual(['gente', 'gente']);
 });

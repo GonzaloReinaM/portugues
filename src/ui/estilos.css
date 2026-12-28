@@ -180,7 +180,7 @@ summary { min-height: var(--toque); padding: 12px 0; border-bottom: 1px solid va
 /* En un chat solo se mueve la conversación. Lo que hay que decir y el campo no se van. Al revés, el último mensaje sigue a la vista al salir el teclado. */
 .ejercicio.chat { height: calc(100dvh - 4px); }
 .chat .charla { flex: 1 1 120px; min-height: 120px; overflow-y: auto; display: flex; flex-direction: column-reverse; }
-.chat .pregunta { flex: none; padding-top: 8px; }
+.chat .pregunta { flex: none; padding: 8px 0; }
 .mensajes { display: flex; flex-direction: column; gap: 8px; }
 .globo { align-self: flex-start; max-width: 85%; padding: 10px 14px 0; border-radius: var(--radio); background: var(--suave); }
 .globo p { margin: 0; overflow-wrap: anywhere; }

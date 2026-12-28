@@ -22,6 +22,9 @@ const LETRAS = /(\p{L}+)/u;
 /** Se entienden solas: no están en el curso ni hace falta escribirlas. */
 const LIBRES = ['ah'];
 
+/** Detrás de estas, *a* es la preposición. Delante de lo demás casi siempre es el artículo. */
+const TRAS_PREPOSICION = /^(?:\p{L}+[aei]r|pé|partir|cada|uma?|você|eles?|elas?|mim|nós|belém|manaus|são)$/u;
+
 /** Solo valen las frases en las que todo es del curso o sale en una página de gramática. */
 export function crearEnteras(c: Contenido): (pt: string, glosas?: Material['glosas']) => Entera | undefined {
   const diccionario = crearDiccionario(c);
@@ -35,10 +38,14 @@ export function crearEnteras(c: Contenido): (pt: string, glosas?: Material['glos
   for (const p of c.palabras) if (p.pt.includes(' ')) for (const parte of p.pt.split(' ')) deVarias.set(parte, [...(deVarias.get(parte) ?? []), p]);
   const dentroDe = (forma: string, frase: string): Palabra | undefined =>
     deVarias.get(forma)?.find((p) => ` ${normalizar(frase)} `.includes(` ${p.pt} `));
+  const deLa = (pt: string): Palabra | undefined => c.palabras.find((p) => p.pt === pt);
+  const [articulo, gente] = [deLa('o'), deLa('gente')];
+  /** *A* suelta es dos palabras, y en «a gente» va con la otra. */
+  const laA = (sigue = ''): Palabra | undefined => (sigue === 'gente' ? gente : sigue && !TRAS_PREPOSICION.test(sigue) ? articulo : undefined);
   return (pt, glosas = {}) => {
-    const trozos = pt.split(LETRAS).filter(Boolean).map((texto): Trozo => {
+    const trozos = pt.split(LETRAS).filter(Boolean).map((texto, i, todos): Trozo => {
       const forma = texto.toLowerCase();
-      const suya = diccionario.palabraDe(texto);
+      const suya = (forma === 'a' ? laA(todos[i + 2]?.toLowerCase()) : undefined) ?? diccionario.palabraDe(texto);
       const glosa = glosas[forma];
       if (!suya && glosa) return { texto, glosa };
       const de = suya ?? enPagina.get(forma) ?? dentroDe(forma, pt) ?? diccionario.palabraDe(HABLADO[forma] ?? '');

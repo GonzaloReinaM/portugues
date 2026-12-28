@@ -914,7 +914,7 @@
     "nota": "Carro es masculino: va con esse, no con essa."
    }
   ],
-  "seOye": "Para distinguir, se añade aqui o aí: «esse aqui» (este de aquí), «esse aí» (ese de ahí). Ojo: **esta** (esta) no es **está** (está).",
+  "seOye": "Para distinguir, se añade aqui o aí: «esse aqui» (este de aquí), «esse aí» (ese de ahí). Ojo: esta (esta) no es está (está).",
   "notas": [
    "Con este e isto igual: neste, deste, nisto, disto."
   ],
@@ -1085,7 +1085,7 @@
    {
     "mal": "Gosto essa música.",
     "bien": "Gosto dessa música.",
-    "nota": "Si dices qué te gusta, el «de» no se quita. Si no dices nada detrás, no se pone: **Gosto.**"
+    "nota": "Si dices qué te gusta, el «de» no se quita. Si no dices nada detrás, no se pone: Gosto."
    }
   ],
   "seOye": "«Gosto de» suena «góstu yi». El verbo gosto se dice con la o abierta.",
@@ -1233,7 +1233,7 @@
     "nota": "«Hay» no se traduce por el sonido."
    }
   ],
-  "seOye": "Tem suena «tẽi». **Há** también es «hay», pero es más de escrito.",
+  "seOye": "Tem suena «tẽi». Há también es «hay», pero es más de escrito.",
   "notas": [],
   "fuente": "https://elon.io/grammar/portuguese-brazil/verbs/ter-haver/ter-existential",
   "revision": "sin revisar",
