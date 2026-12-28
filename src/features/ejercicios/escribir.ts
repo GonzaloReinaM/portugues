@@ -1,4 +1,4 @@
-import { corregirPalabra } from '../../core/corregir';
+import type { Detector } from '../../core/detectar';
 import type { Diccionario } from '../../core/diccionario';
 import { ordenar, type Paso } from '../../core/orden';
 import { detalleDe, traduccion } from '../../core/texto';
@@ -14,6 +14,7 @@ import { verPalabra } from './ver';
 interface Entorno {
   palabras: Palabra[];
   diccionario: Diccionario;
+  detectar: Detector;
   almacen: Almacen;
   fichas: Fichas;
   /** Va arriba a la derecha, junto a Salir. */
@@ -23,7 +24,7 @@ interface Entorno {
 }
 
 export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
-  const { palabras, diccionario, almacen, fichas, alFallar } = entorno;
+  const { palabras, diccionario, detectar, almacen, fichas, alFallar } = entorno;
   const caja = el('section');
   const cabecera = crearCabecera(entorno.nota, entorno.salir);
 
@@ -62,7 +63,7 @@ export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
 
     async function guardar(enBlanco: boolean): Promise<void> {
       const escrito = enBlanco ? '' : campo.value;
-      const { resultado, forma } = corregirPalabra(escrito, palabra, palabras);
+      const { resultado, forma } = detectar(escrito, palabra);
       await almacen.guardar({ respuesta: {
         ...almacen.origen(__VERSION__),
         ejercicio: 'escribir', elemento: palabra.id, es: traduccion(palabra), escrito, buena: palabra.pt, resultado,

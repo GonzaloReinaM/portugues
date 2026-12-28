@@ -5,10 +5,12 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { leerCsv } from './csv.mjs';
 import { paraLaApp } from './para-la-app.mjs';
 import { comprobarRegistro, escribirRegistro, FICHERO, identidades, leerRegistro } from './registro.mjs';
-import { COLUMNAS, TABLAS, validar } from './validar.mjs';
+import { COLUMNAS, TABLAS, validar, validarParecidas } from './validar.mjs';
 
 const tablas = Object.fromEntries(TABLAS.map((n) =>
   [n, COLUMNAS[n] ? leerCsv(readFileSync(`content/${n}.csv`, 'utf8')) : JSON.parse(readFileSync(`content/${n}.json`, 'utf8'))]));
+
+const parecidas = JSON.parse(readFileSync('content/parecidas.json', 'utf8').normalize('NFC'));
 
 /** El registro que está en GitHub, para que no se pueda borrar una palabra y su línea a la vez. */
 function publicado() {
@@ -24,11 +26,11 @@ if (process.argv.includes('--registrar')) {
   registro = new Map([...identidades(tablas), ...registro]);
   writeFileSync(FICHERO, escribirRegistro(registro));
 }
-const errores = [...validar(tablas), ...comprobarRegistro(tablas, registro, publicado())];
+const errores = [...validar(tablas), ...validarParecidas(parecidas, tablas.palabras), ...comprobarRegistro(tablas, registro, publicado())];
 if (errores.length) {
   console.error(errores.join('\n'));
   process.exit(1);
 }
 
 mkdirSync('src/generado', { recursive: true });
-writeFileSync('src/generado/contenido.json', JSON.stringify(paraLaApp(tablas)) + '\n');
+writeFileSync('src/generado/contenido.json', JSON.stringify({ ...paraLaApp(tablas), ...parecidas }) + '\n');

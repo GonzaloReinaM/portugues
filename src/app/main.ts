@@ -3,6 +3,7 @@ import { pantallaAjustes } from '../features/ajustes/ajustes';
 import { pantallaEscribir } from '../features/ejercicios/escribir';
 import { pantallaEstado } from '../features/estado/estado';
 import { pantallaLibro } from '../features/libro/libro';
+import { crearDetector } from '../core/detectar';
 import { crearDiccionario } from '../core/diccionario';
 import { detalleDe } from '../core/texto';
 import generado from '../generado/contenido.json';
@@ -37,6 +38,7 @@ async function arrancar(): Promise<void> {
   const almacen = await abrirAlmacen();
   aplicarModo(leerModo(await almacen.ajuste('tema')));
   const diccionario = crearDiccionario(datos);
+  const detectar = crearDetector(datos, diccionario);
   const fichas = crearFichas(diccionario);
   const nota = crearNota(almacen);
   arriba.append(nota.aviso);
@@ -46,7 +48,7 @@ async function arrancar(): Promise<void> {
       estado: () => pantallaEstado(almacen),
       libro: () => pantallaLibro(datos, diccionario, fichas),
       ejercicios: () => pantallaEscribir({
-        palabras: datos.palabras, diccionario, almacen, fichas, nota: nota.icono, alFallar,
+        palabras: datos.palabras, diccionario, detectar, almacen, fichas, nota: nota.icono, alFallar,
         salir: () => { ir('estado').catch(alFallar); },
       }),
       ajustes: () => pantallaAjustes(almacen, alFallar),

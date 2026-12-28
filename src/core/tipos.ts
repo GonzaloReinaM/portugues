@@ -81,6 +81,10 @@ export interface Contenido {
   ejemplos: Ejemplo[];
   verbos: Verbo[];
   gramatica: Estructura[];
+  /** Palabras distintas que solo cambian en una tilde. Es una lista cerrada. */
+  parejas: Par[][];
+  /** Lo que vale igual que una palabra sin ser una de sus formas. */
+  equivalentes: Record<string, string[]>;
 }
 
 /** Identifica cada dato para poder juntar móviles o personas más adelante. */

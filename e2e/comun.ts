@@ -1,6 +1,8 @@
 // Lo que usan todos los recorridos. Cualquier error de la página hace fallar la prueba.
 import { readFileSync } from 'node:fs';
 import { expect, test as base, type Page } from '@playwright/test';
+import type { Contenido } from '../src/core/tipos';
+import generado from '../src/generado/contenido.json' with { type: 'json' };
 
 export const test = base.extend<{ sinErrores: undefined }>({
   sinErrores: [async ({ context }, use) => {
@@ -11,6 +13,22 @@ export const test = base.extend<{ sinErrores: undefined }>({
     expect(errores).toEqual([]);
   }, { auto: true }],
 });
+
+/** Da por vistas todas las palabras, para llegar a la pregunta sin que se enseñen antes. Con la app ya abierta. */
+export async function darPorVistas(page: Page): Promise<void> {
+  await expect(page.getByRole('heading', { name: 'Estado' })).toBeVisible();
+  await page.evaluate(async (ids) => {
+    const base = await new Promise<IDBDatabase>((bien, mal) => {
+      const pedida = indexedDB.open('portugues');
+      pedida.onsuccess = () => { bien(pedida.result); };
+      pedida.onerror = () => { mal(new Error('no se abre la base')); };
+    });
+    const tx = base.transaction('estados', 'readwrite');
+    for (const id of ids) tx.objectStore('estados').put({ id, estrellas: 0, aMano: false, aciertoEnFrase: false });
+    await new Promise((bien) => { tx.oncomplete = bien; });
+    base.close();
+  }, (generado as Contenido).palabras.map((p) => p.id));
+}
 
 /** Pasa las palabras nuevas que se enseñan hasta llegar a una pregunta. Las versiones de antes de la 0.6.6 no las enseñaban. */
 export async function hastaLaPregunta(page: Page): Promise<void> {

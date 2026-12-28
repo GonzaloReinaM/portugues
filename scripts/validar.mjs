@@ -20,6 +20,18 @@ const OBLIGATORIAS = {
 };
 export const TABLAS = Object.keys(OBLIGATORIAS);
 
+const sinMarcas = (s) => s.normalize('NFD').replace(/\p{M}/gu, '');
+
+/** Las parejas que solo cambian en una tilde y son palabras distintas, y lo que vale igual que una palabra. */
+export function validarParecidas({ parejas, equivalentes }, palabras) {
+  const errores = [];
+  for (const [a, b] of parejas) {
+    if (!a?.es || !b?.es || a.pt === b.pt || sinMarcas(a.pt) !== sinMarcas(b.pt)) errores.push(`parecidas.json: "${a?.pt}" y "${b?.pt}" no son una pareja`);
+  }
+  for (const pt of Object.keys(equivalentes)) if (!palabras.some((p) => p.pt === pt)) errores.push(`parecidas.json: la palabra "${pt}" no existe`);
+  return errores;
+}
+
 export function validar(tablas) {
   const errores = [];
   const vistos = new Set();

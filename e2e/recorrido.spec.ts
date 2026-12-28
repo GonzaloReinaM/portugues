@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { acertarLaPrimera, anotar, bajarCopia, test } from './comun';
+import { acertarLaPrimera, anotar, bajarCopia, darPorVistas, test } from './comun';
 
 test('contesto sin conexión, se conserva y lo descargo', async ({ page, context }) => {
   await page.goto('./');
@@ -9,6 +9,7 @@ test('contesto sin conexión, se conserva y lo descargo', async ({ page, context
   await page.reload();
 
   await expect(page.getByRole('heading', { name: 'Estado' })).toBeVisible();
+  await darPorVistas(page);
   await acertarLaPrimera(page);
   await anotar(page, 'prueba de nota');
 
@@ -23,6 +24,7 @@ test('contesto sin conexión, se conserva y lo descargo', async ({ page, context
 
 test('el femenino vale y enseña las dos formas', async ({ page }) => {
   await page.goto('./');
+  await darPorVistas(page);
   await acertarLaPrimera(page);
   await page.getByRole('button', { name: 'Siguiente' }).click();
   await page.getByRole('textbox', { name: 'Escribe en portugués' }).fill('obrigada');

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { leerCsv } from './csv.mjs';
 import { comprobarRegistro, escribirRegistro, leerRegistro } from './registro.mjs';
-import { validar } from './validar.mjs';
+import { validar, validarParecidas } from './validar.mjs';
 
 describe('contenido', () => {
   it('lee comas dentro de comillas', () => {
@@ -10,6 +10,17 @@ describe('contenido', () => {
   it('avisa si un ejemplo apunta a una palabra que no existe', () => {
     const ejemplos = [{ id: 'e1', palabra: 'w9', pt: 'a', es: 'b', hablada: '', estado: 'activa' }];
     expect(validar({ ejemplos })).toEqual(['e1: la palabra w9 no existe']);
+  });
+});
+
+describe('palabras parecidas', () => {
+  const par = (a, b) => [{ pt: a, es: 'x' }, { pt: b, es: 'y' }];
+  it('deja las que solo cambian en una tilde', () => {
+    expect(validarParecidas({ parejas: [par('avó', 'avô')], equivalentes: { você: ['tu'] } }, [{ pt: 'você' }])).toEqual([]);
+  });
+  it('para las que cambian en algo más, y lo que no es del curso', () => {
+    expect(validarParecidas({ parejas: [par('copo', 'corpo')], equivalentes: { você: ['tu'] } }, [])).toEqual([
+      expect.stringContaining('"copo" y "corpo" no son una pareja'), expect.stringContaining('"você" no existe')]);
   });
 });
 

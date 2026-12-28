@@ -5,7 +5,7 @@ App web instalable, sin servidor, para una persona en Android. El repositorio es
 ## Comandos
 - `npm run check` comprueba contenido, tipos, estilo, pruebas, compilación, código muerto y duplicado.
 - `npm run horas` repite las pruebas de `src/core/` en hora de Madrid, São Paulo y Shanghái. Va dentro de `check`.
-- `npm run e2e -- --trace off` hace el recorrido en tamaño de móvil y sin red.
+- `npm run e2e -- --trace off` pasa todos los recorridos en tamaño de móvil y sin red. Con un nombre detrás, solo esos: `npm run e2e -- --trace off pregunta ver`.
 - `npm run material -- <carpeta>` trae el material del brain a `content/`. Qué se publica lo dice `content/seleccion.json`. Lo que sale del material se corrige allí, no aquí.
 - `npm run registrar` apunta en `content/ids-publicados.txt` los id nuevos. No cambia los que ya están.
 - `npm run version-nueva` sube el número de versión. Hace falta en cada subida.
@@ -35,7 +35,10 @@ App web instalable, sin servidor, para una persona en Android. El repositorio es
 - Si una barrera salta, se arregla el código y no la barrera.
 - Nada personal en este repositorio: ni nombres, ni resultados, ni ficheros descargados.
 - Los id de contenido no cambian ni se reutilizan. Lo que sobra se marca `retirada`.
-- Construido es con `check` y `e2e` en verde y publicado. Hecho, cuando además el usuario ha mirado lo suyo.
+- Aquí se pasan `check` y los recorridos de lo que se ha tocado. Todos los pasa GitHub, una vez por paso, y si uno falla no se publica.
+- Se pasan todos también aquí si se toca `src/storage/`, la copia, la conversión, la emergencia o la actualización de la app.
+- Una regla se prueba en `src/core/`, sin abrir la app. Un recorrido es solo para lo que no se puede ver de otra forma, y empieza lo más cerca posible de lo que prueba.
+- Construido es con GitHub en verde y publicado. Hecho, cuando además el usuario ha mirado lo suyo.
 - Al acabar: qué se ha hecho, qué se ha comprobado, qué mira el usuario, qué queda dudoso y cuánto falta.
 
 ## Barreras que saltan solas

@@ -1,0 +1,9 @@
+{
+  "parejas": [
+    [{ "pt": "e", "es": "y" }, { "pt": "é", "es": "es" }],
+    [{ "pt": "esta", "es": "esta" }, { "pt": "está", "es": "está" }],
+    [{ "pt": "avó", "es": "abuela" }, { "pt": "avô", "es": "abuelo" }],
+    [{ "pt": "pode", "es": "puede" }, { "pt": "pôde", "es": "pudo" }]
+  ],
+  "equivalentes": { "você": ["tu", "cê"] }
+}
