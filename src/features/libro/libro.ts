@@ -22,9 +22,10 @@ interface Entorno {
   /** Al llegar desde un contador de Inicio, solo las de ese color. */
   color?: Color | undefined;
   buscando: boolean;
+  practicar: (punto: number) => void;
 }
 
-export async function pantallaLibro({ contenido, diccionario, fichas, almacen, nota, alFallar, color, buscando }: Entorno): Promise<HTMLElement> {
+export async function pantallaLibro({ contenido, diccionario, fichas, almacen, nota, alFallar, color, buscando, practicar }: Entorno): Promise<HTMLElement> {
   const estados = new Map((await almacen.estados()).map((e) => [e.id, e]));
   const ahora = new Date().toISOString();
   const cuerpo = el('div');
@@ -64,6 +65,7 @@ export async function pantallaLibro({ contenido, diccionario, fichas, almacen, n
     gramatica: () => contenido.gramatica.map(pagina),
     puntos: () => [...new Set(contenido.palabras.map((p) => p.punto))].sort((a, b) => a - b).flatMap((n) => [
       el('h2', { textContent: t('libro.punto', { n }) }),
+      boton(t('elegir.practicar', { n }), () => { practicar(n); }),
       ...contenido.gramatica.filter((g) => g.punto === n).map(pagina),
       ...[contenido.verbos.filter((v) => v.punto === n)].filter((l) => l.length)
         .map((l) => plegado(t('libro.verbos'), () => l.map(verbo))),

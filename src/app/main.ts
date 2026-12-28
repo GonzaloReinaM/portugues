@@ -1,6 +1,7 @@
 import { registerSW } from 'virtual:pwa-register';
 import { pantallaAjustes } from '../features/ajustes/ajustes';
 import { pantallaEjercicio } from '../features/ejercicios/ejercicio';
+import { pantallaElegir, type Eleccion } from '../features/ejercicios/elegir';
 import { pantallaNormas } from '../features/ejercicios/normas';
 import { pantallaTexto } from '../features/ejercicios/texto';
 import { pantallaTextos } from '../features/ejercicios/textos';
@@ -9,7 +10,7 @@ import { pantallaLibro } from '../features/libro/libro';
 import { crearDetector } from '../core/detectar';
 import type { Color, Que } from '../core/elegir';
 import { crearDiccionario } from '../core/diccionario';
-import { crearPreguntas, modoDe, type Modo } from '../core/preguntas';
+import { crearPreguntas, modoDe, type Filtro, type Modo } from '../core/preguntas';
 import { detalleDe } from '../core/texto';
 import { crearTextos, pasosDe, type Texto } from '../core/textos';
 import generado from '../generado/contenido.json';
@@ -25,7 +26,7 @@ import { crearNota } from './nota';
 // El JSON lo escribe scripts/contenido.mjs, que ya lo ha comprobado.
 const datos = generado as Contenido;
 
-type Pantalla = 'inicio' | 'libro' | 'normas' | 'textos' | 'texto' | 'ejercicios' | 'ajustes';
+type Pantalla = 'inicio' | 'libro' | 'normas' | 'elegir' | 'textos' | 'texto' | 'ejercicios' | 'ajustes';
 
 /** Una pantalla con lo que se le pide. */
 interface Sitio {
@@ -35,6 +36,7 @@ interface Sitio {
   modo?: Modo;
   que?: Que | Tanda;
   grupo?: string;
+  filtro?: Filtro;
   tipo?: Material['tipo'];
   texto?: Texto;
   /** En un texto, si es para leerlo. */
@@ -66,6 +68,8 @@ async function arrancar(): Promise<void> {
   arriba.append(nota.aviso);
   let actual: Pantalla | undefined;
   let turno = 0;
+  /** Lo último que se eligió, mientras la app siga abierta. */
+  let eleccion: Eleccion = { modo: 'escribir', puntos: [], niveles: [] };
 
   async function pintar(sitio: Sitio): Promise<void> {
     const { pantalla, modo = 'escribir', tipo = 'texto', texto, fase } = sitio;
@@ -86,13 +90,22 @@ async function arrancar(): Promise<void> {
         textos: (cuales) => { ir({ pantalla: 'textos', tipo: cuales }); },
         practicar: (cual, que) => { ir({ pantalla: 'ejercicios', modo: cual, que }); },
         normas: () => { ir({ pantalla: 'normas' }); },
+        elegir: () => { ir({ pantalla: 'elegir' }); },
         libro: (color) => { ir({ pantalla: 'libro', ...(color ? { color } : { buscando: true }) }); },
         ajustes: () => { ir({ pantalla: 'ajustes' }); },
       }),
       libro: () => pantallaLibro({
         contenido: datos, diccionario, fichas, almacen, nota: nota.icono, alFallar, color: sitio.color, buscando: sitio.buscando ?? false,
+        practicar: (punto) => {
+          eleccion = { ...eleccion, puntos: [punto] };
+          ir({ pantalla: 'elegir' });
+        },
       }),
       normas: () => pantallaNormas(preguntas.normas, nota.icono, (grupo) => { ir({ pantalla: 'ejercicios', modo: 'normas', grupo }); }),
+      elegir: () => pantallaElegir(preguntas, eleccion, almacen, nota.icono, (nueva) => {
+        eleccion = nueva;
+        ir({ pantalla: 'ejercicios', modo: nueva.modo, filtro: nueva });
+      }),
       textos: () => pantallaTextos({
         tipo, textos, almacen, nota: nota.icono, alFallar, abrir: (cual, comoLeer) => { ir({ pantalla: 'texto', texto: cual, fase: comoLeer }); },
       }),
@@ -103,7 +116,7 @@ async function arrancar(): Promise<void> {
       }) : el('section')),
       ejercicios: () => pantallaEjercicio({
         modo, preguntas: preguntas[modo], palabras, diccionario, detectar, almacen, fichas, nota: nota.icono, delante: (id) => { nota.delante(id); }, alFallar,
-        que: sitio.que ?? 'seguir', grupo: sitio.grupo, de: sitio.de, parejas: datos.parejas,
+        que: sitio.que ?? 'seguir', grupo: sitio.grupo, de: sitio.de, filtro: sitio.filtro, parejas: datos.parejas,
         // Es otra tanda en la misma pantalla.
         enFrases: (de) => { pintar({ pantalla: 'ejercicios', modo: 'frases', de }).catch(alFallar); }, salir: () => { ir({ pantalla: 'inicio' }); },
       }),

@@ -174,3 +174,7 @@ summary { min-height: var(--toque); padding: 12px 0; border-bottom: 1px solid va
 .globo button.linea { width: auto; margin: 0; padding: 0; }
 .globo button.palabra { padding: 3px 0; }
 .leyendo button.palabra.marcada { background: var(--mal-fondo); color: var(--mal-texto); }
+/* Botones pequeños para elegir una cosa o varias. */
+.elegir { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.elegir button { width: auto; margin: 0; padding: 0 14px; border-color: var(--linea); background: none; font-weight: 400; }
+.elegir button[aria-pressed='true'] { border-color: var(--enlace); background: var(--tinte); color: var(--enlace); font-weight: 600; }

@@ -22,10 +22,10 @@ import { enunciado } from './enunciado';
 import { preguntarFrase } from './frase';
 import { finDeTanda, sinNada } from './fin';
 import { mandos } from './mandos';
-import { nuevaTanda } from './tandas';
+import { nuevaTanda, type Pedido } from './tandas';
 import { ver as ensenarAntes } from './ver';
 
-interface Entorno {
+interface Entorno extends Pick<Pedido, 'de' | 'filtro'> {
   modo: Modo;
   preguntas: Pregunta[];
   palabras: Palabra[];
@@ -43,8 +43,6 @@ interface Entorno {
   que: Que | Tanda;
   /** En las normas, cuáles. */
   grupo?: string | undefined;
-  /** En las frases, las palabras que se acaban de memorizar. Al escribir, las que se repasan. */
-  de?: readonly string[] | undefined;
   /** Sigue con esas palabras en frases. */
   enFrases: (de: string[]) => void;
   alFallar: (e: unknown) => void;
@@ -80,12 +78,12 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
   /** Una tanda nueva con las que tocan o, al repasar, con las que se digan. */
   async function empezar(que: Que, cuales?: Pregunta[]): Promise<void> {
     const progreso = await leer();
-    const pedido = { modo, preguntas, almacen, que, grupo: tanda.material ?? entorno.grupo, de: tanda.id ? undefined : entorno.de, progreso, vistas };
+    const pedido = { modo, preguntas, almacen, que, grupo: tanda.material ?? entorno.grupo, de: tanda.id ? undefined : entorno.de, filtro: entorno.filtro, progreso, vistas };
     const nueva = await nuevaTanda(pedido, cuales);
     if (!nueva) {
       const { rojo, amarillo } = contar(palabras, progreso.estados, new Date().toISOString());
-      const flojas = modo === 'escribir' && que !== 'flojas' && rojo + amarillo > 0;
-      caja.replaceChildren(...sinNada(t(`nada.${modo === 'escribir' ? que : modo}`), cabecera, entorno.salir, flojas ? () => { empezar('flojas').catch(alFallar); } : undefined));
+      const flojas = modo === 'escribir' && !entorno.filtro && que !== 'flojas' && rojo + amarillo > 0;
+      caja.replaceChildren(...sinNada(t(entorno.filtro ? 'libro.vacio' : `nada.${modo === 'escribir' ? que : modo}`), cabecera, entorno.salir, flojas ? () => { empezar('flojas').catch(alFallar); } : undefined));
       return;
     }
     tanda = nueva;

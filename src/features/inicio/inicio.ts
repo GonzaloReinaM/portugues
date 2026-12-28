@@ -16,13 +16,14 @@ interface Entorno {
   retomarla: (tanda: Tanda) => void;
   textos: (tipo: Material['tipo']) => void;
   normas: () => void;
+  elegir: () => void;
   libro: (color?: Color) => void;
   ajustes: () => void;
 }
 
 const DIBUJOS = { memorizar: '🧠', frases: '✍️', textos: '📖', chats: '💬', normas: '🔁', gramatica: '🧩' };
 
-export async function pantallaInicio({ palabras, queHay, almacen, nota, practicar, retomarla, textos, normas, libro, ajustes }: Entorno): Promise<HTMLElement> {
+export async function pantallaInicio({ palabras, queHay, almacen, nota, practicar, retomarla, textos, normas, elegir, libro, ajustes }: Entorno): Promise<HTMLElement> {
   const ahora = new Date().toISOString();
   const [estados, abierta, copia] = await Promise.all([almacen.estados(), almacen.tandaAbierta(), almacen.ultimaCopia()]);
   const cuenta = contar(palabras, estados, ahora);
@@ -46,6 +47,7 @@ export async function pantallaInicio({ palabras, queHay, almacen, nota, practica
     el('div', { className: 'modos' }, ...(['memorizar', 'frases', 'textos', 'chats', 'normas', 'gramatica'] as const).map((m) =>
       el('button', { type: 'button', className: 'modo', onclick: abrir[m] },
         el('span', { className: 'dibujo', ariaHidden: 'true', textContent: DIBUJOS[m] }), el('span', { textContent: t(`modo.${m}`) })))),
+    boton(t('elegir.titulo'), elegir, 'linea'),
     ...(aMedias && quedan ? [el('button', { type: 'button', className: 'seguir', onclick: () => { retomarla(aMedias); } },
       el('span', { className: 'fuerte', textContent: t('inicio.donde-ibas') }),
       el('span', { className: 'gris', textContent: aMedias.fase === 'rondas' ? t('modo.memorizar') : t(quedan === 1 ? 'ejercicio.queda' : 'ejercicio.quedan', { n: quedan }) }))] : []),

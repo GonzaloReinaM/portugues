@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { colorDe, contar, elegir, tocaCopia, type Que } from './elegir';
+import { colorDe, contar, elegir, nivelDe, tocaCopia, type Nivel, type Que } from './elegir';
 import { ponerAMano } from './estrellas';
 import type { Estado, Marca, Palabra } from './tipos';
 
@@ -24,6 +24,21 @@ function reparto(que: Que, flojas: number, nuevas: number, mas: Partial<Estado> 
 }
 
 describe('qué entra en una tanda', () => {
+  it('pidiendo unas estrellas van solo esas. Las acertadas hoy, al final, y las verdes también', () => {
+    const palabras = curso(6);
+    const estados = [
+      estado('p001', { estrellas: 0 }), estado('p002', { ultimoAcierto: f(30) }), estado('p003'), estado('p004', { estrellas: 3, aMano: true }), estado('p005', { estrellas: 2 }),
+    ];
+    const con = (...niveles: Nivel[]) => elegir('seguir', palabras, { estados, marcas: [] }, HOY, niveles).map((p) => p.id);
+    expect(con(1)).toEqual(['p003', 'p002']);
+    expect(con(3)).toEqual(['p004']);
+    expect(con('nueva')).toEqual(['p006']);
+    expect(con(0, 'nueva').toSorted()).toEqual(['p001', 'p006']);
+  });
+  it('un verde que se ha enfriado se pide como 2', () => {
+    const frio = estado('p001', { estrellas: 3, enfriaEl: f(29) });
+    expect([nivelDe(undefined, HOY), nivelDe(estado('p001', { estrellas: 0 }), HOY), nivelDe(frio, HOY)]).toEqual(['nueva', 0, 2]);
+  });
   it.each<[string, Que, number, number, Partial<Estado>, [number, number]]>([
     ['todo sin ver', 'seguir', 0, 100, {}, [0, 10]],
     ['40 flojas de ayer y 100 nuevas', 'seguir', 40, 100, {}, [7, 3]],

@@ -1,5 +1,5 @@
 // Lo que se puede preguntar en cada ejercicio, sacado del contenido.
-import { elegir, type Progreso, type Que } from './elegir';
+import { elegir, NIVELES, nivelDe, type Nivel, type Progreso, type Que } from './elegir';
 import { crearEnteras, type Entera } from './frases';
 import { enGrupo, type DeNorma } from './normas';
 import type { EnTanda } from './orden';
@@ -104,8 +104,30 @@ export function crearPreguntas(c: Contenido): Record<Modo, Pregunta[]> {
 const elementos = (preguntas: readonly Pregunta[]) =>
   [...new Map(preguntas.map((p) => [p.elemento, p])).values()].map((p) => ({ id: p.elemento, punto: p.punto, orden: p.orden, es: p.palabra.es }));
 
+/** Lo que se pide a mano. Una lista vacía es que da igual. */
+export interface Filtro {
+  puntos: readonly number[];
+  niveles: readonly Nivel[];
+  /** En las frases, con un hueco o escritas enteras. */
+  forma?: 'hueco' | 'entera' | undefined;
+}
+
+const nivelesDe = ({ niveles }: Filtro): readonly Nivel[] => (niveles.length ? niveles : NIVELES);
+
+/** Las preguntas de esos puntos y de esa forma. Una frase entera no lleva una palabra distinta del español sin ver. */
+export function filtrar(preguntas: readonly Pregunta[], { puntos, forma }: Filtro, vistas: ReadonlySet<string>): Pregunta[] {
+  return preguntas.filter((p) => (!puntos.length || puntos.includes(p.punto)) && (!forma || (forma === 'hueco' ? p.hueco : seEntiende(p, vistas))));
+}
+
+/** Cuántas palabras o estructuras hay así. */
+export function cuantasHay(preguntas: readonly Pregunta[], filtro: Filtro, { estados }: Pick<Progreso, 'estados'>, ahora: string): number {
+  const de = new Map(estados.map((e) => [e.id, e]));
+  return elementos(filtrar(preguntas, filtro, new Set(de.keys()))).filter((x) => nivelesDe(filtro).includes(nivelDe(de.get(x.id), ahora))).length;
+}
+
 /** Qué palabras o estructuras tocan en un ejercicio. Los huecos de palabras solo llevan las que ya se han visto. */
-export function tocan(modo: Exclude<Modo, 'normas'>, que: Que, preguntas: readonly Pregunta[], progreso: Progreso, ahora: string): string[] {
+export function tocan(modo: Exclude<Modo, 'normas'>, que: Que, preguntas: readonly Pregunta[], progreso: Progreso, ahora: string, filtro?: Filtro): string[] {
+  if (filtro) return elegir('seguir', elementos(preguntas), progreso, ahora, nivelesDe(filtro)).map((p) => p.id);
   const de = (q: Que): string[] => elegir(q, elementos(preguntas), progreso, ahora).map((p) => p.id);
   if (modo === 'frases') return de('flojas');
   if (modo === 'escribir') return de(que);
@@ -149,13 +171,16 @@ export function tocanDeNormas(
     .filter((p, i, todas) => todas.findIndex((otra) => otra.deNorma?.par === p.deNorma?.par) === i);
 }
 
+const seEntiende = ({ entera }: Pregunta, vistas: ReadonlySet<string>): boolean =>
+  entera !== undefined && entera.palabras.every((x) => vistas.has(x.id) || x.parecido !== 'distinta');
+
 /**
- * De una palabra, si toca en hueco o en una frase entera. Entera desde dos estrellas, o si se pide así,
+ * De una palabra, si toca en hueco o en una frase entera. Entera desde dos estrellas,
  * y nunca con una palabra distinta del español que aún no se haya visto.
  */
 export function deFrases(preguntas: readonly Pregunta[], estrellas: number, vistas: ReadonlySet<string>): Pregunta[] {
   const huecos = preguntas.filter((p) => p.hueco);
-  const enteras = preguntas.filter((p) => p.entera?.palabras.every((x) => vistas.has(x.id) || x.parecido !== 'distinta'));
+  const enteras = preguntas.filter((p) => seEntiende(p, vistas));
   return estrellas >= 2 && enteras.length ? enteras : huecos;
 }
 
