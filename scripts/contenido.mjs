@@ -3,6 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { leerCsv } from './csv.mjs';
+import { diccionarioParaLaApp } from './diccionario.mjs';
 import { paraLaApp } from './para-la-app.mjs';
 import { comprobarRegistro, escribirRegistro, FICHERO, identidades, leerRegistro } from './registro.mjs';
 import { COLUMNAS, TABLAS, validar, validarParecidas } from './validar.mjs';
@@ -33,4 +34,7 @@ if (errores.length) {
 }
 
 mkdirSync('src/generado', { recursive: true });
-writeFileSync('src/generado/contenido.json', JSON.stringify({ ...paraLaApp(tablas), ...parecidas }) + '\n');
+const contenido = paraLaApp(tablas);
+writeFileSync('src/generado/contenido.json', JSON.stringify({ ...contenido, ...parecidas }) + '\n');
+const diccionario = diccionarioParaLaApp(...['diccionario', 'formas-es'].map((n) => leerCsv(readFileSync(`content/${n}.csv`, 'utf8'))), contenido.palabras);
+writeFileSync('src/generado/diccionario.json', JSON.stringify(diccionario) + '\n');

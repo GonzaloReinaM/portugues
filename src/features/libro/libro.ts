@@ -1,3 +1,5 @@
+import { HALLADAS } from '../../core/ajustes';
+import type { Grande } from '../../core/buscar';
 import { COLORES, colorDe, type Color } from '../../core/elegir';
 import type { Diccionario } from '../../core/diccionario';
 import type { Contenido, Estado, Estructura, Palabra, Verbo } from '../../core/tipos';
@@ -7,7 +9,7 @@ import { boton, el } from '../../ui/el';
 import type { Fichas } from '../../ui/ficha';
 import { estrellasDe } from '../../ui/estrellas';
 import { paginaGramatica, paginaNorma } from '../../ui/gramatica';
-import { listaExpresiones, listaFichas, paginaVerbo, plegado } from './listas';
+import { listaDiccionario, listaExpresiones, listaFichas, paginaVerbo, plegado } from './listas';
 
 const VISTAS = ['vocabulario', 'verbos', 'gramatica', 'puntos'] as const;
 type Vista = (typeof VISTAS)[number];
@@ -22,10 +24,12 @@ interface Entorno {
   /** Al llegar desde un contador de Inicio, solo las de ese color. */
   color?: Color | undefined;
   buscando: boolean;
+  /** El diccionario grande. Se carga al buscar. */
+  grande: () => Promise<Grande>;
   practicar: (punto: number) => void;
 }
 
-export async function pantallaLibro({ contenido, diccionario, fichas, almacen, nota, alFallar, color, buscando, practicar }: Entorno): Promise<HTMLElement> {
+export async function pantallaLibro({ contenido, diccionario, fichas, almacen, nota, alFallar, color, buscando, practicar, grande }: Entorno): Promise<HTMLElement> {
   const estados = new Map((await almacen.estados()).map((e) => [e.id, e]));
   const ahora = new Date().toISOString();
   const cuerpo = el('div');
@@ -33,6 +37,7 @@ export async function pantallaLibro({ contenido, diccionario, fichas, almacen, n
   const campo = el('input', { type: 'search', ariaLabel: t('libro.buscar'), placeholder: t('libro.buscar'), autocomplete: 'off' });
   let vista: Vista = 'vocabulario';
   let filtro = color;
+  let cargado: Grande | undefined;
 
   const guardar = async (e: Estado): Promise<void> => {
     await almacen.guardar({ estados: [e] });
@@ -76,11 +81,23 @@ export async function pantallaLibro({ contenido, diccionario, fichas, almacen, n
     ]),
   };
 
+  /** Primero las del curso. Las del diccionario salen debajo, y hasta que no se ha cargado no se dice que no hay. */
+  function halladas(consulta: string): Node[] {
+    const delCurso = diccionario.buscar(consulta, cargado?.lemas(consulta));
+    const otras = cargado?.buscar(consulta) ?? [];
+    if (!delCurso.length && !otras.length) return cargado ? [el('p', { className: 'gris', textContent: t('libro.nada') })] : [];
+    return [
+      ...(delCurso.length ? [lista(delCurso)] : []),
+      ...(otras.length ? [el('h2', { textContent: t('libro.diccionario') }), el('p', { className: 'gris', textContent: t('libro.delDiccionario') }), listaDiccionario(otras.slice(0, HALLADAS))] : []),
+      ...(otras.length > HALLADAS ? [el('p', { className: 'gris', textContent: t('libro.hayMas') })] : []),
+    ];
+  }
+
   function pintar(): void {
     const consulta = campo.value.trim();
     if (consulta) {
-      const halladas = diccionario.buscar(consulta);
-      cuerpo.replaceChildren(halladas.length ? lista(halladas) : el('p', { className: 'gris', textContent: t('libro.nada') }));
+      if (!cargado) grande().then((g) => { cargado = g; if (campo.value.trim()) pintar(); }).catch(alFallar);
+      cuerpo.replaceChildren(...halladas(consulta));
     } else cuerpo.replaceChildren(...vistas[vista]());
     for (const b of barra.querySelectorAll('button')) b.ariaCurrent = !consulta && b.dataset['vista'] === vista ? 'page' : null;
   }

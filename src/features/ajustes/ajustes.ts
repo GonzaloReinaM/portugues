@@ -26,6 +26,7 @@ export async function pantallaAjustes(almacen: Almacen, nota: HTMLElement, alFal
     ultima,
     el('p', { className: 'gris', textContent: t(protegido ? 'ajustes.protegido.si' : 'ajustes.protegido.no') }),
     el('p', { className: 'gris', textContent: t('ajustes.licencia') }),
+    el('p', { className: 'gris', textContent: t('ajustes.diccionario') }),
     el('p', { className: 'gris', textContent: t('ajustes.letra') }),
     el('p', { className: 'gris', textContent: t('ajustes.version', { v: __VERSION__ }) }),
   );

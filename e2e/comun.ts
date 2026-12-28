@@ -135,5 +135,6 @@ export const pocoContraste = (page: Page) => page.evaluate(() => {
     ...conTexto.flatMap((e) => mirar(e.textContent, getComputedStyle(e).color, e)),
     ...[...document.querySelectorAll('button.icono')].flatMap((e) => mirar(e.ariaLabel ?? '', getComputedStyle(e).color, e)),
     ...[...document.querySelectorAll('input')].flatMap((e) => mirar(e.placeholder, getComputedStyle(e, '::placeholder').color, e)),
+    ...[...document.querySelectorAll('input, textarea')].flatMap((e) => mirar(`lo escrito en ${e.ariaLabel ?? ''}`, getComputedStyle(e).color, e)),
   ];
 });

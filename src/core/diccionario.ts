@@ -1,3 +1,4 @@
+import { ordenarHalladas } from './buscar';
 import { paraBuscar } from './texto';
 import type { Contenido, Ejemplo, Norma, Palabra, Verbo } from './tipos';
 
@@ -37,11 +38,9 @@ export function crearDiccionario(c: Contenido) {
       const p = candidatas.find((x) => clave(x.pt) === clave(forma)) ?? candidatas[0];
       return p && abrir(p);
     },
-    /** En los dos idiomas, sin tildes, con formas y con cualquiera de las traducciones. */
-    buscar(consulta: string): Palabra[] {
-      const q = paraBuscar(consulta);
-      if (!q) return [];
-      return entradas.filter((e) => [...e.formas, ...e.palabra.es].some((f) => paraBuscar(f).startsWith(q))).map((e) => e.palabra);
+    /** En los dos idiomas, sin tildes, con formas y con cualquiera de las traducciones. `lemas` son de qué palabra española viene lo buscado. */
+    buscar(consulta: string, lemas: readonly string[] = []): Palabra[] {
+      return ordenarHalladas(entradas.map((e) => ({ de: e.palabra, claves: [...e.formas, ...e.palabra.es].map(paraBuscar) })), consulta, lemas);
     },
   };
 }

@@ -13,6 +13,9 @@ export const POR_TANDA = 10;
 /** De ellas, las que no se han visto nunca al seguir practicando. */
 export const NUEVAS_POR_TANDA = 3;
 
+/** Del diccionario, cuántas se enseñan al buscar. */
+export const HALLADAS = 30;
+
 /** Días sin bajar la copia tras los que se recuerda. */
 export const DIAS_SIN_COPIA = 7;
 

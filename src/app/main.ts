@@ -9,6 +9,7 @@ import { pantallaInicio } from '../features/inicio/inicio';
 import { pantallaLibro } from '../features/libro/libro';
 import { crearDetector } from '../core/detectar';
 import type { Color, Que } from '../core/elegir';
+import { crearGrande, type Grande } from '../core/buscar';
 import { crearDiccionario } from '../core/diccionario';
 import { crearPreguntas, modoDe, type Filtro, type Modo } from '../core/preguntas';
 import { detalleDe } from '../core/texto';
@@ -59,6 +60,7 @@ function alFallar(e: unknown): void {
 async function arrancar(): Promise<void> {
   const almacen = await abrirAlmacen();
   const diccionario = crearDiccionario(datos);
+  let grande: Promise<Grande> | undefined;
   const detectar = crearDetector(datos, diccionario);
   const preguntas = crearPreguntas(datos);
   const textos = crearTextos(datos);
@@ -96,6 +98,11 @@ async function arrancar(): Promise<void> {
       }),
       libro: () => pantallaLibro({
         contenido: datos, diccionario, fichas, almacen, nota: nota.icono, alFallar, color: sitio.color, buscando: sitio.buscando ?? false,
+        // Si no carga, al volver a buscar se intenta otra vez.
+        grande: () => (grande ??= import('../generado/diccionario.json').then((d) => crearGrande(d.default)).catch((e: unknown) => {
+          grande = undefined;
+          throw e;
+        })),
         practicar: (punto) => {
           eleccion = { ...eleccion, puntos: [punto] };
           ir({ pantalla: 'elegir' });

@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { anotar, bajarCopia, elegirCopia, sustituir, test } from './comun';
+import { anotar, bajarCopia, elegirCopia, pocoContraste, sustituir, test } from './comun';
 
 test('busco, toco una palabra, hago copia y la recupero', async ({ page }) => {
   await page.goto('./');
@@ -23,4 +23,25 @@ test('busco, toco una palabra, hago copia y la recupero', async ({ page }) => {
   await sustituir(page);
   // Un segundo toque borraría lo nuevo, así que el botón desaparece.
   await expect(page.getByRole('button', { name: 'Sustituir' })).toHaveCount(0);
+});
+
+test('sin red busco una que no está en el curso, y sale marcada como sin revisar', async ({ page, context }) => {
+  await page.goto('./');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await context.setOffline(true);
+  await page.reload();
+  await page.getByRole('button', { name: 'Libro' }).click();
+  await page.getByRole('searchbox').fill('cuchillo');
+  await expect(page.getByRole('heading', { name: 'Diccionario' })).toBeVisible();
+  await expect(page.getByText('No están en el curso y nadie las ha revisado')).toBeVisible();
+  await expect(page.getByRole('listitem').first()).toContainText('faca');
+  // También lo que se escribe tiene que verse.
+  expect(await pocoContraste(page)).toEqual([]);
+  // Las del curso van antes, también con una forma en español.
+  await page.getByRole('searchbox').fill('tengo');
+  await expect(page.getByRole('listitem').first()).toContainText('ter');
+  await page.getByRole('searchbox').fill('xyzxyz');
+  await expect(page.getByText('No aparece')).toBeVisible();
+  await page.getByRole('searchbox').fill('ca');
+  await expect(page.getByText('Hay más. Escribe más letras.')).toBeVisible();
 });

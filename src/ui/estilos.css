@@ -116,6 +116,7 @@ select { margin-top: var(--hueco); }
 .fila { align-items: center; padding: 0; }
 .fila > button.abre { flex: 1; min-width: 0; display: block; margin: 0; padding: 10px 0; border: 0; border-radius: 0; background: none; text-align: left; font-weight: 400; overflow-wrap: anywhere; }
 .fila span { display: block; }
+.fila.suelta p { flex: 1; min-width: 0; margin: 0; padding: 10px 0; overflow-wrap: anywhere; }
 .fila .fuerte { font-size: 18px; }
 .puntos { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; width: auto; min-width: 60px; min-height: var(--toque); margin: 0; padding: 0 4px; border: 0; background: none; color: var(--sin-ver); }
 .puntos i { width: 12px; height: 12px; border: 2px solid; border-radius: 50%; }
@@ -132,7 +133,7 @@ table { width: 100%; border-collapse: collapse; }
 th, td { padding: var(--hueco) 8px var(--hueco) 0; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: top; }
 th { font-weight: 600; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.entre > input, button.lupa { flex: 1; margin: 0; border-color: var(--fondo); background: var(--fondo); }
+.entre > input, button.lupa { flex: 1; margin: 0; border-color: var(--fondo); background: var(--fondo); color: var(--texto); }
 button.lupa { color: var(--gris); font-weight: 400; text-align: left; }
 .cabecera .vistas { margin: var(--hueco) 0 0; }
 .cabecera .vistas button { border-color: transparent; }

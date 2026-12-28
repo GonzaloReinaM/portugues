@@ -1,3 +1,4 @@
+import type { Entrada } from '../../core/buscar';
 import { traduccion } from '../../core/texto';
 import type { Estado, Expresion, Palabra, Verbo } from '../../core/tipos';
 import { t } from '../../i18n/t';
@@ -15,6 +16,12 @@ export function listaFichas(
   return el('ul', {}, ...entradas.map((f) =>
     fila(f.pt, traduccion(f), () => { fichas.abrir(f); }, estrellasDe(f.id, estados.get(f.id), guardar, alFallar)),
   ));
+}
+
+/** Las del diccionario no están en el curso: sin ficha ni estrellas. */
+export function listaDiccionario(entradas: Entrada[]): HTMLElement {
+  return el('ul', {}, ...entradas.map((e) => el('li', { className: 'fila suelta' },
+    el('p', {}, el('span', { className: 'fuerte', lang: 'pt-BR', textContent: e.pt }), el('span', { className: 'gris', textContent: traduccion(e) })), altavoz(e.pt))));
 }
 
 /** Un apartado que se abre al tocarlo. Lo de dentro se hace al abrirlo, para que la pantalla no pese. */
