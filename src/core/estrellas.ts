@@ -68,8 +68,8 @@ function malEscritas(e: Estado | undefined, ahora: string): string[] {
   return fechas.some((f) => mismoDia(f, ahora)) ? fechas : [...fechas, ahora];
 }
 
-/** Estrellas que se proponen al marcar un fallo. Una palabra gris que se falla queda en rojo. */
-export function propuesta(motivo: Exclude<Motivo, 'dedo'>, previo: Estado | undefined, ahora: string): Estrellas {
+/** Estrellas que se proponen al marcar un fallo. Una gris que se falla queda en rojo. Sin motivo, baja una. */
+export function propuesta(motivo: Exclude<Motivo, 'dedo'> | undefined, previo: Estado | undefined, ahora: string): Estrellas {
   if (motivo === 'no-me-salio') return 1;
   if (motivo === 'no-la-sabia' || !previo) return 0;
   const { estrellas } = alDia(previo, ahora);
@@ -85,7 +85,7 @@ export function fallar(
   id: string,
   previo: Estado | undefined,
   ahora: string,
-  motivo: Exclude<Motivo, 'dedo'>,
+  motivo: Exclude<Motivo, 'dedo'> | undefined,
   elegidas?: Estrellas,
 ): Estado {
   const antes = previo ? alDia(previo, ahora) : vacio(id, 0);

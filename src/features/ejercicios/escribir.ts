@@ -1,3 +1,4 @@
+import { cambiosDe, empezarTanda } from '../../core/contestar';
 import type { Detector } from '../../core/detectar';
 import type { Diccionario } from '../../core/diccionario';
 import { ordenar, type Paso } from '../../core/orden';
@@ -28,10 +29,15 @@ export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
   const { palabras, diccionario, detectar, almacen, fichas, alFallar } = entorno;
   const caja = el('section', { className: 'ejercicio' });
   const cabecera = crearCabecera(entorno.nota, entorno.salir);
+  /** Solo avanza cuando la respuesta ya está guardada. */
+  let tanda = empezarTanda('', 'escribir', [], '');
 
   async function empezar(): Promise<void> {
     const vistas = new Set((await almacen.estados()).map((e) => e.id));
-    pintar(ordenar(palabras, vistas), 0);
+    const pasos = ordenar(palabras, vistas);
+    const { id, fecha } = almacen.origen(__VERSION__);
+    tanda = empezarTanda(id, 'escribir', pasos.filter((p) => !p.ver).map((p) => p.palabra.id), fecha);
+    pintar(pasos, 0);
   }
 
   function pintar(pasos: Paso[], i: number): void {
@@ -68,11 +74,13 @@ export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
     async function guardar(enBlanco: boolean): Promise<void> {
       const escrito = enBlanco ? '' : campo.value;
       const deteccion = detectar(escrito, palabra);
-      const { resultado } = deteccion;
-      await almacen.guardar({ respuesta: {
+      const { resultado, motivo } = deteccion;
+      const cambio = cambiosDe({
         ...almacen.origen(__VERSION__),
         ejercicio: 'escribir', elemento: palabra.id, es: traduccion(palabra), escrito, buena: palabra.pt, resultado,
-      } });
+      }, motivo, await almacen.estado(palabra.id), tanda);
+      await almacen.guardar(cambio);
+      tanda = cambio.tanda;
       // En un acierto el campo se queda, sin verse, para que siga el teclado. En un fallo se quita y se cierra.
       if (resultado === 'mal') campo.remove();
       else campo.classList.add('fantasma');

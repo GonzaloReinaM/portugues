@@ -148,6 +148,10 @@ describe('fallar', () => {
     expect(propuesta(motivo, con(2), el(HOY))).toBe(dos);
     expect(fallar('w', con(2), el(HOY), motivo).estrellas).toBe(dos);
   });
+  it('sin motivo baja una, y una verde caducada cuenta como 2', () => {
+    const queda = (previo: Estado | undefined) => fallar('w', previo, el(HOY), undefined).estrellas;
+    expect([undefined, con(0), con(1), con(2), con(3), verdeDe(HOY - 22)].map(queda)).toEqual([0, 0, 0, 1, 2, 1]);
+  });
   it('no baja de 0', () => {
     expect(fallar('w', con(0), el(HOY), 'otra').estrellas).toBe(0);
   });

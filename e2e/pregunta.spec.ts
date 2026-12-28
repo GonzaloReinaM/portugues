@@ -10,7 +10,8 @@ import { servir } from './servidor';
 
 const campo = (page: Page) => page.getByRole('textbox', { name: 'Escribe en portugués' });
 const boton = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
-const respuestas = async (page: Page) => importar(await bajarCopia(page)).respuestas;
+const guardado = async (page: Page) => importar(await bajarCopia(page));
+const respuestas = async (page: Page) => (await guardado(page)).respuestas;
 
 /** Con lo que tarda un dedo entre uno y otro: ya ha guardado y ha cambiado el botón. */
 async function dosToques(page: Page, x: number, y: number): Promise<void> {
@@ -136,6 +137,7 @@ test('si no se puede guardar lo dice, no pasa y lo escrito sigue', async ({ page
   await expect(page.getByText('No se ha podido guardar. sin sitio')).toBeVisible();
   await expect(campo(page)).toHaveValue('oi');
   await expect(campo(page)).toBeEditable();
+  await expect(page.getByText('Bien', { exact: true })).toHaveCount(0);
   await boton(page, 'No la sé').click();
   await expect(boton(page, 'Comprobar')).toBeEnabled();
   await expect(campo(page)).toHaveValue('oi');
@@ -143,7 +145,50 @@ test('si no se puede guardar lo dice, no pasa y lo escrito sigue', async ({ page
   await boton(page, 'Comprobar').click();
   await expect(page.getByText('Bien', { exact: true })).toBeVisible();
   await expect(page.getByText('No se ha podido guardar')).toHaveCount(0);
-  expect(await respuestas(page)).toHaveLength(1);
+  const { respuestas: unas, marcas, tandas } = await guardado(page);
+  expect([unas.length, marcas.length, tandas.map((x) => x.posicion)]).toEqual([1, 0, [1]]);
+});
+
+test('si falla solo guardar las estrellas, no queda nada ni se ve la corrección', async ({ page }) => {
+  await abrir(page);
+  const antes = (await guardado(page)).estados;
+  await boton(page, 'Ejercicios').click();
+  await page.evaluate(() => {
+    const put = Object.getOwnPropertyDescriptor(IDBObjectStore.prototype, 'put')?.value as (...x: unknown[]) => IDBRequest<IDBValidKey>;
+    IDBObjectStore.prototype.put = function poner(this: IDBObjectStore, ...x: unknown[]) {
+      if (this.name === 'estados') throw new Error('sin sitio');
+      return put.apply(this, x);
+    };
+  });
+  await campo(page).fill('xyz');
+  await boton(page, 'Comprobar').click();
+  await expect(page.getByText('No se ha podido guardar. sin sitio')).toBeVisible();
+  await expect(page.getByText('No es esa')).toHaveCount(0);
+  const { respuestas: unas, estados, marcas, tandas } = await guardado(page);
+  expect({ unas, estados, marcas, tandas }).toEqual({ unas: [], estados: antes, marcas: [], tandas: [] });
+});
+
+test('cerrar nada más ver la corrección deja una respuesta y un cambio, y la copia lo lleva', async ({ page, context }) => {
+  await abrir(page);
+  await campo(page).fill('oi');
+  await boton(page, 'Comprobar').click();
+  await expect(page.getByText('Bien', { exact: true })).toBeVisible();
+  await boton(page, 'Siguiente').click();
+  await campo(page).fill('xyz');
+  await boton(page, 'Comprobar').click();
+  await page.getByText('No es esa').waitFor();
+  await page.close();
+
+  const otra = await context.newPage();
+  await otra.goto('./');
+  const { respuestas: unas, estados, marcas, tandas } = await guardado(otra);
+  expect(unas.map((r) => r.escrito)).toEqual(['oi', 'xyz']);
+  // Estaban todas en 0: solo cambian las dos contestadas, y solo sube la acertada.
+  expect(estados.filter((e) => e.vistaEl).map((e) => [e.id, e.estrellas]).toSorted())
+    .toEqual(unas.map((r, i) => [r.elemento, i ? 0 : 1]).toSorted());
+  const [primera, fallada] = unas;
+  expect(marcas.map((m) => m.respuesta)).toEqual([fallada?.id]);
+  expect(tandas).toMatchObject([{ id: primera?.tanda, posicion: 2, falladas: [fallada?.elemento] }]);
 });
 
 test('No la sé cuenta como fallo, sin lo escrito, y enseña la buena', async ({ page }) => {

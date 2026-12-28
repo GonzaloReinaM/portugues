@@ -15,7 +15,7 @@ export interface Deteccion {
   que: 'vacio' | 'buena' | 'pareja' | 'tilde' | 'verbo' | 'otra' | 'mal-escrita' | 'nada';
   resultado: Resultado;
   /** El que se propone. Sin él, se elige. */
-  motivo?: Motivo;
+  motivo?: Exclude<Motivo, 'dedo'>;
   suyo: Marcado;
   /** Aquello con lo que se compara: la que se pedía o la forma que más se parece. */
   buena: Marcado;
