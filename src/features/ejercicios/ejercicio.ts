@@ -43,7 +43,7 @@ interface Entorno {
   que: Que | Tanda;
   /** En las normas, cuáles. */
   grupo?: string | undefined;
-  /** En las frases, las palabras que se acaban de memorizar. */
+  /** En las frases, las palabras que se acaban de memorizar. Al escribir, las que se repasan. */
   de?: readonly string[] | undefined;
   /** Sigue con esas palabras en frases. */
   enFrases: (de: string[]) => void;
@@ -124,8 +124,8 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
         pregunta, palabras, quedan, cabecera, alFallar, delPortugues: aciertos === 0, seguir: pintar, guardar: (elegida) => guardarElegida(pregunta, elegida),
       }));
     } else if (pregunta.entera) {
-      caja.replaceChildren(...preguntarFrase(pregunta, pregunta.entera, {
-        quedan, cabecera, almacen, valen, parejas: entorno.parejas, fichas, alFallar, tanda, respuestaDe, seguir: pintar,
+      caja.replaceChildren(...preguntarFrase({ id: pregunta.id, pt: pregunta.palabra.pt, es: traduccion(pregunta.palabra) }, pregunta.entera, {
+        quedan, cabecera, almacen, valen, parejas: entorno.parejas, fichas, alFallar, tanda, respuestaDe: (escrito, resultado) => respuestaDe(pregunta, escrito, resultado), seguir: pintar,
         guardada: (cambio) => { ({ tanda } = cambio); if (cambio.vale) valen.push(cambio.vale); },
       }));
     } else preguntar(pregunta, quedan);
@@ -294,7 +294,7 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
   }
 
   const { que } = entorno;
-  if (typeof que === 'string') await empezar(que);
+  if (typeof que === 'string') await empezar(que, modo === 'escribir' && entorno.de ? preguntas.filter((p) => entorno.de?.includes(p.elemento)) : undefined);
   else await seguirCon(que);
   return caja;
 }

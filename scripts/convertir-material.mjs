@@ -23,6 +23,8 @@ export const MATERIAL = {
   ],
   'huecos-gramatica': ['id', 'estructura', 'frase_pt_con_hueco', 'respuesta', 'es'],
   'huecos-verbos': ['id', 'verbo', 'frase_pt_con_hueco', 'respuesta', 'es'],
+  textos: ['id', 'tipo', 'titulo', 'punto', 'estado'],
+  'textos-frases': ['id', 'texto', 'quien', 'pt', 'es'],
 };
 const REVISIONES = ['sin revisar', 'dudosa', 'revisada por otro agente', 'revisada por un brasileño'];
 
@@ -162,5 +164,8 @@ export function convertirMaterial(tablas, paginas) {
     })),
   };
   comprobarVuelta(tablas, convertido);
-  return { ...convertido, normas: conPractica(convertido.normas, tablas['huecos-normas']), huecos: convertirHuecos(tablas, convertido.verbos), expresiones: convertirExpresiones(tablas), gramatica: tablas.estructuras.map((e) => convertirEstructura(e, paginas)) };
+  return { ...convertido, normas: conPractica(convertido.normas, tablas['huecos-normas']), huecos: convertirHuecos(tablas, convertido.verbos), expresiones: convertirExpresiones(tablas),
+    textos: tablas.textos.map(({ estado, ...x }) => ({ ...x, revision: partirRevision(estado, x.id).revision, estado: 'activa' })),
+    dichos: tablas['textos-frases'].map((f) => ({ ...f, estado: 'activa' })),
+    gramatica: tablas.estructuras.map((e) => convertirEstructura(e, paginas)) };
 }

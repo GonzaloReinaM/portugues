@@ -146,7 +146,7 @@ button.contador { margin: 0; padding: 4px 0; min-height: 60px; border: 0; backgr
 .amarillo::before { background: var(--amarillo); }
 .verde::before { background: var(--verde); }
 button.modo { margin: 0; padding: 10px 2px; border: 0; background: var(--suave); font-size: 13px; }
-.modos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: var(--hueco); }
+.modos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: var(--hueco); }
 .modo span { display: block; line-height: 1.25; }
 .modo .dibujo { font-size: 28px; line-height: 1.4; }
 .opciones button { min-height: 56px; }
@@ -161,3 +161,16 @@ button.linea { border-color: transparent; background: none; color: var(--enlace)
 .suyas { display: flex; align-items: center; gap: var(--hueco); min-height: var(--toque); }
 .suyas p { margin: 0; }
 summary { min-height: var(--toque); padding: 12px 0; border-bottom: 1px solid var(--linea); font-weight: 600; }
+/* En un chat solo se mueve la conversación. Lo que hay que decir y el campo no se van. Al revés, el último mensaje sigue a la vista al salir el teclado. */
+.ejercicio.chat { height: calc(100dvh - 4px); }
+.chat .charla { flex: 1 1 120px; min-height: 120px; overflow-y: auto; display: flex; flex-direction: column-reverse; }
+.chat .pregunta { flex: none; padding-top: 8px; }
+.mensajes { display: flex; flex-direction: column; gap: 8px; }
+.globo { align-self: flex-start; max-width: 85%; padding: 10px 14px 0; border-radius: var(--radio); background: var(--suave); }
+.globo p { margin: 0; overflow-wrap: anywhere; }
+.globo > .gris { padding-bottom: 10px; }
+.globo.yo { align-self: flex-end; padding: 0 14px; background: var(--tinte); }
+.globo.yo button { min-height: var(--toque); margin: 0; padding: 0; border: 0; background: none; font-weight: 400; text-align: left; }
+.globo button.linea { width: auto; margin: 0; padding: 0; }
+.globo button.palabra { padding: 3px 0; }
+.leyendo button.palabra.marcada { background: var(--mal-fondo); color: var(--mal-texto); }

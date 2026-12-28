@@ -1,0 +1,145 @@
+import { expect, type Page } from '@playwright/test';
+import { crearTextos, pasosDe, type Texto } from '../src/core/textos';
+import type { Contenido, Estado } from '../src/core/tipos';
+import generado from '../src/generado/contenido.json' with { type: 'json' };
+import { bajarCopia, boton, campo, conProgreso, pocoContraste, test } from './comun';
+
+const curso = generado as Contenido;
+const textos = crearTextos(curso);
+const uno = (tipo: Texto['tipo']): Texto => {
+  const x = textos.find((y) => y.tipo === tipo);
+  if (!x) throw new Error(`falta un ${tipo}`);
+  return x;
+};
+const idDe = (pt: string): string => curso.palabras.find((p) => p.pt === pt)?.id ?? '';
+const enCaja = (page: Page, texto: Texto) => page.locator('.caja').filter({ hasText: texto.titulo });
+const responder = async (page: Page, escrito: string): Promise<void> => {
+  await campo(page).fill(escrito);
+  await boton(page, 'Comprobar').click();
+};
+const estrellasDe = (copia: string): Map<string, number> => new Map(copia.split('\n').filter((l) => l.includes('"estrellas"'))
+  .map((l) => JSON.parse(l) as Estado).map((e) => [e.id, e.estrellas]));
+
+test('un texto al portugués se deja a medias, se hace otra cosa y se sigue en la misma frase', async ({ page }) => {
+  const texto = uno('texto');
+  const [primera, segunda] = texto.frases;
+  await page.goto('./');
+  await boton(page, 'Textos').click();
+  await enCaja(page, texto).getByRole('button', { name: 'Al portugués' }).click();
+  await expect(page.locator('h1')).toHaveText(primera?.es ?? '');
+  await responder(page, primera?.pt ?? '');
+  await expect(page.getByText('Bien', { exact: true })).toBeVisible();
+  await boton(page, 'Siguiente').click();
+  await expect(page.locator('h1')).toHaveText(segunda?.es ?? '');
+  await boton(page, 'Salir').click();
+  // Desde Inicio se sigue, y otra tanda no lo pierde.
+  await expect(page.getByRole('button', { name: /Seguir donde ibas/ })).toContainText('Quedan 6');
+  await boton(page, 'Seguir practicando').click();
+  await boton(page, 'Salir').click();
+  await boton(page, 'Textos').click();
+  await enCaja(page, texto).getByRole('button', { name: 'Al portugués, quedan 6' }).click();
+  await expect(page.locator('h1')).toHaveText(segunda?.es ?? '');
+  await boton(page, 'Salir').click();
+  await page.getByRole('button', { name: /Seguir donde ibas/ }).click();
+  await expect(page.locator('h1')).toHaveText(segunda?.es ?? '');
+});
+
+test('leer un texto: lo que no toco pasa a 1, lo que toco no, y lo marcado sale para repasar', async ({ page }) => {
+  const texto = uno('texto');
+  await page.goto('./');
+  await boton(page, 'Textos').click();
+  await enCaja(page, texto).getByRole('button', { name: 'Al español' }).click();
+  await expect(page.getByText('Mi abuela está feliz.')).toBeHidden();
+  const palabra = (nombre: string) => page.locator('.leyendo').getByRole('button', { name: nombre, exact: true });
+  await palabra('feliz').click();
+  await boton(page, 'No la sabía').click();
+  await expect(page.locator('.leyendo .marcada')).toHaveText(['feliz']);
+  expect(await pocoContraste(page)).toEqual([]);
+  await palabra('avó').click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Cerrar' }).click();
+  for (const { es } of texto.frases) {
+    await boton(page, 'Ver traducción').click();
+    await expect(page.getByText(es, { exact: true })).toBeVisible();
+    await boton(page, 'Siguiente').click();
+    if (es === texto.frases[0]?.es) await expect(page.locator('.leyendo')).toContainText('Amanhã');
+  }
+  // Al final sale entero, con lo marcado.
+  await expect(page.getByRole('heading', { name: 'Hecho' })).toBeVisible();
+  await expect(page.locator('.caja')).toHaveCount(texto.frases.length);
+  await expect(page.locator('.fila')).toHaveCount(1);
+  await expect(page.locator('.fila')).toContainText('feliz');
+  await boton(page, 'Repasar estas').click();
+  await expect(page.getByText('Queda 1')).toBeVisible();
+  await expect(page.locator('section h1')).toHaveText('feliz');
+  await boton(page, 'Salir').click();
+  await boton(page, 'Textos').click();
+  await expect(enCaja(page, texto)).toContainText('Hecho');
+  await boton(page, 'Ocultar los hechos').click();
+  await expect(enCaja(page, texto)).toHaveCount(0);
+  await page.reload();
+  await boton(page, 'Textos').click();
+  await expect(boton(page, 'Ver también los hechos')).toBeVisible();
+  await expect(enCaja(page, texto)).toHaveCount(0);
+  const copia = await bajarCopia(page);
+  // Repasar es solo práctica.
+  expect(copia.split('\n').find((l) => l.includes('"ejercicio":"escribir"') && l.includes('"cola"'))).toContain('"fase":"repaso"');
+  const estrellas = estrellasDe(copia);
+  // *Avó* se tocó y vuelve a salir más adelante.
+  expect([estrellas.get(idDe('feliz')), estrellas.get(idDe('festa')), estrellas.get(idDe('avó'))]).toEqual([0, 1, undefined]);
+});
+
+test('un chat: contesto, marco lo que no sabía, salgo y sigo en el mismo mensaje', async ({ page }) => {
+  const texto = uno('chat');
+  const [uno1, dos] = pasosDe(texto);
+  await page.goto('./');
+  await boton(page, 'Chats').click();
+  await enCaja(page, texto).getByRole('button', { name: 'Empezar' }).click();
+  await expect(page.locator('h1')).toHaveText(uno1?.escribe?.es ?? '');
+  await expect(page.locator('.globo')).toHaveCount(1);
+  await responder(page, 'oi');
+  // Marcar fallos es opcional.
+  await boton(page, 'Siguiente').click();
+  await expect(page.locator('h1')).toHaveText(dos?.escribe?.es ?? '');
+  await expect(page.locator('.globo')).toHaveCount(3);
+  // En la conversación queda la buena, y lo mío sale al tocarla.
+  await boton(page, uno1?.escribe?.pt ?? '').click();
+  await expect(page.getByText('Escribiste oi')).toBeVisible();
+  // Una de un mensaje recibido que no sabía.
+  await page.locator('.leyendo').getByRole('button', { name: 'vai', exact: true }).click();
+  await boton(page, 'No la sabía').click();
+  await expect(page.locator('.leyendo .marcada')).toHaveText(['vai']);
+  await responder(page, dos?.escribe?.pt ?? '');
+  await expect(page.getByText('Bien', { exact: true })).toBeVisible();
+  expect(await pocoContraste(page)).toEqual([]);
+  await boton(page, 'Siguiente').click();
+  await expect(page.locator('.globo')).toHaveCount(5);
+  await page.reload();
+  await page.getByRole('button', { name: /Seguir donde ibas/ }).click();
+  await expect(page.locator('.globo')).toHaveCount(5);
+  await expect(page.getByText('Quedan 13')).toBeVisible();
+  const estrellas = estrellasDe(await bajarCopia(page));
+  // *Ir* se marcó, *amanhã* se leyó sin tocar y *que* se escribió.
+  expect([estrellas.get(idDe('ir')), estrellas.get(idDe('amanhã')), estrellas.get(idDe('que'))]).toEqual([0, 1, 1]);
+});
+
+test('con el teclado abierto se ve el último mensaje, y el chat acaba leyendo la despedida', async ({ page }) => {
+  const texto = uno('chat');
+  const pasos = pasosDe(texto);
+  await conProgreso(page, [], {
+    tandas: [{ id: 't', ejercicio: 'chats', material: texto.id, cola: pasos.map((p) => p.id), posicion: pasos.length - 2, aciertos: {}, falladas: [], inicio: '2027-01-01T10:00:00.000Z' }],
+  });
+  await page.getByRole('button', { name: /Seguir donde ibas/ }).click();
+  await expect(campo(page)).toBeVisible();
+  const { width } = page.viewportSize() ?? { width: 400 };
+  await page.setViewportSize({ width, height: 440 });
+  await expect(page.locator('.leyendo').last().locator('.linea')).toBeInViewport({ ratio: 1 });
+  for (const pieza of [page.locator('h1'), campo(page), boton(page, 'Comprobar')]) await expect(pieza).toBeInViewport({ ratio: 1 });
+  await responder(page, pasos.at(-2)?.escribe?.pt ?? '');
+  await boton(page, 'Siguiente').click();
+  await expect(page.locator('.leyendo')).toContainText('Boa sorte');
+  await boton(page, 'Siguiente').click();
+  await expect(page.getByRole('heading', { name: 'Hecho' })).toBeVisible();
+  await expect(page.locator('.globo')).toHaveCount(texto.frases.length);
+  await boton(page, 'Ver la lista').click();
+  await expect(enCaja(page, texto)).toContainText('Hecho');
+});

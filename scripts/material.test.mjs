@@ -49,6 +49,11 @@ const material = () => ({
   expresiones: [fila('expresiones', { id: 'e1', expresion: 'Oi!', traduccion: '¡Hola!', punto: '1', con_quien: 'todos', region: 'una ciudad', fuente: 'una web', estado: 'dudosa' }), fila('expresiones', { id: 'e2', expresion: 'Falou', traduccion: 'Chao', punto: '10', con_quien: 'amigos', estado: 'sin revisar' })],
   'huecos-gramatica': [fila('huecos-gramatica', { id: 'h1', estructura: 'g01', frase_pt_con_hueco: '___ moro aqui.', respuesta: 'Eu', es: 'Vivo aquí.' })],
   'huecos-verbos': [fila('huecos-verbos', { id: 'hv1', verbo: 'ser', frase_pt_con_hueco: 'Eu ___ novo aqui', respuesta: 'sou', es: 'Soy nuevo aquí' })],
+  textos: [fila('textos', { id: 'c1', tipo: 'chat', titulo: 'La cuenta', punto: '1', estado: 'sin revisar' }), fila('textos', { id: 't9', tipo: 'texto', titulo: 'Otro', punto: '9', estado: 'sin revisar' })],
+  'textos-frases': [
+    fila('textos-frases', { id: 'c1-1', texto: 'c1', quien: 'otro', pt: 'Oi', es: 'Hola' }), fila('textos-frases', { id: 'c1-2', texto: 'c1', quien: 'yo', pt: 'A conta', es: 'La cuenta' }),
+    fila('textos-frases', { id: 't9-1', texto: 't9', pt: 'Copo', es: 'Vaso' }),
+  ],
 });
 const convertir = (cambio = () => undefined) => {
   const m = material();
@@ -105,7 +110,7 @@ describe('convertir el material', () => {
 
 describe('elegir lo que va en la app', () => {
   const nada = { palabrasHastaPunto: 0, palabras: [], normas: [], gramatica: [] };
-  const vacio = { palabras: [], ejemplos: [], verbos: [], normas: [], gramatica: [], huecos: [], expresiones: [] };
+  const vacio = { palabras: [], ejemplos: [], verbos: [], normas: [], gramatica: [], huecos: [], expresiones: [], textos: [], dichos: [] };
   it('hasta un punto, a mano o porque ya se publicó', () => {
     const van = (s, registro = new Map()) => seleccionar(convertir(), vacio, { ...nada, ...s }, registro).palabras.map((p) => p.id);
     expect(van({})).toEqual([]);
@@ -122,6 +127,14 @@ describe('elegir lo que va en la app', () => {
     expect(huecos({ gramatica: ['g01'] })).toEqual(['h1']);
     expect(huecos({ palabras: ['w2'] })).toEqual(['hv1']);
   });
+  it('los textos van por su punto o porque ya se publicaron, con sus frases', () => {
+    const van = (hasta, registro = new Map()) => {
+      const n = seleccionar(convertir(), vacio, { ...nada, palabrasHastaPunto: hasta }, registro);
+      return [n.textos.map((x) => x.id), n.dichos.map((x) => x.id)];
+    };
+    expect(van(1)).toEqual([['c1'], ['c1-1', 'c1-2']]);
+    expect(van(0, new Map([['t9', 'Otro']]))).toEqual([['t9'], ['t9-1']]);
+  });
   it('conserva lo que no sale del material, el orden y lo retirado', () => {
     const actual = { ...vacio, palabras: [{ id: 'x1', orden: '1', estado: 'retirada' }, { id: 'w3', orden: '2', es: 'viejo', estado: 'retirada' }] };
     const { palabras } = seleccionar(convertir(), actual, { ...nada, palabrasHastaPunto: 1 }, new Map([['w3', 'copo']]));
@@ -132,13 +145,19 @@ describe('elegir lo que va en la app', () => {
 });
 
 describe('validar y escribir', () => {
-  const elegido = () => seleccionar(convertir(), { palabras: [], ejemplos: [], verbos: [], normas: [], gramatica: [], huecos: [], expresiones: [] },
+  const elegido = () => seleccionar(convertir(), { palabras: [], ejemplos: [], verbos: [], normas: [], gramatica: [], huecos: [], expresiones: [], textos: [], dichos: [] },
     { palabrasHastaPunto: 9, palabras: [], normas: ['n01'], gramatica: ['g01'] }, new Map());
   it('una expresión no lleva a la app ni su fuente ni su región', () => {
     const [e, ...otras] = paraLaApp(elegido()).expresiones;
     expect(otras).toEqual([]);
     expect(e).toMatchObject({ id: 'e1', pt: 'Oi!', es: '¡Hola!', punto: 1, conQuien: 'todos', revision: 'dudosa' });
     expect(JSON.stringify(convertir().expresiones)).not.toMatch(/ciudad|web/);
+  });
+  it('un chat llega con sus mensajes en orden y quién los dice', () => {
+    expect(paraLaApp(elegido()).textos[0]).toEqual({
+      id: 'c1', tipo: 'chat', titulo: 'La cuenta', punto: 1, revision: 'sin revisar',
+      frases: [{ id: 'c1-1', quien: 'otro', pt: 'Oi', es: 'Hola' }, { id: 'c1-2', quien: 'yo', pt: 'A conta', es: 'La cuenta' }],
+    });
   });
   it('lo convertido pasa el validador también después de escribirlo', () => {
     const { gramatica, ...tablas } = elegido();
@@ -154,6 +173,10 @@ describe('validar y escribir', () => {
     ['verbo sin su palabra', (t) => { t.verbos[0].palabra = 'w99'; }, 'la palabra w99 no existe'],
     ['hueco de algo que no existe', (t) => { t.huecos[0].elemento = 'g99'; }, 'no hay verbo ni gramática g99'],
     ['frase sin hueco', (t) => { t.huecos[0].pt = 'Eu moro aqui.'; }, 'tiene que haber un hueco'],
+    ['un tipo que no es texto ni chat', (t) => { t.textos[0].tipo = 'carta'; }, 'el tipo "carta" no existe'],
+    ['un mensaje sin quién', (t) => { t.dichos[0].quien = ''; }, 'no se sabe quién las dice'],
+    ['un texto sin frases', (t) => { t.dichos = []; }, 'c1: le faltan frases'],
+    ['una frase de un texto que no existe', (t) => { t.dichos[0].texto = 'c9'; }, 'el texto c9 no existe'],
     ['fila de gramática corta', (t) => { t.gramatica[0].filas[0] = ['yo']; }, 'otro número de columnas'],
   ])('avisa de %s', (_caso, romper, mensaje) => {
     const t = Object.fromEntries(Object.entries(COLUMNAS).map(([n, c]) => [n, leerCsv(escribirCsv(c, elegido()[n]))]));

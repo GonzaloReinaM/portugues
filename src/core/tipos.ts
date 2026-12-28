@@ -96,7 +96,25 @@ export interface Expresion extends Par {
   revision: Revision;
 }
 
+/** Una frase de un texto o un mensaje de un chat. */
+export interface Dicho extends Par {
+  id: string;
+  /** En un chat, quién habla. */
+  quien: '' | 'yo' | 'otro';
+}
+
+/** Un texto o un chat. */
+export interface Material {
+  id: string;
+  tipo: 'texto' | 'chat';
+  titulo: string;
+  punto: number;
+  revision: Revision;
+  frases: Dicho[];
+}
+
 export interface Contenido {
+  textos: Material[];
   palabras: Palabra[];
   normas: Norma[];
   ejemplos: Ejemplo[];

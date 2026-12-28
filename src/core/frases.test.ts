@@ -15,7 +15,7 @@ describe('frase entera', () => {
     ['Cê toma café com leite? Tomo sim', CAFE], ['você toma café com leite tomo sim', CAFE],
     ['É um presente pra senhora', 'É um presente para a senhora'], ['É um presente para a senhora', 'É um presente pra senhora'], ['pro senhor', 'para o senhor'],
     ['Vamo pra casa', 'Vamos para casa'], ['É tão bom', 'É tão bom'], ['Eles tão bem', 'Eles estão bem'],
-    ['A casa de minha mãe', 'A casa da minha mãe'], ['A casa da minha mãe', 'A casa de minha mãe'], ['Está em seu quarto', 'Está no seu quarto'],
+    ['A casa de minha mãe', 'A casa da minha mãe'], ['Então eu pago', 'Ah, então eu pago!'], ['ah então pago', 'Ah, então eu pago!'], ['A casa da minha mãe', 'A casa de minha mãe'], ['Está em seu quarto', 'Está no seu quarto'],
   ])('«%s» vale por «%s»', (escrita, buena) => { expect(ver(escrita, buena).resultado).toBe('bien'); });
 
   it.each([

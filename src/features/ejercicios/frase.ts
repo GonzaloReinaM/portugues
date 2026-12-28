@@ -2,8 +2,6 @@ import { cambiosDeFrase, type ArregloDeFrase, type DeLaFrase } from '../../core/
 import type { Cambios } from '../../core/contestar';
 import { normalizar } from '../../core/corregir';
 import { acertadas, compararFrase, type Comparada, type Entera } from '../../core/frases';
-import type { Pregunta } from '../../core/preguntas';
-import { traduccion } from '../../core/texto';
 import type { Contenido, Palabra, Respuesta, Tanda, Vale } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
@@ -13,6 +11,7 @@ import type { Fichas } from '../../ui/ficha';
 import { filaTeclas } from '../../ui/teclas';
 import { pausar, type Cabecera } from './cabecera';
 import { MOTIVOS } from './mandos';
+import { panelDe, trozosTocables } from './trozos';
 
 interface Con {
   quedan: string;
@@ -23,11 +22,27 @@ interface Con {
   fichas: Fichas;
   /** La de antes de responder. */
   tanda: Tanda;
-  respuestaDe: (p: Pregunta, escrito: string, resultado: Respuesta['resultado']) => Respuesta;
+  respuestaDe: (escrito: string, resultado: Respuesta['resultado']) => Respuesta;
   guardada: (cambio: Cambios) => void;
   seguir: () => void;
   alFallar: (e: unknown) => void;
+  /** En un chat, lo que se ha leído antes de contestar. */
+  leido?: Leido;
 }
+
+/** Palabras leídas en portugués. Las que no se sabían ya se han marcado. */
+export interface Leido {
+  palabras: Palabra[];
+  tocadas: ReadonlySet<string>;
+  noSabidas: ReadonlySet<string>;
+}
+
+/** Cómo estaban las palabras leídas, para guardarlo. */
+export const deLoLeido = ({ palabras, tocadas }: Leido, almacen: Almacen): Promise<DeLaFrase[]> => Promise.all(palabras.map(async ({ id }) =>
+  ({ id, acertada: false, leida: tocadas.has(id) ? 'tocada' as const : 'sin tocar' as const, previo: await almacen.estado(id) })));
+
+export const marcasDe = ({ palabras, noSabidas }: Leido): ArregloDeFrase['marcadas'] =>
+  Object.fromEntries(palabras.filter((p) => noSabidas.has(p.id)).map((p) => [p.id, 'no-la-sabia' as const]));
 
 interface Contestada {
   respuesta: Respuesta;
@@ -38,9 +53,11 @@ interface Contestada {
 const CLASES = { igual: '', libre: '', tilde: 'buena', falla: 'falla' };
 
 /** Una frase para escribirla entera. Al corregirla se tocan en la buena las palabras que se tuvieron mal. */
-export function preguntarFrase(pregunta: Pregunta, entera: Entera, con: Con): Node[] {
+export function preguntarFrase(pregunta: { id: string; pt: string; es: string }, entera: Entera, con: Con): [HTMLElement, HTMLElement] {
   const { almacen, fichas, alFallar } = con;
-  const { pt } = pregunta.palabra;
+  const { pt } = pregunta;
+  // Una que se ha leído y también se escribe se juzga por lo escrito.
+  const leido = con.leido && { ...con.leido, palabras: con.leido.palabras.filter((p) => !entera.palabras.some((x) => x.id === p.id)) };
   const campo = el('textarea', { rows: 2, lang: 'pt-BR', autocomplete: 'off', spellcheck: false, ariaLabel: t('ejercicio.empezar'), placeholder: t('ejercicio.empezar') });
   campo.setAttribute('autocorrect', 'off');
   campo.setAttribute('autocapitalize', 'none');
@@ -61,7 +78,7 @@ export function preguntarFrase(pregunta: Pregunta, entera: Entera, con: Con): No
     ok.disabled = true;
     noSe.disabled = true;
     preparar().then(async (c) => {
-      const cambio = cambiosDeFrase(c.respuesta, c.palabras, con.tanda, nuevo);
+      const cambio = cambiosDeFrase(c.respuesta, c.palabras, con.tanda, { ...nuevo, marcadas: { ...(leido && marcasDe(leido)), ...nuevo.marcadas } });
       await almacen.guardar(cambio);
       con.guardada(cambio);
       const primera = !contestada;
@@ -83,8 +100,11 @@ export function preguntarFrase(pregunta: Pregunta, entera: Entera, con: Con): No
     const bien = acertadas(entera, comparada);
     return {
       comparada,
-      respuesta: con.respuestaDe(pregunta, escrito, comparada.resultado),
-      palabras: await Promise.all(entera.palabras.map(async ({ id }) => ({ id, acertada: bien.includes(id), previo: await almacen.estado(id) }))),
+      respuesta: con.respuestaDe(escrito, comparada.resultado),
+      palabras: [
+        ...await Promise.all(entera.palabras.map(async ({ id }) => ({ id, acertada: bien.includes(id), previo: await almacen.estado(id) }))),
+        ...(leido ? await deLoLeido(leido, almacen) : []),
+      ],
     };
   }
 
@@ -98,28 +118,14 @@ export function preguntarFrase(pregunta: Pregunta, entera: Entera, con: Con): No
   /** Lo que se puede decir de una palabra: por qué se falló, o que estaba bien. */
   function porQue(p: Palabra): void {
     const { [p.id]: marcada, ...otras } = arreglo.marcadas;
-    fichas.mostrar(p.pt, el('h1', { lang: 'pt-BR', textContent: p.pt }), el('p', { textContent: traduccion(p) }),
-      ...MOTIVOS.map((m) => {
-        const b = boton(t(`arreglo.${m}`), () => { cambiar({ marcadas: { ...arreglo.marcadas, [p.id]: m } }); });
-        b.ariaPressed = String(marcada === m);
-        return b;
-      }),
-      ...(marcada ? [boton(t('frase.bien'), () => { cambiar({ marcadas: otras }); })] : []),
-      boton(t('frase.ficha'), () => { fichas.abrir(p); }));
+    panelDe(fichas, p, { motivos: MOTIVOS, marcada, marcar: (m) => { cambiar({ marcadas: m ? { ...arreglo.marcadas, [p.id]: m } : otras }); } });
   }
 
   function ensenar({ comparada: { buenas, suyas, resultado }, respuesta: { escrito } }: Contestada): void {
     const mal = resultado === 'mal' && !arreglo.vale;
-    let n = -1;
-    const buena = entera.trozos.map(({ texto, de }) => {
-      if (!de) return texto;
-      n += 1;
+    const buena = trozosTocables(entera, fichas, porQue, (n, id) => {
       const como = buenas[n] ?? 'igual';
-      const marcada = 'pt' in de && de.id in arreglo.marcadas;
-      return el('button', {
-        type: 'button', textContent: texto, onclick: () => { if ('pt' in de) porQue(de); else fichas.abrir(de); },
-        className: ['palabra', mal || como === 'tilde' ? CLASES[como].replace('falla', 'buena') : '', marcada ? 'marcada' : ''].filter(Boolean).join(' '),
-      });
+      return [mal || como === 'tilde' ? CLASES[como].replace('falla', 'buena') : '', id in arreglo.marcadas ? 'marcada' : ''];
     });
     campo.remove();
     formulario.querySelector('.teclas')?.remove();
@@ -149,5 +155,5 @@ export function preguntarFrase(pregunta: Pregunta, entera: Entera, con: Con): No
   };
   pausar([ok, noSe]);
   queueMicrotask(() => { campo.focus(); });
-  return [con.cabecera(con.quedan, el('h1', { textContent: traduccion(pregunta.palabra) })), formulario];
+  return [con.cabecera(con.quedan, el('h1', { textContent: pregunta.es })), formulario];
 }

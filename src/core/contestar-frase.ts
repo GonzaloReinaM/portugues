@@ -1,7 +1,7 @@
-// Lo que cambia al escribir una frase entera: suben las palabras que están bien y bajan solo las que se marcan.
+// Lo que cambia al escribir una frase entera, o al leer una en portugués. Al escribir suben las palabras que están bien y bajan solo las que se marcan.
 import { avanzar, esPractica } from './avanzar';
 import type { Cambios } from './contestar';
-import { acertar, fallar } from './estrellas';
+import { acertar, fallar, leer, type Donde } from './estrellas';
 import { idMarca, type Estado, type MotivoDeFallo, type Respuesta, type Tanda } from './tipos';
 
 export interface ArregloDeFrase {
@@ -14,17 +14,22 @@ export interface ArregloDeFrase {
 export interface DeLaFrase {
   id: string;
   acertada: boolean;
+  /** Solo está en lo que se ha leído. Si se tocó no se da por sabida. */
+  leida?: 'sin tocar' | 'tocada';
   previo: Estado | undefined;
 }
 
+const DONDE: Partial<Record<Respuesta['ejercicio'], Donde>> = { textos: 'texto', chats: 'chat' };
+
 /** `palabras` y `tanda` son de antes de responder, también al marcar después. Así se puede deshacer. */
 export function cambiosDeFrase(respuesta: Respuesta, palabras: readonly DeLaFrase[], tanda: Tanda, { vale, marcadas }: ArregloDeFrase): Cambios {
-  const { id, elemento, fecha, frase } = respuesta;
+  const { id, elemento, fecha, frase, ejercicio } = respuesta;
   const practica = esPractica(tanda, elemento);
   const nuevas = palabras.map((p) => {
     const motivo = marcadas[p.id];
-    const estado = motivo ? fallar(p.id, p.previo, fecha, motivo)
-      : p.acertada || vale ? acertar(p.id, p.previo, fecha, 'frase') : p.previo;
+    const alEscribir = (): Estado | undefined => (p.acertada || vale ? acertar(p.id, p.previo, fecha, DONDE[ejercicio] ?? 'frase') : p.previo);
+    const alLeer = (): Estado | undefined => (p.leida === 'tocada' ? p.previo : leer(p.id, p.previo, fecha));
+    const estado = motivo ? fallar(p.id, p.previo, fecha, motivo) : p.leida ? alLeer() : alEscribir();
     return { ...p, motivo, estado };
   });
   const resultado = vale ? 'bien' : respuesta.resultado;

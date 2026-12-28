@@ -1,0 +1,72 @@
+id,texto,quien,pt,es,estado
+t01-01,t01,,A minha avó está feliz.,Mi abuela está feliz.,activa
+t01-02,t01,,Amanhã a gente tem uma festa.,Mañana tenemos una fiesta.,activa
+t01-03,t01,,Ela tem oitenta anos e sai de casa todo dia.,Tiene ochenta años y sale de casa todos los días.,activa
+t01-04,t01,,"O meu avô tem medo da festa, porque a família é muito grande.","Mi abuelo tiene miedo de la fiesta, porque la familia es muy grande.",activa
+t01-05,t01,,"Ele entra, fala com uma pessoa, toma um copo de leite e já pensa em dormir.","Entra, habla con una persona, se toma un vaso de leche y ya piensa en dormir.",activa
+t01-06,t01,,Mas a minha avó olha para ele e fala que ninguém dorme na festa dela.,Pero mi abuela lo mira y dice que nadie duerme en su fiesta.,activa
+t01-07,t01,,"Então ele fica na porta a noite toda, com sono, e fala tchau para todas as pessoas que passam.","Entonces se queda en la puerta toda la noche, con sueño, y dice adiós a todas las personas que pasan.",activa
+t02-01,t02,,Eu sempre estou com sono.,Siempre tengo sueño.,activa
+t02-02,t02,,O meu ônibus passa às oito.,Mi autobús pasa a las ocho.,activa
+t02-03,t02,,Eu saio de casa às sete e vou a pé até a estação.,Salgo de casa a las siete y voy a pie hasta la estación.,activa
+t02-04,t02,,Lá eu sempre encontro um senhor que fala com todas as pessoas.,Allí siempre me encuentro a un señor que habla con todas las personas.,activa
+t02-05,t02,,"Ele me conta coisas da família dele, da escola do neto e do trabalho da neta.","Me cuenta cosas de su familia, de la escuela del nieto y del trabajo de la nieta.",activa
+t02-06,t02,,"Quando o ônibus passa, ele entra comigo, fica do meu lado e fala até a cidade.","Cuando pasa el autobús, entra conmigo, se queda a mi lado y habla hasta la ciudad.",activa
+t02-07,t02,,"Eu não consigo dormir, mas agora conheço a família dele muito bem e, quando ele não está, espero por ele.","No consigo dormir, pero ahora conozco muy bien a su familia y, cuando él no está, lo espero.",activa
+c01-01,c01,otro,Oi! Tudo bem?,¡Hola! ¿Qué tal?,activa
+c01-02,c01,yo,"Oi, cara! Tudo bem, e você?","¡Hola, tío! Bien, ¿y tú?",activa
+c01-03,c01,otro,Tô bem. Cê vai na festa amanhã?,Estoy bien. ¿Vas a la fiesta mañana?,activa
+c01-04,c01,yo,Que festa?,¿Qué fiesta?,activa
+c01-05,c01,otro,"A festa da escola, cara!","¡La fiesta de la escuela, tío!",activa
+c01-06,c01,yo,É verdade! Onde é?,¡Es verdad! ¿Dónde es?,activa
+c01-07,c01,otro,Na casa da minha sogra.,En casa de mi suegra.,activa
+c01-08,c01,yo,Na casa da sua sogra? Não entendo.,¿En casa de tu suegra? No entiendo.,activa
+c01-09,c01,otro,É que a casa dela é muito grande.,Es que su casa es muy grande.,activa
+c01-10,c01,yo,E ela tá feliz com a festa?,¿Y ella está contenta con la fiesta?,activa
+c01-11,c01,otro,Não. Ela tem medo da gente.,No. Nos tiene miedo.,activa
+c01-12,c01,yo,Eu também tenho medo dela.,Yo también le tengo miedo a ella.,activa
+c01-13,c01,otro,Ela sai às oito e só volta às dez.,Sale a las ocho y no vuelve hasta las diez.,activa
+c01-14,c01,yo,Então a festa acaba às dez?,¿Entonces la fiesta acaba a las diez?,activa
+c01-15,c01,otro,Às nove! Às dez ela já tá na porta.,¡A las nueve! A las diez ya está en la puerta.,activa
+c01-16,c01,yo,Tá bom. Eu levo alguma coisa?,Vale. ¿Llevo algo?,activa
+c01-17,c01,otro,"Leva gelo, por favor. E leite condensado.","Lleva hielo, por favor. Y leche condensada.",activa
+c01-18,c01,yo,Leite condensado? Pra quem?,¿Leche condensada? ¿Para quién?,activa
+c01-19,c01,otro,Pra minha sogra. Ela ama!,Para mi suegra. ¡Le encanta!,activa
+c01-20,c01,yo,Claro. E como eu vou pra lá?,Claro. ¿Y cómo voy para allá?,activa
+c01-21,c01,otro,De ônibus. Fica do lado da estação.,En autobús. Queda al lado de la estación.,activa
+c01-22,c01,yo,E pra voltar?,¿Y para volver?,activa
+c01-23,c01,otro,Eu te levo.,Te llevo yo.,activa
+c01-24,c01,yo,Obrigado! Eu passo na sua casa às sete?,¡Gracias! ¿Paso por tu casa a las siete?,activa
+c01-25,c01,otro,"Às sete não consigo. Às oito, na porta dela.","A las siete no puedo. A las ocho, en su puerta.",activa
+c01-26,c01,yo,E se ela abre a porta?,¿Y si abre ella la puerta?,activa
+c01-27,c01,otro,Então cê fala boa noite e entra com o leite condensado.,Entonces dices buenas noches y entras con la leche condensada.,activa
+c01-28,c01,yo,Tá certo. Até amanhã!,De acuerdo. ¡Hasta mañana!,activa
+c01-29,c01,otro,Até amanhã. Boa sorte!,Hasta mañana. ¡Buena suerte!,activa
+c02-01,c02,otro,"Oi, onde cê tá?","Hola, ¿dónde estás?",activa
+c02-02,c02,yo,Oi! Tô no ônibus.,¡Hola! Estoy en el autobús.,activa
+c02-03,c02,otro,A minha mãe tá aqui.,Mi madre está aquí.,activa
+c02-04,c02,yo,Agora? Em casa?,¿Ahora? ¿En casa?,activa
+c02-05,c02,otro,"Sim, e o meu pai também.","Sí, y mi padre también.",activa
+c02-06,c02,yo,Tá bom. A gente precisa de alguma coisa?,Vale. ¿Necesitamos algo?,activa
+c02-07,c02,otro,Precisa! A gente não tem nada pra comer.,¡Sí! No tenemos nada para comer.,activa
+c02-08,c02,yo,Nada?,¿Nada?,activa
+c02-09,c02,otro,A gente tem oito ovos e pimenta.,Tenemos ocho huevos y pimienta.,activa
+c02-10,c02,yo,Então a gente come ovo.,Entonces comemos huevo.,activa
+c02-11,c02,otro,A minha mãe não come ovo.,Mi madre no come huevo.,activa
+c02-12,c02,yo,É verdade. E o seu pai?,Es verdad. ¿Y tu padre?,activa
+c02-13,c02,otro,"Ele come, mas sem pimenta.","Él sí, pero sin pimienta.",activa
+c02-14,c02,yo,Que família difícil!,¡Qué familia más difícil!,activa
+c02-15,c02,otro,É a sua família também.,También es tu familia.,activa
+c02-16,c02,yo,"Claro, claro. Eu amo a sua família.","Claro, claro. Quiero mucho a tu familia.",activa
+c02-17,c02,otro,Certo. Cê conhece o lugar novo do lado da estação?,Ya. ¿Conoces el sitio nuevo de al lado de la estación?,activa
+c02-18,c02,yo,Conheço. Tá aberto agora?,"Sí, lo conozco. ¿Está abierto ahora?",activa
+c02-19,c02,otro,"Tá, até as dez.","Sí, hasta las diez.",activa
+c02-20,c02,yo,Então eu passo lá. E quem paga?,Entonces paso por allí. ¿Y quién paga?,activa
+c02-21,c02,otro,Você!,¡Tú!,activa
+c02-22,c02,yo,Eu? Mas são os seus pais!,¿Yo? ¡Pero son tus padres!,activa
+c02-23,c02,otro,Cê me ama?,¿Me quieres?,activa
+c02-24,c02,yo,"Te amo, mas a conta é grande.","Te quiero, pero la cuenta es grande.",activa
+c02-25,c02,otro,Eles têm promoção. Cê só paga a metade.,Tienen oferta. Solo pagas la mitad.,activa
+c02-26,c02,yo,"Ah, então eu pago!","¡Ah, entonces pago yo!",activa
+c02-27,c02,otro,Obrigada! A gente te espera.,¡Gracias! Te esperamos.,activa
+c02-28,c02,yo,Às oito eu tô aí. Tchau!,A las ocho estoy ahí. ¡Adiós!,activa

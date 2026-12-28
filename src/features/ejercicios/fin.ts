@@ -17,11 +17,14 @@ interface Salidas {
   /** Tras memorizar, las mismas en frases. */
   enFrases?: (() => void) | undefined;
   volver: () => void;
+  /** Lo que se acaba de hacer, entero. */
+  entero?: Node[];
+  textoOtra?: string;
 }
 
 /** Lo fallado con sus estrellas, que se pueden cambiar, y por dónde seguir. Sin nota ni porcentaje. */
 export function finDeTanda(falladas: { pregunta: Pregunta; estado: Estado | undefined }[], salidas: Salidas): Node[] {
-  const otra = boton(t('fin.otra'), salidas.otra);
+  const otra = boton(salidas.textoOtra ?? t('fin.otra'), salidas.otra);
   const volver = boton(t('fin.volver'), salidas.volver);
   const { enFrases } = salidas;
   const frases = enFrases ? [boton(t('fin.frases'), enFrases, 'uno')] : [];
@@ -38,6 +41,7 @@ export function finDeTanda(falladas: { pregunta: Pregunta; estado: Estado | unde
         fila(enLista(p).pt, enLista(p).es, () => { salidas.ficha(p); },
           ...(conEstrellas(p) ? [estrellasDe(p.elemento, estado, (e) => salidas.almacen.guardar({ estados: [e] }), salidas.alFallar)] : [])))),
     ] : []),
+    ...(salidas.entero ?? []),
     el('div', { className: 'pie' }, ...repasar, el('div', { className: 'arreglos' }, otra, volver)),
   ];
 }

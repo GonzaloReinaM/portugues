@@ -43,6 +43,9 @@ export interface Cambio {
   quitar?: { estados?: string[]; marcas?: string[]; vale?: string };
 }
 
+/** Lo que se guarda de cómo quiere ver la app. «tema» ya no se usa, pero viene en copias viejas. */
+type Preferencia = 'tema' | 'ocultar-hechos';
+
 type Escritura = IDBPTransaction<Esquema, (typeof TODAS)[number][], 'readwrite'>;
 
 export async function abrirAlmacen(nombre = 'portugues') {
@@ -142,6 +145,9 @@ export async function abrirAlmacen(nombre = 'portugues') {
         });
       });
     },
+    async tandas(): Promise<Tanda[]> {
+      return db.getAll('tandas');
+    },
     /** La tanda sin terminar más reciente, si la hay. */
     async tandaAbierta(): Promise<Tanda | undefined> {
       const abiertas = (await db.getAll('tandas')).filter((t) => !t.fin);
@@ -161,10 +167,10 @@ export async function abrirAlmacen(nombre = 'portugues') {
       }));
       perfil = await identidad('perfil');
     },
-    async ajuste(id: 'tema'): Promise<string | undefined> {
+    async ajuste(id: Preferencia): Promise<string | undefined> {
       return db.get('ajustes', id);
     },
-    async guardarAjuste(id: 'tema', valor: string): Promise<void> {
+    async guardarAjuste(id: Preferencia, valor: string): Promise<void> {
       await guardando(() => db.put('ajustes', valor, id));
     },
     async ultimaCopia(): Promise<string | undefined> {

@@ -2,15 +2,18 @@ import { registerSW } from 'virtual:pwa-register';
 import { pantallaAjustes } from '../features/ajustes/ajustes';
 import { pantallaEjercicio } from '../features/ejercicios/ejercicio';
 import { pantallaNormas } from '../features/ejercicios/normas';
+import { pantallaTexto } from '../features/ejercicios/texto';
+import { pantallaTextos } from '../features/ejercicios/textos';
 import { pantallaInicio } from '../features/inicio/inicio';
 import { pantallaLibro } from '../features/libro/libro';
 import { crearDetector } from '../core/detectar';
 import type { Color, Que } from '../core/elegir';
 import { crearDiccionario } from '../core/diccionario';
-import { crearPreguntas, type Modo } from '../core/preguntas';
+import { crearPreguntas, modoDe, type Modo } from '../core/preguntas';
 import { detalleDe } from '../core/texto';
+import { crearTextos, pasosDe, type Texto } from '../core/textos';
 import generado from '../generado/contenido.json';
-import type { Contenido, Tanda } from '../core/tipos';
+import type { Contenido, Material, Tanda } from '../core/tipos';
 import { t } from '../i18n/t';
 import { abrirAlmacen, NoGuardado } from '../storage/db';
 import '../ui/estilos.css';
@@ -22,7 +25,7 @@ import { crearNota } from './nota';
 // El JSON lo escribe scripts/contenido.mjs, que ya lo ha comprobado.
 const datos = generado as Contenido;
 
-type Pantalla = 'inicio' | 'libro' | 'normas' | 'ejercicios' | 'ajustes';
+type Pantalla = 'inicio' | 'libro' | 'normas' | 'textos' | 'texto' | 'ejercicios' | 'ajustes';
 
 /** Una pantalla con lo que se le pide. */
 interface Sitio {
@@ -32,7 +35,11 @@ interface Sitio {
   modo?: Modo;
   que?: Que | Tanda;
   grupo?: string;
-  /** Palabras recién memorizadas, para verlas en frases. */
+  tipo?: Material['tipo'];
+  texto?: Texto;
+  /** En un texto, si es para leerlo. */
+  fase?: string | undefined;
+  /** Palabras recién memorizadas, para verlas en frases, o marcadas en un texto, para repasarlas. */
   de?: string[];
 }
 
@@ -52,6 +59,8 @@ async function arrancar(): Promise<void> {
   const diccionario = crearDiccionario(datos);
   const detectar = crearDetector(datos, diccionario);
   const preguntas = crearPreguntas(datos);
+  const textos = crearTextos(datos);
+  const textoDe = ({ material }: Tanda): Texto | undefined => textos.find((x) => x.id === material);
   const fichas = crearFichas(diccionario, almacen, alFallar);
   const nota = crearNota(almacen);
   arriba.append(nota.aviso);
@@ -59,11 +68,22 @@ async function arrancar(): Promise<void> {
   let turno = 0;
 
   async function pintar(sitio: Sitio): Promise<void> {
-    const { pantalla, modo = 'escribir' } = sitio;
+    const { pantalla, modo = 'escribir', tipo = 'texto', texto, fase } = sitio;
     const { palabras } = datos;
     const vistas: Record<Pantalla, () => HTMLElement | Promise<HTMLElement>> = {
       inicio: () => pantallaInicio({
-        palabras, preguntas, almacen, nota: nota.icono,
+        palabras, almacen, nota: nota.icono,
+        queHay: (tanda) => {
+          const suyo = textoDe(tanda);
+          const cual = modoDe(tanda);
+          return suyo ? pasosDe(suyo, tanda.fase) : cual ? preguntas[cual] : [];
+        },
+        retomarla: (tanda) => {
+          const [suyo, cual] = [textoDe(tanda), modoDe(tanda)];
+          if (suyo) ir({ pantalla: 'texto', texto: suyo, fase: tanda.fase });
+          else if (cual) ir({ pantalla: 'ejercicios', modo: cual, que: tanda });
+        },
+        textos: (cuales) => { ir({ pantalla: 'textos', tipo: cuales }); },
         practicar: (cual, que) => { ir({ pantalla: 'ejercicios', modo: cual, que }); },
         normas: () => { ir({ pantalla: 'normas' }); },
         libro: (color) => { ir({ pantalla: 'libro', ...(color ? { color } : { buscando: true }) }); },
@@ -73,6 +93,14 @@ async function arrancar(): Promise<void> {
         contenido: datos, diccionario, fichas, almacen, nota: nota.icono, alFallar, color: sitio.color, buscando: sitio.buscando ?? false,
       }),
       normas: () => pantallaNormas(preguntas.normas, nota.icono, (grupo) => { ir({ pantalla: 'ejercicios', modo: 'normas', grupo }); }),
+      textos: () => pantallaTextos({
+        tipo, textos, almacen, nota: nota.icono, alFallar, abrir: (cual, comoLeer) => { ir({ pantalla: 'texto', texto: cual, fase: comoLeer }); },
+      }),
+      texto: () => (texto ? pantallaTexto({
+        texto, fase, preguntas: preguntas.escribir, parejas: datos.parejas, almacen, fichas, nota: nota.icono, delante: (id) => { nota.delante(id); }, alFallar,
+        salir: () => { ir({ pantalla: 'inicio' }); }, lista: () => { ir({ pantalla: 'textos', tipo: texto.tipo }); },
+        repasar: (de) => { ir({ pantalla: 'ejercicios', modo: 'escribir', de }); },
+      }) : el('section')),
       ejercicios: () => pantallaEjercicio({
         modo, preguntas: preguntas[modo], palabras, diccionario, detectar, almacen, fichas, nota: nota.icono, delante: (id) => { nota.delante(id); }, alFallar,
         que: sitio.que ?? 'seguir', grupo: sitio.grupo, de: sitio.de, parejas: datos.parejas,
@@ -88,7 +116,7 @@ async function arrancar(): Promise<void> {
     nota.ir(pantalla);
     // La versión nueva solo se ofrece en Inicio: un ejercicio no se interrumpe.
     versionNueva.hidden = pantalla !== 'inicio';
-    nav.hidden = pantalla === 'ejercicios';
+    nav.hidden = pantalla === 'ejercicios' || pantalla === 'texto';
     const vista = await vistas[pantalla]();
     // Mientras se preparaba se ha ido a otra.
     if (mio !== turno) return;

@@ -2,7 +2,7 @@
 export const FICHERO = 'content/ids-publicados.txt';
 
 /** Lo que identifica a cada fila. Traducciones y explicaciones se pueden corregir sin tocar el registro. */
-const IDENTIDAD = { palabras: 'pt', verbos: 'verbo', normas: 'regla', ejemplos: 'palabra', gramatica: 'titulo', huecos: 'respuesta', expresiones: 'pt' };
+const IDENTIDAD = { palabras: 'pt', verbos: 'verbo', normas: 'regla', ejemplos: 'palabra', gramatica: 'titulo', huecos: 'respuesta', expresiones: 'pt', textos: 'titulo', dichos: 'texto' };
 
 export function leerRegistro(texto) {
   return new Map(texto.split('\n').filter(Boolean).map((l) => {

@@ -1,0 +1,5 @@
+id,tipo,titulo,punto,revision,estado
+t01,texto,La fiesta de mi abuela,1,sin revisar,activa
+t02,texto,El señor del autobús,1,sin revisar,activa
+c01,chat,La fiesta en casa de la suegra,1,sin revisar,activa
+c02,chat,¿Quién paga?,1,sin revisar,activa

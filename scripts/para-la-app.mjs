@@ -17,11 +17,14 @@ const TABLAS = {
   gramatica: (g) => g,
   huecos: (h) => h,
   expresiones: ({ con_quien: conQuien, dialogo_es: dialogoEs, se_dice: seDice, ...e }) => ({ ...e, conQuien, dialogoEs, seDice, punto: Number(e.punto) }),
+  textos: (x) => ({ ...x, punto: Number(x.punto) }),
+  dichos: (f) => f,
 };
 
 export function paraLaApp(tablas) {
   const salida = Object.fromEntries(Object.entries(TABLAS).map(([n, cambiar]) =>
     [n, tablas[n].filter((f) => f.estado === 'activa').map((f) => cambiar(sinOrigen(f)))]));
   salida.palabras.sort((a, b) => a.orden - b.orden);
-  return salida;
+  const { dichos, ...resto } = salida;
+  return { ...resto, textos: salida.textos.map((x) => ({ ...x, frases: dichos.filter((f) => f.texto === x.id).map(({ texto: _texto, ...f }) => f) })) };
 }

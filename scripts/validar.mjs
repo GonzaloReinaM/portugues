@@ -12,6 +12,8 @@ export const COLUMNAS = {
   normas: ['id', 'regla', 'explicacion', 'ejemplos', 'irregulares', 'punto', 'fuente', 'revision', 'nota', 'estado'],
   expresiones: ['id', 'pt', 'es', 'punto', 'con_quien', 'riesgo', 'respuesta', 'dialogo', 'dialogo_es', 'hablada', 'se_dice', 'revision', 'estado'],
   huecos: ['id', 'elemento', 'pt', 'respuesta', 'es', 'estado'],
+  textos: ['id', 'tipo', 'titulo', 'punto', 'revision', 'estado'],
+  dichos: ['id', 'texto', 'quien', 'pt', 'es', 'estado'],
 };
 const OBLIGATORIAS = {
   palabras: ['es', 'pt', 'punto', 'orden', 'revision'],
@@ -21,7 +23,11 @@ const OBLIGATORIAS = {
   gramatica: ['titulo', 'linea', 'cabecera', 'filas', 'punto'],
   expresiones: ['pt', 'es', 'punto', 'con_quien', 'revision'],
   huecos: ['elemento', 'pt', 'respuesta', 'es'],
+  textos: ['tipo', 'titulo', 'punto', 'revision'],
+  dichos: ['texto', 'pt', 'es'],
 };
+/** Quién puede hablar en cada tipo de texto. */
+const QUIEN = { texto: [''], chat: ['yo', 'otro'] };
 export const TABLAS = Object.keys(OBLIGATORIAS);
 
 const sinMarcas = (s) => s.normalize('NFD').replace(/\p{M}/gu, '');
@@ -73,6 +79,12 @@ export function validar(tablas) {
     if (!conEstrellas.has(h.elemento)) errores.push(`${h.id}: no hay verbo ni gramática ${h.elemento}`);
     if (h.pt.split('___').length !== 2) errores.push(`${h.id}: tiene que haber un hueco, y solo uno`);
   }
+  for (const x of activas('textos')) {
+    const suyas = activas('dichos').filter((f) => f.texto === x.id);
+    if (!QUIEN[x.tipo]) errores.push(`${x.id}: el tipo "${x.tipo}" no existe`);
+    else if (!suyas.length || suyas.some((f) => !QUIEN[x.tipo].includes(f.quien))) errores.push(`${x.id}: le faltan frases, o no se sabe quién las dice`);
+  }
+  for (const f of activas('dichos')) if (!activas('textos').some((x) => x.id === f.texto)) errores.push(`${f.id}: el texto ${f.texto} no existe`);
   for (const g of activas('gramatica')) {
     if (g.filas.some((f) => f.length !== g.cabecera.length)) errores.push(`${g.id}: hay una fila con otro número de columnas`);
   }
