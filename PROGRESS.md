@@ -1,6 +1,6 @@
 # Por dónde vamos
 
-Hecho hasta el paso 15 de 71. Sigue el 16, tres estilos para elegir. Las maquetas no van en este repositorio.
+Hecho hasta el paso 17 de 71. Construido el 18, colores, letra y modo oscuro. Sigue el 19, las piezas comunes.
 Del 12 está hecho el altavoz, que funciona en el móvil. Faltan las otras seis respuestas del usuario.
 El botón «Probar el altavoz» de Ajustes es provisional.
 

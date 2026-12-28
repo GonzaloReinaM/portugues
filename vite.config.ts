@@ -19,7 +19,7 @@ export default defineConfig(({ command }) => ({
     VitePWA({
       registerType: 'prompt',
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,json,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,png,json,webmanifest,woff2}'],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
       },
       manifest: {
@@ -28,8 +28,9 @@ export default defineConfig(({ command }) => ({
         lang: 'es',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#ffffff',
-        theme_color: '#ffffff',
+        // El color del icono, en los dos modos: el manifiesto no sabe cuál se ha elegido y en blanco daría un fogonazo.
+        background_color: '#2f6f5e',
+        theme_color: '#2f6f5e',
         icons: [
           { src: 'icono-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icono-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

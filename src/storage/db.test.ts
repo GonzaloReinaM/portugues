@@ -184,3 +184,14 @@ describe('actualizar desde una versión anterior', () => {
     otra.close();
   });
 });
+
+it('el modo elegido se guarda, sigue al volver a abrir y viaja en la copia', async () => {
+  const a = await abrirAlmacen('modo');
+  expect(await a.ajuste('tema')).toBeUndefined();
+  await a.guardarAjuste('tema', 'oscuro');
+  expect((await a.todo()).ajustes).toContainEqual({ id: 'tema', valor: 'oscuro' });
+  a.cerrar();
+  const b = await abrirAlmacen('modo');
+  expect(await b.ajuste('tema')).toBe('oscuro');
+  b.cerrar();
+});

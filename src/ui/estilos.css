@@ -1,35 +1,59 @@
+@font-face { font-family: Figtree; src: url('./figtree.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+/* Cada color, primero en claro y después en oscuro. El modelo es la maqueta elegida. */
 :root {
-  --texto: #1f1f1e;
-  --gris: #6b6b68;
-  --linea: #e4e4df;
-  --fondo: #ffffff;
-  --acento: #2f6f5e;
-  --radio: 10px;
+  color-scheme: light dark;
+  --texto: light-dark(#17181a, #eceef1);
+  --gris: light-dark(#5f6368, #a9aeb6);
+  --linea: light-dark(#e3e5e8, #2e3137);
+  --fondo: light-dark(#ffffff, #121316);
+  --suave: light-dark(#f4f5f7, #1f2126);
+  --boton: light-dark(#eef0f3, #2a2d33);
+  --tinte: light-dark(#e8eeff, #1f2b4f);
+  --marca: light-dark(#1746d1, #2450cc);
+  --sobre-marca: #ffffff;
+  --enlace: light-dark(#1746d1, #9db8ff);
+  /* Estrellas y resultado. */
+  --rojo: light-dark(#c62828, #ff8a80);
+  --amarillo: light-dark(#f2a900, #f2b21c);
+  --verde: light-dark(#1e8e3e, #4cc06a);
+  --sin-ver: light-dark(#9aa0a6, #868c95);
+  --marca-rojo: light-dark(#ffd9d5, #6a2824);
+  --marca-amarillo: light-dark(#ffeab0, #5b4700);
+  --marca-verde: light-dark(#cfeed6, #1d4f2c);
+  --marca-sin-ver: light-dark(#e6e8eb, #3a3d44);
+  --radio: 16px;
+  --radio-panel: 24px;
   --toque: 48px;
   --hueco: 12px;
+  --borde: 16px;
   --letra: 16px;
+  --letra-titulo: 28px;
 }
+:root[data-tema='claro'] { color-scheme: light; }
+:root[data-tema='oscuro'] { color-scheme: dark; }
+html { background: var(--fondo); }
 * { box-sizing: border-box; }
-body { margin: 0; font: var(--letra)/1.5 system-ui, sans-serif; color: var(--texto); background: var(--fondo); }
-main { max-width: 480px; margin: 0 auto; padding: 24px 20px calc(var(--toque) + 40px); }
-h1 { font-size: 22px; font-weight: 600; margin: 0 0 var(--hueco); }
+body { margin: 0; font: var(--letra)/1.5 Figtree, system-ui, sans-serif; color: var(--texto); background: var(--fondo); }
+main { max-width: 480px; margin: 0 auto; padding: 24px var(--borde) calc(var(--toque) + 40px); }
+h1 { font-size: var(--letra-titulo); line-height: 1.15; font-weight: 800; margin: 0 0 var(--hueco); }
 input, button { font: inherit; color: inherit; min-height: var(--toque); border: 1px solid var(--linea); border-radius: var(--radio); background: var(--fondo); }
 input { width: 100%; padding: 0 14px; }
+input::placeholder { color: var(--gris); opacity: 1; }
 button { padding: 0 16px; width: 100%; margin-top: var(--hueco); }
-button.uno { background: var(--acento); border-color: var(--acento); color: var(--fondo); }
+button.uno { background: var(--marca); border-color: var(--marca); color: var(--sobre-marca); font-weight: 600; }
 ul { list-style: none; padding: 0; margin: 0; }
 li { display: flex; justify-content: space-between; gap: var(--hueco); padding: var(--hueco) 0; border-bottom: 1px solid var(--linea); }
 .gris { color: var(--gris); }
 .nota { margin-top: 40px; }
 nav { position: fixed; inset: auto 0 0 0; display: flex; background: var(--fondo); border-top: 1px solid var(--linea); }
 nav button { margin: 0; border: 0; border-radius: 0; padding: 0; }
-nav button[aria-current='page'] { color: var(--acento); font-weight: 600; }
+nav button[aria-current='page'] { color: var(--enlace); font-weight: 600; }
 .aviso { margin: 0 0 var(--hueco); }
 button.palabra { width: auto; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; text-decoration: underline dotted var(--gris); text-underline-offset: 3px; }
-.panel { width: 100%; max-width: 480px; max-height: 85vh; margin: auto auto 0; padding: 24px 20px; border: 0; border-top: 1px solid var(--linea); border-radius: var(--radio) var(--radio) 0 0; color: var(--texto); background: var(--fondo); }
+.panel { width: 100%; max-width: 480px; max-height: 85vh; margin: auto auto 0; padding: 24px var(--borde); border: 0; border-top: 1px solid var(--linea); border-radius: var(--radio-panel) var(--radio-panel) 0 0; color: var(--texto); background: var(--fondo); }
 .vistas { display: flex; gap: 4px; margin-bottom: var(--hueco); }
 .vistas button { margin: 0; padding: 0 4px; font-size: 14px; }
-.vistas button[aria-current='page'] { border-color: var(--acento); color: var(--acento); font-weight: 600; }
+.vistas button:is([aria-current='page'], [aria-pressed='true']) { border-color: var(--enlace); color: var(--enlace); font-weight: 600; }
 li button { margin: 0; border: 0; padding: 0; min-height: 32px; display: flex; justify-content: space-between; gap: var(--hueco); text-align: left; }
 h2 { font-size: var(--letra); font-weight: 600; margin: 24px 0 0; }
 table { width: 100%; border-collapse: collapse; }

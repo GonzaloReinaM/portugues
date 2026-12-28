@@ -144,6 +144,12 @@ export async function abrirAlmacen(nombre = 'portugues') {
       }));
       perfil = await identidad('perfil');
     },
+    async ajuste(id: 'tema'): Promise<string | undefined> {
+      return db.get('ajustes', id);
+    },
+    async guardarAjuste(id: 'tema', valor: string): Promise<void> {
+      await guardando(() => db.put('ajustes', valor, id));
+    },
     async ultimaCopia(): Promise<string | undefined> {
       return db.get('ajustes', 'ultimaCopia');
     },
