@@ -2,6 +2,7 @@ import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
 import { descargar, recuperar } from './copia';
+import { pruebaDeVoz } from './voz';
 
 export async function pantallaAjustes(almacen: Almacen, alFallar: (e: unknown) => void): Promise<HTMLElement> {
   const protegido = await navigator.storage.persisted();
@@ -24,6 +25,7 @@ export async function pantallaAjustes(almacen: Almacen, alFallar: (e: unknown) =
     recuperar(almacen, alFallar, () => { aviso.textContent = t('ajustes.recuperado'); }),
     aviso,
     ultima,
+    pruebaDeVoz(),
     el('p', { className: 'gris', textContent: t(protegido ? 'ajustes.protegido.si' : 'ajustes.protegido.no') }),
     el('p', { className: 'gris', textContent: t('ajustes.version', { v: __VERSION__ }) }),
   );
