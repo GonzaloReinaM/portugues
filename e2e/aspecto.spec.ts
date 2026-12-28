@@ -31,6 +31,7 @@ const pocoContraste = (page: Page) => page.evaluate(() => {
   const conTexto = [...document.querySelectorAll('body *')].filter((e) => e.checkVisibility() && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim()));
   return [
     ...conTexto.flatMap((e) => mirar(e.textContent, getComputedStyle(e).color, e)),
+    ...[...document.querySelectorAll('button.icono')].flatMap((e) => mirar(e.ariaLabel ?? '', getComputedStyle(e).color, e)),
     ...[...document.querySelectorAll('input')].flatMap((e) => mirar(e.placeholder, getComputedStyle(e, '::placeholder').color, e)),
   ];
 });

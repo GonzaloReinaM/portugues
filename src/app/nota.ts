@@ -1,9 +1,9 @@
+import { detalleDe } from '../core/texto';
 import { t } from '../i18n/t';
 import type { Almacen } from '../storage/db';
 import { el } from '../ui/el';
 import { botonIcono } from '../ui/icono';
 import { crearPanel } from '../ui/panel';
-import { detalleDe } from './emergencia';
 
 /** Icono de nota, presente en todas las pantallas. Lo escrito se queda si el panel se cierra sin guardar. */
 export function crearNota(almacen: Almacen) {

@@ -12,3 +12,6 @@ export const traduccion = (p: { es: readonly string[] }): string => p.es.join(' 
 
 /** Para buscar: sin mayúsculas ni ninguna marca, tampoco ç ni ñ. */
 export const paraBuscar = (s: string): string => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+
+/** Lo que dice un error, sea lo que sea lo que se ha lanzado. */
+export const detalleDe = (e: unknown): string => (e instanceof Error ? e.message : String(e));

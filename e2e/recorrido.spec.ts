@@ -26,7 +26,7 @@ test('el femenino vale y enseña las dos formas', async ({ page }) => {
   await acertarLaPrimera(page);
   await page.getByRole('button', { name: 'Siguiente' }).click();
   await page.getByRole('textbox', { name: 'Escribe en portugués' }).fill('obrigada');
-  await page.getByRole('button', { name: 'Ver traducción' }).click();
+  await page.getByRole('button', { name: 'Comprobar' }).click();
   await expect(page.getByText('Bien', { exact: true })).toBeVisible();
   await expect(page.getByText('Buena obrigado')).toBeVisible();
   await expect(page.getByText('También vale obrigada')).toBeVisible();

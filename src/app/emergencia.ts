@@ -1,10 +1,9 @@
 import { faltaAlgo, rescatar } from '../core/rescate';
+import { detalleDe } from '../core/texto';
 import { bajar } from '../features/ajustes/copia';
 import { t } from '../i18n/t';
 import { leerEnCrudo } from '../storage/rescate';
 import { boton, el } from '../ui/el';
-
-export const detalleDe = (e: unknown): string => (e instanceof Error ? e.message : String(e));
 
 /** Lo único que sale si la app no puede arrancar. No usa nada de lo que ha podido fallar. */
 export function pantallaEmergencia(error: unknown): HTMLElement {

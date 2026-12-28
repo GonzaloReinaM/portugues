@@ -16,7 +16,8 @@ export const test = base.extend<{ sinErrores: undefined }>({
 export async function acertarLaPrimera(page: Page, palabra = 'oi'): Promise<void> {
   await page.getByRole('button', { name: 'Ejercicios' }).click();
   await page.getByRole('textbox', { name: 'Escribe en portugués' }).fill(palabra);
-  await page.getByRole('button', { name: 'Ver traducción' }).click();
+  // Hasta la 0.6.4 el botón se llamaba de otra manera.
+  await page.getByRole('button', { name: /^(Comprobar|Ver traducción)$/ }).click();
   await expect(page.getByText('Bien', { exact: true })).toBeVisible();
 }
 
