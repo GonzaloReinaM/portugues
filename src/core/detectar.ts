@@ -38,7 +38,11 @@ function sinArticulo(escrito: string, p: Palabra): string {
 /** Cuántas letras puede fallar para que aún se parezca. En una palabra corta, dos ya son otra. */
 const margen = (buena: string): number => (buena.length < 2 ? 0 : buena.length < 5 ? 1 : 2);
 
-export function crearDetector({ palabras, parejas, equivalentes }: Contenido, diccionario: Diccionario) {
+export function crearDetector({ palabras, parejas, plurales, equivalentes }: Contenido, diccionario: Diccionario) {
+  const distintas = [...parejas, ...plurales];
+  /** Una forma que sea otra palabra del curso o de las parejas no vale como forma. */
+  const conocidas = [...palabras, ...distintas.flat()];
+
   /** Lo que el curso da con la misma traducción, y lo que vale igual que ella. */
   const sinonimos = (p: Palabra): string[] => [
     ...palabras.filter((otra) => otra.id !== p.id && otra.es.some((es) => p.es.includes(es))).map((otra) => otra.pt),
@@ -46,7 +50,7 @@ export function crearDetector({ palabras, parejas, equivalentes }: Contenido, di
   ];
 
   function acierto(texto: string, p: Palabra, busco: 'bien' | 'tildes'): { forma?: string } | undefined {
-    const propia = corregirPalabra(texto, p, palabras);
+    const propia = corregirPalabra(texto, p, conocidas);
     if (propia.resultado === busco) return propia.forma ? { forma: propia.forma } : {};
     const forma = sinonimos(p).find((s) => corregir(texto, s) === busco);
     return forma ? { forma } : undefined;
@@ -66,7 +70,7 @@ export function crearDetector({ palabras, parejas, equivalentes }: Contenido, di
     const exacta = acierto(texto, p, 'bien');
     if (exacta) return { ...sinMarcas, ...exacta, que: 'buena', resultado: 'bien' };
 
-    const pareja = parejas.find((par) => par.some((x) => x.pt === p.pt))?.find((x) => x.pt === texto);
+    const pareja = distintas.find((par) => par.some((x) => x.pt === p.pt))?.find((x) => x.pt === texto);
     if (pareja) return { ...sinMarcas, que: 'pareja', resultado: 'mal', motivo: 'otra', otra: pareja };
 
     const casi = acierto(texto, p, 'tildes');
@@ -82,7 +86,7 @@ export function crearDetector({ palabras, parejas, equivalentes }: Contenido, di
     const otra = otraDelCurso(texto, p);
     if (otra) return { ...sinMarcas, que: 'otra', resultado: 'mal', motivo: 'otra', otra };
 
-    const parecidas = [p.pt, ...formasQueValen(p, palabras)].map(normalizar)
+    const parecidas = [p.pt, ...formasQueValen(p, conocidas)].map(normalizar)
       .map((buena) => ({ buena, dif: comparar(texto, buena) })).filter(({ buena, dif }) => dif.cuantas <= margen(buena));
     const cerca = parecidas.toSorted((x, y) => x.dif.cuantas - y.dif.cuantas)[0];
     if (cerca) {

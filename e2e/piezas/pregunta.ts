@@ -31,6 +31,6 @@ const pantalla = opciones.has('fin')
     cabecera: crearCabecera(nota, nada), almacen, alFallar, ficha: fichas.abrir, repasar: nada, otra: nada, volver: nada,
   }))
   : await pantallaEscribir({
-    palabras, diccionario, detectar: crearDetector(datos, diccionario), almacen, fichas, nota, salir: nada, alFallar,
+    palabras, diccionario, detectar: crearDetector(datos, diccionario), almacen, fichas, nota, delante: nada, salir: nada, alFallar,
   });
 document.body.append(el('main', {}, pantalla), el('nav', {}, boton('Barra', nada)));

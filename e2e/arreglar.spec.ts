@@ -16,6 +16,13 @@ async function contestar(page: Page, escribe: string, pide = 'coração'): Promi
   await expect(boton(page, 'Siguiente')).toBeEnabled();
 }
 
+async function reescribir(page: Page, escribe: string): Promise<void> {
+  await campo(page).fill(escribe);
+  await expect(boton(page, 'Comprobar')).toBeEnabled();
+  await boton(page, 'Comprobar').tap();
+  await expect(boton(page, 'Siguiente')).toBeEnabled();
+}
+
 /** Lo guardado de verdad en la base. */
 const guardado = (page: Page): Promise<Pick<Datos, 'respuestas' | 'estados' | 'marcas' | 'valen' | 'tandas'>> => page.evaluate(async () => {
   const pedir = <T>(p: IDBRequest<T>) => new Promise<T>((bien, mal) => {
@@ -153,4 +160,38 @@ test('todo cabe con Siguiente a la vista, se lee y se toca bien', async ({ page 
     const bajos = await page.locator('form button:not(.palabra):not(.pedida), select').evaluateAll((l) => l.filter((e) => e.checkVisibility() && e.getBoundingClientRect().height < 48).length);
     expect(bajos).toBe(0);
   }
+});
+
+test('tras reescribirla mal, «también vale» dice cuál es y recuerda esa', async ({ page }) => {
+  await contestar(page, 'copp', 'copo');
+  await boton(page, 'Se me fue el dedo').tap();
+  await reescribir(page, 'vaso');
+  await boton(page, 'También vale vaso').tap();
+  await expect(boton(page, 'Deshacer')).toBeVisible();
+  await expect(page.getByText('También vale vaso')).toBeVisible();
+  expect((await guardado(page)).valen.map((v) => v.escrito)).toEqual(['vaso']);
+  await contestar(page, 'copp', 'copo');
+  await expect(page.locator('.etiqueta')).toHaveText('Mal escrita');
+  // Lo que ya se dio por bueno vale también al reescribir.
+  await boton(page, 'Se me fue el dedo').tap();
+  await reescribir(page, 'vaso');
+  await expect(page.locator('.etiqueta')).toHaveText('Bien');
+
+  // Al deshacer sigue guardado lo reescrito, y no deja reescribir otra vez.
+  await boton(page, 'Deshacer').tap();
+  await expect(page.locator('.etiqueta')).toHaveText('Mal escrita');
+  await expect(boton(page, 'Se me fue el dedo')).toHaveCount(0);
+  expect((await guardado(page)).respuestas.map((r) => r.reescrito)).toEqual(['vaso', 'vaso']);
+});
+
+test('mientras guarda un cambio no admite otro', async ({ page }) => {
+  await contestar(page, 'xyz');
+  await page.evaluate(() => {
+    const tocar = (texto: string) => { [...document.querySelectorAll('button')].find((b) => b.textContent === texto)?.click(); };
+    document.querySelector<HTMLElement>('button.puntos')?.click();
+    tocar('También vale');
+  });
+  await expect(estrellas(page)).toHaveAccessibleName(/^Casi/);
+  await expect(boton(page, 'Siguiente')).toBeEnabled();
+  expect(await resumen(page)).toMatchObject({ resultado: 'mal', estrellas: 2, valen: 0 });
 });

@@ -8,6 +8,7 @@ import { crearPanel } from '../ui/panel';
 /** Icono de nota, presente en todas las pantallas. Lo escrito se queda si el panel se cierra sin guardar. */
 export function crearNota(almacen: Almacen) {
   let pantalla = '';
+  let elemento: string | undefined;
   const panel = crearPanel();
   const aviso = el('p', { className: 'gris', role: 'status' });
   const fallo = el('p', { role: 'alert' });
@@ -21,7 +22,7 @@ export function crearNota(almacen: Almacen) {
     if (!texto || guardar.disabled) return;
     guardar.disabled = true;
     fallo.textContent = '';
-    almacen.guardarNota({ ...almacen.origen(__VERSION__), pantalla, texto })
+    almacen.guardarNota({ ...almacen.origen(__VERSION__), pantalla, texto, ...(elemento && { elemento }) })
       .then(() => { campo.value = ''; aviso.textContent = t('nota.guardada'); panel.cerrar(); })
       .catch((error: unknown) => { fallo.textContent = t('error.guardar', { detalle: detalleDe(error) }); })
       .finally(() => { guardar.disabled = false; });
@@ -36,6 +37,8 @@ export function crearNota(almacen: Almacen) {
   return {
     icono,
     aviso,
-    ir(nueva: string): void { pantalla = nueva; aviso.textContent = ''; },
+    ir(nueva: string): void { pantalla = nueva; elemento = undefined; aviso.textContent = ''; },
+    /** La palabra que se tiene delante, si la hay. */
+    delante(id?: string): void { elemento = id; },
   };
 }

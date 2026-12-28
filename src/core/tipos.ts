@@ -83,6 +83,8 @@ export interface Contenido {
   gramatica: Estructura[];
   /** Palabras distintas que solo cambian en una tilde. Es una lista cerrada. */
   parejas: Par[][];
+  /** Plurales que significan otra cosa (*vocês* no es *você*), así que no valen por su singular. Lista cerrada. */
+  plurales: Par[][];
   /** Lo que vale igual que una palabra sin ser una de sus formas. */
   equivalentes: Record<string, string[]>;
 }

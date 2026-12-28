@@ -20,11 +20,11 @@ export function corregir(escrito: string, buena: string): Resultado {
 const SIN_GENERO_NI_NUMERO = ['verbo', 'conjuncion', 'preposicion'];
 
 /** El femenino y el plural, que también valen, salvo que sean otra palabra del curso. */
-export const formasQueValen = (p: Palabra, todas: readonly Palabra[]): string[] =>
+export const formasQueValen = (p: Palabra, todas: readonly { pt: string }[]): string[] =>
   (SIN_GENERO_NI_NUMERO.includes(p.tipo) ? [] : p.formas.filter((f) => !todas.some((otra) => otra.pt === f)));
 
 /** Con las formas que también valen. `forma` es la que se ha escrito, si no es la que se pedía. */
-export function corregirPalabra(escrito: string, p: Palabra, todas: readonly Palabra[]): { resultado: Resultado; forma?: string } {
+export function corregirPalabra(escrito: string, p: Palabra, todas: readonly { pt: string }[]): { resultado: Resultado; forma?: string } {
   const resultado = corregir(escrito, p.pt);
   if (resultado !== 'mal') return { resultado };
   const formas = formasQueValen(p, todas);

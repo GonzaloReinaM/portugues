@@ -22,10 +22,7 @@ interface Salidas {
 export function finDeTanda(falladas: { palabra: Palabra; estado: Estado | undefined }[], salidas: Salidas): Node[] {
   /** Las estrellas de una palabra. Se pintan otra vez solo cuando el cambio está guardado. */
   function estrellas(id: string, estado: Estado | undefined): HTMLElement {
-    let guardando = false;
     const pieza = puntos(estado?.estrellas, () => {
-      if (guardando) return;
-      guardando = true;
       const nuevo = ponerAMano(id, estado, siguienteNivel(estado?.estrellas));
       salidas.almacen.guardar({ estados: [nuevo] })
         .then(() => {
@@ -33,8 +30,7 @@ export function finDeTanda(falladas: { palabra: Palabra; estado: Estado | undefi
           pieza.replaceWith(nueva);
           nueva.focus();
         })
-        .catch(salidas.alFallar)
-        .finally(() => { guardando = false; });
+        .catch(salidas.alFallar);
     });
     return pieza;
   }

@@ -6,5 +6,10 @@
     [{ "pt": "nos", "es": "nos / en los" }, { "pt": "nós", "es": "nosotros" }],
     [{ "pt": "pode", "es": "puede" }, { "pt": "pôde", "es": "pudo" }]
   ],
+  "plurales": [
+    [{ "pt": "você", "es": "tú" }, { "pt": "vocês", "es": "vosotros" }],
+    [{ "pt": "ele", "es": "él" }, { "pt": "eles", "es": "ellos" }],
+    [{ "pt": "o", "es": "el" }, { "pt": "os", "es": "los" }]
+  ],
   "equivalentes": { "você": ["tu", "cê"], "para": ["pra"] }
 }

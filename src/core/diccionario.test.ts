@@ -32,7 +32,7 @@ const d = crearDiccionario({
     presente('w4', 'contar', 'conto', 'conta'), presente('w5', 'ser', 'sou', 'é'),
   ],
   gramatica: [],
-  parejas: [],
+  parejas: [], plurales: [],
   equivalentes: {},
 });
 

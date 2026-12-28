@@ -25,6 +25,8 @@ interface Entorno {
   fichas: Fichas;
   /** Va arriba a la derecha, junto a Salir. */
   nota: HTMLElement;
+  /** Avisa de la palabra que se tiene delante, para la nota. */
+  delante: (id?: string) => void;
   salir: () => void;
   alFallar: (e: unknown) => void;
 }
@@ -52,12 +54,13 @@ export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
     const vistas = new Set(guardado.estados.map((e) => e.id));
     const pasos = ordenar(cuales ?? siguientes(palabras, guardado.estados), vistas);
     const { id, fecha } = almacen.origen(__VERSION__);
-    tanda = empezarTanda(id, 'escribir', pasos.filter((p) => !p.ver).map((p) => p.palabra.id), fecha);
+    tanda = empezarTanda(id, 'escribir', pasos.filter((p) => !p.ver).map((p) => p.palabra.id), fecha, cuales && 'repaso');
     pintar(pasos, 0);
   }
 
   function pintar(pasos: Paso[], i: number): void {
     const paso = pasos[i];
+    entorno.delante(paso?.palabra.id);
     if (!paso) {
       acabar().catch(alFallar);
       return;
@@ -118,7 +121,7 @@ export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
 
     function ensenar(c: Contestada): void {
       const { reescrito } = arreglo;
-      const cuenta = reescrito && reescrito.resultado !== 'mal' ? reescrito.texto : c.respuesta.escrito;
+      const cuenta = reescrito && (arreglo.vale || reescrito.resultado !== 'mal') ? reescrito.texto : c.respuesta.escrito;
       const vista = recordando(detectar, valen, cuenta, palabra);
       // En un acierto el campo se queda, sin verse, para que siga el teclado. En un fallo se quita y se cierra.
       if (vista.resultado === 'mal') campo.remove();
@@ -188,7 +191,7 @@ export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
     function comprobarReescrita(c: Contestada): void {
       if (ok.disabled) return;
       const texto = campo.value.trim();
-      const reescrito = { texto, resultado: detectar(texto, palabra).resultado };
+      const reescrito = { texto, resultado: recordando(detectar, valen, texto, palabra).resultado };
       esperar(guardar(c, texto ? { ...arreglo, reescrito } : arreglo), conPausa);
     }
 

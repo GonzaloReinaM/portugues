@@ -28,6 +28,6 @@ export function mandos(
     if (nuevo) cambiar({ ...(reescrito && { reescrito }), motivo: nuevo });
   };
   return [lista, el('div', { className: 'arreglos' },
-    ...(vista.que === 'vacio' ? [] : [boton(t('arreglo.vale'), () => { cambiar({ ...(reescrito && { reescrito }), vale: true }); })]),
+    ...(vista.que === 'vacio' ? [] : [boton(reescrito ? t('arreglo.vale-esa', { texto: reescrito.texto }) : t('arreglo.vale'), () => { cambiar({ ...(reescrito && { reescrito }), vale: true }); })]),
     ...(vista.que === 'mal-escrita' && !reescrito ? [boton(t('arreglo.dedo'), reescribir)] : []))];
 }

@@ -2,14 +2,15 @@
 import { acertar, fallar, ponerAMano, type Estrellas } from './estrellas';
 import { idMarca, type Estado, type Marca, type MotivoDeFallo, type Respuesta, type Tanda, type Vale } from './tipos';
 
-export const empezarTanda = (id: string, ejercicio: Tanda['ejercicio'], cola: string[], inicio: string): Tanda =>
-  ({ id, ejercicio, cola, posicion: 0, aciertos: {}, falladas: [], inicio });
+/** Una tanda en `repaso` es solo práctica: guarda las respuestas y no toca las estrellas. */
+export const empezarTanda = (id: string, ejercicio: Tanda['ejercicio'], cola: string[], inicio: string, fase?: 'repaso'): Tanda =>
+  ({ id, ejercicio, cola, posicion: 0, ...(fase && { fase }), aciertos: {}, falladas: [], inicio });
 
 /** Lo que el usuario cambia tras ver la corrección. Vacío es dejarlo como salió. */
 export interface Arreglo {
   motivo?: MotivoDeFallo;
   estrellas?: Estrellas;
-  /** «También vale». */
+  /** «También vale». Se refiere a lo último que se escribió. */
   vale?: boolean;
   /** «Se me fue el dedo». */
   reescrito?: { texto: string; resultado: Respuesta['resultado'] };
@@ -41,8 +42,8 @@ export function cambiosDe(
   const resultado = vale ? 'bien' : dedo ? reescrito.resultado : respuesta.resultado;
   const mal = resultado === 'mal';
   const elegido = dedo ? 'dedo' : arreglo?.motivo;
-  // Solo cuenta la primera vez que sale en la tanda.
-  const repetida = tanda.cola.slice(0, tanda.posicion).includes(elemento);
+  // Solo cuenta la primera vez que sale en la tanda, y nunca al repasar.
+  const repetida = tanda.fase === 'repaso' || tanda.cola.slice(0, tanda.posicion).includes(elemento);
 
   function estadoNuevo(): Estado | undefined {
     if (repetida) return estrellas === undefined ? previo : ponerAMano(elemento, previo, estrellas);
@@ -57,7 +58,7 @@ export function cambiosDe(
     ...(elegido && { motivo: elegido }),
     ...(repetida ? {} : { ...(previo && { antes: previo }), ...(nuevo && { despues: nuevo }) }),
   };
-  const conMarca = mal || (dedo && !vale);
+  const conMarca = mal || dedo;
   const posicion = tanda.posicion + 1;
   return {
     respuesta: { ...respuesta, resultado, tanda: tanda.id, ...(reescrito && { reescrito: reescrito.texto }) },
@@ -69,7 +70,7 @@ export function cambiosDe(
       falladas: mal && !tanda.falladas.includes(elemento) ? [...tanda.falladas, elemento] : tanda.falladas,
       ...(posicion >= tanda.cola.length && { fin: fecha }),
     },
-    ...(vale && { vale: { id, fecha, elemento, escrito: respuesta.escrito } }),
+    ...(vale && { vale: { id, fecha, elemento, escrito: reescrito?.texto ?? respuesta.escrito } }),
     // Lo que se guardó antes y ya no toca.
     ...(arreglo && { quitar: { ...(!conMarca && { marcas: [marca.id] }), ...(!vale && { vale: id }) } }),
   };

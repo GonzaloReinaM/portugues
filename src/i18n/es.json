@@ -31,6 +31,7 @@
   "arreglo.otra": "Puse otra palabra",
   "arreglo.mal-escrita": "Mal escrita",
   "arreglo.vale": "También vale",
+  "arreglo.vale-esa": "También vale {texto}",
   "arreglo.dedo": "Se me fue el dedo",
   "arreglo.deshacer": "Deshacer",
   "fin.hecho": "Hecho",

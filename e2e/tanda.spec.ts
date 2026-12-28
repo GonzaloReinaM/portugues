@@ -62,7 +62,7 @@ test('una tanda entera sin red, con fallos, repasarlos y lo que queda en la copi
   expect(respuestas).toHaveLength(13);
   const estrellas = new Map(estados.map((e) => [e.id, e.estrellas]));
   expect(salen.map((pt) => estrellas.get(palabras.find((p) => p.pt === pt)?.id ?? ''))).toEqual(salen.map((pt) => (mal.includes(pt) ? 0 : 1)));
-  expect(tandas.map((x) => [x.cola.length, x.falladas.length, x.fin !== undefined]).toSorted()).toEqual([[10, 3, true], [3, 0, true]]);
+  expect(tandas.map((x) => [x.cola.length, x.falladas.length, x.fin !== undefined, x.fase]).toSorted()).toEqual([[10, 3, true, undefined], [3, 0, true, 'repaso']]);
 
   // Otra tanda no repite lo que acaba de salir.
   await boton(page, 'Ejercicios').click();
@@ -92,17 +92,20 @@ test('lo dado por bueno no sale, y las estrellas de la lista se cambian y se gua
     await primera.locator('.puntos').click();
     await expect(primera.locator('.puntos')).toHaveAccessibleName(dice);
   }
+  // Dos toques seguidos, antes de que acabe de guardar, suben solo una.
+  await primera.locator('.puntos').evaluate((b: HTMLElement) => { b.click(); b.click(); });
+  await expect(primera.locator('.puntos')).toHaveAccessibleName(/^Me la sé/);
   const estados = await page.evaluate(async () => {
     const base = await new Promise<IDBDatabase>((bien) => { const p = indexedDB.open('portugues'); p.onsuccess = () => { bien(p.result); }; });
     const pedido = base.transaction('estados').objectStore('estados').getAll();
     await new Promise((bien) => { pedido.onsuccess = bien; });
     return pedido.result as { estrellas: number; aMano: boolean }[];
   });
-  expect(estados.filter((e) => e.aMano)).toMatchObject([{ estrellas: 2 }]);
+  expect(estados.filter((e) => e.aMano)).toMatchObject([{ estrellas: 3 }]);
   await page.evaluate(() => { IDBObjectStore.prototype.put = () => { throw new Error('sin sitio'); }; });
   await primera.locator('.puntos').click();
   await expect(page.getByText('sin sitio')).toBeVisible();
-  await expect(primera.locator('.puntos')).toHaveAccessibleName(/^Casi/);
+  await expect(primera.locator('.puntos')).toHaveAccessibleName(/^Me la sé/);
 });
 
 test('con todo fallado los botones se ven sin bajar', async ({ page }) => {

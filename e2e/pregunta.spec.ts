@@ -5,7 +5,7 @@ import { expect, type Page } from '@playwright/test';
 import { importar } from '../src/core/importar';
 import type { Contenido } from '../src/core/tipos';
 import generado from '../src/generado/contenido.json' with { type: 'json' };
-import { bajarCopia, darPorVistas, test } from './comun';
+import { anotar, bajarCopia, darPorVistas, test } from './comun';
 import { servir } from './servidor';
 
 const campo = (page: Page) => page.getByRole('textbox', { name: 'Escribe en portugués' });
@@ -249,4 +249,16 @@ test('actualizar en una pestaña no toca lo escrito en la otra', async ({ page, 
     await servidor.cerrar();
     await rm(otraVersion, { recursive: true });
   }
+});
+
+test('la nota lleva la palabra que había delante, y fuera del ejercicio ninguna', async ({ page }) => {
+  await abrir(page);
+  await anotar(page, 'en la pregunta');
+  await boton(page, 'Libro').click();
+  await anotar(page, 'en el libro');
+  const oi = (generado as Contenido).palabras.find((p) => p.pt === 'oi')?.id;
+  const { notas } = await guardado(page);
+  expect(notas.map((n) => [n.texto, n.pantalla, n.elemento])).toEqual([
+    ['en la pregunta', 'ejercicios', oi], ['en el libro', 'libro', undefined],
+  ]);
 });

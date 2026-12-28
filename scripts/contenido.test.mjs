@@ -16,11 +16,16 @@ describe('contenido', () => {
 describe('palabras parecidas', () => {
   const par = (a, b) => [{ pt: a, es: 'x' }, { pt: b, es: 'y' }];
   it('deja las que solo cambian en una tilde', () => {
-    expect(validarParecidas({ parejas: [par('avó', 'avô')], equivalentes: { você: ['tu'] } }, [{ pt: 'você' }])).toEqual([]);
+    expect(validarParecidas({ parejas: [par('avó', 'avô')], plurales: [], equivalentes: { você: ['tu'] } }, [{ pt: 'você' }])).toEqual([]);
   });
   it('para las que cambian en algo más, y lo que no es del curso', () => {
-    expect(validarParecidas({ parejas: [par('copo', 'corpo')], equivalentes: { você: ['tu'] } }, [])).toEqual([
+    expect(validarParecidas({ parejas: [par('copo', 'corpo')], plurales: [], equivalentes: { você: ['tu'] } }, [])).toEqual([
       expect.stringContaining('"copo" y "corpo" no son una pareja'), expect.stringContaining('"você" no existe')]);
+  });
+  it('un plural que es otra palabra tiene que ser una de sus formas', () => {
+    const con = (...plurales) => validarParecidas({ parejas: [], plurales, equivalentes: {} }, [{ pt: 'ele', formas: 'ele|eles' }]);
+    expect(con(par('ele', 'eles'))).toEqual([]);
+    expect(con(par('ele', 'elas'), par('ela', 'elas'), par('ele', 'ele'))).toHaveLength(3);
   });
 });
 

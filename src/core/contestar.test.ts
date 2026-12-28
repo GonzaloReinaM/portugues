@@ -131,4 +131,24 @@ describe('lo que se cambia antes de pasar a la siguiente', () => {
     expect(con1({ motivo: 'no-la-sabia' })).toEqual([con(1)]);
     expect(con1({ estrellas: 3 })).toMatchObject([{ estrellas: 3, aMano: true }]);
   });
+
+  it('también vale tras reescribirla mal recuerda lo último, y no deja marca de fallo', () => {
+    const cambio = tras({ vale: true, reescrito: { texto: 'w', resultado: 'mal' } });
+    expect(cambio.vale?.escrito).toBe('w');
+    expect(cambio.respuesta).toMatchObject({ escrito: 'y', reescrito: 'w', resultado: 'bien' });
+    expect(cambio).toMatchObject({ marcas: [], quitar: { marcas: ['r1/w1'] } });
+  });
+});
+
+describe('repasar es solo práctica', () => {
+  const repaso = empezarTanda('t2', 'escribir', ['w1', 'w2'], el(HOY), 'repaso');
+  const mala = con(2, { malEscrita: [el(HOY - 1), el(HOY)], ultimoFallo: el(HOY) });
+  it.each<[string, Respuesta['resultado']]>([['acertar', 'bien'], ['fallar', 'mal']])('%s guarda la respuesta y no toca las estrellas', (_que, resultado) => {
+    const cambio = cambiosDe(respuesta(resultado), resultado === 'mal' ? 'otra' : undefined, mala, repaso);
+    expect(cambio).toMatchObject({ respuesta: { tanda: 't2', resultado }, estados: [], tanda: { fase: 'repaso', posicion: 1 } });
+    expect(cambio.tanda.falladas).toEqual(resultado === 'mal' ? ['w1'] : []);
+  });
+  it('a mano sí se cambian', () => {
+    expect(cambiosDe(respuesta('mal'), 'otra', mala, repaso, { estrellas: 0 }).estados).toMatchObject([{ estrellas: 0, aMano: true }]);
+  });
 });
