@@ -79,6 +79,10 @@ export interface Estado {
   ultimoAcierto?: string;
   aciertoEnFrase: boolean;
   enfriaEl?: string;
+  /** Última vez que subió sola. Como mucho una vez al día. */
+  subioEl?: string;
+  /** Ya se enfrió alguna vez: al recuperar el verde aguanta más. */
+  seEnfrio?: boolean;
 }
 
 /** Una tanda de ejercicios, con lo necesario para seguir donde iba. */
