@@ -1,7 +1,7 @@
 {
   "name": "portugues",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,7 +28,9 @@
     "registrar": "node scripts/contenido.mjs --registrar",
     "dev": "npm run contenido && vite",
     "build": "npm run contenido && vite build",
-    "check": "npm run contenido && tsc && eslint . && node scripts/estilos.mjs && vitest run --exclude 'e2e/**' && npm run horas && vite build && knip && jscpd --exit-code=1 src scripts e2e",
+    "check": "npm run contenido && tsc && eslint . && node scripts/estilos.mjs && vitest run --exclude 'e2e/**' && npm run horas && vite build && knip && jscpd --exit-code=1 --ignore 'e2e/versiones/**' src scripts e2e",
+    "version-sube": "node scripts/version.mjs",
+    "version-nueva": "npm version patch --no-git-tag-version",
     "horas": "for z in Europe/Madrid America/Sao_Paulo Asia/Shanghai; do TZ=$z vitest run src/core || exit 1; done",
     "e2e": "playwright test"
   }

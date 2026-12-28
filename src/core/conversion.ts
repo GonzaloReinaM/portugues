@@ -2,6 +2,9 @@
 // Lo usan la base al actualizarse y la importación, para que las dos lleguen a lo mismo.
 import type { Pieza } from './tipos';
 
+/** Desde esta versión de la base los registros ya están convertidos. */
+export const BASE_CONVERTIDA = 4;
+
 export type Registro = Record<string, unknown>;
 
 /** Las palabras de prueba llevaban números que en el curso son de otras palabras. */

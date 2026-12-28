@@ -1,6 +1,7 @@
 // Única puerta a la base de datos del móvil.
 import { openDB, type DBSchema, type IDBPDatabase, type IDBPTransaction } from 'idb';
 import type { Datos, Estado, Marca, Nota, Origen, Respuesta, Tanda, Vale } from '../core/tipos';
+import { LOCALES } from './locales';
 import { PASOS } from './pasos';
 
 interface Esquema extends DBSchema {
@@ -15,8 +16,21 @@ interface Esquema extends DBSchema {
 
 const CON_ID = ['respuestas', 'notas', 'estados', 'tandas', 'marcas', 'valen'] as const;
 const TODAS = [...CON_ID, 'ajustes'] as const;
-/** Son de este móvil y no viajan en la copia. */
-const LOCALES = ['dispositivo', 'ultimaCopia'];
+
+/** No se ha podido guardar. Cualquier otro error es de otra cosa y no lo dice. */
+export class NoGuardado extends Error {
+  constructor(causa: unknown) {
+    super(causa instanceof Error ? causa.message : String(causa), { cause: causa });
+  }
+}
+
+async function guardando<T>(operacion: () => Promise<T>): Promise<T> {
+  try {
+    return await operacion();
+  } catch (e) {
+    throw new NoGuardado(e);
+  }
+}
 
 /** Lo que cambia con una respuesta. Entra todo o no entra nada. */
 export interface Cambio {
@@ -87,7 +101,7 @@ export async function abrirAlmacen(nombre = 'portugues') {
     }),
     /** Guarda una respuesta con todo lo que cambia por ella, o lo corrige antes de pasar a la siguiente. */
     async guardar({ respuesta, estados = [], marcas = [], tanda, vale, quitar = {} }: Cambio): Promise<void> {
-      await escribir((tx, apuntar) => {
+      await guardando(() => escribir((tx, apuntar) => {
         for (const id of quitar.estados ?? []) apuntar(tx.objectStore('estados').delete(id));
         for (const id of quitar.marcas ?? []) apuntar(tx.objectStore('marcas').delete(id));
         if (quitar.vale) apuntar(tx.objectStore('valen').delete(quitar.vale));
@@ -96,10 +110,10 @@ export async function abrirAlmacen(nombre = 'portugues') {
         for (const m of marcas) apuntar(tx.objectStore('marcas').put(m));
         if (tanda) apuntar(tx.objectStore('tandas').put(tanda));
         if (vale) apuntar(tx.objectStore('valen').put(vale));
-      });
+      }));
     },
     async guardarNota(n: Nota): Promise<void> {
-      await db.add('notas', n);
+      await guardando(() => db.add('notas', n));
     },
     async estado(id: string): Promise<Estado | undefined> {
       return db.get('estados', id);
@@ -118,7 +132,7 @@ export async function abrirAlmacen(nombre = 'portugues') {
     },
     /** Sustituye todo por la copia. Lo propio de este móvil se queda. */
     async reemplazar(datos: Datos): Promise<void> {
-      await escribir((tx, apuntar) => {
+      await guardando(() => escribir((tx, apuntar) => {
         for (const pieza of CON_ID) {
           const almacen = tx.objectStore(pieza);
           apuntar(almacen.clear());
@@ -127,14 +141,14 @@ export async function abrirAlmacen(nombre = 'portugues') {
         for (const { id, valor } of datos.ajustes) {
           if (!LOCALES.includes(id)) apuntar(tx.objectStore('ajustes').put(valor, id));
         }
-      });
+      }));
       perfil = await identidad('perfil');
     },
     async ultimaCopia(): Promise<string | undefined> {
       return db.get('ajustes', 'ultimaCopia');
     },
     async anotarCopia(fecha: string): Promise<void> {
-      await db.put('ajustes', fecha, 'ultimaCopia');
+      await guardando(() => db.put('ajustes', fecha, 'ultimaCopia'));
     },
     /** Todo el progreso, leído de una vez para que cuadre entre sí. */
     async todo(): Promise<Datos> {

@@ -34,8 +34,13 @@ async function irAAjustes(page: Page): Promise<void> {
 /** Descarga la copia desde Ajustes y devuelve su texto. */
 export async function bajarCopia(page: Page): Promise<string> {
   await irAAjustes(page);
+  return bajarCon(page, 'Descargar mis respuestas');
+}
+
+/** Pulsa un botón que descarga un fichero y devuelve su texto. */
+export async function bajarCon(page: Page, nombre: string): Promise<string> {
   const bajada = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Descargar mis respuestas' }).click();
+  await page.getByRole('button', { name: nombre }).click();
   return readFileSync(await (await bajada).path(), 'utf8');
 }
 

@@ -6,10 +6,11 @@ import { pantallaLibro } from '../features/libro/libro';
 import { crearDiccionario } from '../core/diccionario';
 import datos from '../generado/contenido.json';
 import { t } from '../i18n/t';
-import { abrirAlmacen } from '../storage/db';
+import { abrirAlmacen, NoGuardado } from '../storage/db';
 import '../ui/estilos.css';
 import { boton, el } from '../ui/el';
 import { crearFichas } from '../ui/ficha';
+import { detalleDe, pantallaEmergencia } from './emergencia';
 import { cajaNota } from './nota';
 
 const PANTALLAS = ['estado', 'libro', 'ejercicios', 'ajustes'] as const;
@@ -21,7 +22,7 @@ const nav = el('nav');
 document.body.append(el('main', {}, aviso, contenido), nav);
 
 function alFallar(e: unknown): void {
-  aviso.textContent = t('error.guardar', { detalle: e instanceof Error ? e.message : String(e) });
+  aviso.textContent = t(e instanceof NoGuardado ? 'error.guardar' : 'error.otro', { detalle: detalleDe(e) });
 }
 
 async function arrancar(): Promise<void> {
@@ -49,7 +50,7 @@ async function arrancar(): Promise<void> {
     nav.append(b);
   }
   await ir('estado');
-  await navigator.storage.persist();
+  navigator.storage.persist().catch(alFallar);
 }
 
 // La versión nueva espera a que la aceptes.
@@ -59,4 +60,8 @@ const actualizar = registerSW({
   },
 });
 
-arrancar().catch(alFallar);
+// Si no llega a la primera pantalla, al menos se pueden sacar los datos.
+arrancar().catch((e: unknown) => {
+  nav.remove();
+  contenido.replaceChildren(pantallaEmergencia(e));
+});

@@ -37,7 +37,7 @@ const SIN_HTML = [
 ];
 
 export default tseslint.config(
-  { ignores: ['dist', 'src/generado', 'test-results', 'dev-dist'] },
+  { ignores: ['dist', 'src/generado', 'test-results', 'dev-dist', 'e2e/versiones'] },
   // Una regla no se apaga con un comentario.
   { linterOptions: { noInlineConfig: true } },
   {

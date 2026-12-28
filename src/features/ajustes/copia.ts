@@ -1,18 +1,24 @@
 import { exportar } from '../../core/exportar';
 import { CopiaNoValida, importar } from '../../core/importar';
+import type { Crudos } from '../../core/rescate';
 import type { Datos } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
 
-export async function descargar(almacen: Almacen): Promise<void> {
+/** Baja la copia al móvil y devuelve su fecha. */
+export function bajar(datos: Datos, resto?: Crudos): string {
   const ahora = new Date().toISOString();
-  const texto = exportar(await almacen.todo(), __VERSION__, ahora);
+  const texto = exportar(datos, __VERSION__, ahora, resto);
   const url = URL.createObjectURL(new Blob([texto], { type: 'text/plain' }));
   el('a', { href: url, download: `portugues-${ahora.slice(0, 16).replace(/[-:T]/g, '')}.txt` }).click();
   // Se da un margen: en el móvil la descarga puede tardar en empezar.
   setTimeout(() => { URL.revokeObjectURL(url); }, 60_000);
-  await almacen.anotarCopia(ahora);
+  return ahora;
+}
+
+export async function descargar(almacen: Almacen): Promise<void> {
+  await almacen.anotarCopia(bajar(await almacen.todo()));
 }
 
 /** Elegir fichero, comprobarlo entero y pedir confirmación antes de tocar nada. */

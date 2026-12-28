@@ -5,6 +5,7 @@ if [ -n "$(git status --porcelain)" ]; then
   echo "Hay cambios sin confirmar. Confírmalos antes de subir." >&2
   exit 1
 fi
+npm run --silent version-sube || exit 1
 salida=$(npm run check 2>&1) && exit 0
 printf '%s\n' "$salida" | tail -40 >&2
 exit 1
