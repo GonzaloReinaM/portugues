@@ -61,13 +61,20 @@ export async function abrirAlmacen(nombre = 'portugues') {
       const tx = db.transaction(['respuestas', 'notas'], 'readwrite', { durability: 'strict' });
       const respuestas = tx.objectStore('respuestas');
       const notas = tx.objectStore('notas');
-      await Promise.all([
-        respuestas.clear(),
-        notas.clear(),
-        ...datos.respuestas.map((r) => respuestas.put(r)),
-        ...datos.notas.map((n) => notas.put(n)),
-        tx.done,
-      ]);
+      const fin = tx.done;
+      const pedidos: Promise<unknown>[] = [];
+      try {
+        pedidos.push(respuestas.clear(), notas.clear());
+        for (const r of datos.respuestas) pedidos.push(respuestas.put(r));
+        for (const n of datos.notas) pedidos.push(notas.put(n));
+        await Promise.all(pedidos);
+      } catch (e) {
+        // Sin abortar, el borrado ya pedido se confirmaría aunque falle lo demás.
+        for (const p of [fin, ...pedidos]) p.catch(() => undefined);
+        tx.abort();
+        throw e;
+      }
+      await fin;
     },
     async ultimaCopia(): Promise<string | undefined> {
       return db.get('ajustes', 'ultimaCopia');

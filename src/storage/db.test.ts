@@ -21,4 +21,13 @@ describe('almacén', () => {
     expect((await a.todo()).notas.map((n) => n.texto)).toEqual(['de la copia']);
     a.cerrar();
   });
+
+  it('si la copia falla a mitad, se queda lo que había', async () => {
+    const a = await abrirAlmacen('mitad');
+    await a.guardarNota({ ...a.origen('1'), pantalla: 'libro', texto: 'intacta' });
+    const rota = { ...a.origen('1'), pantalla: 'libro', texto: 'sin id', id: undefined as unknown as string };
+    await expect(a.reemplazar({ respuestas: [], notas: [rota] })).rejects.toThrow();
+    expect((await a.todo()).notas.map((n) => n.texto)).toEqual(['intacta']);
+    a.cerrar();
+  });
 });

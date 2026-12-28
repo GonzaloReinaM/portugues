@@ -27,8 +27,35 @@ test('busco, toco una palabra, hago copia y la recupero', async ({ page }) => {
   await expect(page.getByText(/Última copia/)).toBeVisible();
 
   await page.locator('input[type=file]').setInputFiles({ name: 'copia.txt', mimeType: 'text/plain', buffer: readFileSync(ruta) });
-  await expect(page.getByText('La copia tiene 0 respuestas y 1 notas.', { exact: false })).toBeVisible();
+  await expect(page.getByText('tiene 0 respuestas y 1 notas.', { exact: false })).toBeVisible();
   await page.getByRole('button', { name: 'Sustituir' }).click();
   await expect(page.getByText('Copia recuperada')).toBeVisible();
+  // Un segundo toque borraría lo nuevo, así que el botón desaparece.
+  await expect(page.getByRole('button', { name: 'Sustituir' })).toHaveCount(0);
   expect(errores).toEqual([]);
+});
+
+test('una copia recuperada en un navegador limpio deja todo igual', async ({ page, browser }) => {
+  async function bajar(p: typeof page): Promise<string> {
+    await p.getByRole('button', { name: 'Ajustes' }).click();
+    const bajada = p.waitForEvent('download');
+    await p.getByRole('button', { name: 'Descargar mis respuestas' }).click();
+    return readFileSync(await (await bajada).path(), 'utf8');
+  }
+  const registros = (texto: string) => texto.trim().split('\n').slice(1);
+
+  await page.goto('./');
+  await page.getByPlaceholder('Nota para Claude').fill('viaja en la copia');
+  await page.getByRole('button', { name: 'Guardar nota' }).click();
+  await expect(page.getByText('Nota guardada')).toBeVisible();
+  const copia = await bajar(page);
+
+  const limpio = await (await browser.newContext()).newPage();
+  await limpio.goto(page.url());
+  await limpio.getByRole('button', { name: 'Ajustes' }).click();
+  await limpio.locator('input[type=file]').setInputFiles({ name: 'copia.txt', mimeType: 'text/plain', buffer: Buffer.from(copia) });
+  await expect(limpio.getByText('En el móvil hay 0 respuestas y 0 notas', { exact: false })).toBeVisible();
+  await limpio.getByRole('button', { name: 'Sustituir' }).click();
+  await expect(limpio.getByText('Copia recuperada')).toBeVisible();
+  expect(registros(await bajar(limpio))).toEqual(registros(copia));
 });

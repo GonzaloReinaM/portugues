@@ -1,5 +1,5 @@
 id,regla,explicacion,estado
 n0001,-ón → -ão,Muchas palabras acabadas en -ón en español acaban en -ão.,activa
-n0002,ch → it,La ch española suele ser it (ocho → oito).,activa
-n0003,j → lh,La j española suele ser lh (hijo → filho).,activa
+n0002,ch → it,"En muchas palabras la ch española es it (ocho → oito, noche → noite). No en todas (leche → leite).",activa
+n0003,j → lh,"En muchas palabras la j española es lh (hijo → filho, ojo → olho). No en todas (juego → jogo).",activa
 n0004,ñ → nh,La ñ se escribe nh (España → Espanha).,activa

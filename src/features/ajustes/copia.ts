@@ -10,7 +10,8 @@ export async function descargar(almacen: Almacen): Promise<void> {
   const texto = exportar(await almacen.todo(), __VERSION__, ahora);
   const url = URL.createObjectURL(new Blob([texto], { type: 'text/plain' }));
   el('a', { href: url, download: `portugues-${ahora.slice(0, 16).replace(/[-:T]/g, '')}.txt` }).click();
-  URL.revokeObjectURL(url);
+  // Se da un margen: en el móvil la descarga puede tardar en empezar.
+  setTimeout(() => { URL.revokeObjectURL(url); }, 60_000);
   await almacen.anotarCopia(ahora);
 }
 
@@ -20,10 +21,19 @@ export function recuperar(almacen: Almacen, alFallar: (e: unknown) => void, alTe
   const selector = el('input', { type: 'file', accept: '.txt,text/plain', hidden: true, ariaLabel: t('ajustes.recuperar') });
   const elegir = boton(t('ajustes.recuperar'), () => { selector.click(); });
 
-  function confirmar(datos: Datos): void {
+  const fechaLegible = (iso: string) => new Date(iso).toLocaleString('es');
+
+  async function confirmar(copia: Datos & { fecha: string }): Promise<void> {
+    const ahora = await almacen.todo();
     caja.replaceChildren(
-      el('p', { textContent: t('ajustes.confirmar', { r: datos.respuestas.length, n: datos.notas.length }) }),
-      boton(t('ajustes.sustituir'), () => { almacen.reemplazar(datos).then(alTerminar).catch(alFallar); }, 'uno'),
+      el('p', { textContent: t('ajustes.confirmar', { fecha: fechaLegible(copia.fecha), r: copia.respuestas.length, n: copia.notas.length }) }),
+      el('p', { textContent: t('ajustes.perderas', { r: ahora.respuestas.length, n: ahora.notas.length }) }),
+      boton(t('ajustes.antes'), () => { descargar(almacen).catch(alFallar); }),
+      boton(t('ajustes.sustituir'), () => {
+        // El cuadro se quita primero: un segundo toque borraría lo guardado después.
+        caja.replaceChildren();
+        almacen.reemplazar(copia).then(alTerminar).catch(alFallar);
+      }, 'uno'),
       boton(t('ajustes.cancelar'), () => { caja.replaceChildren(); }),
     );
   }
@@ -31,7 +41,7 @@ export function recuperar(almacen: Almacen, alFallar: (e: unknown) => void, alTe
   selector.onchange = () => {
     const fichero = selector.files?.[0];
     if (!fichero) return;
-    fichero.text().then((texto) => { confirmar(importar(texto)); }).catch((e: unknown) => {
+    fichero.text().then((texto) => confirmar(importar(texto))).catch((e: unknown) => {
       if (e instanceof CopiaNoValida) caja.replaceChildren(el('p', { textContent: t(`copia.${e.motivo}`) }));
       else alFallar(e);
     });

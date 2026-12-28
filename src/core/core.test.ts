@@ -36,7 +36,7 @@ describe('copia', () => {
   const texto = exportar(datos, 'v', 'f');
 
   it('lo que se exporta se vuelve a leer igual', () => {
-    expect(importar(texto)).toEqual(datos);
+    expect(importar(texto)).toEqual({ ...datos, fecha: 'f' });
   });
   it('rechaza un fichero cortado', () => {
     expect(() => importar(texto.split('\n').slice(0, 2).join('\n'))).toThrow('incompleta');
