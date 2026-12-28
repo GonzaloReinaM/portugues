@@ -50,7 +50,7 @@ function separar(frase: string, falta: string): string[] {
 /** La frase partida por la primera forma de la palabra que lleve. Si se repite igual, se quitan todas. */
 export function partir(frase: string, formas: readonly string[]): { trozos: string[]; falta: string } | undefined {
   const suyas = new Set(formas.map((f) => f.toLowerCase()));
-  const varias = formas.find((f) => f.includes(' ') && frase.toLowerCase().includes(f.toLowerCase()));
+  const varias = formas.find((f) => /[ -]/.test(f) && frase.toLowerCase().includes(f.toLowerCase()));
   const falta = varias ?? frase.match(/\p{L}+/gu)?.find((x) => suyas.has(x.toLowerCase()));
   if (!falta) return undefined;
   return { trozos: separar(frase, falta.toLowerCase()), falta: falta.toLowerCase() };

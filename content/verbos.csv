@@ -76,3 +76,8 @@ w0138-presente,w0138,trabalhar,trabajar,presente,trabalho,trabalha,trabalham,tra
 w0745-presente,w0745,chorar,llorar,presente,choro,chora,choram,choramos,no,2,regla regular (script),sin revisar,,activa
 w0785-presente,w0785,chover,llover,presente,,chove,,,no,2,regla regular (script),sin revisar,"impersonal, solo 3.a persona",activa
 w0294-presente,w0294,viver,vivir,presente,vivo,vive,vivem,vivemos,no,1,regla regular (script),sin revisar,"solo sale en frases del punto 1, como palabra es del punto 3",activa
+w0763-presente,w0763,morar,vivir,presente,moro,mora,moram,moramos,no,1,regla regular (script),sin revisar,"solo sale en frases del punto 1, como palabra es del punto 7",activa
+w0626-presente,w0626,adorar,encantar,presente,adoro,adora,adoram,adoramos,no,1,regla regular (script),sin revisar,"solo sale en frases del punto 1, como palabra es del punto 10",activa
+w0435-presente,w0435,dançar,bailar,presente,danço,dança,dançam,dançamos,no,1,regla regular (script),sin revisar,"solo sale en frases del punto 1, como palabra es del punto 5",activa
+w0452-presente,w0452,cozinhar,cocinar,presente,cozinho,cozinha,cozinham,cozinhamos,no,1,regla regular (script),sin revisar,"solo sale en frases del punto 1, como palabra es del punto 6",activa
+w0835-presente,w0835,almoçar,comer (a mediodía),presente,almoço,almoça,almoçam,almoçamos,no,1,regla regular (script),sin revisar,"solo sale en frases del punto 1, como palabra es del punto 8",activa

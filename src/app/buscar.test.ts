@@ -24,7 +24,7 @@ describe('buscar en el curso y en el diccionario', () => {
   it('nada sale dos veces, y lo que no existe no sale', () => {
     const delCurso = new Set(curso.palabras.map((p) => p.pt));
     expect(delBuscador.entradas.filter((e) => delCurso.has(e.pt))).toEqual([]);
-    expect(delBuscador.entradas.length).toBeGreaterThan(4500);
+    expect(delBuscador.entradas.length + curso.palabras.length).toBeGreaterThan(5000);
     expect(buscar('xyzxyz')).toEqual([]);
     expect(buscar(' ')).toEqual([]);
   });

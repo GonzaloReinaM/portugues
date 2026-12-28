@@ -13,8 +13,8 @@ const diccionario = crearDiccionario(app);
 const punto1 = app.palabras.filter((p) => p.punto === 1);
 
 describe('el punto 1 publicado', () => {
-  it('tiene sus 226 palabras, cada una con su frase', () => {
-    expect(punto1).toHaveLength(226);
+  it('tiene sus 371 palabras, cada una con su frase', () => {
+    expect(punto1).toHaveLength(371);
     const trozos = (s) => ` ${s.toLowerCase().replace(/[^\p{L}\p{M}-]+/gu, ' ').trim()} `;
     const sale = (p) => {
       const { ejemplos, tiempos } = diccionario.abrir(p);

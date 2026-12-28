@@ -76,8 +76,8 @@ test('el panel tarda menos de 200 ms, y nada si el móvil pide menos movimiento'
 test('en la app todo lo que se toca mide 48 o más', async ({ page }) => {
   await page.goto('./');
   for (const pantalla of ['Inicio', 'Ajustes', 'Libro']) {
-    await page.getByRole('button', { name: pantalla }).click();
-    await expect(page.getByRole('button', { name: pantalla })).toHaveAttribute('aria-current', 'page');
+    await page.getByRole('button', { name: pantalla, exact: true }).click();
+    await expect(page.getByRole('button', { name: pantalla, exact: true })).toHaveAttribute('aria-current', 'page');
     expect(await pequenas(page), pantalla).toEqual([]);
     expect(await seSale(page), pantalla).toBe(false);
   }

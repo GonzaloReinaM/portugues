@@ -28,10 +28,10 @@ test('busco, toco una palabra, hago copia y la recupero', async ({ page }) => {
 test('sin red busco una que no está en el curso, y sale marcada como sin revisar', async ({ page }) => {
   await abrirSinRed(page);
   await page.getByRole('button', { name: 'Libro' }).click();
-  await page.getByRole('searchbox').fill('cuchillo');
+  await page.getByRole('searchbox').fill('cuchara');
   await expect(page.getByRole('heading', { name: 'Diccionario' })).toBeVisible();
   await expect(page.getByText('No están en el curso y nadie las ha revisado')).toBeVisible();
-  await expect(page.getByRole('listitem').first()).toContainText('faca');
+  await expect(page.getByRole('listitem').first()).toContainText('colher');
   // También lo que se escribe tiene que verse.
   expect(await pocoContraste(page)).toEqual([]);
   // Las del curso van antes, también con una forma en español.

@@ -120,7 +120,7 @@ describe('las frases enteras', () => {
     expect(habladas.filter((e) => !enteras.find((p) => p.id === `${e.id}-entera`)?.otras?.includes(e.hablada))).toEqual([]);
     // Casi todas valen ya al comparar: lo que cambia es *tá*, *cê* o *pra*.
     const fallan = habladas.filter((e) => compararFrase(e.hablada, e.pt, curso.parejas).resultado === 'mal').map((e) => `${e.pt} | ${e.hablada}`);
-    expect(fallan).toEqual(['— A gente vai ao bar hoje? — Vamos, sim! | — A gente vai no bar hoje? — Vamo, sim!', 'Milhares de pessoas foram à praia ontem. | Milhares de pessoas foram na praia ontem.']);
+    expect(fallan).toEqual(['— A gente vai ao bar hoje? — Vamos, sim! | — A gente vai no bar hoje? — Vamo, sim!', 'Preciso ir ao banco antes do almoço. | Preciso ir no banco antes do almoço.', 'A gente foi à praia no domingo. | A gente foi na praia no domingo.', 'Milhares de pessoas foram à praia ontem. | Milhares de pessoas foram na praia ontem.']);
   });
   it('la entera sale desde dos estrellas, y nunca con una distinta sin ver', () => {
     const p = enteras.find((x) => x.entera?.palabras.some((w) => w.parecido === 'distinta' && w.id !== x.elemento));
