@@ -9,7 +9,7 @@ const OBLIGATORIAS = {
 
 export const TABLAS = Object.keys(OBLIGATORIAS);
 
-export function validar(tablas, idsPublicados) {
+export function validar(tablas) {
   const errores = [];
   const vistos = new Set();
   for (const [nombre, filas] of Object.entries(tablas)) {
@@ -29,9 +29,6 @@ export function validar(tablas, idsPublicados) {
   }
   for (const e of tablas.ejemplos ?? []) {
     if (e.estado === 'activa' && !palabras.has(e.palabra)) errores.push(`${e.id}: la palabra ${e.palabra} no existe`);
-  }
-  for (const id of idsPublicados) {
-    if (!vistos.has(id)) errores.push(`Ha desaparecido el id ${id}. No se borra, se marca como retirada`);
   }
   return errores;
 }

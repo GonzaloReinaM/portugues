@@ -23,10 +23,12 @@
     "idb": "8.0.4"
   },
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
     "contenido": "node scripts/contenido.mjs",
+    "registrar": "node scripts/contenido.mjs --registrar",
     "dev": "npm run contenido && vite",
     "build": "npm run contenido && vite build",
-    "check": "npm run contenido && tsc && eslint . && vitest run --exclude 'e2e/**' && npm run horas && vite build && knip && jscpd src scripts",
+    "check": "npm run contenido && tsc && eslint . && node scripts/estilos.mjs && vitest run --exclude 'e2e/**' && npm run horas && vite build && knip && jscpd --exit-code=1 src scripts e2e",
     "horas": "for z in Europe/Madrid America/Sao_Paulo Asia/Shanghai; do TZ=$z vitest run src/core || exit 1; done",
     "e2e": "playwright test"
   }

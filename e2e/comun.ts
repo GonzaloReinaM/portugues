@@ -1,0 +1,51 @@
+// Lo que usan todos los recorridos. Cualquier error de la página hace fallar la prueba.
+import { readFileSync } from 'node:fs';
+import { expect, test as base, type Page } from '@playwright/test';
+
+export const test = base.extend<{ sinErrores: undefined }>({
+  sinErrores: [async ({ context }, use) => {
+    const errores: string[] = [];
+    context.on('weberror', (e) => { errores.push(e.error().message); });
+    context.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
+    await use(undefined);
+    expect(errores).toEqual([]);
+  }, { auto: true }],
+});
+
+export async function acertarLaPrimera(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'Ejercicios' }).click();
+  await page.getByRole('textbox', { name: 'Escribe en portugués' }).fill('noite');
+  await page.getByRole('button', { name: 'Ver traducción' }).click();
+  await expect(page.getByText('Bien', { exact: true })).toBeVisible();
+}
+
+export async function anotar(page: Page, texto: string): Promise<void> {
+  await page.getByPlaceholder('Nota para Claude').fill(texto);
+  await page.getByRole('button', { name: 'Guardar nota' }).click();
+  await expect(page.getByText('Nota guardada')).toBeVisible();
+}
+
+/** Va a Ajustes si no está ya. Volver a tocar la pestaña pinta de nuevo la pantalla. */
+async function irAAjustes(page: Page): Promise<void> {
+  const pestana = page.getByRole('button', { name: 'Ajustes' });
+  if (await pestana.getAttribute('aria-current') !== 'page') await pestana.click();
+}
+
+/** Descarga la copia desde Ajustes y devuelve su texto. */
+export async function bajarCopia(page: Page): Promise<string> {
+  await irAAjustes(page);
+  const bajada = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Descargar mis respuestas' }).click();
+  return readFileSync(await (await bajada).path(), 'utf8');
+}
+
+/** Elige una copia en Ajustes, sin confirmar todavía. */
+export async function elegirCopia(page: Page, texto: string): Promise<void> {
+  await irAAjustes(page);
+  await page.locator('input[type=file]').setInputFiles({ name: 'copia.txt', mimeType: 'text/plain', buffer: Buffer.from(texto) });
+}
+
+export async function sustituir(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'Sustituir' }).click();
+  await expect(page.getByText('Copia recuperada')).toBeVisible();
+}

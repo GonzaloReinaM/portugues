@@ -3,6 +3,5 @@ dist/
 dev-dist/
 test-results/
 src/generado/
-.claude/.contador
 *.jsonl
 portugues-*.txt

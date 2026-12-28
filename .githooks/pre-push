@@ -1,0 +1,10 @@
+#!/bin/sh
+# Nada sale hacia GitHub sin pasar la comprobación, se trabaje desde la carpeta que se trabaje.
+# Lo que se sube es lo confirmado, así que no puede haber cambios a medias que cambien el resultado.
+if [ -n "$(git status --porcelain)" ]; then
+  echo "Hay cambios sin confirmar. Confírmalos antes de subir." >&2
+  exit 1
+fi
+salida=$(npm run check 2>&1) && exit 0
+printf '%s\n' "$salida" | tail -40 >&2
+exit 1
