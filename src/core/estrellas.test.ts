@@ -192,8 +192,8 @@ describe('mal escrita', () => {
 });
 
 describe('leer', () => {
-  it('pasa la gris a 1, no toca las demás y apunta cuándo salió', () => {
-    expect(leer('w', undefined, el(HOY))).toEqual(con(1, { vistaEl: el(HOY) }));
-    for (const n of [0, 1, 2, 3] as const) expect(leer('w', con(n), el(HOY))).toEqual(con(n, { vistaEl: el(HOY) }));
+  it('deja gris la que no se había visto, no toca las demás y apunta cuándo salió', () => {
+    expect(leer(undefined, el(HOY))).toBeUndefined();
+    for (const n of [0, 1, 2, 3] as const) expect(leer(con(n), el(HOY))).toEqual(con(n, { vistaEl: el(HOY) }));
   });
 });

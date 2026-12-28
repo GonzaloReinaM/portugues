@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { openDB } from 'idb';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { LLENO } from '../core/datos-de-prueba';
 import { sinDatos } from '../core/formato';
 import { idMarca, type Estado, type Tanda } from '../core/tipos';
@@ -34,11 +34,28 @@ describe('guardar', () => {
     const uno = await abrirAlmacen('prueba');
     const origen = uno.origen('1');
     await uno.guardarNota({ ...origen, pantalla: 'libro', texto: 'esto está mal' });
-    uno.cerrar();
+    await uno.cerrar();
     const dos = await abrirAlmacen('prueba');
     expect((await dos.todo()).notas.map((n) => n.texto)).toEqual(['esto está mal']);
     expect(dos.origen('1').dispositivo).toBe(origen.dispositivo);
-    dos.cerrar();
+    await dos.cerrar();
+  });
+
+  it('si el móvil cierra la base con la app abierta, se abre otra vez y se sigue guardando', async () => {
+    const a = await abrirAlmacen('cerrada');
+    await a.guardar({ estados: [estado('w1', 1)] });
+    await a.cerrar();
+    await Promise.all([a.guardar({ estados: [estado('w2', 1)] }), a.guardarAjuste('textos', 'x')]);
+    expect((await a.estados()).map((e) => e.id)).toEqual(['w1', 'w2']);
+    await a.cerrar();
+  });
+
+  it('avisa si otra ventana no deja abrirla, y sigue en cuanto se cierra', async () => {
+    const vieja = await baseVieja('bloqueada', 1);
+    const aviso = vi.fn(() => { vieja.close(); });
+    const a = await abrirAlmacen('bloqueada', aviso);
+    expect(aviso).toHaveBeenCalledOnce();
+    await a.cerrar();
   });
 
   it('una respuesta entra con su marca, sus estrellas y su tanda', async () => {
@@ -46,10 +63,10 @@ describe('guardar', () => {
     const { respuestas: [respuesta], marcas, estados, valen: [vale] } = LLENO;
     if (!respuesta || !vale) throw new Error('faltan datos de prueba');
     await a.guardar({ respuesta, marcas, estados, vale, tanda });
-    a.cerrar();
+    await a.cerrar();
     const b = await abrirAlmacen('junto');
     expect(await b.todo()).toMatchObject({ respuestas: [respuesta], marcas, estados, valen: [vale], tandas: [tanda] });
-    b.cerrar();
+    await b.cerrar();
   });
 
   // Cada pieza se rompe por separado: con cualquiera que falle no debe quedar nada.
@@ -69,7 +86,7 @@ describe('guardar', () => {
     if (!respuesta || !vale) throw new Error('faltan datos de prueba');
     await expect(a.guardar(romper({ respuesta, marcas, estados, vale, tanda }))).rejects.toThrow();
     expect(await a.todo()).toEqual(antes);
-    a.cerrar();
+    await a.cerrar();
   });
 
   it('cambiar el motivo no duplica la marca, y se puede deshacer entero', async () => {
@@ -83,7 +100,7 @@ describe('guardar', () => {
     await a.guardar({ quitar: { marcas: [marca.id], estados: ['w1'] }, vale });
     await a.guardar({ quitar: { vale: 'r1' } });
     expect(await a.todo()).toMatchObject({ marcas: [], estados: [], valen: [] });
-    a.cerrar();
+    await a.cerrar();
   });
 
   it('encuentra lo escrito para una palabra, por orden', async () => {
@@ -94,18 +111,18 @@ describe('guardar', () => {
     await a.guardar({ respuesta: { ...r, id: 'c', elemento: 'w04270' } });
     await a.guardar({ respuesta: { ...r, id: 'z', fecha: '2027-01-01', escrito: 'primera' } });
     expect((await a.respuestasDe('w0427')).map((x) => x.escrito)).toEqual(['primera', 'segunda']);
-    a.cerrar();
+    await a.cerrar();
   });
 
   it('recuerda por dónde iba la tanda y deja de ofrecerla al terminar', async () => {
     const a = await abrirAlmacen('tandas');
     await a.guardar({ tanda });
-    a.cerrar();
+    await a.cerrar();
     const b = await abrirAlmacen('tandas');
     expect(await b.tandaAbierta()).toEqual(tanda);
     await b.guardar({ tanda: { ...tanda, fin: '2027-01-02' } });
     expect(await b.tandaAbierta()).toBeUndefined();
-    b.cerrar();
+    await b.cerrar();
   });
 
   it('al empezar otra se cierran todas las que estaban a medias', async () => {
@@ -116,7 +133,7 @@ describe('guardar', () => {
     await a.abrirTanda(nueva);
     expect(await a.tandaAbierta()).toEqual(nueva);
     expect((await a.todo()).tandas.map((x) => [x.id, x.fin]).toSorted()).toEqual([['nueva', undefined], ['otra', '2027-02-02'], [tanda.id, '2027-02-02']].toSorted());
-    a.cerrar();
+    await a.cerrar();
   });
 });
 
@@ -127,7 +144,7 @@ describe('recuperar una copia', () => {
     await a.guardar({ estados: [estado('w9', 3)] });
     await a.reemplazar(LLENO);
     expect(await a.todo()).toEqual(LLENO);
-    a.cerrar();
+    await a.cerrar();
   });
 
   it('en otro móvil sigue siendo la misma persona, con su propio dispositivo', async () => {
@@ -137,10 +154,10 @@ describe('recuperar una copia', () => {
     await a.reemplazar({ ...LLENO, ajustes: [...LLENO.ajustes, { id: 'dispositivo', valor: 'ajeno' }] });
     expect(a.origen('1')).toMatchObject({ perfil: 'p1', dispositivo });
     expect(await a.ultimaCopia()).toBe('2027-01-01');
-    a.cerrar();
+    await a.cerrar();
     const b = await abrirAlmacen('otro movil');
     expect(b.origen('1')).toMatchObject({ perfil: 'p1', dispositivo });
-    b.cerrar();
+    await b.cerrar();
   });
 
   it('si falla a mitad, se queda lo que había', async () => {
@@ -149,7 +166,7 @@ describe('recuperar una copia', () => {
     const rota = { ...a.origen('1'), pantalla: 'libro', texto: 'sin id', id: undefined as unknown as string };
     await expect(a.reemplazar({ ...sinDatos(), notas: [rota] })).rejects.toThrow();
     expect((await a.todo()).notas.map((n) => n.texto)).toEqual(['intacta']);
-    a.cerrar();
+    await a.cerrar();
   });
 });
 
@@ -177,7 +194,7 @@ describe('actualizar desde una versión anterior', () => {
       version >= 2 ? [['w0005', 3, '2026-12-27'], ['w0011', 3, '2026-12-27'], ['w0214', 3, '2026-12-27']] : [],
     );
     expect((await nueva.tandaAbierta())?.cola).toEqual(version >= 3 ? ['w0214', 'w0910'] : undefined);
-    nueva.cerrar();
+    await nueva.cerrar();
   });
 
   it('si la conversión falla, la base se queda como estaba', async () => {
@@ -201,8 +218,8 @@ it('el modo elegido se guarda, sigue al volver a abrir y viaja en la copia', asy
   expect(await a.ajuste('tema')).toBeUndefined();
   await a.guardarAjuste('tema', 'oscuro');
   expect((await a.todo()).ajustes).toContainEqual({ id: 'tema', valor: 'oscuro' });
-  a.cerrar();
+  await a.cerrar();
   const b = await abrirAlmacen('modo');
   expect(await b.ajuste('tema')).toBe('oscuro');
-  b.cerrar();
+  await b.cerrar();
 });

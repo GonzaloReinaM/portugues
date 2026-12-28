@@ -33,8 +33,8 @@ export const TABLAS = Object.keys(OBLIGATORIAS);
 
 const sinMarcas = (s) => s.normalize('NFD').replace(/\p{M}/gu, '');
 
-/** Las parejas que solo cambian en una tilde, las formas que son otra palabra, y lo que vale igual que una palabra. */
-export function validarParecidas({ parejas, plurales, equivalentes }, palabras) {
+/** Las parejas que solo cambian en una tilde, las formas que son otra palabra, lo que vale igual que una palabra y lo que no. */
+export function validarParecidas({ parejas, plurales, equivalentes, noValen = [] }, palabras) {
   const errores = [];
   for (const [a, b] of parejas) {
     if (!a?.es || !b?.es || a.pt === b.pt || sinMarcas(a.pt) !== sinMarcas(b.pt)) errores.push(`parecidas.json: "${a?.pt}" y "${b?.pt}" no son una pareja`);
@@ -43,7 +43,7 @@ export function validarParecidas({ parejas, plurales, equivalentes }, palabras) 
     const formas = palabras.find((p) => p.pt === una?.pt)?.formas.split('|') ?? [];
     if (!una?.es || !varias?.es || una.pt === varias.pt || !formas.includes(varias.pt)) errores.push(`parecidas.json: "${varias?.pt}" no es una forma de "${una?.pt}"`);
   }
-  for (const pt of Object.keys(equivalentes)) if (!palabras.some((p) => p.pt === pt)) errores.push(`parecidas.json: la palabra "${pt}" no existe`);
+  for (const pt of [...Object.keys(equivalentes), ...noValen.flat()]) if (!palabras.some((p) => p.pt === pt)) errores.push(`parecidas.json: la palabra "${pt}" no existe`);
   return errores;
 }
 

@@ -109,7 +109,5 @@ export function fallar(
   return e;
 }
 
-/** Leer un texto pasa a 1 las grises que no se tocaron. Las demás conservan sus estrellas. */
-export function leer(id: string, previo: Estado | undefined, ahora: string): Estado {
-  return { ...(previo ?? vacio(id, 1)), vistaEl: ahora };
-}
+/** Leer no pone estrellas: una gris sigue gris, para enseñarla cuando toque. Las demás conservan las suyas. */
+export const leer = (previo: Estado | undefined, ahora: string): Estado | undefined => previo && { ...previo, vistaEl: ahora };

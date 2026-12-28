@@ -73,11 +73,15 @@ interface Suelta {
   texto: string;
   /** Con lo que se compara. */
   clave: string;
-  /** Se puede poner o no: *ah*, *eu*, que se sabe por el verbo, y el artículo delante de un posesivo. */
+  /** Se puede poner o no: *ah*, *eu* y *você* delante del verbo, *feira*, y el artículo delante de un posesivo. */
   sobra: boolean;
   /** De qué palabra de la frase viene. *pro* son dos. */
   sitio: number;
 }
+
+const DIA = /^(?:segunda|terça|quarta|quinta|sexta)$/;
+/** Detrás de estas, o al empezar, *você* es quien hace algo. */
+const ANTES_DE_QUIEN = /^(?:|que|se|quando|onde|aonde|como|quanto|porque|mas|horas)$/;
 
 function sueltas(frase: string, conPra: boolean): Suelta[] {
   const lista = normalizar(frase).split(' ').filter(Boolean).flatMap((texto, sitio, todas) => {
@@ -88,9 +92,12 @@ function sueltas(frase: string, conPra: boolean): Suelta[] {
   });
   return lista.map((s, i) => {
     const sigue = lista[i + 1]?.clave ?? '';
+    const antes = lista[i - 1]?.clave ?? '';
     // «pra senhora» es para la señora: el artículo ya va dentro.
-    const dentro = conPra && /^as?$/.test(s.clave) && lista[i - 1]?.clave === 'para';
-    return { ...s, sobra: s.clave === 'eu' || LIBRES.includes(s.clave) || dentro || (POSESIVO.test(sigue) && s.clave === articuloDe(sigue)) };
+    const dentro = conPra && /^as?$/.test(s.clave) && antes === 'para';
+    const quien = s.clave === 'eu' || (s.clave === 'você' && ANTES_DE_QUIEN.test(antes));
+    const deMas = (s.clave === 'a' && sigue === 'que') || (s.clave === 'feira' && DIA.test(antes));
+    return { ...s, sobra: quien || deMas || LIBRES.includes(s.clave) || dentro || (POSESIVO.test(sigue) && s.clave === articuloDe(sigue)) };
   });
 }
 

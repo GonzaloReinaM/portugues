@@ -13,6 +13,7 @@ describe('frase entera', () => {
     ['A minha mãe está em casa', 'Minha mãe está em casa'],
     ['Amanhã tenho trabalho', TRABAJO], ['amanhã eu tenho trabalho', TRABAJO], ['Eu estou aqui', 'Estou aqui'], ['tô aqui', 'Eu estou aqui'],
     ['Cê toma café com leite? Tomo sim', CAFE], ['você toma café com leite tomo sim', CAFE],
+    ['Quer café?', 'Você quer café?'], ['Quando chega?', 'Quando você chega?'], ['Que horas sai?', 'A que horas sai?'], ['Chego na sexta', 'Chego na sexta-feira'],
     ['É um presente pra senhora', 'É um presente para a senhora'], ['É um presente para a senhora', 'É um presente pra senhora'], ['pro senhor', 'para o senhor'],
     ['Vamo pra casa', 'Vamos para casa'], ['É tão bom', 'É tão bom'], ['Eles tão bem', 'Eles estão bem'],
     ['A casa de minha mãe', 'A casa da minha mãe'], ['Então eu pago', 'Ah, então eu pago!'], ['ah então pago', 'Ah, então eu pago!'], ['A casa da minha mãe', 'A casa de minha mãe'], ['Está em seu quarto', 'Está no seu quarto'],
@@ -31,9 +32,9 @@ describe('frase entera', () => {
     ['A minha mãe está na casa', MADRE, ['na'], ['em']], ['A minha mãe está casa', MADRE, [], ['em']], ['A minha mãe está em a casa', MADRE, ['a'], []],
     ['Ela tenho trabalho amanhã', TRABAJO, ['ela', 'amanhã'], ['amanhã']], ['Amanhã eu tem trabalho', TRABAJO, ['tem'], ['tenho']], ['Amanhã eu teño trabajo', TRABAJO, ['teño', 'trabajo'], ['tenho', 'trabalho']],
     ['A avó é boa', 'O avô é bom', ['a', 'avó', 'boa'], ['o', 'avô', 'bom']], ['Ele e bom', 'Ele é bom', ['e'], ['é']],
-    ['Você toma café? Tomo, sim', CAFE, [], ['com', 'leite']], ['tu toma café com leite tomo sim', CAFE, ['tu'], ['você']],
+    ['Você toma café? Tomo, sim', CAFE, [], ['com', 'leite']], ['tu toma café com leite tomo sim', CAFE, ['tu'], []],
     ['A casa do minha mãe', 'A casa da minha mãe', ['do'], []], ['pra o senhor', 'para a senhora', ['o', 'senhor'], ['senhora']], ['pra senhor', 'para o senhor', [], ['o']], ['para senhora', 'para a senhora', [], ['a']],
-    ['', 'Eu também', [], ['também']], ['xyz', 'Boa noite', ['xyz'], ['boa']], ['É tao bom', 'É muito bom', ['tao'], ['muito']],
+    ['É para', 'É para você', [], ['você']], ['', 'Eu também', [], ['também']], ['xyz', 'Boa noite', ['xyz'], ['boa']], ['É tao bom', 'É muito bom', ['tao'], ['muito']],
   ])('«%s» por «%s» marca lo suyo y lo que tocaba', (escrita, buena, suyas, tocaba) => {
     const c = ver(escrita, buena);
     const palabras = buena.toLowerCase().match(/\p{L}+/gu) ?? [];

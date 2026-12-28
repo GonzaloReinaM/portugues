@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { cambiosDe, empezarTanda } from '../core/contestar';
 import { candidatas, cualesFlojas, crearFlojas, elegirFlojas } from '../core/flojas';
+import type { Que } from '../core/elegir';
+import { acertar } from '../core/estrellas';
 import { crearPreguntas, type Pregunta } from '../core/preguntas';
 import { crearTextos } from '../core/textos';
 import type { Contenido, Estado, Respuesta } from '../core/tipos';
@@ -12,7 +14,7 @@ const AHORA = '2027-01-10T10:00:00.000Z';
 const id = (pt: string): string => curso.palabras.find((p) => p.pt === pt)?.id ?? '';
 const estado = (cual: string, estrellas: Estado['estrellas'], mas: Partial<Estado> = {}): Estado =>
   ({ id: cual, estrellas, aMano: true, aciertoEnFrase: false, vistaEl: '2027-01-01T10:00:00.000Z', ...mas });
-const lo = (estados: Estado[], de?: string[]) => ({ preguntas, progreso: { estados, marcas: [] }, ahora: AHORA, de });
+const lo = (estados: Estado[], de?: string[], cual: Que = 'flojas') => ({ preguntas, progreso: { estados, marcas: [] }, ahora: AHORA, que: cual, de });
 const nunca = (): string => '';
 const que = (p: Pregunta): string => (p.test ? 'test' : p.entera ? 'entera' : p.hueco ? 'hueco' : 'escribir');
 const salen = (estados: Estado[], de?: string[], ultima: (p: Pregunta) => string = nunca): Pregunta[] => elegirFlojas(lo(estados, de), ultima);
@@ -71,6 +73,9 @@ describe('practicar lo flojo', () => {
     const enteras = sale.filter((p) => p.entera);
     expect(enteras.length).toBeGreaterThan(0);
     expect(new Set(sale.map((p) => p.id)).size).toBe(sale.length);
+    // La que ya va en una frase anterior no se pide además suelta.
+    const yaVa = (p: Pregunta, i: number): boolean => sale.slice(0, i).some((q) => q.entera?.palabras.some((x) => x.id === p.elemento));
+    expect(sale.filter((p, i) => !p.entera && yaVa(p, i))).toEqual([]);
   });
   it.each([0, 1, 2, 3] as const)('cualquier palabra, marcada con %d, da un ejercicio con ella', (n) => {
     for (const p of curso.palabras) {
@@ -92,5 +97,33 @@ describe('practicar lo flojo', () => {
     const uno = cambiosDe(r, undefined, estado(cual, 0), tanda);
     expect(uno.estados).toEqual([]);
     expect(cambiosDe({ ...r, ejercicio: 'escribir' }, undefined, estado(cual, 0), uno.tanda).estados[0]?.estrellas).toBe(1);
+  });
+});
+
+describe('seguir practicando', () => {
+  const seguir = (estados: Estado[]): Pregunta[] => elegirFlojas(lo(estados, undefined, 'seguir'), nunca);
+  it('da a cada palabra lo de sus estrellas: escribirla con cero, y dentro de una frase con dos', () => {
+    const sale = seguir([estado(id('festa'), 2), estado(id('casa'), 0)]);
+    expect(sale.filter((p) => p.elemento === id('casa')).map(que)).toEqual(['escribir']);
+    expect(sale.filter((p) => p.entera?.palabras.some((x) => x.id === id('festa'))).map(que)).toEqual(['entera']);
+  });
+  it('mete palabras nuevas, que se escriben, y ninguna gramática', () => {
+    const sale = seguir([estado(id('casa'), 1), estado('g01', 1)]);
+    expect(sale.map((p) => p.elemento)).not.toContain('g01');
+    expect(sale.filter((p) => p.elemento !== id('casa')).map(que)).toEqual(Array.from({ length: 9 }, () => 'escribir'));
+  });
+  it('acertándolo todo, en 40 días hay palabras en verde', () => {
+    let estados: Estado[] = [];
+    const salio = new Map<string, string>();
+    for (let d = 0; d < 40; d += 1) {
+      const ahora = new Date(Date.parse(AHORA) + d * 864e5).toISOString();
+      for (const p of elegirFlojas({ ...lo(estados, undefined, 'seguir'), ahora }, (x) => salio.get(x.id) ?? '')) {
+        salio.set(p.id, ahora);
+        const de = new Map(estados.map((e) => [e.id, e]));
+        for (const x of p.entera?.palabras.map((w) => w.id) ?? [p.elemento]) de.set(x, acertar(x, de.get(x), ahora, p.entera ? 'frase' : p.hueco ? 'hueco' : 'escribir'));
+        estados = [...de.values()];
+      }
+    }
+    expect(estados.filter((e) => e.estrellas === 3).length).toBeGreaterThan(20);
   });
 });

@@ -39,14 +39,15 @@ function sinArticulo(escrito: string, p: Palabra): string {
 /** Cuántas letras puede fallar para que aún se parezca. En una palabra corta, dos ya son otra. */
 const margen = (buena: string): number => (buena.length < 2 ? 0 : buena.length < 5 ? 1 : 2);
 
-export function crearDetector({ palabras, parejas, plurales, equivalentes }: Contenido, diccionario: Diccionario) {
+export function crearDetector({ palabras, parejas, plurales, equivalentes, noValen }: Contenido, diccionario: Diccionario) {
   const distintas = [...parejas, ...plurales];
   /** Una forma que sea otra palabra del curso o de las parejas no vale como forma. */
   const conocidas = [...palabras, ...distintas.flat()];
 
-  /** Lo que el curso da con la misma traducción, y lo que vale igual que ella. */
+  const seConfunden = (a: string, b: string): boolean => noValen.some((par) => par.includes(a) && par.includes(b));
+  /** Lo que el curso da con la misma traducción, salvo que sea otra cosa, y lo que vale igual que ella. */
   const sinonimos = (p: Palabra): string[] => [
-    ...palabras.filter((otra) => otra.id !== p.id && otra.es.some((es) => p.es.includes(es))).map((otra) => otra.pt),
+    ...palabras.filter((otra) => otra.id !== p.id && otra.es.some((es) => p.es.includes(es)) && !seConfunden(p.pt, otra.pt)).map((otra) => otra.pt),
     ...(equivalentes[p.pt] ?? []),
   ];
 

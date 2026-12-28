@@ -56,6 +56,8 @@ const nav = el('nav');
 const arriba = el('div', { className: 'arriba' });
 document.body.append(el('main', {}, arriba, versionNueva, aviso, contenido), nav);
 
+const sinPestanas = (pantalla: Pantalla): boolean => pantalla === 'ejercicios' || pantalla === 'texto';
+
 class SinDiccionario extends Error {}
 
 function alFallar(e: unknown): void {
@@ -67,7 +69,7 @@ function alFallar(e: unknown): void {
 }
 
 async function arrancar(): Promise<void> {
-  const almacen = await abrirAlmacen();
+  const almacen = await abrirAlmacen(undefined, () => { aviso.textContent = t('error.otra-ventana'); });
   const diccionario = crearDiccionario(datos);
   let grande: Promise<Grande> | undefined;
   const detectar = crearDetector(datos, diccionario);
@@ -80,7 +82,7 @@ async function arrancar(): Promise<void> {
   arriba.append(nota.aviso);
   let actual: Pantalla | undefined;
   /** Lo que se pide a mano, una palabra o una página de gramática. */
-  const practicarSolo = (id: string): void => { ir({ pantalla: 'ejercicios', modo: 'flojas', de: [id] }); };
+  const practicarSolo = (id: string): void => { ir({ pantalla: 'ejercicios', modo: 'flojas', que: 'flojas', de: [id] }); };
   const fichas = crearFichas(diccionario, almacen, alFallar, (id) => (actual === 'ejercicios' || actual === 'texto' ? undefined : () => { practicarSolo(id); }));
   let turno = 0;
   /** Lo último que se eligió, mientras la app siga abierta. */
@@ -147,6 +149,7 @@ async function arrancar(): Promise<void> {
       }),
       ajustes: () => pantallaAjustes({ almacen, nota: nota.icono, alApuntar: (hacer) => { nota.alGuardar(hacer); }, nombre, buscarVersion, actualizar, alFallar }),
     };
+    const antes = actual;
     actual = pantalla;
     // Lo que falló en la pantalla de antes ya no va con esta.
     aviso.textContent = '';
@@ -156,8 +159,11 @@ async function arrancar(): Promise<void> {
     nota.ir(pantalla);
     // La versión nueva solo se ofrece en Inicio: un ejercicio no se interrumpe.
     versionNueva.hidden = pantalla !== 'inicio';
-    nav.hidden = pantalla === 'ejercicios' || pantalla === 'texto';
-    const vista = await vistas[pantalla]();
+    nav.hidden = sinPestanas(pantalla);
+    const vista = await Promise.resolve().then(vistas[pantalla]).catch((e: unknown) => {
+      if (antes && mio === turno) volver(antes, pantalla);
+      throw e;
+    });
     // Mientras se preparaba se ha ido a otra.
     if (mio !== turno) return;
     contenido.replaceChildren(vista);
@@ -165,12 +171,21 @@ async function arrancar(): Promise<void> {
     for (const b of nav.querySelectorAll('button')) b.ariaCurrent = b.dataset['pantalla'] === pantalla ? 'page' : null;
   }
 
+  /** No se ha podido abrir una pantalla: sigue la de antes, con sus pestañas y su sitio al ir atrás. */
+  function volver(antes: Pantalla, fallida: Pantalla): void {
+    actual = antes;
+    nota.ir(antes);
+    versionNueva.hidden = antes !== 'inicio';
+    nav.hidden = sinPestanas(antes);
+    if (antes === 'inicio' && fallida !== antes) history.back();
+    if (antes !== 'inicio' && fallida === 'inicio') history.pushState(null, '');
+  }
+
   /** Solo hay una entrada por encima de Inicio, así que Atrás siempre vuelve a él. */
   function ir(sitio: Sitio): void {
     if (sitio.pantalla === actual) return;
     if (sitio.pantalla === 'inicio') history.back();
     else if (actual === 'inicio') history.pushState(null, '');
-    actual = sitio.pantalla;
     pintar(sitio).catch(alFallar);
   }
 

@@ -2,7 +2,7 @@ id,pt,es,pista,tipo,genero,formas,se_dice,parecido,norma,punto,orden,bloques,pue
 w0214,noite,noche,,sustantivo,f,noite|noites,noichi,con norma,ch → it,1,148,de noite = de noche|hoje à noite = esta noche|a noite toda = toda la noche,106,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0427,coração,corazón,,sustantivo,m,coração|corações,corasãũ,con norma,-ón → -ão,3,540,no meu coração = en mi corazón|de bom coração = de buen corazón,308,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
 w0591,ônibus,autobús,,sustantivo,m,ônibus,,distinta,,10,968,,902,FrequencyWords pt_br 2018,sin revisar,,activa
-w0192,amanhã,mañana,,adverbio,,amanhã,amañã,con norma,-ana → -ã,2,373,até amanhã = hasta mañana|amanhã de manhã = mañana por la mañana|depois de amanhã = pasado mañana,252,FrequencyWords pt_br 2018,sin revisar,,activa
+w0192,amanhã,mañana,el día después de hoy,adverbio,,amanhã,amañã,con norma,-ana → -ã,2,373,até amanhã = hasta mañana|amanhã de manhã = mañana por la mañana|depois de amanhã = pasado mañana,252,FrequencyWords pt_br 2018,sin revisar,,activa
 w0005,não,no,,adverbio,,não|nao,nãũ,con norma,-ón → -ão,1,6,não é = ¿no?|claro que não = claro que no|ainda não = todavía no,4,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 x0001,lição,lección,,,,,,,,1,372,,,,sin revisar,,retirada
 w0910,copo,vaso,,sustantivo,m,,,distinta,,11,1017,,1266,del-espanol-al-portugues.md,sin revisar,,activa
@@ -43,7 +43,7 @@ w0024,gente,gente|nosotros (a gente),,sustantivo,f,gente,zhẽchi,igual,,1,246,a
 w0283,desde,desde,,preposicion,,desde,desyi,igual,,1,254,desde sempre = desde siempre|desde quando = desde cuándo|desde que = desde que,262,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0293,contra,contra,,preposicion,,contra,cõtra,igual,,1,260,nada contra = nada en contra|ser contra = estar en contra|contra a vontade = a disgusto,277,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0026,abrir,abrir,,verbo,,abrir|abra|abre|abriu|abram,,igual,,1,272,abrir a porta = abrir la puerta|abrir mão de = renunciar a|abrir o jogo = sincerarse,311,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
-w0194,desculpa,perdón|disculpa,,sustantivo,f,desculpa|desculpas,discúupa,casi igual,,1,22,"desculpa aí = perdona, ¿eh?|pedir desculpa = pedir perdón|desculpa por tudo = perdón por todo",358,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
+w0194,desculpa,perdón|disculpa,al equivocarte,sustantivo,f,desculpa|desculpas,discúupa,casi igual,,1,22,"desculpa aí = perdona, ¿eh?|pedir desculpa = pedir perdón|desculpa por tudo = perdón por todo",358,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0221,tchau,adiós|chao,,interjeccion,,tchau,,casi igual,,1,20,"tchau, tchau = adiós, adiós|tchau, amor = adiós, cariño|tchau, gente = adiós a todos",439,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w1004,contigo,contigo,,contraccion,,contigo,cõchigu,igual,,1,341,falar contigo = hablar contigo|estar contigo = estar contigo,1024,FrequencyWords pt_br 2018; frase y bloques: Claude,dudosa,,activa
 w0027,a,a,preposición,preposicion,,,,igual,,1,365,às vezes = a veces|a pé = a pie|ao lado de = al lado de,,Claude; frase y bloques: Claude,revisada por otro agente,,activa
@@ -57,7 +57,7 @@ w0029,se,si|se,,conjuncion,,se,si,casi igual,,1,40,se não = si no|nem se fala =
 w0030,me,me,,pronombre,,me,mi,igual,,1,48,me chamo = me llamo|me dá = dame,27,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0031,como,como|cómo,,conjuncion,,como,comu,igual,,1,52,como assim = ¿cómo que?|como vai = ¿qué tal?|como sempre = como siempre,31,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0032,aqui,aquí,,adverbio,,aqui,aquí,igual,,1,29,aqui em casa = aquí en casa|até aqui = hasta aquí|aqui perto = aquí cerca,36,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
-w0033,todo,todo,,adjetivo,,todos|todo|toda|todas,todu,igual,,1,58,todo dia = todos los días|todo mundo = todo el mundo|de todo jeito = de todas formas,42,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
+w0033,todo,todo,delante de un sustantivo,adjetivo,,todos|todo|toda|todas,todu,igual,,1,58,todo dia = todos los días|todo mundo = todo el mundo|de todo jeito = de todas formas,42,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0057,só,solo,,adverbio,,só|sós,,casi igual,,1,64,só um pouco = solo un poco|só que = lo que pasa es que|olha só = fíjate,46,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0035,coisa,cosa,,sustantivo,f,coisa|coisas,,casi igual,,1,74,alguma coisa = algo|coisa nenhuma = de eso nada|que coisa = vaya tela,52,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0036,te,te,,pronombre,,te,chi,igual,,1,84,te amo = te quiero|te ligo = te llamo|te cuida = cuídate,60,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
@@ -105,7 +105,7 @@ w0087,quanto,cuánto,,adverbio,,quanto|quantos|quantas|quanta,cuãtu,casi igual,
 w0088,amar,amar,,verbo,,amo|ama|amar|amava|amei|amamos|amam|amado|amada|amou,,igual,,1,202,eu te amo = te quiero|amo demais = me encanta|amar de paixão = adorar,161,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0089,obrigado,gracias,,interjeccion,,obrigado|obrigada,obrigadu,distinta,,1,2,obrigado pela ajuda = gracias por la ayuda|obrigado a você = gracias a ti|muito obrigado = muchas gracias,74,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0090,aí,ahí,,adverbio,,aí,,casi igual,,1,190,e aí = ¿qué tal?|por aí = por ahí|aí sim = así sí,148,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
-w0091,passar,pasar,,verbo,,passar|passou|passa|passei|passando|passe|passamos|passaram|passam,,casi igual,,1,196,passar em casa = pasar por casa|passar mal = encontrarse mal|passar o dia = pasar el día,153,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
+w0091,passar,pasar,"por un sitio, o el tiempo",verbo,,passar|passou|passa|passei|passando|passe|passamos|passaram|passam,,casi igual,,1,196,passar em casa = pasar por casa|passar mal = encontrarse mal|passar o dia = pasar el día,153,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0092,pedir,pedir,,verbo,,pedir|pediu|peça|pedi|peço|pedindo|pede|peças|pedimos|pediram,peyir,igual,,1,208,pedir desculpa = pedir perdón|pedir um favor = pedir un favor|pedir a conta = pedir la cuenta,172,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0093,entrar,entrar,,verbo,,entrar|entrou|entra|entrei|entrando|entrem|entramos|entraram,ẽtrar,igual,,1,212,"entrar na fila = ponerse a la cola|entrar em contato = ponerse en contacto|pode entrar = pasa, adelante",183,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0094,contar,contar,,verbo,,contar|contou|conte|contei|contando|contado,cõtar,igual,,1,214,contar com = contar con|me conta = cuéntame|contar uma história = contar una historia,187,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
@@ -291,7 +291,7 @@ w0181,beber,beber,,verbo,,beber|beba|bebendo|bebe|bebeu|bebo,,igual,,2,431,vou b
 w0182,boca,boca,,sustantivo,f,boca,,igual,,2,432,com água na boca = con la boca hecha agua|de boca cheia = con la boca llena,370,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0183,mamãe,mamá,,sustantivo,f,mamãe,mamãi,casi igual,,2,433,a mamãe = mamá|casa da mamãe = casa de mamá,330,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0184,fácil,fácil,,adjetivo,,fácil,fásiu,igual,,2,434,é fácil = es fácil|muito fácil = muy fácil|fácil de fazer = fácil de hacer,377,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
-w0186,tio,tío,,sustantivo,m,tio|tia,chíu,igual,,2,435,meu tio = mi tío|a minha tia = mi tía|o tio dela = su tío (de ella),386,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
+w0186,tio,tío,de la familia,sustantivo,m,tio|tia,chíu,igual,,2,435,meu tio = mi tío|a minha tia = mi tía|o tio dela = su tío (de ella),386,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0187,bastante,bastante,,adverbio,,bastante,bastãchi,igual,,2,436,gosto bastante = me gusta bastante|bastante gente = bastante gente,389,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0189,tentar,intentar,,verbo,,tentando|tentar|tente|tentei|tentou|tenta|tentamos|tentaram|tentado|tentarei|tentava,tẽtár,casi igual,,2,437,vou tentar = voy a intentar|tentar de novo = intentar otra vez,124,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0190,café,café|desayuno,,sustantivo,m,café,,igual,,2,438,café da manhã = desayuno|tomar um café = tomar un café|café com leite = café con leche,397,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
@@ -314,7 +314,7 @@ w0210,aprender,aprender,,verbo,,aprender|aprendi|aprendeu|aprendendo,aprẽder,i
 w0212,perder,perder,,verbo,,perder|perdeu|perdi|perdido|perdendo|perdemos|perde|perdida|perca|perderam|perdidos,pejder,igual,,2,455,perder o ônibus = perder el autobús | perder tempo = perder el tiempo,167,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0215,usar,usar,,verbo,,usar|usando|usa|usou|use|usado|usam|usava|usei|usamos,,igual,,2,456,posso usar isso = puedo usar eso | vou usar o banheiro = voy a usar el baño,170,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0216,hospital,hospital,,sustantivo,m,hospital,ospitáu,igual,,2,457,no hospital = en el hospital | ir ao hospital = ir al hospital,480,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
-w0217,procurar,buscar,,verbo,,procurando|procurar|procura|procure|procuro|procuramos|procurei|procurou|procurado,,distinta,,2,458,estou procurando = estoy buscando | vou procurar em casa = voy a buscar en casa,215,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
+w0217,procurar,buscar,algo que no encuentras,verbo,,procurando|procurar|procura|procure|procuro|procuramos|procurei|procurou|procurado,,distinta,,2,458,estou procurando = estoy buscando | vou procurar em casa = voy a buscar en casa,215,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0219,meio,medio,,sustantivo,m,meio|meia|meias|meios,méiu,distinta,,2,459,meia hora = media hora | no meio da rua = en medio de la calle | meio difícil = un poco difícil,217,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0220,pronto,listo|ya está,falso amigo de pronto,adjetivo,,pronto|pronta|prontos,prõtu,distinta,,2,460,estou pronto = estoy listo | a comida está pronta = la comida está lista,219,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0222,querido,querido,,adjetivo,,querida|querido,queridu,igual,,2,461,muito querido = muy querido | meu querido amigo = mi querido amigo,177,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
@@ -366,7 +366,7 @@ w1045,queijo,queso,,sustantivo,m,queijo|queijos,quéizhu,con norma,e → ei,2,50
 w0268,tudo,todo,"neutro, sin sustantivo",pronombre,,tudo,túdu,distinta,,2,507,tudo certo = todo bien | acima de tudo = por encima de todo | tudo de bom = que te vaya muy bien,43,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0269,mais,más,,adverbio,,mais,,distinta,,2,508,mais um pouco = un poco más | mais uma vez = una vez más | nunca mais = nunca más,37,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
 w0305,estranho,extraño|raro,,adjetivo,,estranho|estranha|estranhos|estranhas,istrãñu,casi igual,,2,509,que estranho = qué raro|um pouco estranho = un poco raro|acho isso estranho = eso me parece raro,270,FrequencyWords pt_br 2018,sin revisar,,activa
-w0213,manhã,mañana,,sustantivo,f,manhã,mañã,con norma,-ana → -ã,2,510,de manhã = por la mañana|café da manhã = desayuno|toda manhã = cada mañana,297,FrequencyWords pt_br 2018,sin revisar,,activa
+w0213,manhã,mañana,la parte del día,sustantivo,f,manhã,mañã,con norma,-ana → -ã,2,510,de manhã = por la mañana|café da manhã = desayuno|toda manhã = cada mañana,297,FrequencyWords pt_br 2018,sin revisar,,activa
 w0585,fato,hecho,,sustantivo,m,fato|fatos,fátu,con norma,ch → t,2,511,o fato é que = el caso es que|de fato = de hecho,448,FrequencyWords pt_br 2018,sin revisar,,activa
 w0341,banho,baño (ducha),,sustantivo,m,banho,bãñu,casi igual,,2,512,banho de mar = baño en el mar|depois do banho = después de la ducha|um banho quente = una ducha caliente,879,FrequencyWords pt_br 2018,sin revisar,,activa
 w0356,cheio,lleno,,adjetivo,,cheio|cheia|cheios,shéiu,distinta,,2,513,está cheio = está lleno|cheio de gente = lleno de gente|um copo cheio = un vaso lleno,466,FrequencyWords pt_br 2018,sin revisar,,activa
@@ -376,7 +376,7 @@ w0975,fevereiro,febrero,,sustantivo,m,fevereiro,feveréiru,casi igual,,2,516,em 
 w0469,banheiro,baño,,sustantivo,m,banheiro,bañéiru,distinta,,2,517,no banheiro = en el baño|ir ao banheiro = ir al baño|onde é o banheiro = dónde está el baño,671,FrequencyWords pt_br 2018,sin revisar,,activa
 w0728,sonho,sueño,,sustantivo,m,sonho|sonhos,sõñu,distinta,,2,518,meu sonho = mi sueño|a casa dos sonhos = la casa de mis sueños,421,FrequencyWords pt_br 2018,sin revisar,,activa
 w0901,carinhoso,cariñoso,,adjetivo,,carinhoso|carinhosa|carinhosos,cariñósu,casi igual,,2,519,muito carinhoso = muy cariñoso|carinhoso comigo = cariñoso conmigo,5547,Claude,sin revisar,,activa
-w0818,carinho,cariño|caricia,,sustantivo,m,carinho|carinhos,caríñu,casi igual,,2,520,com carinho = con cariño|fazer um carinho = hacer una caricia|muito carinho = mucho cariño,3303,Claude,sin revisar,,activa
+w0818,carinho,cariño|caricia,el afecto,sustantivo,m,carinho|carinhos,caríñu,casi igual,,2,520,com carinho = con cariño|fazer um carinho = hacer una caricia|muito carinho = mucho cariño,3303,Claude,sin revisar,,activa
 w0663,companhia,compañía,,sustantivo,f,companhia,cõpañía,casi igual,,2,521,fazer companhia = hacer compañía|boa companhia = buena compañía,730,FrequencyWords pt_br 2018,sin revisar,,activa
 w0949,tomar banho,ducharse|bañarse,,verbo,,,tomar bãñu,distinta,,2,522,vou tomar banho = voy a ducharme|tomar banho de mar = bañarse en el mar,,Claude,sin revisar,,activa
 w1054,cunhado,cuñado,,sustantivo,m,cunhada,cuñádu,casi igual,,2,523,meu cunhado = mi cuñado|minha cunhada = mi cuñada,5085,Claude,sin revisar,,activa
@@ -406,7 +406,7 @@ w0942,segunda-feira,lunes,,sustantivo,f,,segũda féira,distinta,,3,547,na segun
 w1014,de novo,otra vez,,expresion,,,yi nôvu,distinta,,3,548,ligou de novo = volvió a llamar|tudo bem de novo = todo bien otra vez,,Claude; frase y bloques: Claude,sin revisar,,activa
 w1015,daqui a pouco,dentro de un rato,,expresion,,,dakí a pôucu,distinta,,3,549,daqui a pouco = dentro de un rato|até daqui a pouco = hasta dentro de un rato,,Claude; frase y bloques: Claude,sin revisar,,activa
 w0907,com certeza,claro que sí|seguro,,expresion,,,cõ sejtésa,distinta,,3,550,com certeza que sim = seguro que sí|com certeza absoluta = con total seguridad,,Claude; frase y bloques: Claude,sin revisar,,activa
-w0908,com licença,con permiso|perdón,,expresion,,,cõ lisẽsa,distinta,,3,551,"com licença, moço = perdone, joven|com licença, posso entrar = con permiso, ¿puedo pasar?",,Claude; frase y bloques: Claude,sin revisar,,activa
+w0908,com licença,con permiso|perdón,para pasar o llamar a alguien,expresion,,,cõ lisẽsa,distinta,,3,551,"com licença, moço = perdone, joven|com licença, posso entrar = con permiso, ¿puedo pasar?",,Claude; frase y bloques: Claude,sin revisar,,activa
 w0912,de boa,tranqui|sin problema,,expresion,,,yi bôa,distinta,,3,552,ficar de boa = quedarse tranquilo|estar de boa = estar tranqui,,"Brasil Escola, Gírias https://brasilescola.uol.com.br/gramatica/girias.htm; frase y bloques: Claude",sin revisar,,activa
 w0239,frio,frío,,adjetivo,,frio|fria,,igual,,3,553,fez frio = hizo frío|estar com frio = tener frío|água fria = agua fría,573,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
 w0240,sério,serio|en serio,,adjetivo,,sério|séria,sériu,igual,,3,554,falar sério = hablar en serio|é sério = va en serio,205,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
@@ -422,7 +422,7 @@ w0251,hotel,hotel,,sustantivo,m,hotel,otéu,igual,,3,563,no hotel = en el hotel|
 w0252,ideia,idea,,sustantivo,f,ideia|idéia|ideias|idéias,idéia,casi igual,,3,564,boa ideia = buena idea|não faço ideia = no tengo ni idea,194,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
 w0253,único,único,,adjetivo,,única|único|únicos,úniku,igual,,3,565,o único dia = el único día|a única coisa = lo único,218,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
 w0254,cansado,cansado,,adjetivo,,cansado|cansada,cãsádu,igual,,3,566,estou cansado = estoy cansado|muito cansada = muy cansada,621,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
-w0255,acontecer,pasar|ocurrir,,verbo,,aconteceu|acontecendo|acontecer|acontece|acontecido|aconteça|acontecerá|acontecem|aconteceria,aconteséu,distinta,,3,567,o que aconteceu = qué ha pasado|pode acontecer = puede pasar,99,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
+w0255,acontecer,pasar|ocurrir,que algo pasa,verbo,,aconteceu|acontecendo|acontecer|acontece|acontecido|aconteça|acontecerá|acontecem|aconteceria,aconteséu,distinta,,3,567,o que aconteceu = qué ha pasado|pode acontecer = puede pasar,99,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
 w0256,atrás,atrás|detrás,,adverbio,,atrás,atráis,igual,,3,568,atrás da porta = detrás de la puerta|lá atrás = allí atrás,222,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
 w0257,perto,cerca,,adverbio,,perto,péjtu,distinta,,3,569,perto de casa = cerca de casa|bem perto = muy cerca,280,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
 w0258,caso,caso,,sustantivo,m,caso|casos,cásu,igual,,3,570,nesse caso = en ese caso|em todo caso = en todo caso,223,FrequencyWords pt_br 2018; frase y bloques: Claude,dudosa,,activa
@@ -461,7 +461,7 @@ w0298,seguir,seguir,,verbo,,seguir|seguida|seguindo|siga|segue|seguiu|segui|segu
 w0299,filme,película,,sustantivo,m,filme|filmes,fíumi,distinta,,3,603,ver um filme = ver una película|o filme brasileiro = la película brasileña,365,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
 w0300,ganhar,ganar,,verbo,,ganhar|ganhou|ganha|ganhei|ganho|ganhando|ganhamos,gañár,casi igual,,3,604,ganhar um presente = recibir un regalo|ganhar dinheiro = ganar dinero,261,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
 w0301,importante,importante,,adjetivo,,importante|importantes,ĩpojtãchi,igual,,3,605,muito importante = muy importante|o mais importante = lo más importante,295,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
-w0302,brincar,jugar|bromear,,verbo,,brincando|brincar|brinca,brĩcár,distinta,,3,606,estou brincando = estoy de broma|brincar com o cachorro = jugar con el perro,374,FrequencyWords pt_br 2018; frase y bloques: Claude,dudosa,,activa
+w0302,brincar,jugar|bromear,los niños; también bromear,verbo,,brincando|brincar|brinca,brĩcár,distinta,,3,606,estou brincando = estoy de broma|brincar com o cachorro = jugar con el perro,374,FrequencyWords pt_br 2018; frase y bloques: Claude,dudosa,,activa
 w0303,descobrir,descubrir,,verbo,,descobrir|descobriu|descobri|descubra|descobrimos|descoberto|descobriram,yiscobrír,casi igual,,3,607,descobrir um lugar = descubrir un sitio|descobrir a verdade = descubrir la verdad,267,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
 w0304,visita,visita,,sustantivo,f,visita|visitas,vísita,igual,,3,608,ter visita = tener visita|fazer uma visita = hacer una visita,846,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
 w0306,terminar,terminar,,verbo,,terminar|terminou|terminamos|terminei|termina|terminado|termine|terminando,tejminár,igual,,3,609,já terminei = ya he terminado|terminar o trabalho = terminar el trabajo,304,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
@@ -493,7 +493,7 @@ w0328,avião,avión,,sustantivo,m,avião|aviões,aviãũ,con norma,-ón → -ão
 w0361,relaxar,relajarse,,verbo,,relaxe|relaxar|relaxa,jelashár,con norma,j → x,3,635,vou relaxar = voy a relajarme|relaxar um pouco = relajarse un poco,668,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
 w0422,razão,razón,,sustantivo,f,razão|razões,jasãũ,con norma,-ón → -ão,3,636,você tem razão = tienes razón|com toda razão = con toda la razón,303,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
 w0432,louco,loco,,adjetivo,,louco|louca|loucos,lôucu,con norma,o → ou,3,637,estou louco para = estoy loco por|você é louco = estás loco,312,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
-w0447,perdão,perdón,,sustantivo,m,perdão,pejdãũ,con norma,-ón → -ão,3,638,peço perdão = pido perdón|perdão pelo atraso = perdón por el retraso,906,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
+w0447,perdão,perdón,al equivocarte,sustantivo,m,perdão,pejdãũ,con norma,-ón → -ão,3,638,peço perdão = pido perdón|perdão pelo atraso = perdón por el retraso,906,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
 w0487,praia,playa,,sustantivo,f,praia,,con norma,pl → pr,3,639,na praia = en la playa|ir à praia = ir a la playa,993,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
 w0495,prato,plato,,sustantivo,m,prato|pratos,prátu,con norma,pl → pr,3,640,um prato de = un plato de|lavar os pratos = fregar los platos,1014,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
 w0550,baixo,bajo,,sustantivo,m,baixo|baixa,báishu,con norma,j → ix,3,641,falar mais baixo = hablar más bajo|lá embaixo = allá abajo,412,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
@@ -509,7 +509,7 @@ w0719,reunião,reunión,,sustantivo,f,reunião|reuniões,jeuniãũ,con norma,-ó
 w0721,estrela,estrella,,sustantivo,f,estrela|estrelas,istrêla,con norma,ll → l,3,651,uma estrela do mar = una estrella de mar|céu cheio de estrelas = cielo lleno de estrellas,581,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
 w0733,portão,portón|puerta (de embarque),,sustantivo,m,portão|portões,pojtãũ,con norma,-ón → -ão,3,652,no portão de = en la puerta de|abrir o portão = abrir el portón,1699,Claude; frase y bloques: Claude,sin revisar,,activa
 w0741,regra,regla,,sustantivo,f,regras|regra,jégra,con norma,l → r,3,653,é a regra = es la norma|as regras da casa = las normas de casa,611,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
-w0757,baixar,bajar|descargar,,verbo,,baixar|baixe|baixou|baixando|baixem|baixei|baixado|baixaram|baixaria|baixamos|baixada|baixam,baishár,con norma,j → ix,3,654,baixar um filme = descargar una película|baixar o som = bajar el volumen,1837,Claude; frase y bloques: Claude,sin revisar,,activa
+w0757,baixar,bajar|descargar,"el volumen, un archivo",verbo,,baixar|baixe|baixou|baixando|baixem|baixei|baixado|baixaram|baixaria|baixamos|baixada|baixam,baishár,con norma,j → ix,3,654,baixar um filme = descargar una película|baixar o som = bajar el volumen,1837,Claude; frase y bloques: Claude,sin revisar,,activa
 w0782,direto,directo|directamente,,adjetivo,,direto|direta,yirétu,con norma,ct → t,3,655,direto para casa = directo a casa|ir direto ao ponto = ir al grano,712,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
 w0784,loucura,locura,,sustantivo,f,loucura,loucúra,con norma,o → ou,3,656,que loucura = qué locura|uma loucura total = una auténtica locura,718,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
 w0790,imagem,imagen,,sustantivo,f,imagem|imagens,imázhẽi,con norma,-en → -em,3,657,uma imagem bonita = una imagen bonita|a imagem dele = su imagen,745,FrequencyWords pt_br 2018; frase y bloques: Claude,sin revisar,,activa
@@ -595,7 +595,7 @@ w0355,viajar,viajar,,verbo,,viajar|viajando|viajo|viaja|viajam|viajamos|viajei|v
 w0358,faltar,faltar,,verbo,,falta|faltando|faltam|faltar|faltei|faltou|faltaram|faltado|falte,fautár,igual,,4,719,,373,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
 w0360,caro,caro,,adjetivo,,caro|caros,cáru,igual,,1,131,,1058,FrequencyWords pt_br 2018; frase: Claude,dudosa,,activa
 w0362,exatamente,exactamente,,adverbio,,exatamente,esatamẽchi,casi igual,,4,720,,335,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
-w0363,seguro,seguro,,adjetivo,,seguro|segura|seguros|seguras,segúru,igual,,4,721,,376,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
+w0363,seguro,seguro,sin peligro,adjetivo,,seguro|segura|seguros|seguras,segúru,igual,,4,721,,376,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
 w0364,camisa,camisa,,sustantivo,f,camisa|camisas|camisinha|camisinhas,camísa,igual,,1,211,,1064,Claude,sin revisar,,activa
 w0365,cabelo,pelo,,sustantivo,m,cabelo|cabelos,cabélu,distinta,,4,722,,477,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
 w0366,alto,alto,,adjetivo,,alto|alta|altos|altas,áutu,igual,,4,723,,380,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
@@ -702,7 +702,7 @@ w0473,menino,niño,,sustantivo,m,menina|menino|meninas|meninos,menínu,distinta,
 w0474,futuro,futuro,,sustantivo,m,futuro|futuros,futúru,igual,,6,810,,540,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
 w0475,janela,ventana,,sustantivo,f,janela|janelas,zhanéla,distinta,,1,165,,680,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
 w0476,esconder,esconder,,verbo,,esconder|escondendo|escondeu|esconde|escondido|escondi|esconderam|escondemos|escondo|escondem,escõdér,igual,,6,811,,541,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
-w0477,hein,¿eh?,,interjeccion,,hein,ẽi,distinta,,6,812,,683,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
+w0477,hein,¿eh?,al final de la frase,interjeccion,,hein,ẽi,distinta,,6,812,,683,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
 w0478,animal,animal,,sustantivo,m,animais|animal,animáu,igual,,6,813,,544,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
 w0479,advogado,abogado,,sustantivo,m,advogado|advogados|advogada,adivogádu,casi igual,,6,814,,489,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
 w0480,mesa,mesa,,sustantivo,f,mesa|mesas,mésa,igual,,6,815,,549,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
@@ -744,7 +744,7 @@ w0543,energia,energía,,sustantivo,f,energia|energias,enerzhía,igual,,7,844,,63
 w0549,mentira,mentira,,sustantivo,f,mentira|mentiras,mẽchíra,igual,,7,845,,652,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
 w0555,assunto,asunto|tema,,sustantivo,m,assunto|assuntos,asũtu,casi igual,,7,846,,585,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
 w0562,contato,contacto,,sustantivo,m,contato|contatos,cõtátu,casi igual,,7,847,,596,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
-w0567,passo,paso,,sustantivo,m,passo|passos,pásu,casi igual,,7,848,,604,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
+w0567,passo,paso,al andar,sustantivo,m,passo|passos,pásu,casi igual,,7,848,,604,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
 w0574,cadê,¿dónde está?,,expresion,m,cadê,cadé,distinta,,1,31,,861,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
 w0579,máquina,máquina,,sustantivo,f,máquina|máquinas,mákina,igual,,7,849,,696,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
 w0584,merecer,merecer,,verbo,,merece|mereço|merecem|merecer|merecido|mereci|mereceu|mereceram|merecemos,meresér,igual,,7,850,,707,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
@@ -964,7 +964,7 @@ w0911,dar um jeito,apañárselas|arreglarlo,,verbo,,dá um jeito|deu um jeito|da
 w0926,logo ali,ahí al lado,distancia imprecisa,adverbio,,,lógu alí,distinta,,10,1008,,,Claude,dudosa,,activa
 w0941,se virar,apañárselas,,verbo,,me viro|se vira|se virou|me virar,si virár,distinta,,10,1009,,,Claude,sin revisar,,activa
 w0955,refrigerante,refresco,,sustantivo,m,refrigerante|refrigerantes,jefrizherãchi,distinta,,1,281,,3128,"IFRS, Alimentação e Vestuário https://ifrs.edu.br/bento/wp-content/uploads/sites/13/2022/02/Aula-12-Alimentacao-e-vestuario.pdf; frase: Claude",sin revisar,,activa
-w0960,macarrão,pasta|macarrones,,sustantivo,m,macarrão,macajãũ,distinta,,10,1010,,3456,"IFRS, Alimentação e Vestuário https://ifrs.edu.br/bento/wp-content/uploads/sites/13/2022/02/Aula-12-Alimentacao-e-vestuario.pdf; frase: Claude",sin revisar,,activa
+w0960,macarrão,pasta|macarrones,la comida,sustantivo,m,macarrão,macajãũ,distinta,,10,1010,,3456,"IFRS, Alimentação e Vestuário https://ifrs.edu.br/bento/wp-content/uploads/sites/13/2022/02/Aula-12-Alimentacao-e-vestuario.pdf; frase: Claude",sin revisar,,activa
 w0964,gelado,muy frío,una bebida,adjetivo,,gelada|gelados|gelado|geladas,zheládu,distinta,,10,1011,,3721,Claude,sin revisar,,activa
 w0971,lanchonete,cafetería|bar de bocadillos,,sustantivo,f,lanchonete|lanchonetes,lãshonéchi,distinta,,1,169,,4233,Claude,sin revisar,,activa
 w0909,comprido,largo,,adjetivo,,comprido|compridos|comprida|compridas,cõprídu,distinta,,10,1012,,4628,del-espanol-al-portugues.md; frase: Claude,sin revisar,,activa
@@ -972,7 +972,7 @@ w0977,garfo,tenedor,,sustantivo,m,garfo|garfos,gárfu,distinta,,1,283,,5387,Clau
 w0983,chinelo,chancla,,sustantivo,m,chinelos|chinelo,shinélu,distinta,,10,1013,,6566,"IFRS, Alimentação e Vestuário https://ifrs.edu.br/bento/wp-content/uploads/sites/13/2022/02/Aula-12-Alimentacao-e-vestuario.pdf; frase: Claude",sin revisar,,activa
 w1047,banana,plátano,,sustantivo,f,banana|bananas,banána,distinta,,1,291,,2729,"IFRS, Alimentação e Vestuário https://ifrs.edu.br/bento/wp-content/uploads/sites/13/2022/02/Aula-12-Alimentacao-e-vestuario.pdf; frase: Claude",sin revisar,,activa
 w0991,cheiroso,que huele bien,,adjetivo,,cheiroso|cheirosa,sheirósu,distinta,,10,1014,,12184,Claude,sin revisar,,activa
-w0994,ué,¿eh?|¡anda!,,interjeccion,,ué,ué,distinta,,10,1015,,13429,Claude,sin revisar,,activa
+w0994,ué,¿eh?|¡anda!,de sorpresa,interjeccion,,ué,ué,distinta,,10,1015,,13429,Claude,sin revisar,,activa
 w0996,calçada,acera,,sustantivo,f,calçadas|calçada,causáda,distinta,,10,1016,,17001,Claude,sin revisar,,activa
 w0976,julho,julio,,sustantivo,m,julho,zhúllu,con norma,j → lh,11,1018,,2635,Claude,sin revisar,,activa
 w0506,dúvida,duda,,sustantivo,f,dúvida|dúvidas,dúvida,distinta,,11,1019,,734,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
@@ -1006,7 +1006,7 @@ w0689,chateado,enfadado|disgustado,,adjetivo,,chateado|chateada|chateados|chatea
 w0699,moço,chico,,sustantivo,m,moça|moço|moços,mósu,distinta,,1,267,,1092,FrequencyWords pt_br 2018; frase: Claude,dudosa,,activa
 w0714,casamento,boda,,sustantivo,m,casamento|casamentos,casamẽtu,distinta,,11,1044,,400,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
 w0720,clube,club,,sustantivo,m,clube|clubes,clúbi,casi igual,,11,1045,,816,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
-w0738,pasta,carpeta|pasta,"carpeta, maletín, o masa untable",sustantivo,f,pasta|pastas,pásta,igual,,11,1046,,2718,Claude,dudosa,,activa
+w0738,pasta,carpeta|pasta,"para papeles, o una masa",sustantivo,f,pasta|pastas,pásta,igual,,11,1046,,2718,Claude,dudosa,,activa
 w0762,casaco,abrigo|chaqueta,,sustantivo,m,casaco|casacos,casácu,distinta,,11,1047,,1327,"IFRS, Alimentação e Vestuário https://ifrs.edu.br/bento/wp-content/uploads/sites/13/2022/02/Aula-12-Alimentacao-e-vestuario.pdf; frase: Claude",sin revisar,,activa
 w0769,cedo,temprano,,adverbio,,cedo,sédu,distinta,,1,145,,476,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa
 w1036,mercado,mercado|súper,,sustantivo,m,mercado|mercados,mercádu,igual,,1,213,,1093,FrequencyWords pt_br 2018; frase: Claude,sin revisar,,activa

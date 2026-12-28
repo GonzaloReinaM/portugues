@@ -49,7 +49,7 @@ test('un texto al portugués se deja a medias, se hace otra cosa y se sigue en l
   await expect(page.locator('h1')).toHaveText(segunda?.es ?? '');
 });
 
-test('leer un texto: lo que no toco pasa a 1, lo que toco no, y lo marcado sale para repasar', async ({ page }) => {
+test('leer un texto: lo que no se marca sigue sin ver, y lo marcado sale para repasar', async ({ page }) => {
   const texto = uno('texto');
   await page.goto('./');
   await boton(page, 'Textos').click();
@@ -95,7 +95,7 @@ test('leer un texto: lo que no toco pasa a 1, lo que toco no, y lo marcado sale 
   expect(copia.split('\n').find((l) => l.includes('"ejercicio":"escribir"') && l.includes('"cola"'))).toContain('"fase":"repaso"');
   const estrellas = estrellasDe(copia);
   // *Avó* se tocó y vuelve a salir más adelante.
-  expect([estrellas.get(idDe('feliz')), estrellas.get(idDe('festa')), estrellas.get(idDe('avó'))]).toEqual([0, 1, undefined]);
+  expect([estrellas.get(idDe('feliz')), estrellas.get(idDe('festa')), estrellas.get(idDe('avó'))]).toEqual([0, undefined, undefined]);
 });
 
 test('desde Inicio se lee el que toca, y al acabar se traduce ese mismo', async ({ page }) => {
@@ -142,7 +142,7 @@ test('un chat: contesto, marco lo que no sabía, salgo y sigo en el mismo mensaj
   await expect(page.getByText('Quedan 13')).toBeVisible();
   const estrellas = estrellasDe(await bajarCopia(page));
   // *Ir* se marcó, *amanhã* se leyó sin tocar y *que* se escribió.
-  expect([estrellas.get(idDe('ir')), estrellas.get(idDe('amanhã')), estrellas.get(idDe('que'))]).toEqual([0, 1, 1]);
+  expect([estrellas.get(idDe('ir')), estrellas.get(idDe('amanhã')), estrellas.get(idDe('que'))]).toEqual([0, undefined, 1]);
 });
 
 test('con el teclado abierto se ve el último mensaje, y el chat acaba leyendo la despedida', async ({ page }) => {

@@ -133,6 +133,8 @@ export interface Contenido {
   plurales: Par[][];
   /** Lo que vale igual que una palabra sin ser una de sus formas. */
   equivalentes: Record<string, string[]>;
+  /** Con la misma traducción, pero no valen la una por la otra. */
+  noValen: string[][];
 }
 
 /** Identifica cada dato para poder juntar móviles o personas más adelante. */

@@ -106,3 +106,12 @@ test('las estrellas que pongo en la ficha no se pierden al marcar otra palabra',
   await expect(page.locator('.entera .marcada')).toHaveText(['Ele', 'pai']);
   expect((await estrellasEn(page)).get(idDe('ele'))).toBe(0);
 });
+
+test('en otro orden se entiende, enseña como lo dice el curso y no cuenta como fallada', async ({ page }) => {
+  await abrirLaFrase(page);
+  await responder(page, 'Com o meu pai ele fala');
+  await expect(page.getByText('Se entiende. Así lo dice el curso')).toBeVisible();
+  await expect(page.getByText('Com o meu pai ele fala')).toBeVisible();
+  await expect(page.getByText('No es igual')).toHaveCount(0);
+  expect((await estrellasEn(page)).get(idDe('pai'))).toBe(2);
+});

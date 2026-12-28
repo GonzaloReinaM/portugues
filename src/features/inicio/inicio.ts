@@ -68,12 +68,12 @@ export async function pantallaInicio({ palabras, queHay, flojasDe, almacen, nota
         el('span', { className: 'dibujo', ariaHidden: 'true', textContent: DIBUJOS[m] }), el('span', { textContent: t(`modo.${m}`) })))),
     boton(t('elegir.titulo'), elegir, 'linea'),
     vistas, el('div', { className: 'contadores' }, ...contadores),
-    ...(estados.length ? [] : [el('p', { textContent: t('inicio.primera') })]),
+    ...(estados.length ? [] : [el('p', { textContent: t('inicio.primera') }), boton(t('inicio.recuperar'), ajustes, 'linea')]),
     ...(tocaCopia(estados, copia, ahora) ? [boton(t('inicio.copia'), ajustes, 'linea')] : []),
     el('div', { className: 'pie' },
       el('div', { className: 'arreglos' },
         ...(flojas ? [boton(t('inicio.flojas'), () => { practicar('flojas', 'flojas'); })] : []),
         ...(estados.length && cuenta.gris ? [boton(t('inicio.nuevas'), () => { practicar('escribir', 'nuevas'); })] : [])),
-      boton(t(estados.length ? 'inicio.seguir' : 'inicio.empezar'), () => { practicar('escribir', 'seguir'); }, 'uno')),
+      boton(t(estados.length ? 'inicio.seguir' : 'inicio.empezar'), () => { practicar('flojas', 'seguir'); }, 'uno')),
   );
 }

@@ -30,7 +30,7 @@ export function cambiosDeFrase(respuesta: Respuesta, palabras: readonly DeLaFras
   const nuevas = palabras.map((p) => {
     const motivo = marcadas[p.id];
     const alEscribir = (): Estado | undefined => (p.acertada || vale ? acertar(p.id, p.previo, fecha, DONDE[ejercicio] ?? 'frase') : p.previo);
-    const alLeer = (): Estado | undefined => (p.leida === 'tocada' ? p.previo : leer(p.id, p.previo, fecha));
+    const alLeer = (): Estado | undefined => (p.leida === 'tocada' ? p.previo : leer(p.previo, fecha));
     const sale = motivo ? fallar(p.id, p.previo, fecha, motivo) : p.leida ? alLeer() : alEscribir();
     const aMano = puestas?.[p.id];
     return { ...p, motivo, estado: aMano === undefined ? sale : ponerAMano(p.id, sale, aMano) };

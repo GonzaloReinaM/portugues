@@ -69,8 +69,9 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
     const nueva = await nuevaTanda(pedido, cuales);
     if (!nueva) {
       const { rojo, amarillo } = contar(palabras, progreso.estados, new Date().toISOString());
-      const flojas = modo === 'escribir' && !entorno.filtro && rojo + amarillo > 0;
-      caja.replaceChildren(...sinNada(t(entorno.filtro ? 'libro.vacio' : `nada.${modo === 'escribir' ? que : modo}`), cabecera, entorno.salir, flojas ? entorno.flojas : undefined));
+      const mezcla = modo === 'escribir' || modo === 'flojas';
+      const flojas = mezcla && que !== 'flojas' && !entorno.filtro && rojo + amarillo > 0;
+      caja.replaceChildren(...sinNada(t(entorno.filtro ? 'libro.vacio' : `nada.${mezcla ? que : modo}`), cabecera, entorno.salir, flojas ? entorno.flojas : undefined));
       return;
     }
     tanda = nueva;

@@ -52,15 +52,19 @@ describe('contestar una frase entera', () => {
     expect(marcas).toHaveLength(1);
     expect(marcas[0]).not.toHaveProperty('despues');
   });
-  it('lo leído sin tocar pasa de gris a 1 y no cambia lo demás. Lo tocado sigue como estaba', () => {
+  it('lo leído sin tocar no cambia de estrellas, y lo gris sigue gris. Lo tocado sigue como estaba', () => {
     const leidas: DeLaFrase[] = [
       { id: 'a', acertada: false, leida: 'sin tocar', previo: undefined }, { id: 'b', acertada: false, leida: 'sin tocar', previo },
       { id: 'c', acertada: false, leida: 'tocada', previo: undefined }, { id: 'd', acertada: false, leida: 'tocada', previo: undefined },
     ];
     const { estados, quitar } = cambiosDeFrase(r, leidas, tanda, { marcadas: { d: 'no-la-sabia' }, vale: true });
-    expect(estados).toMatchObject([{ id: 'a', estrellas: 1 }, { id: 'b', estrellas: 2 }, { id: 'd', estrellas: 0 }]);
+    expect(estados).toMatchObject([{ id: 'b', estrellas: 2 }, { id: 'd', estrellas: 0 }]);
     // Leer no es acertar.
     expect(estados.every((e) => !e.ultimoAcierto)).toBe(true);
-    expect(quitar?.estados).toEqual(['c']);
+    expect(quitar?.estados).toEqual(['a', 'c']);
+  });
+  it.each(['textos', 'chats', 'frases'] as const)('acertar escribiendo en %s cuenta para el verde', (ejercicio) => {
+    const { estados } = cambiosDeFrase({ ...r, ejercicio }, [{ id: 'a', acertada: true, previo: undefined }], tanda, { marcadas: {} });
+    expect(estados).toMatchObject([{ id: 'a', estrellas: 1, aciertoEnFrase: true }]);
   });
 });

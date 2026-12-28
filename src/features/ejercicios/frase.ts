@@ -2,7 +2,7 @@ import { cambiosDeFrase, type ArregloDeFrase, type DeLaFrase } from '../../core/
 import type { Cambios } from '../../core/contestar';
 import { normalizar } from '../../core/corregir';
 import { acertadas, compararFrase, type Comparada, type Entera } from '../../core/frases';
-import { comoLaBuena } from '../../core/equivalentes';
+import { comoLaBuena, soloElOrden } from '../../core/equivalentes';
 import type { Estrellas } from '../../core/estrellas';
 import type { Contenido, Palabra, Respuesta, Tanda, Vale } from '../../core/tipos';
 import { t } from '../../i18n/t';
@@ -59,7 +59,7 @@ export const marcasDe = ({ palabras, noSabidas }: Leido): ArregloDeFrase['marcad
 interface Contestada {
   respuesta: Respuesta;
   comparada: Comparada;
-  /** Lleva algo dicho de otra manera, así que lo comparado no es justo lo que se escribió. */
+  /** Lleva algo dicho de otra manera o en otro orden, así que lo comparado no es justo lo que se escribió. */
   otraManera: boolean;
   palabras: DeLaFrase[];
 }
@@ -127,12 +127,13 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string; o
     const vale = [...con.valen.filter((v) => v.elemento === pregunta.id).map((v) => v.escrito), ...(pregunta.otras ?? [])];
     const recordada = vale.some((v) => normalizar(v) === normalizar(escrito));
     const { frase, cambiadas } = comoLaBuena(escrito, pt);
-    const comparada = compararFrase(recordada ? pt : frase, pt, con.parejas);
+    const orden = !recordada && normalizar(frase) !== normalizar(pt) && soloElOrden(frase, pt);
+    const comparada = compararFrase(recordada || orden ? pt : frase, pt, con.parejas);
     // La que se dijo de otra manera vale, pero no cuenta como sabida.
     const bien = acertadas(entera, comparada, recordada ? [] : cambiadas);
     return {
       comparada,
-      otraManera: cambiadas.length > 0,
+      otraManera: !recordada && (orden || cambiadas.length > 0),
       respuesta: con.respuestaDe(escrito, comparada.resultado),
       palabras: [
         ...await Promise.all(entera.palabras.map(async ({ id }) => ({ id, acertada: bien.includes(id), previo: await almacen.estado(id) }))),
@@ -185,8 +186,8 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string; o
     acciones.classList.add('pie');
     ok.textContent = t('ejercicio.siguiente');
     salida.replaceChildren(
-      el('p', { className: mal ? 'etiqueta' : 'etiqueta bien', textContent: t(mal ? (escrito ? (largo ? 'frase.compara' : 'frase.casi') : 'correccion.vacio') : 'correccion.buena') }),
-      ...(escrito && (largo || (otraManera && mal)) ? [el('p', { className: 'gris', lang: 'pt-BR', textContent: escrito })] : []),
+      el('p', { className: mal ? 'etiqueta' : 'etiqueta bien', textContent: t(mal ? (escrito ? (largo ? 'frase.compara' : 'frase.casi') : 'correccion.vacio') : otraManera && resultado !== 'mal' ? 'frase.entiende' : 'correccion.buena') }),
+      ...(escrito && (largo || otraManera) ? [el('p', { className: 'gris', lang: 'pt-BR', textContent: escrito })] : []),
       ...(!largo && !otraManera && escrito && resultado !== 'bien' ? [el('p', { lang: 'pt-BR' }, ...suyas.flatMap(({ texto, como }) => [el('span', { className: CLASES[como], textContent: texto }), ' ']))] : []),
       el('div', { className: 'palabra-y-puntos' }, el('p', { className: largo ? 'entera larga' : 'entera', lang: 'pt-BR' }, ...buena), altavoz(pt)),
       ...(mal ? [el('p', { className: 'gris', textContent: t('frase.toca') })] : []),

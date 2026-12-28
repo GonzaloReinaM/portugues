@@ -1,5 +1,5 @@
-// Practicar lo flojo: a cada palabra, el ejercicio que piden sus estrellas, con lo que ya hay en el curso.
-import { elegir, FLOJAS, nivelDe, type Nivel, type Progreso } from './elegir';
+// Practicar lo flojo y seguir practicando: a cada palabra, el ejercicio que piden sus estrellas, con lo que ya hay en el curso.
+import { elegir, FLOJAS, nivelDe, type Nivel, type Progreso, type Que } from './elegir';
 import { elementos, seEntiende, type Pregunta } from './preguntas';
 import type { Texto } from './textos';
 
@@ -29,13 +29,15 @@ interface Lo {
   preguntas: readonly Pregunta[];
   progreso: Progreso;
   ahora: string;
+  /** Al seguir van también nuevas, y solo palabras. */
+  que: Que;
   /** Las que se piden a mano. Sin ellas, las flojas que tocan. */
   de?: readonly string[] | undefined;
 }
 
 /** Las palabras y estructuras que se van a practicar. */
-export const cualesFlojas = ({ preguntas, progreso, ahora, de }: Lo): readonly string[] =>
-  de ?? elegir('flojas', elementos(preguntas.filter((p) => !p.entera && !p.test && (!p.hueco || p.ejercicio === 'gramatica'))), progreso, ahora).map((p) => p.id);
+export const cualesFlojas = ({ preguntas, progreso, ahora, que, de }: Lo): readonly string[] =>
+  de ?? elegir(que, elementos(preguntas.filter((p) => !p.entera && !p.test && (!p.hueco || (que === 'flojas' && p.ejercicio === 'gramatica')))), progreso, ahora).map((p) => p.id);
 
 /** Todo lo que podría salir con esas, para saber cuándo salió por última vez. */
 export const candidatas = (preguntas: readonly Pregunta[], ids: readonly string[]): Pregunta[] =>
@@ -43,7 +45,7 @@ export const candidatas = (preguntas: readonly Pregunta[], ids: readonly string[
 
 /** `ultima` dice cuándo salió una pregunta, o nada si no ha salido. */
 export function elegirFlojas(lo: Lo, ultima: (p: Pregunta) => string): Pregunta[] {
-  const { preguntas, progreso: { estados }, ahora, de } = lo;
+  const { preguntas, progreso: { estados }, ahora, que, de } = lo;
   const estadoDe = new Map(estados.map((e) => [e.id, e]));
   const vistas = new Set(estadoDe.keys());
   const nivel = (id: string): Nivel => nivelDe(estadoDe.get(id), ahora);
@@ -61,7 +63,7 @@ export function elegirFlojas(lo: Lo, ultima: (p: Pregunta) => string): Pregunta[
     if (!escribir.length) return huecos.map((p) => [p]);
     const enteras = ordenadas(preguntas.filter((p) => lleva(p, id) && seEntiende(p, vistas)
       && p.entera?.palabras.every((x) => vistas.has(x.id) || x.punto <= tope)));
-    const van = { nueva: [escribir, huecos], 0: [suyas.filter((p) => p.test), escribir], 1: [escribir, huecos], 2: [enteras, huecos], 3: [enteras] }[nivel(id)]
+    const van = { nueva: [escribir, huecos], 0: [que === 'flojas' || de ? suyas.filter((p) => p.test) : [], escribir], 1: [escribir, huecos], 2: [enteras, huecos], 3: [enteras] }[nivel(id)]
       .filter((lista) => lista.length);
     return van.length ? van : [escribir];
   }
@@ -72,8 +74,8 @@ export function elegirFlojas(lo: Lo, ultima: (p: Pregunta) => string): Pregunta[
   for (const id of cualesFlojas(lo)) {
     const [una, ...otras] = tipos(id).flatMap(([p]) => (p ? [p] : []));
     if (!una) continue;
-    // Pedida a mano sale de varias formas. Con cero, el test y al final se escribe.
-    if (de ?? nivel(id) === 0) {
+    // Pedida a mano sale de varias formas. Con cero, el test y al final se escribe. Al seguir, solo se escribe.
+    if (de ?? (que === 'flojas' && nivel(id) === 0)) {
       primeras.push(una);
       despues.push(...otras.slice(0, 2));
     } else if (!van(id)) primeras.push([una, ...otras].reduce((a, b) => (ultima(b) < ultima(a) ? b : a)));

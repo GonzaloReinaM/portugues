@@ -36,6 +36,16 @@ describe('los casos de la ficha', () => {
     expect(d.forma).toBe(forma);
     expect(d.motivo).toBeUndefined();
   });
+  it.each([
+    ['garoto', 'menino'], ['tchau', 'adeus'], ['de novo', 'outra vez'], ['ligar', 'telefonar'], ['achar', 'acreditar'], ['segunda-feira', 'segunda'], ['jantar', 'janta'],
+  ])('%s con «%s» también vale', (pide, escribe) => { expect(ver(pide, escribe).resultado).toBe('bien'); });
+  it.each([
+    ['manhã', 'amanhã'], ['amanhã', 'manhã'], ['manhã', 'amanha'], ['tudo', 'todo'], ['todo', 'tudo'], ['procurar', 'buscar'], ['buscar', 'procurar'], ['desculpa', 'com licença'], ['com licença', 'desculpa'],
+  ])('%s con «%s» no vale, aunque se traduzcan igual', (pide, escribe) => { expect(ver(pide, escribe)).toMatchObject({ que: 'otra', resultado: 'mal' }); });
+  it('las que se traducen igual y no valen llevan una pista en al menos una', () => {
+    const pista = (pt: string): string => curso.palabras.find((p) => p.pt === pt)?.pista ?? '';
+    expect(curso.noValen.filter((par) => !par.some(pista))).toEqual([]);
+  });
   it('D4, la tilde se marca', () => {
     expect(ver('café', 'cafe')).toMatchObject({ que: 'tilde', resultado: 'tildes', suyo: { texto: 'cafe', marcas: [3] }, buena: { texto: 'café', marcas: [3] } });
   });

@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { openDB } from 'idb';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { LLENO } from '../core/datos-de-prueba';
 import { exportar } from '../core/exportar';
 import { importar } from '../core/importar';
@@ -21,7 +21,7 @@ async function rescate(nombre: string) {
 it('de una base más nueva sale todo, y lo desconocido va aparte', async () => {
   const a = await abrirAlmacen('nueva');
   await a.reemplazar(LLENO);
-  a.cerrar();
+  await a.cerrar();
   const futura = await openDB('nueva', PASOS.length + 1, { upgrade(db) { db.createObjectStore('inventado', { keyPath: 'id' }); } });
   await futura.put('inventado', { id: 'i1' });
   await futura.put('notas', { id: 'n9', otraForma: true });
@@ -75,11 +75,17 @@ it('solo los fallos al guardar se llaman así', async () => {
   const nota = { ...a.origen('1'), pantalla: 'libro', texto: 'x' };
   await a.guardarNota(nota);
   await expect(a.guardarNota(nota)).rejects.toBeInstanceOf(NoGuardado);
-  a.cerrar();
+  await a.cerrar();
+  // Y tampoco se deja abrir otra vez.
+  const abrir = vi.spyOn(indexedDB, 'open').mockImplementation(() => { throw new Error('no se abre'); });
   await expect(a.guardar({ estados: [] })).rejects.toBeInstanceOf(NoGuardado);
   await expect(a.reemplazar(LLENO)).rejects.toBeInstanceOf(NoGuardado);
   await expect(a.anotarCopia('x')).rejects.toBeInstanceOf(NoGuardado);
   await expect(a.todo()).rejects.not.toBeInstanceOf(NoGuardado);
+  abrir.mockRestore();
+  // En cuanto se deja, se sigue guardando.
+  await a.guardar({ estados: [{ id: 'w1', estrellas: 1, aMano: false, aciertoEnFrase: false }] });
+  expect((await a.todo()).estados.map((e) => e.id)).toEqual(['w1']);
 });
 
 it('dice si algo no ha cabido en la copia', () => {

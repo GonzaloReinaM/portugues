@@ -33,7 +33,7 @@ const d = crearDiccionario({
   ],
   gramatica: [],
   huecos: [], expresiones: [], parejas: [], plurales: [],
-  equivalentes: {}, textos: [],
+  equivalentes: {}, noValen: [], textos: [],
 });
 
 describe('tocar una palabra', () => {

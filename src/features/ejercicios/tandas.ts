@@ -39,9 +39,9 @@ async function lasQueTocan(modo: Exclude<Modo, 'flojas'>, { preguntas, almacen, 
   return (await Promise.all(suyas)).filter((p) => p !== undefined);
 }
 
-/** De lo flojo, a cada una lo suyo. */
-async function lasFlojas({ preguntas, almacen, progreso, de }: Pedido, ahora: string): Promise<Pregunta[]> {
-  const lo = { preguntas, progreso, ahora, de };
+/** De lo flojo, o de lo que sigue, a cada una lo suyo. */
+async function lasFlojas({ preguntas, almacen, progreso, que, de }: Pedido, ahora: string): Promise<Pregunta[]> {
+  const lo = { preguntas, progreso, ahora, que, de };
   const posibles = [...new Set(candidatas(preguntas, cualesFlojas(lo)).map((p) => p.elemento))];
   const respuestas = new Map(await Promise.all(posibles.map(async (id) => [id, await almacen.respuestasDe(id)] as const)));
   return elegirFlojas(lo, (p) => ultimaDe(p, respuestas.get(p.elemento) ?? [])?.fecha ?? '');

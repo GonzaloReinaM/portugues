@@ -16,5 +16,18 @@
     [{ "pt": "dela", "es": "de ella" }, { "pt": "delas", "es": "de ellas" }],
     [{ "pt": "o", "es": "el" }, { "pt": "os", "es": "los" }, { "pt": "a", "es": "la" }, { "pt": "as", "es": "las" }]
   ],
-  "equivalentes": { "você": ["tu", "cê"], "para": ["pra"] }
+  "equivalentes": {
+    "você": ["tu", "cê"], "para": ["pra"], "garoto": ["menino", "moleque"], "menino": ["garoto"], "tchau": ["adeus"],
+    "de novo": ["outra vez", "novamente"], "ligar": ["telefonar", "acender"], "segunda-feira": ["segunda"], "terça-feira": ["terça"], "quarta-feira": ["quarta"],
+    "quinta-feira": ["quinta"], "sexta-feira": ["sexta"], "celular": ["telefone"], "tv": ["televisão"], "cachorro": ["cão"],
+    "cardápio": ["menu"], "legal": ["bacana"], "rápido": ["depressa"], "entender": ["compreender"], "começar": ["iniciar"],
+    "terminar": ["acabar"], "acabar": ["terminar"], "voltar": ["retornar"], "suficiente": ["bastante"], "dinheiro": ["grana"],
+    "Ano-Novo": ["réveillon"], "fogos": ["fogos de artifício"]
+  },
+  "noValen": [
+    ["manhã", "amanhã"], ["todo", "tudo"], ["procurar", "buscar"], ["desculpa", "com licença"], ["perdão", "com licença"],
+    ["foi mal", "com licença"], ["jogar", "brincar"], ["sozinho", "só"], ["sozinho", "apenas"], ["acontecer", "passar"],
+    ["descer", "baixar"], ["mudar", "trocar"], ["hein", "ué"], ["passo", "tô nem aí"], ["macarrão", "pasta"],
+    ["equipe", "time"], ["certamente", "seguro"], ["com certeza", "seguro"], ["carinho", "meu bem"], ["cara", "tio"]
+  ]
 }
