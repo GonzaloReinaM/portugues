@@ -2,10 +2,11 @@ import { pantallaAjustes } from '../features/ajustes/ajustes';
 import { pantallaEjercicio } from '../features/ejercicios/ejercicio';
 import { pantallaElegir, type Eleccion } from '../features/ejercicios/elegir';
 import { pantallaNormas } from '../features/ejercicios/normas';
+import { pantallaOir } from '../features/ejercicios/oir';
 import { pantallaTexto } from '../features/ejercicios/texto';
 import { pantallaTextos } from '../features/ejercicios/textos';
 import { pantallaInicio } from '../features/inicio/inicio';
-import { pantallaLibro } from '../features/libro/libro';
+import { pantallaLibro, type Vista } from '../features/libro/libro';
 import { crearDetector } from '../core/detectar';
 import type { Color, Que } from '../core/elegir';
 import { crearGrande, type Grande } from '../core/buscar';
@@ -14,6 +15,7 @@ import { FLOJAS } from '../core/elegir';
 import { crearFlojas } from '../core/flojas';
 import { crearNombres } from '../core/nombres';
 import { crearPreguntas, cuantasHay, modoDe, type Filtro, type Modo } from '../core/preguntas';
+import { paraEscuchar, type Dicha } from '../core/oir';
 import { detalleDe } from '../core/texto';
 import { crearTextos, LEER, pasosDe, type Texto } from '../core/textos';
 import generado from '../generado/contenido.json';
@@ -21,6 +23,7 @@ import type { Contenido, Material, Tanda } from '../core/tipos';
 import { t } from '../i18n/t';
 import { abrirAlmacen, NoGuardado } from '../storage/db';
 import '../ui/estilos.css';
+import { callar } from '../ui/altavoz';
 import { boton, el } from '../ui/el';
 import { crearFichas } from '../ui/ficha';
 import { pantallaEmergencia } from './emergencia';
@@ -30,13 +33,17 @@ import { actualizar, alHaberVersion, buscarVersion } from './version';
 // El JSON lo escribe scripts/contenido.mjs, que ya lo ha comprobado.
 const datos = generado as Contenido;
 
-type Pantalla = 'inicio' | 'libro' | 'normas' | 'elegir' | 'textos' | 'texto' | 'ejercicios' | 'ajustes';
+type Pantalla = 'inicio' | 'libro' | 'normas' | 'elegir' | 'textos' | 'texto' | 'oir' | 'ejercicios' | 'ajustes';
 
 /** Una pantalla con lo que se le pide. */
 interface Sitio {
   pantalla: Pantalla;
   color?: Color;
   buscando?: boolean;
+  /** Qué parte del Libro. */
+  por?: Vista;
+  /** Las frases hechas que se practican. Sin ellas, se escucha. */
+  dichas?: Dicha[];
   modo?: Modo;
   que?: Que | Tanda;
   grupo?: string;
@@ -56,7 +63,7 @@ const nav = el('nav');
 const arriba = el('div', { className: 'arriba' });
 document.body.append(el('main', {}, arriba, versionNueva, aviso, contenido), nav);
 
-const sinPestanas = (pantalla: Pantalla): boolean => pantalla === 'ejercicios' || pantalla === 'texto';
+const sinPestanas = (pantalla: Pantalla): boolean => ['ejercicios', 'texto', 'oir'].includes(pantalla);
 
 class SinDiccionario extends Error {}
 
@@ -109,18 +116,21 @@ async function arrancar(): Promise<void> {
         textos: (cuales) => { ir({ pantalla: 'textos', tipo: cuales }); },
         practicar: (cual, que) => { ir({ pantalla: 'ejercicios', modo: cual, que }); },
         normas: () => { ir({ pantalla: 'normas' }); },
+        expresiones: () => { ir({ pantalla: 'libro', por: 'expresiones' }); },
+        escuchar: () => { ir({ pantalla: 'oir' }); },
         elegir: () => { ir({ pantalla: 'elegir' }); },
         libro: (color) => { ir({ pantalla: 'libro', ...(color ? { color } : { buscando: true }) }); },
         ajustes: () => { ir({ pantalla: 'ajustes' }); },
       }),
       libro: () => pantallaLibro({
-        contenido: datos, diccionario, fichas, almacen, nota: nota.icono, alFallar, color: sitio.color, buscando: sitio.buscando ?? false,
+        contenido: datos, diccionario, fichas, almacen, nota: nota.icono, alFallar, color: sitio.color, buscando: sitio.buscando ?? false, por: sitio.por,
         // Si no carga, al volver a buscar se intenta otra vez.
         grande: () => (grande ??= import('../generado/diccionario.json').then((d) => crearGrande(d.default)).catch((e: unknown) => {
           grande = undefined;
           throw new SinDiccionario('', { cause: e });
         })),
         practicarPagina: practicarSolo,
+        practicarFrases: (dichas) => { ir({ pantalla: 'oir', dichas }); },
         practicar: (punto) => {
           eleccion = { ...eleccion, puntos: [punto] };
           ir({ pantalla: 'elegir' });
@@ -140,6 +150,10 @@ async function arrancar(): Promise<void> {
         traducir: () => { pintar({ pantalla: 'texto', texto }).catch(alFallar); },
         repasar: (de) => { ir({ pantalla: 'ejercicios', modo: 'escribir', de }); },
       }) : el('section')),
+      oir: async () => pantallaOir({
+        oir: !sitio.dichas, todas: sitio.dichas ?? paraEscuchar(datos, new Set((await almacen.estados()).map((e) => e.id))),
+        nota: nota.icono, alFallar, salir: () => { ir({ pantalla: 'inicio' }); },
+      }),
       ejercicios: () => pantallaEjercicio({
         modo, preguntas: preguntas[modo], palabras, diccionario, detectar, almacen, fichas, nota: nota.icono, delante: (id) => { nota.delante(id); }, alFallar,
         que: sitio.que ?? 'seguir', grupo: sitio.grupo, de: sitio.de, filtro: sitio.filtro, parejas: datos.parejas,
@@ -156,6 +170,7 @@ async function arrancar(): Promise<void> {
     turno += 1;
     const mio = turno;
     fichas.cerrar();
+    callar();
     nota.ir(pantalla);
     // La versión nueva solo se ofrece en Inicio: un ejercicio no se interrumpe.
     versionNueva.hidden = pantalla !== 'inicio';

@@ -5,6 +5,7 @@ Construidos seguidos, a petición del usuario, el 28 al 33, el uso diario entero
 Después, también seguidos, el 34, huecos en frases, el 48 y el 49, Memorizar, el 57, verbos y gramática, y del 40 las ocho páginas de gramática del punto 1. Del 47 están los botones de ejercicio en Inicio, pero aún no se elige de dónde ni cuáles.
 En la 0.6.15, el 41, las 42 expresiones del punto 1, y el 55 y el 56, las normas con su doble resultado. En la 0.6.17 se preguntan en las dos direcciones, con frases en todo mezclado, y la palabra fallada pasa a la lista general.
 En la 0.6.18, del 50 al 54: las frases enteras, con las 76 del punto 1 que solo llevan palabras conocidas, y al acabar de memorizar.
+En la 0.6.31, expresiones por situación que se practican, escuchar y elegir, y oír un texto entero.
 En la 0.6.30, Seguir practicando mezcla palabras, huecos y frases, valen más respuestas buenas, leer no da palabras por vistas, y un fallo al guardar no deja la app parada.
 En la 0.6.29, 527 palabras nuevas con su frase, las de viaje primero, y huecos en las palabras con guion.
 En la 0.6.28, *a* es el artículo donde lo es, y los avisos de gramática van en dos líneas.

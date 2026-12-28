@@ -144,7 +144,7 @@ button.contador { margin: 0; padding: 0; min-height: var(--toque); border: 0; ba
 .amarillo::before { background: var(--amarillo); }
 .verde::before { background: var(--verde); }
 button.modo { margin: 0; padding: 8px 2px; border: 0; background: none; font-size: 14px; font-weight: 400; }
-.modos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: var(--hueco); }
+.modos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: var(--hueco); }
 .modo span { display: block; line-height: 1.25; }
 .modo .dibujo { font-size: 26px; line-height: 1.4; }
 .opciones button { min-height: 56px; }

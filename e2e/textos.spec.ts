@@ -288,6 +288,6 @@ test('en el Libro se busca una frase por dos palabras sueltas, y las de viaje es
   await page.getByRole('searchbox').fill('puerta embarque');
   await expect(page.locator('.caja').filter({ hasText: 'Onde fica o portão de embarque?' })).toBeVisible();
   await boton(page, 'Expresiones').click();
-  await page.locator('summary', { hasText: 'Viajes' }).click();
-  await expect(page.locator('details[open] .caja')).toHaveCount(curso.expresiones.filter((e) => e.tema === 'Viajes').length);
+  await page.locator('summary', { hasText: 'Aeropuerto' }).click();
+  await expect(page.locator('details[open] .caja')).toHaveCount(curso.expresiones.filter((e) => e.tema === 'Aeropuerto').length);
 });

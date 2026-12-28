@@ -152,3 +152,19 @@ export const pocoContraste = (page: Page) => page.evaluate(() => {
     ...[...document.querySelectorAll('input, textarea')].flatMap((e) => mirar(`lo escrito en ${e.ariaLabel ?? ''}`, getComputedStyle(e).color, e)),
   ];
 });
+
+/** El navegador de pruebas no tiene voces, así que se ponen de mentira. Lo que diría queda en `dichas`. */
+export async function conVoz(page: Page, voces = [['Luciana', 'pt_BR']], falla = false): Promise<void> {
+  await page.addInitScript(({ lista, conFallo }) => {
+    const dichas: string[] = [];
+    Object.assign(window, { dichas, SpeechSynthesisUtterance: class { constructor(readonly text: string) {} } });
+    Object.defineProperty(window, 'speechSynthesis', { value: {
+      getVoices: () => lista.map(([name, lang]) => ({ name, lang, localService: true })),
+      cancel: () => undefined,
+      speak: (f: { text: string; onerror: (e: { error: string }) => void }) => {
+        dichas.push(f.text);
+        if (conFallo) f.onerror({ error: 'network' });
+      },
+    } });
+  }, { lista: voces, conFallo: falla });
+}

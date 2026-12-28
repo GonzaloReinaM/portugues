@@ -23,12 +23,15 @@ interface Entorno {
   lecturas: readonly Texto[];
   leer: (texto: Texto) => void;
   normas: () => void;
+  /** Las frases hechas, por situación. */
+  expresiones: () => void;
+  escuchar: () => void;
   elegir: () => void;
   libro: (color?: Color) => void;
   ajustes: () => void;
 }
 
-const DIBUJOS = { memorizar: '🧠', frases: '✍️', textos: '📖', chats: '💬', normas: '🔁', gramatica: '🧩' };
+const DIBUJOS = { memorizar: '🧠', frases: '✍️', textos: '📖', chats: '💬', normas: '🔁', gramatica: '🧩', expresiones: '✈️', escuchar: '👂' };
 
 /** Algo por lo que seguir, con lo que es debajo. */
 const tarjeta = (titulo: string, detalle: string, alTocar: () => void, encima = ''): HTMLElement =>
@@ -36,7 +39,7 @@ const tarjeta = (titulo: string, detalle: string, alTocar: () => void, encima = 
     ...(encima ? [el('span', { className: 'encima', textContent: encima })] : []),
     el('span', { className: 'fuerte', textContent: titulo }), el('span', { className: 'gris', textContent: detalle }));
 
-export async function pantallaInicio({ palabras, queHay, flojasDe, almacen, nota, practicar, retomarla, textos, lecturas, leer, normas, elegir, libro, ajustes }: Entorno): Promise<HTMLElement> {
+export async function pantallaInicio({ palabras, queHay, flojasDe, almacen, nota, practicar, retomarla, textos, lecturas, leer, normas, expresiones, escuchar, elegir, libro, ajustes }: Entorno): Promise<HTMLElement> {
   const ahora = new Date().toISOString();
   const [estados, abierta, copia, tandas] = await Promise.all([almacen.estados(), almacen.tandaAbierta(), almacen.ultimaCopia(), almacen.tandas()]);
   const cuenta = contar(palabras, estados, ahora);
@@ -47,7 +50,7 @@ export async function pantallaInicio({ palabras, queHay, flojasDe, almacen, nota
   const queFalta = aMedias?.fase === 'rondas' ? t('modo.memorizar') : aMedias?.fase === LEER ? t('inicio.leyendo') : t(quedan === 1 ? 'ejercicio.queda' : 'ejercicio.quedan', { n: quedan });
   const lectura = paraHoy(listar(lecturas.filter((x) => x.tipo === 'texto'), tandas, estados, ahora));
   const abrir = {
-    normas, textos: () => { textos('texto'); }, chats: () => { textos('chat'); },
+    normas, expresiones, escuchar, textos: () => { textos('texto'); }, chats: () => { textos('chat'); },
     memorizar: () => { practicar('memorizar', 'seguir'); }, frases: () => { practicar('frases', 'seguir'); }, gramatica: () => { practicar('gramatica', 'seguir'); },
   };
 
@@ -63,7 +66,7 @@ export async function pantallaInicio({ palabras, queHay, flojasDe, almacen, nota
       el('div', { className: 'entre' }, boton(t('inicio.buscar'), () => { libro(); }, 'lupa'), nota)),
     ...(aMedias && quedan ? [tarjeta(t('inicio.donde-ibas'), [suyo?.titulo, queFalta].filter(Boolean).join(' · '), () => { retomarla(aMedias); })] : []),
     ...(lectura && lectura.texto.id !== (quedan && aMedias?.material) ? [tarjeta(lectura.texto.titulo, resumen(lectura), () => { leer(lectura.texto); }, t('inicio.leer'))] : []),
-    el('div', { className: 'modos' }, ...(['textos', 'chats', 'frases', 'memorizar', 'normas', 'gramatica'] as const).map((m) =>
+    el('div', { className: 'modos' }, ...(['textos', 'chats', 'escuchar', 'expresiones', 'frases', 'memorizar', 'normas', 'gramatica'] as const).map((m) =>
       el('button', { type: 'button', className: 'modo', onclick: abrir[m] },
         el('span', { className: 'dibujo', ariaHidden: 'true', textContent: DIBUJOS[m] }), el('span', { textContent: t(`modo.${m}`) })))),
     boton(t('elegir.titulo'), elegir, 'linea'),

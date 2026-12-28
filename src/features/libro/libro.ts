@@ -2,7 +2,8 @@ import { HALLADAS } from '../../core/ajustes';
 import { conEsasPalabras, type Grande } from '../../core/buscar';
 import { COLORES, colorDe, type Color } from '../../core/elegir';
 import type { Diccionario } from '../../core/diccionario';
-import type { Contenido, Estado, Estructura, Palabra, Verbo } from '../../core/tipos';
+import { porTema } from '../../core/oir';
+import type { Contenido, Estado, Estructura, Expresion, Palabra, Verbo } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
@@ -12,7 +13,7 @@ import { paginaGramatica, paginaNorma } from '../../ui/gramatica';
 import { listaDiccionario, listaExpresiones, listaFichas, paginaVerbo, plegado } from './listas';
 
 const VISTAS = ['vocabulario', 'verbos', 'gramatica', 'expresiones', 'puntos'] as const;
-type Vista = (typeof VISTAS)[number];
+export type Vista = (typeof VISTAS)[number];
 
 interface Entorno {
   contenido: Contenido;
@@ -24,20 +25,24 @@ interface Entorno {
   /** Al llegar desde un contador de Inicio, solo las de ese color. */
   color?: Color | undefined;
   buscando: boolean;
+  /** Por dónde se abre. */
+  por?: Vista | undefined;
   /** El diccionario grande. Se carga al buscar. */
   grande: () => Promise<Grande>;
   practicar: (punto: number) => void;
   /** Una página de gramática. */
   practicarPagina: (id: string) => void;
+  /** Las frases hechas de una situación. */
+  practicarFrases: (cuales: Expresion[]) => void;
 }
 
-export async function pantallaLibro({ contenido, diccionario, fichas, almacen, nota, alFallar, color, buscando, practicar, practicarPagina, grande }: Entorno): Promise<HTMLElement> {
+export async function pantallaLibro({ contenido, diccionario, fichas, almacen, nota, alFallar, color, buscando, practicar, practicarPagina, practicarFrases, por = 'vocabulario', grande }: Entorno): Promise<HTMLElement> {
   const estados = new Map((await almacen.estados()).map((e) => [e.id, e]));
   const ahora = new Date().toISOString();
   const cuerpo = el('div');
   const barra = el('div', { className: 'vistas' });
   const campo = el('input', { type: 'search', ariaLabel: t('libro.buscar'), placeholder: t('libro.buscar'), autocomplete: 'off' });
-  let vista: Vista = 'vocabulario';
+  let vista = por;
   let filtro = color;
   let cargado: Grande | undefined;
 
@@ -71,8 +76,8 @@ export async function pantallaLibro({ contenido, diccionario, fichas, almacen, n
     ],
     verbos: () => contenido.verbos.map(verbo),
     gramatica: () => contenido.gramatica.map(pagina),
-    expresiones: () => [...new Set(contenido.expresiones.map((e) => e.tema))].sort((a, b) => b.localeCompare(a)).map((tema) =>
-      plegado(tema || t('libro.diaria'), () => listaExpresiones(contenido.expresiones.filter((e) => e.tema === tema), fichas.texto))),
+    expresiones: () => porTema(contenido.expresiones).map(({ tema, suyas }) =>
+      plegado(tema || t('libro.diaria'), () => [boton(t('libro.practicar'), () => { practicarFrases(suyas); }), ...listaExpresiones(suyas, fichas.texto)])),
     puntos: () => [...new Set(contenido.palabras.map((p) => p.punto))].sort((a, b) => a - b).flatMap((n) => [
       el('h2', { textContent: t('libro.punto', { n }) }),
       boton(t('elegir.practicar', { n }), () => { practicar(n); }),
