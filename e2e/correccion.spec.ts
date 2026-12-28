@@ -104,14 +104,11 @@ test('con el teclado abierto, en un acierto se ven la buena y Siguiente', async 
   expect(tambien.y + tambien.height).toBeLessThanOrEqual(siguiente.y);
 });
 
-for (const colorScheme of ['light', 'dark'] as const) {
-  test(`la corrección se lee en ${colorScheme}`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme });
-    await abrir(page, 'coração', 'família');
-    await contestar(page, 'x');
-    expect(await pocoContraste(page)).toEqual([]);
-    await boton(page, 'Siguiente').tap();
-    await contestar(page, 'familiaa');
-    expect(await pocoContraste(page)).toEqual([]);
-  });
-}
+test('la corrección se lee', async ({ page }) => {
+  await abrir(page, 'coração', 'família');
+  await contestar(page, 'x');
+  expect(await pocoContraste(page)).toEqual([]);
+  await boton(page, 'Siguiente').tap();
+  await contestar(page, 'familiaa');
+  expect(await pocoContraste(page)).toEqual([]);
+});

@@ -149,17 +149,14 @@ test('en un acierto cambiar las estrellas no cierra el teclado, y tras Siguiente
 
 test('todo cabe con Siguiente a la vista, se lee y se toca bien', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 730 });
-  for (const colorScheme of ['light', 'dark'] as const) {
-    await page.emulateMedia({ colorScheme });
-    await contestar(page, 'corazao');
-    expect(await pocoContraste(page)).toEqual([]);
-    const abajo = await boton(page, 'Se me fue el dedo').boundingBox();
-    const siguiente = await boton(page, 'Siguiente').boundingBox();
-    if (!abajo || !siguiente) throw new Error('falta algo');
-    expect(abajo.y + abajo.height).toBeLessThanOrEqual(siguiente.y);
-    const bajos = await page.locator('form button:not(.palabra):not(.pedida), select').evaluateAll((l) => l.filter((e) => e.checkVisibility() && e.getBoundingClientRect().height < 48).length);
-    expect(bajos).toBe(0);
-  }
+  await contestar(page, 'corazao');
+  expect(await pocoContraste(page)).toEqual([]);
+  const abajo = await boton(page, 'Se me fue el dedo').boundingBox();
+  const siguiente = await boton(page, 'Siguiente').boundingBox();
+  if (!abajo || !siguiente) throw new Error('falta algo');
+  expect(abajo.y + abajo.height).toBeLessThanOrEqual(siguiente.y);
+  const bajos = await page.locator('form button:not(.palabra):not(.pedida), select').evaluateAll((l) => l.filter((e) => e.checkVisibility() && e.getBoundingClientRect().height < 48).length);
+  expect(bajos).toBe(0);
 });
 
 test('tras reescribirla mal, «también vale» dice cuál es y recuerda esa', async ({ page }) => {

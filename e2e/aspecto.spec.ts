@@ -1,83 +1,41 @@
-import { expect, type Page } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { LLENO } from '../src/core/datos-de-prueba';
 import { exportar } from '../src/core/exportar';
 import { acertarLaPrimera, elegirCopia, pocoContraste, sustituir, test } from './comun';
 
-const FONDO = { claro: 'rgb(255, 255, 255)', oscuro: 'rgb(18, 19, 22)' };
-const fondo = (page: Page) => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
-
-async function elegir(page: Page, modo: string): Promise<void> {
+test('se lee todo', async ({ page }) => {
+  await page.goto('./');
   await page.getByRole('button', { name: 'Ajustes' }).click();
-  await page.getByRole('button', { name: modo, exact: true }).click();
-  await expect(page.getByRole('button', { name: modo, exact: true })).toHaveAttribute('aria-pressed', 'true');
-}
-
-for (const modo of ['Claro', 'Oscuro']) {
-  test(`en ${modo.toLowerCase()} se lee todo`, async ({ page }) => {
-    await page.goto('./');
-    await elegir(page, modo);
+  expect(await pocoContraste(page)).toEqual([]);
+  await acertarLaPrimera(page);
+  expect(await pocoContraste(page)).toEqual([]);
+  await page.getByRole('button', { name: 'Salir' }).click();
+  for (const pantalla of ['Inicio', 'Libro']) {
+    await page.getByRole('button', { name: pantalla, exact: true }).click();
     expect(await pocoContraste(page)).toEqual([]);
-    await acertarLaPrimera(page);
-    expect(await pocoContraste(page)).toEqual([]);
-    await page.getByRole('button', { name: 'Salir' }).click();
-    for (const pantalla of ['Inicio', 'Libro']) {
-      await page.getByRole('button', { name: pantalla, exact: true }).click();
-      expect(await pocoContraste(page)).toEqual([]);
-    }
-    await page.getByRole('searchbox').fill('noite');
-    await page.getByRole('button', { name: /noite/ }).first().click();
-    await expect(page.getByRole('dialog')).toBeVisible();
-    expect(await pocoContraste(page)).toEqual([]);
-  });
-}
-
-test('oscuro sigue al volver a abrir', async ({ page }) => {
-  await page.goto('./');
-  await elegir(page, 'Oscuro');
-  await page.reload();
-  await expect(page.getByRole('heading', { name: 'Inicio' })).toBeVisible();
-  expect(await fondo(page)).toBe(FONDO.oscuro);
-  await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', FONDO.oscuro);
+  }
+  await page.getByRole('searchbox').fill('noite');
+  await page.getByRole('button', { name: /noite/ }).first().click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  expect(await pocoContraste(page)).toEqual([]);
 });
 
-test.describe('sin que la app arranque', () => {
-  test.use({ serviceWorkers: 'block' });
-  test('ya sale oscuro, sin fogonazo', async ({ page, browser }) => {
-    await page.goto('./');
-    await elegir(page, 'Oscuro');
-    const guardado = await page.context().storageState();
-    // En otro contexto, para que parar la app no cuente como error de la página.
-    const contexto = await browser.newContext({ storageState: guardado, serviceWorkers: 'block' });
-    const otra = await contexto.newPage();
-    await otra.route('**/assets/*.js', (r) => r.abort());
-    await otra.goto(page.url());
-    expect(await fondo(otra)).toBe(FONDO.oscuro);
-    await contexto.close();
-  });
-});
-
-test('como el móvil cambia con él, y elegir uno manda', async ({ page }) => {
+test('con el móvil en oscuro sigue en claro, también si se había elegido oscuro', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('./');
-  await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', FONDO.oscuro);
-  expect(await fondo(page)).toBe(FONDO.oscuro);
-  await page.emulateMedia({ colorScheme: 'light' });
-  await expect.poll(() => fondo(page)).toBe(FONDO.claro);
-  await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', FONDO.claro);
-  await elegir(page, 'Claro');
-  await page.emulateMedia({ colorScheme: 'dark' });
-  expect(await fondo(page)).toBe(FONDO.claro);
-  await elegir(page, 'Como el móvil');
-  expect(await fondo(page)).toBe(FONDO.oscuro);
-});
-
-test('al recuperar una copia se pone el modo que traía', async ({ page }) => {
-  await page.goto('./');
-  await elegir(page, 'Claro');
+  await page.evaluate(() => { localStorage.setItem('tema', 'oscuro'); });
+  await page.getByRole('button', { name: 'Ajustes' }).click();
   await elegirCopia(page, exportar(LLENO, '0.0.0', '2027-01-05T10:00:00.000Z'));
   await sustituir(page);
-  await expect(page.getByRole('button', { name: 'Oscuro' })).toHaveAttribute('aria-pressed', 'true');
-  expect(await fondo(page)).toBe(FONDO.oscuro);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Inicio' })).toBeVisible();
+  const { fondo, esquema } = await page.evaluate(() => {
+    const e = getComputedStyle(document.documentElement);
+    return { fondo: e.backgroundColor, esquema: e.colorScheme };
+  });
+  expect(fondo).toBe('rgb(255, 255, 255)');
+  expect(esquema).toMatch(/only/);
+  await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', '#ffffff');
 });
 
 test('la letra es la misma sin red', async ({ page, context }) => {

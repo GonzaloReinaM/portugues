@@ -16,7 +16,6 @@ import { abrirAlmacen, NoGuardado } from '../storage/db';
 import '../ui/estilos.css';
 import { boton, el } from '../ui/el';
 import { crearFichas } from '../ui/ficha';
-import { aplicarModo, leerModo } from '../ui/modo';
 import { pantallaEmergencia } from './emergencia';
 import { crearNota } from './nota';
 
@@ -48,7 +47,6 @@ function alFallar(e: unknown): void {
 
 async function arrancar(): Promise<void> {
   const almacen = await abrirAlmacen();
-  aplicarModo(leerModo(await almacen.ajuste('tema')));
   const diccionario = crearDiccionario(datos);
   const detectar = crearDetector(datos, diccionario);
   const preguntas = crearPreguntas(datos);

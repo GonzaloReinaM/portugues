@@ -1,7 +1,6 @@
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
-import { eleccionDeModo } from './aspecto';
 import { descargar, recuperar } from './copia';
 
 export async function pantallaAjustes(almacen: Almacen, nota: HTMLElement, alFallar: (e: unknown) => void): Promise<HTMLElement> {
@@ -16,18 +15,15 @@ export async function pantallaAjustes(almacen: Almacen, nota: HTMLElement, alFal
       : t('ajustes.copia.nunca');
   }
   await pintarUltima();
-  const modo = eleccionDeModo(almacen, alFallar);
-  await modo.repintar();
 
   return el('section', {},
     el('header', { className: 'cabecera entre' }, el('h1', { textContent: t('tab.ajustes') }), nota),
     boton(t('ajustes.descargar'), () => {
       descargar(almacen).then(async () => { aviso.textContent = t('ajustes.descargado'); await pintarUltima(); }).catch(alFallar);
     }, 'uno'),
-    recuperar(almacen, alFallar, () => { aviso.textContent = t('ajustes.recuperado'); modo.repintar().catch(alFallar); }),
+    recuperar(almacen, alFallar, () => { aviso.textContent = t('ajustes.recuperado'); }),
     aviso,
     ultima,
-    modo.caja,
     el('p', { className: 'gris', textContent: t(protegido ? 'ajustes.protegido.si' : 'ajustes.protegido.no') }),
     el('p', { className: 'gris', textContent: t('ajustes.licencia') }),
     el('p', { className: 'gris', textContent: t('ajustes.letra') }),
