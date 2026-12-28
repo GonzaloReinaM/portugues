@@ -56,8 +56,7 @@ export async function pantallaAjustes({ almacen, nota, alApuntar, nombre, buscar
     el('p', { className: 'gris', textContent: t('ajustes.version', { v: __VERSION__ }) }),
     buscar,
     version,
-    el('p', { className: 'gris', textContent: t('ajustes.licencia') }),
-    el('p', { className: 'gris', textContent: t('ajustes.diccionario') }),
-    el('p', { className: 'gris', textContent: t('ajustes.letra') }),
+    el('details', {}, el('summary', { textContent: t('ajustes.licencias') }),
+      ...(['licencia', 'diccionario', 'letra'] as const).map((cual) => el('p', { className: 'gris', textContent: t(`ajustes.${cual}`) }))),
   );
 }

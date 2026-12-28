@@ -234,3 +234,42 @@ test('elijo nivel y tema, leo un texto largo y toco una palabra que no es del cu
   await expect(boton(page, 'Difícil')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.fila')).toHaveCount(1);
 });
+
+test('lo marcado al leer y lo que se dejó a medio escribir siguen ahí al volver, también tras cerrar la app', async ({ page }) => {
+  const texto = textos.find((x) => x.tipo === 'texto' && x.nivel === 2);
+  if (!texto) throw new Error('falta');
+  await page.goto('./');
+  await boton(page, 'Textos').click();
+  await enCaja(page, texto).locator('.abre').click();
+  await page.locator('.leyendo .palabra[data-de^=w]').first().click();
+  await page.getByRole('dialog').getByRole('button', { name: 'No la sabía' }).click();
+  await expect(page.locator('.leyendo .marcada').first()).toBeVisible();
+  await page.evaluate(() => { scrollTo(0, 300); });
+  await page.waitForTimeout(300);
+  await page.reload();
+  await expect(page.getByRole('button', { name: /Seguir donde ibas/ })).toContainText(texto.titulo);
+  await page.getByRole('button', { name: /Seguir donde ibas/ }).click();
+  await expect(page.locator('.leyendo .marcada').first()).toBeAttached();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(200);
+  await boton(page, 'Salir').click();
+
+  await boton(page, 'Textos').click();
+  await enCaja(page, texto).getByRole('button', { name: 'Traducir' }).click();
+  await campo(page).fill('Ontem eu');
+  // En un párrafo Intro no lo da por acabado.
+  await campo(page).press('Enter');
+  await expect(campo(page)).toHaveValue('Ontem eu\n');
+  await boton(page, 'Salir').click();
+  await page.getByRole('button', { name: /Seguir donde ibas/ }).click();
+  await expect(campo(page)).toHaveValue('Ontem eu\n');
+});
+
+test('en el Libro se busca una frase por dos palabras sueltas, y las de viaje están juntas', async ({ page }) => {
+  await page.goto('./');
+  await boton(page, 'Libro').click();
+  await page.getByRole('searchbox').fill('puerta embarque');
+  await expect(page.locator('.caja').filter({ hasText: 'Onde fica o portão de embarque?' })).toBeVisible();
+  await boton(page, 'Expresiones').click();
+  await page.locator('summary', { hasText: 'Viajes' }).click();
+  await expect(page.locator('details[open] .caja')).toHaveCount(curso.expresiones.filter((e) => e.tema === 'Viajes').length);
+});

@@ -91,7 +91,7 @@ async function arrancar(): Promise<void> {
     const { palabras } = datos;
     const vistas: Record<Pantalla, () => HTMLElement | Promise<HTMLElement>> = {
       inicio: () => pantallaInicio({
-        palabras, almacen, nota: nota.icono, lecturas: textos.filter((x) => x.tipo === 'texto'),
+        palabras, almacen, nota: nota.icono, lecturas: textos,
         leer: (cual) => { ir({ pantalla: 'texto', texto: cual, fase: LEER }); },
         flojasDe: (estados) => cuantasHay(preguntas.flojas, { puntos: [], niveles: FLOJAS }, { estados }, new Date().toISOString()),
         queHay: (tanda) => {

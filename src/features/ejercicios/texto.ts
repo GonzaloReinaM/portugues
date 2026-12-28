@@ -8,6 +8,7 @@ import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
 import type { Fichas } from '../../ui/ficha';
+import { abrirBorrador } from './borrador';
 import { crearCabecera, pausar } from './cabecera';
 import { conversacion } from './conversacion';
 import { finDeTanda } from './fin';
@@ -58,21 +59,25 @@ export async function pantallaTexto(entorno: Entorno): Promise<HTMLElement> {
 
   /** Una que se tocó no se da por sabida aunque vuelva a salir. */
   const tocadas = new Set<string>();
+  const pintar = (): void => { parte().catch(alFallar); };
 
-  function pintar(): void {
+  async function parte(): Promise<void> {
     const paso = pasos.find((p) => p.id === tanda.cola[tanda.posicion]);
     entorno.delante(paso?.id);
     if (!paso) {
-      acabar().catch(alFallar);
+      await acabar();
       return;
     }
     const n = tanda.cola.length - tanda.posicion;
     const quedan = t(n === 1 ? 'ejercicio.queda' : 'ejercicio.quedan', { n });
     const { leidas, escribe } = paso;
+    const borrador = await abrirBorrador(almacen, [texto.id, fase, paso.id].join(' '), alFallar);
+    for (const p of borrador.tocadas) tocadas.add(p);
     const leido: Leido = {
-      palabras: [...new Map(leidas.flatMap((f) => f.entera.palabras).map((p) => [p.id, p])).values()], tocadas, noSabidas: new Set(),
+      palabras: [...new Map(leidas.flatMap((f) => f.entera.palabras).map((p) => [p.id, p])).values()], tocadas, noSabidas: new Set(borrador.noSabidas),
       repintar: () => {
         for (const b of caja.querySelectorAll<HTMLElement>('.leyendo .palabra')) b.classList.toggle('marcada', leido.noSabidas.has(b.dataset['de'] ?? ''));
+        borrador.apuntar({ noSabidas: [...leido.noSabidas], tocadas: [...tocadas] });
       },
     };
     const tocar = (p: Palabra): void => { preguntarSiLaSabia(p, leido); };
@@ -80,10 +85,19 @@ export async function pantallaTexto(entorno: Entorno): Promise<HTMLElement> {
     if (escribe) {
       const [arriba, formulario] = preguntarFrase(escribe, escribe.entera, {
         quedan, cabecera, almacen, valen, parejas: entorno.parejas, fichas, alFallar, tanda, leido, guardada, seguir: pintar,
+        borrador,
         respuestaDe: (escrito, resultado) => respuestaDe(escribe, escrito, resultado),
       });
       caja.replaceChildren(arriba, ...charla, formulario);
     } else caja.replaceChildren(cabecera(esChat ? quedan : t('textos.palabras', { n: largo(texto) }), el('h1', { textContent: texto.titulo })), ...(esChat ? charla : []), ...leer(leidas, leido, tocar));
+    if (leido.noSabidas.size) leido.repintar();
+    if (escribe || esChat) return;
+    if (borrador.donde) requestAnimationFrame(() => { scrollTo(0, borrador.donde); });
+    const seguir = new AbortController();
+    addEventListener('scrollend', () => {
+      if (caja.isConnected && tanda.cola[tanda.posicion] === paso.id) borrador.apuntar({ donde: scrollY });
+      else seguir.abort();
+    }, { signal: seguir.signal });
   }
 
   /** Al tocar una palabra leída se ve qué es, y se dice si no se sabía. */
@@ -149,6 +163,6 @@ export async function pantallaTexto(entorno: Entorno): Promise<HTMLElement> {
     scrollTo(0, 0);
   }
 
-  pintar();
+  await parte();
   return caja;
 }

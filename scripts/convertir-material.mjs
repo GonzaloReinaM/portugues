@@ -19,7 +19,7 @@ export const MATERIAL = {
   'por-norma': ['pt', 'es', 'norma', 'punto', 'puesto_uso', 'fuente'],
   'huecos-normas': ['id', 'norma', 'es', 'respuesta_pt'],
   expresiones: [
-    'id', 'expresion', 'traduccion', 'punto', 'registro', 'con_quien', 'riesgo', 'region', 'respuesta_habitual', 'replica_pt', 'replica_es',
+    'id', 'expresion', 'traduccion', 'punto', 'tema', 'registro', 'con_quien', 'riesgo', 'region', 'respuesta_habitual', 'replica_pt', 'replica_es',
     'forma_hablada', 'se_dice', 'ya_esta_en', 'fuente', 'estado',
   ],
   'huecos-gramatica': ['id', 'estructura', 'frase_pt_con_hueco', 'respuesta', 'es'],
@@ -85,7 +85,7 @@ function convertirHuecos(tablas, verbos) {
 
 /** La fuente y la región se quedan en el material: no hacen falta en la app y pueden nombrar sitios. */
 const convertirExpresiones = ({ expresiones }) => expresiones.map((e) => ({
-  id: e.id, pt: e.expresion, es: e.traduccion, punto: e.punto, con_quien: e.con_quien, riesgo: e.riesgo, respuesta: e.respuesta_habitual,
+  id: e.id, pt: e.expresion, es: e.traduccion, punto: e.punto, tema: e.tema, con_quien: e.con_quien, riesgo: e.riesgo, respuesta: e.respuesta_habitual,
   dialogo: e.replica_pt, dialogo_es: e.replica_es, hablada: e.forma_hablada, se_dice: e.se_dice, revision: partirRevision(e.estado, e.id).revision, estado: 'activa',
 }));
 

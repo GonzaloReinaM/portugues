@@ -14,12 +14,16 @@ interface Entorno {
   alFallar: (e: unknown) => void;
 }
 
-/** Lo que se eligió la última vez, mientras la app siga abierta. */
-const elegido: { nivel?: Texto['nivel'] | undefined; tema: string } = { tema: '' };
-
 /** Los textos o los chats, de fácil a difícil. Se eligen por nivel y por tema. */
 export async function pantallaTextos({ tipo, textos, almacen, nota, abrir, alFallar }: Entorno): Promise<HTMLElement> {
-  const [tandas, estados, guardado] = await Promise.all([almacen.tandas(), almacen.estados(), almacen.ajuste('ocultar-hechos')]);
+  const [tandas, estados, guardado, antes] = await Promise.all([almacen.tandas(), almacen.estados(), almacen.ajuste('ocultar-hechos'), almacen.ajuste('textos')]);
+  /** Lo que se eligió la última vez. */
+  const elegido: { nivel?: Texto['nivel'] | undefined; tema: string } = { tema: '', ...JSON.parse(antes ?? '{}') as object };
+  const elegir = (cambio: Partial<typeof elegido>): void => {
+    Object.assign(elegido, cambio);
+    almacen.guardarAjuste('textos', JSON.stringify(elegido)).catch(alFallar);
+    pintar();
+  };
   const todos = listar(textos.filter((x) => x.tipo === tipo), tandas, estados, new Date().toISOString());
   const niveles = [...new Set(todos.map((x) => x.texto.nivel))];
   const temas = [...new Set(todos.map((x) => x.texto.tema))].sort((a, b) => a.localeCompare(b, 'es'));
@@ -37,13 +41,13 @@ export async function pantallaTextos({ tipo, textos, almacen, nota, abrir, alFal
 
   function porNivel(): HTMLElement {
     return el('div', { className: 'vistas', role: 'group', ariaLabel: t('textos.nivel') }, ...[undefined, ...niveles].map((n) => {
-      const b = boton(n ? t(`nivel.${n}`) : t('textos.niveles'), () => { elegido.nivel = n; pintar(); });
+      const b = boton(n ? t(`nivel.${n}`) : t('textos.niveles'), () => { elegir({ nivel: n }); });
       b.ariaPressed = String(n === elegido.nivel);
       return b;
     }));
   }
   function porTema(): HTMLElement {
-    const cual = el('select', { ariaLabel: t('textos.tema'), onchange: () => { elegido.tema = cual.value; pintar(); } },
+    const cual = el('select', { ariaLabel: t('textos.tema'), onchange: () => { elegir({ tema: cual.value }); } },
       ...['', ...temas].map((x) => el('option', { value: x, textContent: x || t('textos.temas') })));
     cual.value = elegido.tema;
     return cual;

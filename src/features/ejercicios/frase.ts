@@ -2,6 +2,7 @@ import { cambiosDeFrase, type ArregloDeFrase, type DeLaFrase } from '../../core/
 import type { Cambios } from '../../core/contestar';
 import { normalizar } from '../../core/corregir';
 import { acertadas, compararFrase, type Comparada, type Entera } from '../../core/frases';
+import { comoLaBuena } from '../../core/equivalentes';
 import type { Estrellas } from '../../core/estrellas';
 import type { Contenido, Palabra, Respuesta, Tanda, Vale } from '../../core/tipos';
 import { t } from '../../i18n/t';
@@ -31,6 +32,8 @@ export interface AlPreguntar {
 
 interface Con extends AlPreguntar {
   parejas: Contenido['parejas'];
+  /** Lo que se dejó a medio escribir. */
+  borrador?: { escrito: string; apuntar: (que: { escrito: string }) => void };
   /** En un chat, lo que se ha leído antes de contestar. */
   leido?: Leido;
 }
@@ -73,6 +76,8 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string; o
   // Una que se ha leído y también se escribe se juzga por lo escrito, salvo que se marque que no se sabía.
   const leido = con.leido && { ...con.leido, palabras: con.leido.palabras.filter((p) => !entera.palabras.some((x) => x.id === p.id)) };
   const campo = el('textarea', { rows: largo ? 4 : 2, lang: 'pt-BR', autocomplete: 'off', spellcheck: false, ariaLabel: t('ejercicio.empezar'), placeholder: t('ejercicio.empezar') });
+  campo.value = con.borrador?.escrito ?? '';
+  campo.oninput = () => { con.borrador?.apuntar({ escrito: campo.value }); };
   campo.setAttribute('autocorrect', 'off');
   campo.setAttribute('autocapitalize', 'none');
   const noSe = boton(t('ejercicio.nose'), () => { contestar(''); });
@@ -119,7 +124,7 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string; o
   async function comparar(escrito: string): Promise<Contestada> {
     const vale = [...con.valen.filter((v) => v.elemento === pregunta.id).map((v) => v.escrito), ...(pregunta.otras ?? [])];
     const recordada = vale.some((v) => normalizar(v) === normalizar(escrito));
-    const comparada = compararFrase(recordada ? pt : escrito, pt, con.parejas);
+    const comparada = compararFrase(recordada ? pt : comoLaBuena(escrito, pt), pt, con.parejas);
     const bien = acertadas(entera, comparada);
     return {
       comparada,
@@ -175,8 +180,9 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string; o
     acciones.classList.add('pie');
     ok.textContent = t('ejercicio.siguiente');
     salida.replaceChildren(
-      el('p', { className: mal ? 'etiqueta' : 'etiqueta bien', textContent: t(mal ? (escrito ? 'frase.casi' : 'correccion.vacio') : 'correccion.buena') }),
-      ...(escrito && resultado !== 'bien' ? [el('p', { lang: 'pt-BR' }, ...suyas.flatMap(({ texto, como }) => [el('span', { className: CLASES[como], textContent: texto }), ' ']))] : []),
+      el('p', { className: mal ? 'etiqueta' : 'etiqueta bien', textContent: t(mal ? (escrito ? (largo ? 'frase.compara' : 'frase.casi') : 'correccion.vacio') : 'correccion.buena') }),
+      ...(largo && escrito ? [el('p', { className: 'gris', lang: 'pt-BR', textContent: escrito })] : []),
+      ...(!largo && escrito && resultado !== 'bien' ? [el('p', { lang: 'pt-BR' }, ...suyas.flatMap(({ texto, como }) => [el('span', { className: CLASES[como], textContent: texto }), ' ']))] : []),
       el('div', { className: 'palabra-y-puntos' }, el('p', { className: largo ? 'entera larga' : 'entera', lang: 'pt-BR' }, ...buena), altavoz(pt)),
       ...(mal ? [el('p', { className: 'gris', textContent: t('frase.toca') })] : []),
       ...(mal && escrito ? [boton(t('arreglo.vale'), () => { cambiar({ marcadas: {}, vale: true }); })] : []),
@@ -189,9 +195,9 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string; o
     if (contestada) con.seguir();
     else contestar(campo.value.trim());
   };
-  // Intro hace lo del botón, no salta de línea.
+  // Intro hace lo del botón, salvo en un párrafo, que se da por acabado solo con el botón.
   campo.onbeforeinput = (e) => {
-    if (e.inputType !== 'insertLineBreak') return;
+    if (largo || e.inputType !== 'insertLineBreak') return;
     e.preventDefault();
     formulario.requestSubmit();
   };

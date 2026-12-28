@@ -44,7 +44,7 @@ export interface Cambio {
 }
 
 /** Lo que se guarda de cómo quiere ver la app. «tema» ya no se usa, pero viene en copias viejas. */
-type Preferencia = 'tema' | 'ocultar-hechos';
+type Preferencia = 'tema' | 'ocultar-hechos' | 'textos' | 'borrador';
 
 type Escritura = IDBPTransaction<Esquema, (typeof TODAS)[number][], 'readwrite'>;
 

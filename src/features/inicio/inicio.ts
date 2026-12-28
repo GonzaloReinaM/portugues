@@ -1,7 +1,7 @@
 import { COLORES, contar, tocaCopia, type Color, type Que } from '../../core/elegir';
 import { retomar } from '../../core/orden';
 import type { Modo } from '../../core/preguntas';
-import { listar, paraHoy, type Texto } from '../../core/textos';
+import { LEER, listar, paraHoy, type Texto } from '../../core/textos';
 import type { Estado, Material, Palabra, Tanda } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
@@ -19,7 +19,7 @@ interface Entorno {
   practicar: (modo: Modo, que: Que) => void;
   retomarla: (tanda: Tanda) => void;
   textos: (tipo: Material['tipo']) => void;
-  /** Los textos, para proponer uno. */
+  /** Los textos y los chats: para proponer uno y para decir cuál está a medias. */
   lecturas: readonly Texto[];
   leer: (texto: Texto) => void;
   normas: () => void;
@@ -43,7 +43,9 @@ export async function pantallaInicio({ palabras, queHay, flojasDe, almacen, nota
   const flojas = flojasDe(estados);
   const aMedias = abierta && retomar(abierta, queHay(abierta));
   const quedan = aMedias ? aMedias.cola.length - aMedias.posicion : 0;
-  const lectura = paraHoy(listar(lecturas, tandas, estados, ahora));
+  const suyo = lecturas.find((x) => x.id === aMedias?.material);
+  const queFalta = aMedias?.fase === 'rondas' ? t('modo.memorizar') : aMedias?.fase === LEER ? t('inicio.leyendo') : t(quedan === 1 ? 'ejercicio.queda' : 'ejercicio.quedan', { n: quedan });
+  const lectura = paraHoy(listar(lecturas.filter((x) => x.tipo === 'texto'), tandas, estados, ahora));
   const abrir = {
     normas, textos: () => { textos('texto'); }, chats: () => { textos('chat'); },
     memorizar: () => { practicar('memorizar', 'seguir'); }, frases: () => { practicar('frases', 'seguir'); }, gramatica: () => { practicar('gramatica', 'seguir'); },
@@ -59,7 +61,7 @@ export async function pantallaInicio({ palabras, queHay, flojasDe, almacen, nota
     el('header', { className: 'cabecera' },
       el('h1', { className: 'oculto', textContent: t('tab.inicio') }),
       el('div', { className: 'entre' }, boton(t('inicio.buscar'), () => { libro(); }, 'lupa'), nota)),
-    ...(aMedias && quedan ? [tarjeta(t('inicio.donde-ibas'), aMedias.fase === 'rondas' ? t('modo.memorizar') : t(quedan === 1 ? 'ejercicio.queda' : 'ejercicio.quedan', { n: quedan }), () => { retomarla(aMedias); })] : []),
+    ...(aMedias && quedan ? [tarjeta(t('inicio.donde-ibas'), [suyo?.titulo, queFalta].filter(Boolean).join(' · '), () => { retomarla(aMedias); })] : []),
     ...(lectura && lectura.texto.id !== (quedan && aMedias?.material) ? [tarjeta(lectura.texto.titulo, resumen(lectura), () => { leer(lectura.texto); }, t('inicio.leer'))] : []),
     el('div', { className: 'modos' }, ...(['textos', 'chats', 'frases', 'memorizar', 'normas', 'gramatica'] as const).map((m) =>
       el('button', { type: 'button', className: 'modo', onclick: abrir[m] },

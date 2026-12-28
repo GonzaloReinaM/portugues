@@ -85,6 +85,7 @@ interface Hueco extends Par {
 export interface Expresion extends Par {
   id: string;
   punto: number;
+  tema: string;
   conQuien: string;
   riesgo: string;
   respuesta: string;

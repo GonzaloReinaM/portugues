@@ -56,6 +56,12 @@ describe('los huecos del curso', () => {
   });
 });
 
+it('la pista del hueco no sale en la frase ya corregida', () => {
+  const conPista = preguntas.gramatica.filter((p) => p.hueco?.at(-1)?.includes('('));
+  expect(conPista.length).toBeGreaterThan(5);
+  for (const p of conPista) expect(enLista(p).pt).not.toContain('(');
+});
+
 it('al rellenar el hueco sale la frase tal como está en el curso', () => {
   for (const e of curso.ejemplos) {
     const p = preguntas.frases.find((x) => x.id === e.id);

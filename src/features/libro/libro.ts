@@ -1,5 +1,5 @@
 import { HALLADAS } from '../../core/ajustes';
-import type { Grande } from '../../core/buscar';
+import { conEsasPalabras, type Grande } from '../../core/buscar';
 import { COLORES, colorDe, type Color } from '../../core/elegir';
 import type { Diccionario } from '../../core/diccionario';
 import type { Contenido, Estado, Estructura, Palabra, Verbo } from '../../core/tipos';
@@ -11,7 +11,7 @@ import { estrellasDe } from '../../ui/estrellas';
 import { paginaGramatica, paginaNorma } from '../../ui/gramatica';
 import { listaDiccionario, listaExpresiones, listaFichas, paginaVerbo, plegado } from './listas';
 
-const VISTAS = ['vocabulario', 'verbos', 'gramatica', 'puntos'] as const;
+const VISTAS = ['vocabulario', 'verbos', 'gramatica', 'expresiones', 'puntos'] as const;
 type Vista = (typeof VISTAS)[number];
 
 interface Entorno {
@@ -71,6 +71,8 @@ export async function pantallaLibro({ contenido, diccionario, fichas, almacen, n
     ],
     verbos: () => contenido.verbos.map(verbo),
     gramatica: () => contenido.gramatica.map(pagina),
+    expresiones: () => [...new Set(contenido.expresiones.map((e) => e.tema))].sort((a, b) => b.localeCompare(a)).map((tema) =>
+      plegado(tema || t('libro.diaria'), () => listaExpresiones(contenido.expresiones.filter((e) => e.tema === tema), fichas.texto))),
     puntos: () => [...new Set(contenido.palabras.map((p) => p.punto))].sort((a, b) => a - b).flatMap((n) => [
       el('h2', { textContent: t('libro.punto', { n }) }),
       boton(t('elegir.practicar', { n }), () => { practicar(n); }),
@@ -88,11 +90,13 @@ export async function pantallaLibro({ contenido, diccionario, fichas, almacen, n
   function halladas(consulta: string): Node[] {
     const delCurso = diccionario.buscar(consulta, cargado?.lemas(consulta));
     const otras = cargado?.buscar(consulta) ?? [];
-    if (!delCurso.length && !otras.length) return cargado ? [el('p', { className: 'gris', textContent: t('libro.nada') })] : [];
+    const frases = consulta.length > 1 ? conEsasPalabras(contenido.expresiones, consulta).slice(0, HALLADAS) : [];
+    if (!delCurso.length && !otras.length && !frases.length) return cargado ? [el('p', { className: 'gris', textContent: t('libro.nada') })] : [];
     return [
       ...(delCurso.length ? [lista(delCurso)] : []),
       ...(otras.length ? [el('h2', { textContent: t('libro.diccionario') }), el('p', { className: 'gris', textContent: t('libro.delDiccionario') }), listaDiccionario(otras.slice(0, HALLADAS))] : []),
       ...(otras.length > HALLADAS ? [el('p', { className: 'gris', textContent: t('libro.hayMas') })] : []),
+      ...(frases.length ? [el('h2', { textContent: t('libro.expresiones') }), ...listaExpresiones(frases, fichas.texto)] : []),
     ];
   }
 

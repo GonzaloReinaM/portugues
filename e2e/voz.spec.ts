@@ -23,7 +23,7 @@ for (const { caso, voces, falla, dice } of [
     await page.goto('./');
     await page.getByRole('button', { name: 'Libro' }).click();
     await page.getByRole('searchbox').fill('noite');
-    await page.getByRole('button', { name: /^noite/ }).click();
+    await page.getByRole('button', { name: /^noite/ }).first().click();
     const ficha = page.getByRole('dialog');
     await ficha.getByRole('button', { name: 'Escuchar noite' }).click();
     await expect(ficha.getByRole('status')).toHaveText(dice);

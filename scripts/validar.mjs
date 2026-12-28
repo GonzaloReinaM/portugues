@@ -10,7 +10,7 @@ export const COLUMNAS = {
   ejemplos: ['id', 'palabra', 'pt', 'es', 'hablada', 'estado'],
   verbos: ['id', 'palabra', 'verbo', 'es', 'tiempo', 'eu', 'voce', 'voces', 'nos', 'irregular', 'punto', 'fuente', 'revision', 'nota', 'estado'],
   normas: ['id', 'regla', 'explicacion', 'ejemplos', 'irregulares', 'punto', 'fuente', 'revision', 'nota', 'estado'],
-  expresiones: ['id', 'pt', 'es', 'punto', 'con_quien', 'riesgo', 'respuesta', 'dialogo', 'dialogo_es', 'hablada', 'se_dice', 'revision', 'estado'],
+  expresiones: ['id', 'pt', 'es', 'punto', 'tema', 'con_quien', 'riesgo', 'respuesta', 'dialogo', 'dialogo_es', 'hablada', 'se_dice', 'revision', 'estado'],
   huecos: ['id', 'elemento', 'pt', 'respuesta', 'es', 'estado'],
   textos: ['id', 'tipo', 'titulo', 'punto', 'nivel', 'tema', 'glosas', 'revision', 'estado'],
   dichos: ['id', 'texto', 'quien', 'pt', 'es', 'estado'],

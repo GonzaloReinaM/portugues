@@ -1306,6 +1306,51 @@ e080,média
 e081,mango / conto
 e082,Deixa pra lá
 e083,sdds
+e084,Vai despachar mala?
+e085,Só bagagem de mão?
+e086,Posso levar essa comigo?
+e087,Quanto é o excesso de bagagem?
+e088,Tem lugar na janela?
+e089,Onde fica o portão de embarque?
+e090,Mudou o portão?
+e091,O voo tá atrasado?
+e092,Eu tenho uma conexão. Vai dar tempo?
+e093,Perdi minha conexão. E agora?
+e094,Minha mala não chegou.
+e095,Qual é o motivo da viagem?
+e096,Vai ficar quanto tempo no Brasil?
+e097,Vai ficar hospedado onde?
+e098,Me leva nesse endereço, por favor?
+e099,Quanto dá até o centro?
+e100,Pode me deixar aqui mesmo.
+e101,Você já tá chegando?
+e102,Tenho uma reserva no meu nome.
+e103,O café da manhã tá incluído?
+e104,Posso deixar a mala aqui até mais tarde?
+e105,O chuveiro não tá esquentando.
+e106,Quanto custa?
+e107,Quanto deu?
+e108,Faz um desconto?
+e109,Só tô dando uma olhadinha.
+e110,Aceita cartão?
+e111,Crédito ou débito?
+e112,Posso pagar por aproximação?
+e113,Me vê um suco de laranja, por favor.
+e114,O que vem nesse prato?
+e115,Dá pra dois?
+e116,É pra comer aqui ou pra viagem?
+e117,Me traz a conta, por favor?
+e118,Tô perdido. Você pode me ajudar?
+e119,Dá pra ir a pé?
+e120,Esse ônibus passa no centro?
+e121,Onde é o banheiro?
+e122,Socorro! Chama a polícia!
+e123,Roubaram meu celular.
+e124,Tô passando mal.
+e125,Tem algum remédio pra dor de barriga?
+e126,Tô sem internet. Qual é a senha do wi-fi?
+e127,Desculpa, não entendi. Pode repetir?
+e128,Pode falar mais devagar?
 h001,Eu
 h002,você
 h003,a senhora
@@ -1514,6 +1559,10 @@ c05,El autobús equivocado
 c06,El perro que no quiere andar
 c07,La reunión sin pantalón
 c08,El fantasma del tercer piso
+l25,La maleta pesa demasiado
+l26,La caja de la señora
+c09,El bote de la abuela
+c10,La casa del portón azul
 t01-01,t01
 t01-02,t01
 t01-03,t01
@@ -1846,3 +1895,64 @@ c08-25,c08
 c08-26,c08
 c08-27,c08
 c08-28,c08
+l25-01,l25
+l25-02,l25
+l25-03,l25
+l26-01,l26
+l26-02,l26
+l26-03,l26
+l26-04,l26
+c09-01,c09
+c09-02,c09
+c09-03,c09
+c09-04,c09
+c09-05,c09
+c09-06,c09
+c09-07,c09
+c09-08,c09
+c09-09,c09
+c09-10,c09
+c09-11,c09
+c09-12,c09
+c09-13,c09
+c09-14,c09
+c09-15,c09
+c09-16,c09
+c09-17,c09
+c09-18,c09
+c09-19,c09
+c09-20,c09
+c09-21,c09
+c09-22,c09
+c09-23,c09
+c09-24,c09
+c09-25,c09
+c09-26,c09
+c10-01,c10
+c10-02,c10
+c10-03,c10
+c10-04,c10
+c10-05,c10
+c10-06,c10
+c10-07,c10
+c10-08,c10
+c10-09,c10
+c10-10,c10
+c10-11,c10
+c10-12,c10
+c10-13,c10
+c10-14,c10
+c10-15,c10
+c10-16,c10
+c10-17,c10
+c10-18,c10
+c10-19,c10
+c10-20,c10
+c10-21,c10
+c10-22,c10
+c10-23,c10
+c10-24,c10
+c10-25,c10
+c10-26,c10
+c10-27,c10
+c10-28,c10

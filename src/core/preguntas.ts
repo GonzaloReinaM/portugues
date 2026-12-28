@@ -161,7 +161,8 @@ export function tocan(modo: Exclude<Suelto, 'normas'>, que: Que, preguntas: read
 export function enLista(p: Pregunta): { pt: string; es: string } {
   const { palabra, hueco, deNorma } = p;
   if (deNorma?.como === 'espanol') return { pt: traduccion(palabra), es: palabra.pt };
-  const frase = hueco?.join(palabra.pt).replace(/(?:^|[—.?!]) *\p{L}/gu, (x) => x.toUpperCase());
+  // La pista del hueco, «(pero, una palabra)», no es de la frase.
+  const frase = hueco?.join(palabra.pt).replace(/ *\([^)]*\)\.?$/, '').replace(/(?:^|[—.?!]) *\p{L}/gu, (x) => x.toUpperCase());
   return { pt: frase ?? palabra.pt, es: traduccion(palabra) };
 }
 

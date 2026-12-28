@@ -74,6 +74,7 @@ main:has(.ejercicio) { padding-bottom: 0; }
 .pregunta .caja p { margin: 0; }
 .fantasma { position: absolute; opacity: 0; pointer-events: none; }
 .ejercicio .pie { bottom: 0; }
+.parrafo ~ .pie { position: static; }
 .ejercicio > .acciones { margin-top: auto; padding-bottom: 8px; }
 .pie { position: sticky; bottom: calc(var(--toque) + 1px); margin-top: auto; padding: 4px 0 8px; background: var(--fondo); }
 .pregunta .etiqueta { width: fit-content; padding: 4px 12px; border-radius: var(--radio); background: var(--mal-fondo); color: var(--mal-texto); font-weight: 600; }

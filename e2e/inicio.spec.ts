@@ -92,7 +92,7 @@ test('en un ejercicio no hay pestañas, y Atrás vuelve siempre a Inicio', async
   // Tocar la pestaña en la que se está no borra nada.
   await boton(page, 'Libro').click();
   await expect(page.getByRole('searchbox')).toHaveValue('noite');
-  await page.getByRole('button', { name: /^noite/ }).click();
+  await page.getByRole('button', { name: /^noite/ }).first().click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.goBack();
   await expect(page.getByRole('dialog')).toBeHidden();

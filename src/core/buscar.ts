@@ -35,6 +35,15 @@ export function ordenarHalladas<T>(entradas: readonly Buscable<T>[], consulta: s
 export const clavesDe = (formas: Iterable<string>, es: readonly string[]): string[] =>
   [...formas, ...es, ...es.map((x) => x.replace(/ \(.*/, ''))].map(paraBuscar);
 
+/** Las frases en las que alguna palabra empieza por cada una de las que se buscan. */
+export const conEsasPalabras = <T extends { pt: string; es: string }>(frases: readonly T[], consulta: string): T[] => {
+  const buscadas = paraBuscar(consulta).split(' ').filter(Boolean);
+  return frases.filter(({ pt, es }) => [pt, es].some((texto) => {
+    const suyas = paraBuscar(texto).split(/[^\p{L}\d]+/u);
+    return buscadas.every((q) => suyas.some((x) => x.startsWith(q)));
+  }));
+};
+
 export function crearGrande({ entradas, formas }: Generado) {
   const buscables = entradas.map((de) => ({ de, claves: clavesDe([de.pt, ...de.formas], de.es) }));
   const lemasDe = new Map<string, string[]>();
