@@ -1,4 +1,4 @@
-import { rescatar } from '../core/rescate';
+import { faltaAlgo, rescatar } from '../core/rescate';
 import { bajar } from '../features/ajustes/copia';
 import { t } from '../i18n/t';
 import { leerEnCrudo } from '../storage/rescate';
@@ -17,7 +17,7 @@ export function pantallaEmergencia(error: unknown): HTMLElement {
       leerEnCrudo().then((crudos) => {
         const { datos, resto } = rescatar(crudos);
         bajar(datos, resto);
-        aviso.textContent = t('ajustes.descargado');
+        aviso.textContent = t(faltaAlgo(resto) ? 'emergencia.incompleta' : 'ajustes.descargado');
       }).catch((e: unknown) => { aviso.textContent = t('emergencia.fallo', { detalle: detalleDe(e) }); });
     }, 'uno'),
     aviso,

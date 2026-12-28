@@ -1,4 +1,4 @@
-import { corregir } from '../../core/corregir';
+import { corregirPalabra } from '../../core/corregir';
 import { traduccion } from '../../core/texto';
 import type { Palabra } from '../../core/tipos';
 import { t } from '../../i18n/t';
@@ -29,7 +29,7 @@ export function pantallaEscribir(
     let visto = false;
 
     async function responder(p: Palabra): Promise<void> {
-      const resultado = corregir(campo.value, p.pt);
+      const { resultado, forma } = corregirPalabra(campo.value, p, palabras);
       await almacen.guardar({ respuesta: {
         ...almacen.origen(__VERSION__),
         ejercicio: 'escribir', elemento: p.id, es: traduccion(p), escrito: campo.value, buena: p.pt, resultado,
@@ -38,6 +38,7 @@ export function pantallaEscribir(
       salida.replaceChildren(
         el('p', { textContent: t(`ejercicio.${resultado}`) }),
         el('p', {}, t('ejercicio.buena'), fichas.texto(p.pt)),
+        ...(forma ? [el('p', {}, t('ejercicio.tambien'), fichas.texto(forma))] : []),
       );
       ok.textContent = t('ejercicio.siguiente');
       visto = true;

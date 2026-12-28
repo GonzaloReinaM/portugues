@@ -15,8 +15,21 @@ const punto1 = app.palabras.filter((p) => p.punto === 1);
 describe('el punto 1 publicado', () => {
   it('tiene sus 226 palabras, cada una con su frase', () => {
     expect(punto1).toHaveLength(226);
-    const conFrase = new Set(app.ejemplos.map((e) => e.palabra));
-    expect(punto1.filter((p) => !conFrase.has(p.id)).map((p) => p.pt)).toEqual([]);
+    const trozos = (s) => ` ${s.toLowerCase().replace(/[^\p{L}\p{M}-]+/gu, ' ').trim()} `;
+    const sale = (p) => {
+      const { ejemplos, tiempos } = diccionario.abrir(p);
+      const formas = [p.pt, ...p.formas, ...tiempos.flatMap((v) => [v.eu, v.voce, v.voces, v.nos])].map(trozos);
+      return ejemplos.length > 0 && ejemplos.every((e) => formas.some((f) => trozos(e.pt).includes(f)));
+    };
+    expect(punto1.filter((p) => !sale(p)).map((p) => p.pt)).toEqual([]);
+  });
+
+  it('empieza por las 30 elegidas a mano', () => {
+    expect(punto1.slice(0, 30).map((p) => p.pt)).toEqual([
+      'oi', 'obrigado', 'eu', 'ser', 'bom dia', 'não', 'você', 'sim', 'por favor', 'conta',
+      'estar', 'tudo bem', 'e', 'casa', 'de', 'comer', 'que', 'mãe', 'muito', 'tchau',
+      'ter', 'desculpa', 'um', 'família', 'com', 'boa noite', 'ir', 'amigo', 'aqui', 'de nada',
+    ]);
   });
 
   it('va delante de las palabras de prueba de otros puntos, que siguen', () => {

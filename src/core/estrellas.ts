@@ -58,9 +58,13 @@ export function acertar(id: string, previo: Estado | undefined, ahora: string, d
   return e;
 }
 
+/** La cuenta queda vacía, no ausente, el día en que baja una estrella. Ese día no cuenta para la siguiente. */
+const yaBajoHoy = (e: Estado | undefined, ahora: string): boolean => e?.malEscrita?.length === 0 && mismoDia(e.ultimoFallo, ahora);
+
 /** Fechas en que se ha escrito mal desde el último acierto, contando la de ahora. Una por día. */
 function malEscritas(e: Estado | undefined, ahora: string): string[] {
   const fechas = e?.malEscrita ?? [];
+  if (yaBajoHoy(e, ahora)) return fechas;
   return fechas.some((f) => mismoDia(f, ahora)) ? fechas : [...fechas, ahora];
 }
 
@@ -97,7 +101,7 @@ export function fallar(
   if (motivo === 'mal-escrita') {
     const fechas = malEscritas(previo, ahora);
     e.malEscrita = fechas.length < DIAS_MAL_ESCRITA ? fechas : [];
-  }
+  } else if (e.malEscrita?.length === 0 && !yaBajoHoy(antes, ahora)) delete e.malEscrita;
   if (estrellas < 3 || e.aMano) delete e.enfriaEl;
   return e;
 }

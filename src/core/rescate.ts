@@ -22,6 +22,9 @@ export function rescatar({ base, almacenes, ilegibles }: Crudos): { datos: Datos
   return { datos, resto };
 }
 
+/** Si queda algo que al recuperar la copia no volverá solo. */
+export const faltaAlgo = ({ almacenes, ilegibles }: Crudos): boolean => ilegibles.length > 0 || Object.keys(almacenes).length > 0;
+
 /** Mete en `datos` los registros que valen y devuelve los demás como estaban. */
 function repartir(pieza: Pieza, base: number, registros: unknown[], datos: Datos): unknown[] {
   const vistos = new Set<unknown>();

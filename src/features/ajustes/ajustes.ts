@@ -27,6 +27,7 @@ export async function pantallaAjustes(almacen: Almacen, alFallar: (e: unknown) =
     ultima,
     pruebaDeVoz(),
     el('p', { className: 'gris', textContent: t(protegido ? 'ajustes.protegido.si' : 'ajustes.protegido.no') }),
+    el('p', { className: 'gris', textContent: t('ajustes.licencia') }),
     el('p', { className: 'gris', textContent: t('ajustes.version', { v: __VERSION__ }) }),
   );
 }

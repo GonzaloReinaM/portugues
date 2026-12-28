@@ -165,6 +165,18 @@ describe('mal escrita', () => {
     expect(cinco.estrellas).toBe(1);
     expect(mal(cinco, HOY + 8).estrellas).toBe(0);
   });
+  it('el día en que baja no cuenta para la cuenta siguiente', () => {
+    const otraVez = mal(mal(mal(mal(con(2), HOY), HOY + 1), HOY + 2), HOY + 2, 18);
+    expect(otraVez.estrellas).toBe(1);
+    const dos = mal(mal(otraVez, HOY + 3), HOY + 4);
+    expect(dos.estrellas).toBe(1);
+    expect(mal(dos, HOY + 5).estrellas).toBe(0);
+  });
+  it('si otro día falla antes por otro motivo, ese día sí cuenta al escribirla mal', () => {
+    const baja = mal(mal(mal(con(2), HOY), HOY + 1), HOY + 2);
+    const otra = fallar('w', baja, el(HOY + 3), 'no-me-salio');
+    expect(mal(otra, HOY + 3, 18).malEscrita).toEqual([el(HOY + 3, 18)]);
+  });
   it('varias veces el mismo día cuentan como una', () => {
     const e = mal(mal(mal(con(2), HOY, 10), HOY, 23), HOY + 1, 3);
     expect(e).toMatchObject({ estrellas: 2, malEscrita: [el(HOY, 10)] });

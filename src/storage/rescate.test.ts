@@ -4,7 +4,7 @@ import { expect, it } from 'vitest';
 import { LLENO } from '../core/datos-de-prueba';
 import { exportar } from '../core/exportar';
 import { importar } from '../core/importar';
-import { rescatar } from '../core/rescate';
+import { faltaAlgo, rescatar } from '../core/rescate';
 import { abrirAlmacen, NoGuardado } from './db';
 import { PASOS } from './pasos';
 import { leerEnCrudo } from './rescate';
@@ -80,4 +80,11 @@ it('solo los fallos al guardar se llaman así', async () => {
   await expect(a.reemplazar(LLENO)).rejects.toBeInstanceOf(NoGuardado);
   await expect(a.anotarCopia('x')).rejects.toBeInstanceOf(NoGuardado);
   await expect(a.todo()).rejects.not.toBeInstanceOf(NoGuardado);
+});
+
+it('dice si algo no ha cabido en la copia', () => {
+  const nada = { base: 4, almacenes: {}, ilegibles: [] };
+  expect(faltaAlgo(nada)).toBe(false);
+  expect(faltaAlgo({ ...nada, ilegibles: ['notas: roto'] })).toBe(true);
+  expect(faltaAlgo({ ...nada, almacenes: { notas: [{ id: 'n9' }] } })).toBe(true);
 });
