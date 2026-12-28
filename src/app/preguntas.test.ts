@@ -1,9 +1,9 @@
 // Con el curso de verdad: que cada hueco se pueda contestar y que no se cuele uno roto.
 import { describe, expect, it } from 'vitest';
-import { crearDetector } from '../core/detectar';
+import { corregirPregunta, crearDetector } from '../core/detectar';
 import { crearDiccionario } from '../core/diccionario';
 import { enGrupo, resultadoDeNorma } from '../core/normas';
-import { crearPreguntas, enLista, laMasAntigua, opciones, partir, tocan, tocanDeNormas } from '../core/preguntas';
+import { conEstrellas, crearPreguntas, enLista, laMasAntigua, opciones, partir, tocan, tocanDeNormas } from '../core/preguntas';
 import type { Contenido, Estado, Respuesta } from '../core/tipos';
 import generado from '../generado/contenido.json';
 
@@ -96,44 +96,76 @@ it('el test de 4 lleva la buena una vez y ninguna otra que también valga', () =
 
 describe('las normas', () => {
   const { normas } = preguntas;
-  const de = (es: string) => {
-    const p = normas.find((x) => x.palabra.es[0] === es);
-    if (!p?.deNorma) throw new Error(`falta ${es}`);
-    return p.deNorma;
+  const de = (id: string) => {
+    const p = normas.find((x) => x.id === id);
+    if (!p?.deNorma) throw new Error(`falta ${id}`);
+    return { ...p, deNorma: p.deNorma };
   };
-  const grupo = (cual: string) => normas.filter((p) => p.deNorma && enGrupo(p.deNorma, cual));
+  const grupo = (cual: string, como?: string) => normas.filter(({ deNorma: d }) => d && enGrupo(d, cual) && (!como || d.como === como));
 
-  it('cada norma lleva cinco o más que la siguen y siete o más que no, sin id repetidos, y todas se pueden contestar', () => {
+  it('cada norma lleva cinco o más que la siguen y siete o más que no, en las dos direcciones, y todas se pueden contestar', () => {
     for (const n of ['n01', 'n02', 'n03', 'n04', 'n05']) {
-      expect(grupo(n).length, n).toBeGreaterThanOrEqual(5);
-      expect(grupo(`${n}-irregulares`).length, n).toBeGreaterThanOrEqual(7);
+      for (const como of ['palabra', 'espanol']) {
+        expect(grupo(n, como).length, n).toBeGreaterThanOrEqual(5);
+        expect(grupo(`${n}-irregulares`, como).length, n).toBeGreaterThanOrEqual(7);
+      }
     }
-    expect(new Set(normas.map((p) => p.id)).size).toBe(normas.length);
-    for (const { palabra, otras = [], deNorma } of normas) {
-      for (const pt of [palabra.pt, ...otras]) expect(detectar(pt, { ...palabra, pt }).que, pt).toBe('buena');
+    for (const p of normas) {
+      for (const pt of [p.palabra.pt, ...(p.otras ?? [])]) expect(corregirPregunta(detectar, [], pt, p).que, `${p.id}: ${pt}`).toBe('buena');
       // La norma se reconoce en todas las que la siguen.
-      if (deNorma && !deNorma.irregular) expect(resultadoDeNorma(palabra.pt, false, deNorma), palabra.pt).toBe('bien');
+      if (p.deNorma && !p.deNorma.irregular) expect(resultadoDeNorma(p.palabra.pt, false, p.deNorma), p.palabra.pt).toBe('bien');
     }
+    const sueltas = normas.filter((p) => p.deNorma?.como !== 'frase');
+    expect(new Set(sueltas.map((p) => p.id)).size).toBe(sueltas.length);
   });
-  it('mezcladas no lleva irregulares, y todo sí', () => {
+  it('mezcladas no lleva irregulares ni frases, y todo sí', () => {
     expect(grupo('mezcladas').some((p) => p.deNorma?.irregular)).toBe(false);
+    expect(grupo('mezcladas', 'frase')).toEqual([]);
     expect(grupo('todo')).toHaveLength(normas.length);
+    expect(grupo('todo', 'frase').length).toBeGreaterThan(20);
+    for (const p of grupo('todo', 'frase')) expect(p.hueco?.length, p.id).toBeGreaterThan(1);
   });
   it.each([
-    ['atención', 'atenção', true, 'bien'], ['atención', 'atinção', false, 'bien'], ['atención', 'atinçao', false, 'bien'],
-    ['atención', 'atención', false, 'mal'], ['atención', 'atencao', false, 'mal'], ['atención', '', false, 'mal'],
-    ['puerta', 'porda', false, 'bien'], ['puerta', 'puerda', false, 'mal'], ['puerta', 'puerto', false, 'mal'],
-    ['lección', 'leção', false, 'mal'], ['lección', 'lizón', false, undefined], ['lección', 'lição', true, 'bien'],
-    ['yo siento', 'eu sento', false, 'mal'], ['yo siento', 'eu sintu', false, undefined],
-  ])('%s con «%s»', (es, escribe, acertada, norma) => {
-    expect(resultadoDeNorma(escribe, acertada, de(es))).toBe(norma);
+    ['n03-atención', 'atenção', true, 'bien'], ['n03-atención', 'atinção', false, 'bien'], ['n03-atención', 'atinçao', false, 'bien'],
+    ['n03-atención', 'atención', false, 'mal'], ['n03-atención', 'atencao', false, 'mal'], ['n03-atención', '', false, 'mal'],
+    ['n01-puerta', 'porda', false, 'bien'], ['n01-puerta', 'puerda', false, 'mal'], ['n01-puerta', 'puerto', false, 'mal'],
+    ['n03-lección', 'leção', false, 'mal'], ['n03-lección', 'lizón', false, undefined], ['n03-lección', 'lição', true, 'bien'],
+    ['n02-yo siento', 'eu sento', false, 'mal'], ['n02-yo siento', 'eu sintu', false, undefined],
+    ['n01-puerta-es', 'puerda', false, 'bien'], ['n01-puerta-es', 'porta', false, 'mal'], ['n03-lección-es', 'lición', false, 'mal'],
+    ['n04-libertad-es', 'libirtad', false, 'bien'], ['n04-libertad-es', 'liberdade', false, 'mal'],
+  ])('%s con «%s»', (id, escribe, acertada, norma) => {
+    expect(resultadoDeNorma(escribe, acertada, de(id).deNorma)).toBe(norma);
   });
-  it('salen primero las falladas y después las que hace más que no salen', () => {
+  it.each([
+    ['n01-puerta-es', 'puerta', 'buena'], ['n01-puerta-es', 'Puerta ', 'buena'], ['n03-atención-es', 'atencion', 'buena'], ['n05-derecho-es', 'derecha', 'buena'],
+    ['n05-hecho (dato)-es', 'hecho', 'buena'], ['n05-ducha / baño-es', 'baño', 'buena'],
+    ['n01-puerta-es', 'puerda', 'mal-escrita'], ['n01-puerta-es', 'ventana', 'nada'], ['n01-puerta-es', '', 'vacio'],
+  ])('al español, %s con «%s» es %s', (id, escribe, que) => {
+    expect(corregirPregunta(detectar, [], escribe, de(id)).que).toBe(que);
+  });
+  it('lo que se dio por bueno al español vale solo en esa', () => {
+    const vale = { id: 'v', fecha: '', elemento: 'n01-puerta-es', escrito: 'portón' };
+    expect(corregirPregunta(detectar, [vale], 'portón', de('n01-puerta-es')).resultado).toBe('bien');
+    expect(corregirPregunta(detectar, [vale], 'portón', de('n01-puente-es')).resultado).toBe('mal');
+  });
+  it('en una lista va delante el portugués, se pregunte como se pregunte', () => {
+    for (const id of ['n01-puerta', 'n01-puerta-es']) expect(enLista(de(id))).toEqual({ pt: 'porta', es: 'puerta' });
+  });
+  it('solo llevan estrellas las del curso escritas en portugués', () => {
+    expect(conEstrellas(de('n01-puerta'))).toBe(true);
+    expect(conEstrellas(de('n01-puerta-es'))).toBe(false);
+    expect(conEstrellas(de('n03-lección'))).toBe(false);
+  });
+  it('salen primero las falladas y después las que hace más que no salen, y de cada pareja una', () => {
     const r = (resultado: string, fecha: string) => ({ resultado, fecha }) as Respuesta;
-    const ultimas = [r('bien', '2027-01-03'), r('bien', '2027-01-01'), r('mal', '2027-01-04')];
-    const n01 = grupo('n01');
-    const orden = tocanDeNormas(normas.map((pregunta) => ({ pregunta, ultima: ultimas[n01.indexOf(pregunta)] })), 'n01').map((p) => n01.indexOf(p));
+    const n01 = grupo('n01', 'palabra');
+    const vueltas = grupo('n01', 'espanol');
+    const ultimas = new Map([[n01[0], r('bien', '2027-01-03')], [n01[1], r('bien', '2027-01-01')], [n01[2], r('mal', '2027-01-04')], [vueltas[3], r('mal', '2027-01-02')]]);
+    const orden = tocanDeNormas(normas.map((pregunta) => ({ pregunta, ultima: ultimas.get(pregunta) })), 'n01');
     expect(orden).toHaveLength(n01.length);
-    expect([orden[0], ...orden.slice(-2)]).toEqual([2, 1, 0]);
+    expect(new Set(orden.map((p) => p.deNorma?.par)).size).toBe(n01.length);
+    expect(orden.slice(0, 2)).toEqual(expect.arrayContaining([n01[2], vueltas[3]]));
+    // De esas dos ya salió una dirección, así que toca la otra.
+    expect(orden).toEqual(expect.arrayContaining([vueltas[0], vueltas[1]]));
   });
 });

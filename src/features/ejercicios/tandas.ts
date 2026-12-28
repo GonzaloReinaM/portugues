@@ -2,7 +2,7 @@ import { MEMORIZAR, POR_TANDA } from '../../core/ajustes';
 import { empezarTanda } from '../../core/contestar';
 import type { Progreso, Que } from '../../core/elegir';
 import { ordenar } from '../../core/orden';
-import { laMasAntigua, tocan, tocanDeNormas, type Modo, type Pregunta } from '../../core/preguntas';
+import { laMasAntigua, tocan, tocanDeNormas, ultimaDe, type Modo, type Pregunta } from '../../core/preguntas';
 import type { Tanda } from '../../core/tipos';
 import type { Almacen } from '../../storage/db';
 
@@ -20,7 +20,7 @@ interface Pedido {
 /** De cada palabra o estructura que toca, la pregunta que hace más que no sale. */
 async function lasQueTocan({ modo, preguntas, almacen, que, grupo, progreso }: Pedido, fecha: string): Promise<Pregunta[]> {
   if (modo === 'normas') {
-    const con = await Promise.all(preguntas.map(async (pregunta) => ({ pregunta, ultima: (await almacen.respuestasDe(pregunta.elemento)).at(-1) })));
+    const con = await Promise.all(preguntas.map(async (pregunta) => ({ pregunta, ultima: ultimaDe(pregunta, await almacen.respuestasDe(pregunta.elemento)) })));
     return tocanDeNormas(con, grupo ?? '').slice(0, POR_TANDA);
   }
   const suyas = tocan(modo, que, preguntas, progreso, fecha)

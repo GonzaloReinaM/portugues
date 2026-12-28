@@ -3,7 +3,7 @@
 Hecho hasta el paso 17 de 71. Construidos el 18, colores, letra y modo oscuro, el 19, las piezas comunes, el 20, la pantalla de la pregunta, el 21, ver la palabra antes, el 22, detectar qué ha fallado, el 23, la pantalla de corrección, el 24, guardar la respuesta con sus estrellas, el 25, cambiar motivo y estrellas, y el 26, fin de tanda y repasar las falladas. Del 27, la revisión, está arreglado lo que encontró el arquitecto. Falta mirar el fichero con tandas de verdad.
 Construidos seguidos, a petición del usuario, el 28 al 33, el uso diario entero, el 36, el altavoz, y lo principal del 38, la ficha, el 39, la lista con estrellas, y el 42, los puntos.
 Después, también seguidos, el 34, huecos en frases, el 48 y el 49, Memorizar, el 57, verbos y gramática, y del 40 las ocho páginas de gramática del punto 1. Del 47 están los botones de ejercicio en Inicio, pero aún no se elige de dónde ni cuáles.
-En la 0.6.15, el 41, las 42 expresiones del punto 1, y el 55 y el 56, las normas con su doble resultado. Falta practicarlas del portugués al español.
+En la 0.6.15, el 41, las 42 expresiones del punto 1, y el 55 y el 56, las normas con su doble resultado. En la 0.6.17 se preguntan en las dos direcciones, con frases en todo mezclado, y la palabra fallada pasa a la lista general.
 En la 0.6.16 se quita el modo oscuro, porque el usuario usa solo el claro.
 Del 12 está hecho el altavoz, que funciona en el móvil. Faltan las otras seis respuestas del usuario.
 

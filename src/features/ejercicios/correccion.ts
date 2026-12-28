@@ -1,7 +1,7 @@
 import type { Deteccion } from '../../core/detectar';
 import type { Diccionario } from '../../core/diccionario';
 import { resultadoDeNorma } from '../../core/normas';
-import { enLista, type Pregunta } from '../../core/preguntas';
+import { conEstrellas, enLista, type Pregunta } from '../../core/preguntas';
 import { t } from '../../i18n/t';
 import { altavoz } from '../../ui/altavoz';
 import { el } from '../../ui/el';
@@ -18,7 +18,8 @@ function debajo(d: Deteccion, p: Pregunta, diccionario: Diccionario, fichas: Fic
   if (p.deNorma) {
     const { norma, irregular } = p.deNorma;
     const como = resultadoDeNorma(d.suyo.texto, acierto, p.deNorma);
-    return acierto ? [] : [el('p', { textContent: t(irregular ? 'normas.irregular' : como === 'bien' ? 'normas.bien' : 'normas.mal') }), fichas.norma(norma)];
+    const enFrase = p.hueco ? [fichas.ejemplo(enLista(p)), altavoz(enLista(p).pt)] : [];
+    return acierto ? enFrase : [...enFrase, el('p', { textContent: t(irregular ? 'normas.irregular' : como === 'bien' ? 'normas.bien' : 'normas.mal') }), fichas.norma(norma)];
   }
   if (p.hueco) {
     const frase = enLista(p);
@@ -32,17 +33,18 @@ function debajo(d: Deteccion, p: Pregunta, diccionario: Diccionario, fichas: Fic
 export function correccion(d: Deteccion, p: Pregunta, diccionario: Diccionario, fichas: Fichas, estrellas: HTMLElement): Node[] {
   const { pt } = p.palabra;
   const acierto = d.resultado !== 'mal';
+  const lang = p.deNorma?.como === 'espanol' ? 'es' : 'pt-BR';
   // Lo marcado en la buena puede ser de otra forma que también vale. Entonces se marca en esa.
   const esLaPedida = d.buena.texto.length === pt.length && !d.forma;
   return [
     el('p', { className: acierto ? 'etiqueta bien' : 'etiqueta', textContent: t(`correccion.${d.que}`) }),
-    ...(d.suyo.texto && d.que !== 'buena' ? [el('p', { className: 'suyo', lang: 'pt-BR' }, ...marcado(d.suyo.texto, d.suyo.marcas, 'falla'))] : []),
+    ...(d.suyo.texto && d.que !== 'buena' ? [el('p', { className: 'suyo', lang }, ...marcado(d.suyo.texto, d.suyo.marcas, 'falla'))] : []),
     ...(d.otra ? [el('p', { textContent: t('correccion.significa', d.otra) })] : []),
     el('div', { className: 'palabra-y-puntos' },
-      el('button', { type: 'button', className: 'pedida grande', lang: 'pt-BR', onclick: () => { fichas.abrir(p.de); } },
+      el('button', { type: 'button', className: 'pedida grande', lang, onclick: () => { fichas.abrir(p.de); } },
         ...marcado(pt, esLaPedida ? d.buena.marcas : [], 'buena')),
-      ...(p.hueco ? [] : [altavoz(pt)]), ...(p.deNorma ? [] : [estrellas])),
-    ...(d.forma ? [el('p', {}, t('ejercicio.tambien'), el('span', { lang: 'pt-BR' }, ...marcado(d.forma, d.buena.marcas, 'buena')))] : []),
+      ...(p.hueco ? [] : [altavoz(enLista(p).pt)]), ...(conEstrellas(p) ? [estrellas] : [])),
+    ...(d.forma ? [el('p', {}, t('ejercicio.tambien'), el('span', { lang }, ...marcado(d.forma, d.buena.marcas, 'buena')))] : []),
     ...debajo(d, p, diccionario, fichas),
   ];
 }

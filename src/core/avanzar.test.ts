@@ -66,9 +66,30 @@ describe('memorizar', () => {
   });
 });
 
-it('practicar normas no toca las estrellas, aunque sea la primera vez', () => {
-  expect(esPractica(empezarTanda('t', 'normas', ['a'], F), 'a')).toBe(true);
-  expect(esPractica(empezarTanda('t', 'escribir', ['a'], F), 'a')).toBe(false);
+describe('practicar normas', () => {
+  const tanda = empezarTanda('t', 'normas', ['n01-puerta', 'n01-suelo'], F);
+  const r: Respuesta = {
+    id: 'r', dispositivo: 'd', perfil: 'p', fecha: F, version: '1', ejercicio: 'normas', elemento: 'w1', frase: 'n01-puerta', es: 'x', escrito: 'y', buena: 'z', resultado: 'mal',
+  };
+  it('una palabra del curso fallada pasa a la lista general', () => {
+    const { estados, marcas } = cambiosDe(r, 'mal-escrita', undefined, tanda);
+    expect(estados).toMatchObject([{ id: 'w1', estrellas: 0 }]);
+    expect(marcas).toHaveLength(1);
+  });
+  it('acertada no cambia nada', () => {
+    const previo = { id: 'w1', estrellas: 2, aMano: false, aciertoEnFrase: false } as const;
+    expect(cambiosDe({ ...r, resultado: 'bien' }, undefined, previo, tanda).estados).toEqual([]);
+  });
+  it('una que no es del curso no tiene estrellas, ni fallada', () => {
+    const { frase, ...suelta } = r;
+    expect(frase).toBeDefined();
+    expect(cambiosDe({ ...suelta, elemento: 'n01-suelo' }, undefined, undefined, tanda).estados).toEqual([]);
+  });
+  it('si al final valía, la que no se había visto sigue sin ver', () => {
+    const { estados, quitar } = cambiosDe(r, 'mal-escrita', undefined, tanda, { vale: true });
+    expect(estados).toEqual([]);
+    expect(quitar?.estados).toEqual(['w1']);
+  });
 });
 
 it('un hueco cuenta como acierto dentro de una frase y lleva a verde a los siete días', () => {

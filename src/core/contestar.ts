@@ -23,7 +23,7 @@ interface Cambios {
   marcas: Marca[];
   tanda: Tanda;
   vale?: Vale;
-  quitar?: { marcas?: string[]; vale?: string };
+  quitar?: { estados?: string[]; marcas?: string[]; vale?: string };
 }
 
 const dondeFue = ({ ejercicio, frase }: Respuesta): Donde => (frase ? 'hueco' : ejercicio === 'memorizar' ? 'memorizar' : 'escribir');
@@ -45,7 +45,9 @@ export function cambiosDe(
   const resultado = vale ? 'bien' : dedo ? reescrito.resultado : respuesta.resultado;
   const mal = resultado === 'mal';
   const elegido = dedo ? 'dedo' : arreglo?.motivo;
-  const repetida = esPractica(tanda, elemento);
+  // En las normas lo acertado es práctica. Una palabra del curso fallada pasa a la lista general, y se sabe porque lleva `frase`.
+  const enNormas = respuesta.ejercicio === 'normas';
+  const repetida = esPractica(tanda, elemento) || (enNormas && !(mal && respuesta.frase));
 
   function estadoNuevo(): Estado | undefined {
     if (repetida) return estrellas === undefined ? previo : ponerAMano(elemento, previo, estrellas);
@@ -68,6 +70,6 @@ export function cambiosDe(
     tanda: avanzar(tanda, elemento, mal, fecha),
     ...(vale && { vale: { id, fecha, elemento: respuesta.frase ?? elemento, escrito: reescrito?.texto ?? respuesta.escrito } }),
     // Lo que se guardó antes y ya no toca.
-    ...(arreglo && { quitar: { ...(!conMarca && { marcas: [marca.id] }), ...(!vale && { vale: id }) } }),
+    ...(arreglo && { quitar: { ...(!conMarca && { marcas: [marca.id] }), ...(enNormas && !nuevo && { estados: [elemento] }), ...(!vale && { vale: id }) } }),
   };
 }

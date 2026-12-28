@@ -1,4 +1,4 @@
-import { enLista, type Pregunta } from '../../core/preguntas';
+import { conEstrellas, enLista, type Pregunta } from '../../core/preguntas';
 import type { Estado } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
@@ -32,7 +32,7 @@ export function finDeTanda(falladas: { pregunta: Pregunta; estado: Estado | unde
       el('h2', { textContent: t('fin.falladas') }),
       el('ul', {}, ...falladas.map(({ pregunta: p, estado }) =>
         fila(enLista(p).pt, enLista(p).es, () => { salidas.ficha(p); },
-          ...(p.deNorma ? [] : [estrellasDe(p.elemento, estado, (e) => salidas.almacen.guardar({ estados: [e] }), salidas.alFallar)])))),
+          ...(conEstrellas(p) ? [estrellasDe(p.elemento, estado, (e) => salidas.almacen.guardar({ estados: [e] }), salidas.alFallar)] : [])))),
     ] : []),
     el('div', { className: 'pie' }, ...repasar, el('div', { className: 'arreglos' }, otra, volver)),
   ];

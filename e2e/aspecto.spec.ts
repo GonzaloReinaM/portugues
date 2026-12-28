@@ -6,12 +6,14 @@ import { acertarLaPrimera, elegirCopia, pocoContraste, sustituir, test } from '.
 test('se lee todo', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('button', { name: 'Ajustes' }).click();
+  await expect(page.getByRole('heading', { name: 'Ajustes' })).toBeVisible();
   expect(await pocoContraste(page)).toEqual([]);
   await acertarLaPrimera(page);
   expect(await pocoContraste(page)).toEqual([]);
   await page.getByRole('button', { name: 'Salir' }).click();
   for (const pantalla of ['Inicio', 'Libro']) {
     await page.getByRole('button', { name: pantalla, exact: true }).click();
+    await expect(page.getByRole('button', { name: pantalla, exact: true })).toHaveAttribute('aria-current', 'page');
     expect(await pocoContraste(page)).toEqual([]);
   }
   await page.getByRole('searchbox').fill('noite');

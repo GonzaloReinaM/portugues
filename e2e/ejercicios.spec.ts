@@ -89,39 +89,75 @@ test('conjugar enseña antes las formas, y cambia las estrellas de ese tiempo y 
   expect(estados).toEqual(['w0003-presente']);
 });
 
-test('practico una norma: se ve y luego se oculta, y dice si falla la norma o la palabra', async ({ page }) => {
-  await page.goto('./');
-  await boton(page, /Normas/).click();
-  expect(await pocoContraste(page)).toEqual([]);
-  await page.locator('.caja', { hasText: '-ción → -ção' }).getByRole('button', { name: 'La norma' }).click();
+const conNormas = (page: Page, material: string, cola: string[]) => conProgreso(page, [], {
+  tandas: [{ id: 't', ejercicio: 'normas', material, cola, posicion: 0, aciertos: {}, falladas: [], inicio: '2027-01-01T10:00:00.000Z' }],
+});
+const enEspanol = (page: Page) => page.getByRole('textbox', { name: 'Escribe en español' });
+
+test('practico una norma: se ve y luego se oculta, y la palabra fallada pasa a mi lista', async ({ page }) => {
+  await conNormas(page, 'n03', ['n03-atención', 'n03-acción', 'n03-opción', 'n03-relación', 'n03-posición', 'n03-estación']);
+  await boton(page, /Seguir donde ibas/).click();
   await expect(page.locator('.cabecera')).toContainText('-ción → -ção');
   await contestar(page, 'xxção');
   await expect(page.getByText('La norma está bien, la palabra no')).toBeVisible();
-  // Es práctica: no hay estrellas ni motivo que elegir.
-  await expect(page.locator('.puntos')).toHaveCount(0);
-  await expect(page.getByRole('combobox')).toHaveCount(0);
   await siguiente(page);
   await contestar(page, 'xxción');
   await expect(page.getByText('Aquí se aplica la norma')).toBeVisible();
-  for (let i = 0; i < 4; i += 1) { await siguiente(page); await expect(campo(page)).toHaveValue(''); await boton(page, 'No la sé').click(); }
+  await siguiente(page);
+  await contestar(page, 'opção');
+  await expect(page.getByText('Bien', { exact: true })).toBeVisible();
+  for (let i = 0; i < 2; i += 1) { await siguiente(page); await expect(campo(page)).toHaveValue(''); await boton(page, 'No la sé').click(); }
+  await siguiente(page);
   await expect(page.locator('.cabecera')).not.toContainText('→');
   const lineas = (await bajarCopia(page)).split('\n').filter(Boolean).map((l) => JSON.parse(l) as Record<string, unknown>);
-  expect(lineas.filter((l) => l['ejercicio'] === 'normas' && 'escrito' in l).slice(0, 2)).toMatchObject([{ norma: 'bien', resultado: 'mal' }, { norma: 'mal', resultado: 'mal' }]);
-  expect(lineas.filter((l) => 'estrellas' in l)).toEqual([]);
+  expect(lineas.filter((l) => l['ejercicio'] === 'normas' && 'escrito' in l).slice(0, 3)).toMatchObject([
+    { norma: 'bien', resultado: 'mal' }, { norma: 'mal', resultado: 'mal' }, { norma: 'bien', resultado: 'bien' },
+  ]);
+  const de = (pt: string) => curso.palabras.find((p) => p.pt === pt)?.id;
+  const conEstrellas = lineas.filter((l) => 'estrellas' in l).map((l) => l['id']);
+  expect(conEstrellas).toEqual(expect.arrayContaining([de('atenção'), de('ação')]));
+  expect(conEstrellas).not.toContain(de('opção'));
+});
+
+test('una norma también se pregunta al español, sin las teclas del portugués', async ({ page }) => {
+  await conNormas(page, 'n01', ['n01-puerta-es', 'n01-suelo-es']);
+  await boton(page, /Seguir donde ibas/).click();
+  await expect(page.locator('h1')).toHaveText('porta');
+  await expect(boton(page, 'ç')).toBeHidden();
+  await enEspanol(page).fill('puerta');
+  await boton(page, 'Comprobar').click();
+  await expect(page.getByText('Bien', { exact: true })).toBeVisible();
+  await expect(page.locator('.puntos')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Escuchar porta' })).toBeVisible();
+  await siguiente(page);
+  await enEspanol(page).fill('suela');
+  await boton(page, 'Comprobar').click();
+  await expect(page.getByText('Mal escrita')).toBeVisible();
+  await expect(page.getByRole('combobox')).toHaveCount(0);
+});
+
+test('en todo mezclado también sale una frase con su hueco', async ({ page }) => {
+  const frase = curso.ejemplos.find((e) => / noite /.test(e.pt));
+  if (!frase) throw new Error('no hay frase con noite');
+  await conNormas(page, 'todo', [frase.id]);
+  await boton(page, /Seguir donde ibas/).click();
+  await expect(page.locator('h1')).toContainText('___');
+  await contestar(page, 'noche');
+  await expect(page.getByText('Aquí se aplica la norma')).toBeVisible();
+  await expect(page.locator('.frase')).toContainText('noite');
 });
 
 test('con las normas mezcladas no se dice cuál es', async ({ page }) => {
   await page.goto('./');
   await boton(page, /Normas/).click();
+  expect(await pocoContraste(page)).toEqual([]);
   await boton(page, 'Las normas mezcladas').click();
-  await expect(campo(page)).toBeVisible();
+  await expect(campo(page).or(enEspanol(page))).toBeVisible();
   await expect(page.locator('.cabecera')).not.toContainText('→');
 });
 
 test('una irregular se avisa, y vale cualquiera de sus dos traducciones', async ({ page }) => {
-  await conProgreso(page, [], {
-    tandas: [{ id: 't', ejercicio: 'normas', material: 'todo', cola: ['n05-chico', 'n03-lección'], posicion: 0, aciertos: {}, falladas: [], inicio: '2027-01-01T10:00:00.000Z' }],
-  });
+  await conNormas(page, 'todo', ['n05-chico', 'n03-lección']);
   await boton(page, /Seguir donde ibas/).click();
   await contestar(page, 'menino');
   await expect(page.getByText('Bien', { exact: true })).toBeVisible();

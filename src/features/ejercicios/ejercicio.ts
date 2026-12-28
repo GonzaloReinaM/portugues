@@ -1,12 +1,12 @@
 import { cambiosDe, empezarTanda, type Arreglo } from '../../core/contestar';
-import { recordando, type Deteccion, type Detector } from '../../core/detectar';
+import { corregirPregunta, type Deteccion, type Detector } from '../../core/detectar';
 import type { Diccionario } from '../../core/diccionario';
 import { siguienteNivel, type Estrellas } from '../../core/estrellas';
 import { contar, type Que } from '../../core/elegir';
 import { MEMORIZAR } from '../../core/ajustes';
 import { resultadoDeNorma } from '../../core/normas';
 import { pasoDe, retomar } from '../../core/orden';
-import type { Modo, Pregunta } from '../../core/preguntas';
+import { conEstrellas, type Modo, type Pregunta } from '../../core/preguntas';
 import { detalleDe, traduccion } from '../../core/texto';
 import type { Estado, MotivoDeFallo, Palabra, Respuesta, Tanda, Vale } from '../../core/tipos';
 import { t } from '../../i18n/t';
@@ -127,7 +127,7 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
   }
 
   const respuestaDe = (p: Pregunta, escrito: string, resultado: Respuesta['resultado']): Respuesta => ({
-    ...almacen.origen(__VERSION__), ejercicio: tanda.ejercicio, elemento: p.elemento, ...(p.hueco && { frase: p.id }),
+    ...almacen.origen(__VERSION__), ejercicio: tanda.ejercicio, elemento: p.elemento, ...(p.id !== p.elemento && { frase: p.id }),
     es: traduccion(p.palabra), escrito, buena: p.palabra.pt, resultado,
   });
 
@@ -152,19 +152,17 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
   }
 
   function preguntar(pregunta: Pregunta, quedan: string): void {
-    const { palabra, elemento, deNorma, otras = [] } = pregunta;
-    const corregir = (texto: string): Deteccion => {
-      const d = recordando(detectar, valen, texto, palabra, pregunta.id);
-      const forma = d.resultado === 'mal' ? otras.find((pt) => detectar(texto, { ...palabra, pt }).resultado !== 'mal') : undefined;
-      return forma ? { ...detectar(texto, { ...palabra, pt: forma }), forma } : d;
-    };
+    const { elemento, deNorma } = pregunta;
+    const alEspanol = deNorma?.como === 'espanol';
+    const corregir = (texto: string): Deteccion => corregirPregunta(detectar, valen, texto, pregunta);
+    const pide = t(alEspanol ? 'ejercicio.en-espanol' : 'ejercicio.empezar');
     const campo = el('input', {
-      type: 'text', lang: 'pt-BR', autocomplete: 'off', spellcheck: false,
-      ariaLabel: t('ejercicio.empezar'), placeholder: t('ejercicio.empezar'),
+      type: 'text', lang: alEspanol ? 'es' : 'pt-BR', autocomplete: 'off', spellcheck: false, ariaLabel: pide, placeholder: pide,
     });
     campo.setAttribute('autocorrect', 'off');
     campo.setAttribute('autocapitalize', 'none');
     const teclas = filaTeclas(campo);
+    teclas.hidden = alEspanol;
     const salida = el('div', { role: 'status' });
     const noSe = boton(t('ejercicio.nose'), () => { contestar(true); });
     const ok = el('button', { type: 'submit', className: 'uno', textContent: t('ejercicio.comprobar') });
@@ -207,7 +205,7 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
       lasSuyas.onmousedown = (e) => { e.preventDefault(); };
       salida.replaceChildren(
         ...correccion(vista, pregunta, diccionario, fichas, lasSuyas),
-        ...mandos(vista, c.motivo, arreglo, cambiar, reescribir, !deNorma));
+        ...mandos(vista, c.motivo, arreglo, cambiar, reescribir, conEstrellas(pregunta)));
       ok.textContent = t('ejercicio.siguiente');
     }
 
@@ -217,7 +215,7 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
       campo.value = '';
       campo.classList.remove('fantasma');
       formulario.prepend(campo);
-      teclas.hidden = false;
+      teclas.hidden = alEspanol;
       acciones.classList.remove('pie');
       salida.replaceChildren();
       ok.textContent = t('ejercicio.comprobar');

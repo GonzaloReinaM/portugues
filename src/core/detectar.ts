@@ -1,6 +1,7 @@
 import { corregir, corregirPalabra, formasQueValen, normalizar, type Resultado } from './corregir';
 import type { Diccionario } from './diccionario';
 import { comparar, tildesDistintas } from './letras';
+import type { Pregunta } from './preguntas';
 import { traduccion } from './texto';
 import type { Contenido, MotivoDeFallo, Palabra, Vale } from './tipos';
 
@@ -100,6 +101,30 @@ export function crearDetector({ palabras, parejas, plurales, equivalentes }: Con
 }
 
 export type Detector = ReturnType<typeof crearDetector>;
+
+/** Lo escrito en español, con todo lo que vale. No es una palabra del curso, así que solo se mira cómo está escrita. */
+function enEspanol(escrito: string, valen: readonly string[]): Deteccion {
+  const texto = normalizar(escrito);
+  const [pedida = '', ...otras] = valen.map(normalizar);
+  const sinMarcas = { suyo: { texto, marcas: [] }, buena: { texto: pedida, marcas: [] } };
+  if (!texto) return { ...sinMarcas, que: 'vacio', resultado: 'mal', motivo: 'no-la-sabia' };
+  const forma = otras.find((v) => corregir(texto, v) !== 'mal');
+  if (corregir(texto, pedida) !== 'mal') return { ...sinMarcas, que: 'buena', resultado: 'bien' };
+  if (forma) return { ...sinMarcas, que: 'buena', resultado: 'bien', forma };
+  const { cuantas, a, b } = comparar(texto, pedida);
+  if (cuantas > margen(pedida)) return { ...sinMarcas, que: 'nada', resultado: 'mal' };
+  return { que: 'mal-escrita', resultado: 'mal', motivo: 'mal-escrita', suyo: { texto, marcas: a }, buena: { texto: pedida, marcas: b } };
+}
+
+/** Corrige una pregunta, sea de lo que sea. */
+export function corregirPregunta(detectar: Detector, valen: readonly Vale[], escrito: string, { id, palabra, otras = [], deNorma }: Pregunta): Deteccion {
+  const comoSea: Detector = deNorma?.como === 'espanol' ? (texto) => enEspanol(texto, [palabra.pt, ...otras]) : (texto, p) => {
+    const d = detectar(texto, p);
+    const forma = d.resultado === 'mal' ? otras.find((pt) => detectar(texto, { ...p, pt }).resultado !== 'mal') : undefined;
+    return forma ? { ...detectar(texto, { ...p, pt: forma }), forma } : d;
+  };
+  return recordando(comoSea, valen, escrito, palabra, id);
+}
 
 /** Lo que se dio por bueno es bueno las siguientes veces. En un hueco, solo en esa frase. */
 export function recordando(detectar: Detector, valen: readonly Vale[], escrito: string, p: Palabra, frase = p.id): Deteccion {

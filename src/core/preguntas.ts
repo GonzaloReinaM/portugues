@@ -39,14 +39,24 @@ const dePalabra = (p: Palabra): Pregunta => ({
 const suelta = (p: Pick<Palabra, 'id' | 'pt' | 'es' | 'tipo' | 'punto' | 'orden' | 'revision'>): Palabra =>
   ({ ...p, pista: '', genero: '', formas: [], seDice: '', parecido: '', norma: [], bloques: [] });
 
-/** Los ejemplos y las irregulares de una norma. No tienen estrellas: es práctica. */
-function deNormas(normas: readonly Norma[]): Pregunta[] {
+/** Los ejemplos y las irregulares de cada norma, en las dos direcciones, y las frases que ya tiene cada palabra del curso. */
+function deNormas({ normas, palabras }: Contenido, frases: readonly Pregunta[]): Pregunta[] {
   return normas.flatMap((norma, orden) => [false, true].flatMap((irregular) =>
-    (irregular ? norma.irregulares : norma.ejemplos).map(({ es, pt }) => {
-      const id = `${norma.id}-${es}`;
+    (irregular ? norma.irregulares : norma.ejemplos).flatMap(({ es, pt }): Pregunta[] => {
+      const par = `${norma.id}-${es}`;
       const [buena = pt, ...otras] = pt.split(' / ');
+      const delCurso = palabras.find((p) => p.pt === buena);
+      // Lo que va entre paréntesis aclara y no se escribe.
+      const [enEspanol = es, ...otrasEs] = [...es.replace(/ \(.*?\)/g, '').split(' / '), ...(delCurso?.es ?? [])];
       const { punto, revision } = norma;
-      return { id, elemento: id, ensenar: false, de: norma, deNorma: { norma, irregular }, otras, punto, orden, palabra: suelta({ id, pt: buena, es: [es], tipo: '', punto, orden, revision }) };
+      const comun = { ensenar: false, de: norma, punto, orden };
+      const palabra = suelta({ id: par, pt: buena, es: [es], tipo: '', punto, orden, revision });
+      const deNorma = { norma, irregular, par };
+      return [
+        { ...comun, id: par, elemento: delCurso?.id ?? par, otras, palabra, deNorma: { ...deNorma, como: 'palabra' } },
+        { ...comun, id: `${par}-es`, elemento: `${par}-es`, otras: otrasEs, palabra: { ...palabra, pt: enEspanol, es: [buena] }, deNorma: { ...deNorma, como: 'espanol' } },
+        ...frases.filter((f) => f.elemento === delCurso?.id && f.palabra.pt === buena).map((f): Pregunta => ({ ...f, deNorma: { ...deNorma, como: 'frase' } })),
+      ];
     })));
 }
 
@@ -78,7 +88,7 @@ export function crearPreguntas(c: Contenido): Record<Modo, Pregunta[]> {
       palabra: suelta({ id: de.id, pt: h.respuesta, es: [h.es], tipo: esVerbo ? 'verbo' : '', punto, orden, revision }),
     }];
   });
-  return { escribir: palabras, memorizar: palabras, frases, gramatica, normas: deNormas(c.normas) };
+  return { escribir: palabras, memorizar: palabras, frases, gramatica, normas: deNormas(c, frases) };
 }
 
 /** Cada palabra o estructura una vez, para elegir entre ellas. */
@@ -95,30 +105,39 @@ export function tocan(modo: Exclude<Modo, 'normas'>, que: Que, preguntas: readon
 }
 
 /** Cómo se lee en una lista: la palabra con su traducción o, si es un hueco, la frase entera con la suya. */
-export function enLista({ palabra, hueco }: Pregunta): { pt: string; es: string } {
+export function enLista(p: Pregunta): { pt: string; es: string } {
+  const { palabra, hueco, deNorma } = p;
+  if (deNorma?.como === 'espanol') return { pt: traduccion(palabra), es: palabra.pt };
   const frase = hueco?.join(palabra.pt).replace(/(?:^|[—.?!]) *\p{L}/gu, (x) => x.toUpperCase());
   return { pt: frase ?? palabra.pt, es: traduccion(palabra) };
 }
 
+/** Al practicar una norma, solo tienen estrellas las que son palabras del curso y se escriben en portugués. */
+export const conEstrellas = ({ deNorma, id, elemento }: Pregunta): boolean => !deNorma || id !== elemento;
+
 /** De las preguntas de un elemento, la que hace más que no sale. */
 export function laMasAntigua(preguntas: readonly Pregunta[], respuestas: readonly Respuesta[]): Pregunta | undefined {
-  const ultima = (p: Pregunta): string => respuestas.findLast((r) => (r.frase ?? r.elemento) === p.id)?.fecha ?? '';
+  const ultima = (p: Pregunta): string => ultimaDe(p, respuestas)?.fecha ?? '';
   return preguntas.toSorted((a, b) => ultima(a).localeCompare(ultima(b)))[0];
 }
+
+export const ultimaDe = (p: Pregunta, respuestas: readonly Respuesta[]): Respuesta | undefined =>
+  respuestas.findLast((r) => (r.frase ?? r.elemento) === p.id);
 
 /** El ejercicio de una tanda guardada, si aún existe. */
 export const modoDe = ({ ejercicio }: Tanda): Modo | undefined =>
   (['escribir', 'memorizar', 'frases', 'gramatica', 'normas'] as const).find((m) => m === ejercicio);
 
-/** Las de un grupo de normas: primero las falladas la última vez, después las que hace más que no salen, y las demás al azar. */
+/** Las de un grupo de normas: primero las falladas la última vez, después las que hace más que no salen, y las demás al azar. De cada pareja, una. */
 export function tocanDeNormas(
-  todas: readonly { pregunta: Pregunta; ultima: Respuesta | undefined }[], grupo: string, azar: () => number = Math.random,
+  preguntas: readonly { pregunta: Pregunta; ultima: Respuesta | undefined }[], grupo: string, azar: () => number = Math.random,
 ): Pregunta[] {
-  return todas
+  return preguntas
     .filter(({ pregunta: { deNorma } }) => deNorma && enGrupo(deNorma, grupo))
     .map(({ pregunta, ultima }) => ({ pregunta, lugar: ultima?.resultado === 'mal' ? '' : ultima?.fecha ?? '0', n: azar() }))
     .sort((a, b) => a.lugar.localeCompare(b.lugar) || a.n - b.n)
-    .map(({ pregunta }) => pregunta);
+    .map(({ pregunta }) => pregunta)
+    .filter((p, i, todas) => todas.findIndex((otra) => otra.deNorma?.par === p.deNorma?.par) === i);
 }
 
 /** Cuatro para elegir: la buena y tres del mismo tipo que no valgan también. */

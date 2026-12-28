@@ -7,28 +7,39 @@ export interface DeNorma {
   norma: Norma;
   /** Se salta la norma. */
   irregular: boolean;
+  /** La pareja de la que sale. En una tanda va una vez, sea en la dirección que sea. */
+  par: string;
+  /** Una palabra suelta o dentro de una frase, para escribir en portugués, o al revés. */
+  como: 'palabra' | 'frase' | 'espanol';
 }
 
 /** Lo que se elige: una norma, las que se la saltan, todas las normas juntas o todo sin avisar. */
 export const GRUPO = { irregulares: '-irregulares', mezcladas: 'mezcladas', todo: 'todo' } as const;
 
-export function enGrupo({ norma, irregular }: DeNorma, grupo: string): boolean {
+/** Las frases solo salen en todo mezclado. */
+export function enGrupo({ norma, irregular, como }: DeNorma, grupo: string): boolean {
   if (grupo === GRUPO.todo) return true;
+  if (como === 'frase') return false;
   if (grupo === GRUPO.mezcladas) return !irregular;
   return grupo === (irregular ? norma.id + GRUPO.irregulares : norma.id);
 }
 
+/** Finales del español que siguen la misma norma que otro. */
+const TAMBIEN: Record<string, string> = { '-dad': '-tad' };
+
 /** Si en la última palabra está lo que pone la norma y ya no está lo que quita. Las tildes no cuentan, la ç sí. */
-function aplicada(escrito: string, { regla }: Norma): boolean {
+function aplicada(escrito: string, { norma: { regla }, como }: DeNorma): boolean {
   const palabra = sinTildes(normalizar(escrito).split(' ').at(-1) ?? '');
   const [quita = '', pone = ''] = sinTildes(regla).split(' → ');
+  // Al español basta con que esté lo suyo: *respuesta* lleva ue y también una o.
+  if (como === 'espanol') return [quita, TAMBIEN[quita] ?? quita].some((q) => (q.startsWith('-') ? palabra.endsWith(q.slice(1)) : palabra.includes(q)));
   if (quita.startsWith('-')) return palabra.endsWith(pone.slice(1));
   return palabra.includes(pone) && !palabra.includes(quita);
 }
 
 /** Resultado de la norma, aparte del de la palabra. En una irregular fallada sin aplicar la norma no se puede saber. */
-export function resultadoDeNorma(escrito: string, acertada: boolean, { norma, irregular }: DeNorma): 'bien' | 'mal' | undefined {
+export function resultadoDeNorma(escrito: string, acertada: boolean, de: DeNorma): 'bien' | 'mal' | undefined {
   if (acertada) return 'bien';
-  if (irregular) return aplicada(escrito, norma) ? 'mal' : undefined;
-  return aplicada(escrito, norma) ? 'bien' : 'mal';
+  if (de.irregular) return aplicada(escrito, de) ? 'mal' : undefined;
+  return aplicada(escrito, de) ? 'bien' : 'mal';
 }
