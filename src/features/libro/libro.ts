@@ -1,5 +1,5 @@
-import type { Diccionario, Ficha } from '../../core/diccionario';
-import type { Contenido } from '../../core/tipos';
+import type { Diccionario } from '../../core/diccionario';
+import type { Contenido, Palabra } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import { boton, el } from '../../ui/el';
 import type { Fichas } from '../../ui/ficha';
@@ -14,8 +14,8 @@ export function pantallaLibro(contenido: Contenido, diccionario: Diccionario, fi
   const campo = el('input', { type: 'search', ariaLabel: t('libro.buscar'), placeholder: t('libro.buscar'), autocomplete: 'off' });
   let vista: Vista = 'puntos';
 
-  const porNombre = (l: Ficha[]) => l.sort((a, b) => a.pt.localeCompare(b.pt, 'pt'));
-  const vocabulario = () => porNombre(contenido.palabras.flatMap((p) => diccionario.ficha(p.pt) ?? []));
+  const porNombre = (l: Palabra[]) => l.toSorted((a, b) => a.pt.localeCompare(b.pt, 'pt'));
+  const vocabulario = () => porNombre(contenido.palabras);
 
   const vistas: Record<Vista, () => Node[]> = {
     puntos: () => [...new Set(contenido.palabras.map((p) => p.punto))].sort((a, b) => a - b).flatMap((n) => [

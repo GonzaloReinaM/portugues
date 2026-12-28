@@ -8,10 +8,13 @@ w0910,copo
 w0115,trabalho
 w0078,também
 w0011,você
+w0003,ser
+w0007,estar
 n0001,-ón → -ão
 n0002,ch → it
 n0003,j → lh
 n0004,ñ → nh
+n05,ch → it
 e0001,w0214
 e0002,w0214
 e0003,w0214
@@ -42,6 +45,15 @@ e0027,w0078
 e0028,w0011
 e0029,w0011
 e0030,w0011
+w0003-f1,w0003
+w0005-f1,w0005
+w0007-f1,w0007
+w0011-f1,w0011
+w0078-f1,w0078
+w0214-f1,w0214
 v0001,ser
 v0002,estar
+w0003-presente,ser
+w0007-presente,estar
 g0001,Pronombres
+g01,Yo, tú, usted: pronombres y tratamientos

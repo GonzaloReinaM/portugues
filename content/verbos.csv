@@ -1,3 +1,5 @@
-id,es,pt,eu,voce,nos,voces,punto,estado
-v0001,ser,ser,sou,é,somos,são,1,activa
-v0002,estar,estar,estou,está,estamos,estão,1,activa
+id,palabra,verbo,es,tiempo,eu,voce,voces,nos,irregular,punto,fuente,revision,nota,estado
+v0001,w0003,ser,ser,presente,sou,é,são,somos,si,1,,sin revisar,,retirada
+v0002,w0007,estar,estar,presente,estou,está,estão,estamos,si,1,,sin revisar,,retirada
+w0003-presente,w0003,ser,ser,presente,sou,é,são,somos,si,1,memoria; formas presentes en palabras.csv,sin revisar,,activa
+w0007-presente,w0007,estar,estar,presente,estou,está,estão,estamos,si,1,memoria; formas presentes en palabras.csv,sin revisar,,activa

@@ -1,34 +1,55 @@
 // Comprueba el contenido. Devuelve la lista de errores en español.
+import { NORMAS } from './normas.mjs';
+
+/** Columnas de cada tabla de content/. La gramática va aparte, en JSON, porque lleva tablas dentro. */
+export const COLUMNAS = {
+  palabras: [
+    'id', 'pt', 'es', 'pista', 'tipo', 'genero', 'formas', 'se_dice', 'parecido', 'norma', 'punto', 'orden', 'bloques', 'puesto_uso',
+    'fuente', 'revision', 'nota', 'estado',
+  ],
+  ejemplos: ['id', 'palabra', 'pt', 'es', 'hablada', 'estado'],
+  verbos: ['id', 'palabra', 'verbo', 'es', 'tiempo', 'eu', 'voce', 'voces', 'nos', 'irregular', 'punto', 'fuente', 'revision', 'nota', 'estado'],
+  normas: ['id', 'regla', 'explicacion', 'ejemplos', 'irregulares', 'punto', 'fuente', 'revision', 'nota', 'estado'],
+};
 const OBLIGATORIAS = {
-  palabras: ['es', 'pt', 'punto'],
+  palabras: ['es', 'pt', 'punto', 'orden', 'revision'],
   normas: ['regla', 'explicacion'],
   ejemplos: ['palabra', 'pt', 'es'],
-  verbos: ['es', 'pt', 'eu', 'voce', 'nos', 'voces', 'punto'],
-  gramatica: ['titulo', 'linea', 'tabla', 'punto'],
+  verbos: ['palabra', 'verbo', 'es', 'tiempo', 'eu', 'voce', 'nos', 'voces', 'punto'],
+  gramatica: ['titulo', 'linea', 'cabecera', 'filas', 'punto'],
 };
-
 export const TABLAS = Object.keys(OBLIGATORIAS);
 
 export function validar(tablas) {
   const errores = [];
   const vistos = new Set();
   for (const [nombre, filas] of Object.entries(tablas)) {
+    const hay = Object.keys(filas[0] ?? {});
+    if (COLUMNAS[nombre] && filas.length && hay.join() !== COLUMNAS[nombre].join()) errores.push(`${nombre}.csv: las columnas no son las esperadas`);
     filas.forEach((f, n) => {
-      const donde = `${nombre}.csv, fila ${n + 2}`;
+      const donde = `${nombre}, fila ${n + 2}`;
       for (const k of ['id', ...OBLIGATORIAS[nombre]]) if (!f[k]) errores.push(`${donde}: falta "${k}"`);
       if (!['activa', 'retirada'].includes(f.estado)) errores.push(`${donde}: estado desconocido "${f.estado}"`);
       if (vistos.has(f.id)) errores.push(`${donde}: id repetido ${f.id}`);
       vistos.add(f.id);
     });
   }
-  const activos = (nombre) => new Set((tablas[nombre] ?? []).filter((f) => f.estado === 'activa').map((f) => f.id));
-  const normas = activos('normas');
-  const palabras = activos('palabras');
-  for (const p of tablas.palabras ?? []) {
-    if (p.norma && !normas.has(p.norma)) errores.push(`${p.id}: la norma ${p.norma} no existe`);
+  const activas = (nombre) => (tablas[nombre] ?? []).filter((f) => f.estado === 'activa');
+  const palabras = new Set(activas('palabras').map((p) => p.id));
+  const escritas = new Map();
+  for (const p of activas('palabras')) {
+    for (const n of (p.norma ?? '').split('|').filter(Boolean)) if (!NORMAS.has(n)) errores.push(`${p.id}: la norma "${n}" no existe`);
+    if (/ \/ /.test(p.es)) errores.push(`${p.id}: las traducciones se separan con | y no con barra`);
+    for (const b of (p.bloques ?? '').split('|').filter(Boolean)) if (b.split(' = ').length !== 2) errores.push(`${p.id}: bloque mal escrito "${b}"`);
+    if (escritas.has(p.pt)) errores.push(`${p.id}: "${p.pt}" ya es ${escritas.get(p.pt)}`);
+    escritas.set(p.pt, p.id);
   }
-  for (const e of tablas.ejemplos ?? []) {
-    if (e.estado === 'activa' && !palabras.has(e.palabra)) errores.push(`${e.id}: la palabra ${e.palabra} no existe`);
+  for (const nombre of ['ejemplos', 'verbos']) {
+    for (const f of activas(nombre)) if (!palabras.has(f.palabra)) errores.push(`${f.id}: la palabra ${f.palabra} no existe`);
+  }
+  for (const n of activas('normas')) if (!NORMAS.has(n.regla)) errores.push(`${n.id}: la norma "${n.regla}" no existe`);
+  for (const g of activas('gramatica')) {
+    if (g.filas.some((f) => f.length !== g.cabecera.length)) errores.push(`${g.id}: hay una fila con otro número de columnas`);
   }
   return errores;
 }

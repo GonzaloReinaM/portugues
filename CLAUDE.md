@@ -6,6 +6,7 @@ App web instalable, sin servidor, para una persona en Android. El repositorio es
 - `npm run check` comprueba contenido, tipos, estilo, pruebas, compilación, código muerto y duplicado.
 - `npm run horas` repite las pruebas de `src/core/` en hora de Madrid, São Paulo y Shanghái. Va dentro de `check`.
 - `npm run e2e -- --trace off` hace el recorrido en tamaño de móvil y sin red.
+- `npm run material -- <carpeta>` trae el material del brain a `content/`. Qué se publica lo dice `content/seleccion.json`. Lo que sale del material se corrige allí, no aquí.
 - `npm run registrar` apunta en `content/ids-publicados.txt` los id nuevos. No cambia los que ya están.
 - `npm run version-nueva` sube el número de versión. Hace falta en cada subida.
 - `npm run dev` para desarrollar.

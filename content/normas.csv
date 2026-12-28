@@ -1,5 +1,6 @@
-id,regla,explicacion,estado
-n0001,-ón → -ão,Muchas palabras acabadas en -ón en español acaban en -ão.,activa
-n0002,ch → it,"En muchas palabras la ch española es it (ocho → oito, noche → noite). No en todas (leche → leite).",activa
-n0003,j → lh,"En muchas palabras la j española es lh (hijo → filho, ojo → olho). No en todas (juego → jogo).",activa
-n0004,ñ → nh,La ñ se escribe nh (España → Espanha).,activa
+id,regla,explicacion,ejemplos,irregulares,punto,fuente,revision,nota,estado
+n0001,-ón → -ão,Muchas palabras acabadas en -ón en español acaban en -ão.,,,,,sin revisar,,activa
+n0002,ch → it,"En muchas palabras la ch española es it (ocho → oito, noche → noite). No en todas (leche → leite).",,,,,sin revisar,,retirada
+n0003,j → lh,"En muchas palabras la j española es lh (hijo → filho, ojo → olho). No en todas (juego → jogo).",,,,,sin revisar,,activa
+n0004,ñ → nh,La ñ se escribe nh (España → Espanha).,,,,,sin revisar,,activa
+n05,ch → it,"En una lista corta de palabras, ch es it",noche=noite|leche=leite|pecho=peito|derecho=direito|satisfecho=satisfeito,coche=carro|chico=garoto / menino|hecho (dato)=fato|escuchar=escutar / ouvir|luchar=lutar|techo=teto|dicho=dito|ducha / baño=banho / chuveiro|cuchara=colher|cuchillo=faca|lechuga=alface|borracho=bêbado|ancho=largo|chiste=piada|chancla=chinelo|chaqueta=jaqueta / casaco|cucaracha=barata|enchufe=tomada|hinchar=inchar|salchicha=salsicha|chocolate=chocolate|chicle=chiclete|colchón=colchão|mochila=mochila,1,"https://ielanguages.com/spanish-portuguese-vocabulary-transfer.html (FSI), abierta; detalles de memoria",sin revisar,,activa

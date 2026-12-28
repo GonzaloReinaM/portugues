@@ -1,0 +1,25 @@
+// Del contenido revisable (CSV) al que lee la app. Solo lo activo, con listas de verdad.
+const lista = (texto) => texto.split('|').filter(Boolean);
+const pares = (texto, separador) => lista(texto).map((p) => p.split(separador)).map(([a, b]) => [a.trim(), b.trim()]);
+const conPares = (texto) => pares(texto, '=').map(([es, pt]) => ({ es, pt }));
+
+/** No van a la app: de dónde sale cada dato y su puesto en la lista de uso. Quedan en content/. */
+const sinOrigen = ({ fuente: _fuente, puesto_uso: _puesto, nota: _nota, estado: _estado, ...f }) => f;
+
+const TABLAS = {
+  palabras: ({ se_dice: seDice, ...p }) => ({
+    ...p, seDice, es: lista(p.es), formas: lista(p.formas), norma: lista(p.norma), punto: Number(p.punto), orden: Number(p.orden),
+    bloques: pares(p.bloques, ' = ').map(([pt, es]) => ({ pt, es })),
+  }),
+  ejemplos: (e) => e,
+  verbos: (v) => ({ ...v, es: lista(v.es), irregular: v.irregular === 'si', punto: Number(v.punto) }),
+  normas: (n) => ({ ...n, ejemplos: conPares(n.ejemplos), irregulares: conPares(n.irregulares), punto: Number(n.punto) }),
+  gramatica: (g) => g,
+};
+
+export function paraLaApp(tablas) {
+  const salida = Object.fromEntries(Object.entries(TABLAS).map(([n, cambiar]) =>
+    [n, tablas[n].filter((f) => f.estado === 'activa').map((f) => cambiar(sinOrigen(f)))]));
+  salida.palabras.sort((a, b) => a.orden - b.orden);
+  return salida;
+}

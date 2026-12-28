@@ -8,7 +8,7 @@ describe('contenido', () => {
     expect(leerCsv('a,b\n"uno, dos",tres\n')).toEqual([{ a: 'uno, dos', b: 'tres' }]);
   });
   it('avisa si un ejemplo apunta a una palabra que no existe', () => {
-    const ejemplos = [{ id: 'e1', palabra: 'w9', pt: 'a', es: 'b', estado: 'activa' }];
+    const ejemplos = [{ id: 'e1', palabra: 'w9', pt: 'a', es: 'b', hablada: '', estado: 'activa' }];
     expect(validar({ ejemplos })).toEqual(['e1: la palabra w9 no existe']);
   });
 });

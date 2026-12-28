@@ -1,0 +1,125 @@
+// Pasa las tablas del material a las de la app, y comprueba campo a campo que no se pierde nada.
+import { isDeepStrictEqual } from 'node:util';
+import { nombreDePagina, nombresDeNorma } from './normas.mjs';
+
+/** Columnas de cada tabla. Si el material trae otra, hay que decidir qué se hace con ella. */
+const PALABRA = [
+  'id', 'pt', 'es', 'pista', 'tipo', 'genero', 'formas', 'puesto_uso', 'parecido', 'punto', 'frase_pt', 'frase_es', 'bloques',
+  'se_dice', 'forma_hablada', 'fuente', 'estado',
+];
+export const MATERIAL = {
+  palabras: PALABRA,
+  'frases-por-norma': PALABRA,
+  verbos: ['id_palabra', 'verbo', 'es', 'tiempo', 'eu', 'voce', 'voces', 'nos', 'irregular', 'se_ensena_en_punto', 'fuente', 'estado'],
+  normas: ['id', 'regla', 'punto', 'ejemplos', 'excepciones', 'fuente', 'estado'],
+  estructuras: ['id', 'nombre', 'punto', 'linea_uso', 'pagina', 'error_tipico', 'fuente', 'estado'],
+  valoracion: ['pt', 'es', 'pista', 'genero', 'parecido', 'norma', 'contexto', 'hablada', 'falso_amigo', 'fuente', 'duda'],
+  añadidas: ['pt', 'es', 'tipo', 'genero', 'parecido', 'norma', 'contexto', 'fuente'],
+  'por-norma': ['pt', 'es', 'norma', 'punto', 'puesto_uso', 'fuente'],
+};
+const REVISIONES = ['sin revisar', 'dudosa', 'revisada por otro agente', 'revisada por un brasileño'];
+
+/** Las palabras de más de cada norma llevan n0001, que en la app es una norma. Aquí llevan una w delante. */
+const idPalabra = (id) => (id.startsWith('n') ? `w${id}` : id);
+
+/** El estado del material es la revisión, a veces con una nota detrás. */
+function partirRevision(estado, donde) {
+  const [revision, ...nota] = estado.split('; ');
+  if (!REVISIONES.includes(revision)) throw new Error(`${donde}: revisión desconocida "${estado}"`);
+  return { revision, nota: nota.join('; ') };
+}
+const juntarRevision = ({ revision, nota }) => [revision, nota].filter(Boolean).join('; ');
+const comoLista = (texto) => texto.split(' / ').join('|');
+const comoTexto = (lista) => lista.split('|').join(' / ');
+
+function comprobarColumnas(tablas) {
+  for (const [nombre, columnas] of Object.entries(MATERIAL)) {
+    const hay = Object.keys(tablas[nombre]?.[0] ?? {});
+    const mal = [...hay.filter((c) => !columnas.includes(c)).map((c) => `sobra "${c}"`), ...columnas.filter((c) => !hay.includes(c)).map((c) => `falta "${c}"`)];
+    if (mal.length) throw new Error(`${nombre}.csv: ${mal.join(', ')}. Se decide qué hacer en scripts/convertir-material.mjs`);
+  }
+}
+
+function convertirPalabras(tablas) {
+  const normas = new Map([...tablas.valoracion, ...tablas.añadidas, ...tablas['por-norma']].map((f) => [f.pt, f.norma]));
+  const palabras = [];
+  const ejemplos = [];
+  for (const p of [...tablas.palabras, ...tablas['frases-por-norma']]) {
+    const { frase_pt: pt, frase_es: es, forma_hablada: hablada, estado, ...resto } = p;
+    const id = idPalabra(p.id);
+    const norma = nombresDeNorma(normas.get(p.pt) ?? '');
+    if (p.parecido === 'con norma' && !norma.length) throw new Error(`${p.id} ${p.pt}: va con norma y no dice cuál`);
+    palabras.push({ ...resto, id, es: comoLista(p.es), norma: norma.join('|'), ...partirRevision(estado, p.id), estado: 'activa' });
+    if (!pt !== !es || (hablada && !pt)) throw new Error(`${p.id} ${p.pt}: la frase está incompleta`);
+    if (pt) ejemplos.push({ id: `${id}-f1`, palabra: id, pt, es, hablada, estado: 'activa' });
+  }
+  return { palabras, ejemplos };
+}
+
+/** Al revés, para comprobar que con lo convertido se puede escribir otra vez el material. */
+function deVuelta({ palabras, ejemplos, verbos, normas }) {
+  const frases = new Map(ejemplos.map((e) => [e.palabra, e]));
+  const pares = (texto) => texto.split('|').map((p) => p.replace('=', ' > ')).join('; ');
+  return {
+    palabras: palabras.map(({ norma: _norma, revision, nota, estado: _estado, ...p }) => ({
+      ...p,
+      id: p.id.replace(/^wn/, 'n'),
+      es: comoTexto(p.es),
+      frase_pt: frases.get(p.id)?.pt ?? '',
+      frase_es: frases.get(p.id)?.es ?? '',
+      forma_hablada: frases.get(p.id)?.hablada ?? '',
+      estado: juntarRevision({ revision, nota }),
+    })),
+    verbos: verbos.map(({ id: _id, palabra, punto, revision, nota, estado: _estado, ...v }) => ({
+      ...v, id_palabra: palabra, es: comoTexto(v.es), se_ensena_en_punto: punto, estado: juntarRevision({ revision, nota }),
+    })),
+    normas: normas.map(({ regla: _regla, explicacion, ejemplos: buenos, irregulares, revision, nota, estado: _estado, ...n }) => ({
+      ...n, regla: explicacion, ejemplos: pares(buenos), excepciones: pares(irregulares), estado: juntarRevision({ revision, nota }),
+    })),
+  };
+}
+
+function comprobarVuelta(tablas, convertido) {
+  const vuelta = deVuelta(convertido);
+  const original = { ...tablas, palabras: [...tablas.palabras, ...tablas['frases-por-norma']] };
+  for (const [nombre, filas] of Object.entries(vuelta)) {
+    if (filas.length !== original[nombre].length) throw new Error(`${nombre}: había ${original[nombre].length} filas y salen ${filas.length}`);
+    filas.forEach((f, i) => {
+      if (!isDeepStrictEqual(f, { ...original[nombre][i] })) {
+        const campo = Object.keys(original[nombre][i]).find((c) => f[c] !== original[nombre][i][c]);
+        throw new Error(`${nombre}, ${original[nombre][i].id ?? original[nombre][i].verbo}: se pierde "${campo}"`);
+      }
+    });
+  }
+}
+
+const letras = (s) => s.toLowerCase().replace(/[^\p{L}]/gu, '');
+
+function convertirEstructura(e, paginas) {
+  const [, fichero, numero] = /^(.+), página (\d+)$/.exec(e.pagina) ?? [];
+  const p = paginas[fichero]?.get(Number(numero));
+  if (!p) throw new Error(`${e.id}: no encuentro la página "${e.pagina}"`);
+  const errores = p.errores.map((x) => `mal${letras(x.mal)}bien${letras(x.bien)}`).join('');
+  if (p.titulo !== e.nombre || p.linea !== e.linea_uso) throw new Error(`${e.id}: el título o la línea no son los de su página`);
+  if (letras(e.error_tipico) !== errores) throw new Error(`${e.id}: los errores típicos no son los de su página`);
+  const { titulo, linea, ...pagina } = p;
+  return { id: e.id, titulo, linea, punto: Number(e.punto), ...pagina, fuente: e.fuente, ...partirRevision(e.estado, e.id), estado: 'activa' };
+}
+
+/** `paginas` son las de gramática, por nombre de fichero y número. */
+export function convertirMaterial(tablas, paginas) {
+  comprobarColumnas(tablas);
+  const pares = (texto) => texto.split('; ').map((p) => p.replace(' > ', '=')).join('|');
+  const convertido = {
+    ...convertirPalabras(tablas),
+    verbos: tablas.verbos.map(({ id_palabra: palabra, se_ensena_en_punto: punto, estado, ...v }) => ({
+      ...v, id: `${palabra}-${v.tiempo}`, palabra, punto, es: comoLista(v.es), ...partirRevision(estado, v.verbo), estado: 'activa',
+    })),
+    normas: tablas.normas.map(({ regla, excepciones, estado, ...n }) => ({
+      ...n, regla: nombreDePagina(n.id), explicacion: regla, ejemplos: pares(n.ejemplos), irregulares: pares(excepciones),
+      ...partirRevision(estado, n.id), estado: 'activa',
+    })),
+  };
+  comprobarVuelta(tablas, convertido);
+  return { ...convertido, gramatica: tablas.estructuras.map((e) => convertirEstructura(e, paginas)) };
+}

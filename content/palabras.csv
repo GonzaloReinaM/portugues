@@ -1,11 +1,13 @@
-id,es,pt,punto,norma,estado
-w0214,noche,noite,1,n0002,activa
-w0427,corazón,coração,1,n0001,activa
-w0591,autobús,ônibus,1,,activa
-w0192,mañana (el día siguiente),amanhã,1,n0004,activa
-w0005,no,não,1,,activa
-x0001,lección,lição,1,,activa
-w0910,vaso,copo,1,,activa
-w0115,trabajo,trabalho,1,n0003,activa
-w0078,también,também,1,,activa
-w0011,tú,você,1,,activa
+id,pt,es,pista,tipo,genero,formas,se_dice,parecido,norma,punto,orden,bloques,puesto_uso,fuente,revision,nota,estado
+w0214,noite,noche,,sustantivo,f,noite|noites,noichi,con norma,ch → it,1,1,de noite = de noche|hoje à noite = esta noche|a noite toda = toda la noche,106,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
+w0427,coração,corazón,,sustantivo,m,coração|corações,,con norma,-ón → -ão,3,2,,308,FrequencyWords pt_br 2018,sin revisar,,activa
+w0591,ônibus,autobús,,sustantivo,m,ônibus,,distinta,,10,3,,902,FrequencyWords pt_br 2018,sin revisar,,activa
+w0192,amanhã,mañana,,adverbio,,amanhã,,con norma,-ana → -ã,3,4,,252,FrequencyWords pt_br 2018,sin revisar,,activa
+w0005,não,no,,adverbio,,não|nao,nãũ,con norma,-ón → -ão,1,5,não é = ¿no?|claro que não = claro que no|ainda não = todavía no,4,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
+x0001,lição,lección,,,,,,,,1,6,,,,sin revisar,,retirada
+w0910,copo,vaso,,sustantivo,m,,,distinta,,11,7,,1266,del-espanol-al-portugues.md,sin revisar,,activa
+w0115,trabalho,trabajo,,sustantivo,m,trabalho|trabalhos,,con norma,j → lh,2,8,,145,FrequencyWords pt_br 2018,dudosa,,activa
+w0078,também,también,,adverbio,,também,tãbéĩ,con norma,ie → e,1,9,eu também = yo también|também não = tampoco|e você também = y tú también,94,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
+w0011,você,tú,tratamiento habitual,pronombre,,você|vocês|voce|vc,vosé,distinta,,1,10,com você = contigo|e você = ¿y tú?|para você = para ti,8,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
+w0003,ser,ser,,verbo,,é|foi|ser|era|sou|são|seja|será|seria|foram|somos|fosse|sido|for|sendo|eram|fomos|serão|serei|sejam|éramos|serem|fossem|seremos|és|seres|seriam|forem|sermos|sejamos,,igual,,1,11,é verdade = es verdad|é que = es que|pode ser = puede ser,3,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa
+w0007,estar,estar,,verbo,,está|estou|estava|estão|estamos|estar|tá|estavam|esteja|estiver|estávamos|esteve|estivesse|estará|estive|estaria|estarei|to|estás|estaremos|tô|estarão|estejam|ta|estiverem|tava|estivemos|estiveram|estaríamos|estivessem|estariam|estarmos|estarem,istar,igual,,1,12,está bom = vale|está bem = está bien|estar em casa = estar en casa,7,FrequencyWords pt_br 2018; frase y bloques: Claude,revisada por otro agente,,activa

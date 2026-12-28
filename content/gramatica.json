@@ -1,0 +1,133 @@
+[
+ {
+  "id": "g0001",
+  "titulo": "Pronombres",
+  "linea": "Para hablar de tú se usa você, con el verbo como él.",
+  "punto": 1,
+  "cabecera": [
+   "Español",
+   "Portugués"
+  ],
+  "filas": [
+   [
+    "yo",
+    "eu"
+   ],
+   [
+    "tú",
+    "você"
+   ],
+   [
+    "él",
+    "ele"
+   ],
+   [
+    "ella",
+    "ela"
+   ],
+   [
+    "nosotros",
+    "nós"
+   ],
+   [
+    "ustedes",
+    "vocês"
+   ]
+  ],
+  "ejemplos": [],
+  "errores": [],
+  "seOye": "",
+  "notas": [
+   "Se dice «você é» y no «você és»."
+  ],
+  "fuente": "",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "retirada"
+ },
+ {
+  "id": "g01",
+  "titulo": "Yo, tú, usted: pronombres y tratamientos",
+  "linea": "Para decir quién hace algo. «Tú» es você y «usted» es o senhor o a senhora, con el verbo como el de «él».",
+  "punto": 1,
+  "cabecera": [
+   "Español",
+   "Portugués",
+   "Con falar (hablar)"
+  ],
+  "filas": [
+   [
+    "yo",
+    "eu",
+    "eu falo"
+   ],
+   [
+    "tú",
+    "você",
+    "você fala"
+   ],
+   [
+    "usted",
+    "o senhor, a senhora",
+    "o senhor fala"
+   ],
+   [
+    "él, ella",
+    "ele, ela",
+    "ela fala"
+   ],
+   [
+    "nosotros",
+    "a gente, nós",
+    "a gente fala, nós falamos"
+   ],
+   [
+    "vosotros, ustedes",
+    "vocês",
+    "vocês falam"
+   ],
+   [
+    "ustedes (con mucho respeto)",
+    "os senhores, as senhoras",
+    "os senhores falam"
+   ],
+   [
+    "ellos, ellas",
+    "eles, elas",
+    "eles falam"
+   ]
+  ],
+  "ejemplos": [
+   {
+    "pt": "Você mora aqui?",
+    "es": "¿Vives aquí?"
+   },
+   {
+    "pt": "A senhora é daqui?",
+    "es": "¿Usted es de aquí?"
+   },
+   {
+    "pt": "Tu vai na praia?",
+    "es": "¿Vas a la playa? (tu: solo para reconocerlo)"
+   }
+  ],
+  "errores": [
+   {
+    "mal": "Você falas português?",
+    "bien": "Você fala português?",
+    "nota": "Você nunca lleva el verbo de «tú»."
+   },
+   {
+    "mal": "(a tu suegra) Você está bem?",
+    "bien": "A senhora está bem?",
+    "nota": "Con los padres, a senhora y o senhor hasta que digan «pode me chamar de você» (puedes tratarme de tú)."
+   }
+  ],
+  "seOye": "Você se oye muchas veces cê («cê tá bem?»). En Santos oirás tu con el verbo de él: «tu vai», «tu fala».",
+  "notas": [],
+  "fuente": "https://elon.io/grammar/portuguese-brazil/register/tu-voce-o-senhor ; https://en.wikipedia.org/wiki/Personal_pronouns_in_Portuguese ; Santos: del-espanol-al-portugues.md",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
+ }
+]

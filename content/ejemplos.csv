@@ -1,31 +1,37 @@
-id,palabra,pt,es,estado
-e0001,w0214,Boa noite.,Buenas noches.,activa
-e0002,w0214,Hoje à noite eu não vou.,Esta noche no voy.,activa
-e0003,w0214,A noite está fria.,La noche está fría.,activa
-e0004,w0427,Você está no meu coração.,Estás en mi corazón.,activa
-e0005,w0427,Meu coração bate forte.,Mi corazón late fuerte.,activa
-e0006,w0427,Ele tem um bom coração.,Él tiene un buen corazón.,activa
-e0007,w0591,O ônibus está atrasado.,El autobús va con retraso.,activa
-e0008,w0591,Eu vou de ônibus.,Voy en autobús.,activa
-e0009,w0591,Esse ônibus não passa aqui.,Ese autobús no pasa por aquí.,activa
-e0010,w0192,Até amanhã.,Hasta mañana.,activa
-e0011,w0192,Amanhã eu tenho trabalho.,Mañana tengo trabajo.,activa
-e0012,w0192,Você vem amanhã?,¿Vienes mañana?,activa
-e0013,w0005,"Não, obrigado.","No, gracias.",activa
-e0014,w0005,Eu não sei.,No sé.,activa
-e0015,w0005,Não tem problema.,No hay problema.,activa
-e0016,x0001,A lição é fácil.,La lección es fácil.,activa
-e0017,x0001,Você fez a lição?,¿Has hecho la lección?,activa
-e0018,x0001,Essa foi uma boa lição.,Esa fue una buena lección.,activa
-e0019,w0910,"Um copo de água, por favor.","Un vaso de agua, por favor.",activa
-e0020,w0910,O copo está cheio.,El vaso está lleno.,activa
-e0021,w0910,Quebrei o copo.,He roto el vaso.,activa
-e0022,w0115,Eu vou para o trabalho.,Voy al trabajo.,activa
-e0023,w0115,O trabalho é longe.,El trabajo está lejos.,activa
-e0024,w0115,Tenho muito trabalho.,Tengo mucho trabajo.,activa
-e0025,w0078,Eu também.,Yo también.,activa
-e0026,w0078,Ela também vem.,Ella también viene.,activa
-e0027,w0078,Também quero um.,Yo también quiero uno.,activa
-e0028,w0011,Você é de Santos?,¿Eres de Santos?,activa
-e0029,w0011,E você?,¿Y tú?,activa
-e0030,w0011,Você está bem?,¿Estás bien?,activa
+id,palabra,pt,es,hablada,estado
+e0001,w0214,Boa noite.,Buenas noches.,,activa
+e0002,w0214,Hoje à noite eu não vou.,Esta noche no voy.,,activa
+e0003,w0214,A noite está fria.,La noche está fría.,,activa
+e0004,w0427,Você está no meu coração.,Estás en mi corazón.,,activa
+e0005,w0427,Meu coração bate forte.,Mi corazón late fuerte.,,activa
+e0006,w0427,Ele tem um bom coração.,Él tiene un buen corazón.,,activa
+e0007,w0591,O ônibus está atrasado.,El autobús va con retraso.,,activa
+e0008,w0591,Eu vou de ônibus.,Voy en autobús.,,activa
+e0009,w0591,Esse ônibus não passa aqui.,Ese autobús no pasa por aquí.,,activa
+e0010,w0192,Até amanhã.,Hasta mañana.,,activa
+e0011,w0192,Amanhã eu tenho trabalho.,Mañana tengo trabajo.,,activa
+e0012,w0192,Você vem amanhã?,¿Vienes mañana?,,activa
+e0013,w0005,"Não, obrigado.","No, gracias.",,activa
+e0014,w0005,Eu não sei.,No sé.,,activa
+e0015,w0005,Não tem problema.,No hay problema.,,activa
+e0016,x0001,A lição é fácil.,La lección es fácil.,,retirada
+e0017,x0001,Você fez a lição?,¿Has hecho la lección?,,retirada
+e0018,x0001,Essa foi uma boa lição.,Esa fue una buena lección.,,retirada
+e0019,w0910,"Um copo de água, por favor.","Un vaso de agua, por favor.",,activa
+e0020,w0910,O copo está cheio.,El vaso está lleno.,,activa
+e0021,w0910,Quebrei o copo.,He roto el vaso.,,activa
+e0022,w0115,Eu vou para o trabalho.,Voy al trabajo.,,activa
+e0023,w0115,O trabalho é longe.,El trabajo está lejos.,,activa
+e0024,w0115,Tenho muito trabalho.,Tengo mucho trabajo.,,activa
+e0025,w0078,Eu também.,Yo también.,,activa
+e0026,w0078,Ela também vem.,Ella también viene.,,activa
+e0027,w0078,Também quero um.,Yo también quiero uno.,,activa
+e0028,w0011,Você é de Santos?,¿Eres de Santos?,,activa
+e0029,w0011,E você?,¿Y tú?,,activa
+e0030,w0011,Você está bem?,¿Estás bien?,,activa
+w0003-f1,w0003,"Prazer, sou o namorado da sua filha","Encantado, soy el novio de tu hija",,activa
+w0005-f1,w0005,"— Vamos hoje, amor? — Hoje não, amanhã sim.","— ¿Vamos hoy, cariño? — Hoy no, mañana sí.","— Vamo hoje, amor? — Hoje não, amanhã sim.",activa
+w0007-f1,w0007,Eu estou aqui com os seus pais,Estoy aquí con tus padres,Eu tô aqui com os seus pais,activa
+w0011-f1,w0011,"— Você está bem, meu amor? — Estou, sim.","— ¿Estás bien, mi amor? — Sí, estoy bien.","— Cê tá bem, meu amor? — Tô, sim.",activa
+w0078-f1,w0078,Eu também preciso tomar um banho,Yo también necesito ducharme,,activa
+w0214-f1,w0214,De noite a rua é tranquila,De noche la calle es tranquila,,activa

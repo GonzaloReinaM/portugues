@@ -1,40 +1,47 @@
 import { paraBuscar } from './texto';
 import type { Contenido, Ejemplo, Norma, Palabra, Verbo } from './tipos';
 
-export interface Ficha {
-  pt: string;
-  es: string;
-  punto: number;
-  norma?: Norma | undefined;
+export interface Ficha extends Palabra {
+  normas: Norma[];
   ejemplos: Ejemplo[];
-  verbo?: Verbo | undefined;
+  /** Sus tiempos, si es un verbo. */
+  tiempos: Verbo[];
+  /** Palabras de las que esta también es una forma: *olho* es ojo y también forma de *olhar*. */
+  formaDe: Palabra[];
 }
 
 export function crearDiccionario(c: Contenido) {
-  const deVerbo = (v: Verbo): Ficha => ({ pt: v.pt, es: v.es, punto: v.punto, ejemplos: [], verbo: v });
-  const dePalabra = (p: Palabra): Ficha => ({
-    pt: p.pt,
-    es: p.es,
-    punto: p.punto,
-    norma: c.normas.find((n) => n.id === p.norma),
-    ejemplos: c.ejemplos.filter((e) => e.palabra === p.id),
-  });
-  const entradas = [
-    ...c.palabras.map((p) => ({ formas: [p.pt], ficha: dePalabra(p) })),
-    ...c.verbos.map((v) => ({ formas: [v.pt, v.eu, v.voce, v.nos, v.voces], ficha: deVerbo(v) })),
-  ];
+  const clave = (forma: string): string => forma.normalize('NFC').toLowerCase();
+  const tiemposDe = (p: Palabra) => c.verbos.filter((v) => v.palabra === p.id);
+  const entradas = c.palabras.map((palabra) => ({
+    palabra,
+    formas: new Set([palabra.pt, ...palabra.formas, ...tiemposDe(palabra).flatMap((v) => [v.eu, v.voce, v.voces, v.nos])].map(clave)),
+  }));
   // Al tocar una palabra se respetan las tildes: "e" y "é" son distintas.
-  const porForma = new Map(entradas.flatMap((e) => e.formas.map((f) => [f.toLowerCase(), e.ficha] as const)));
+  const porForma = new Map<string, Palabra[]>();
+  for (const { palabra, formas } of entradas) for (const f of formas) porForma.set(f, [...(porForma.get(f) ?? []), palabra]);
+
+  const abrir = (p: Palabra): Ficha => ({
+    ...p,
+    normas: c.normas.filter((n) => p.norma.includes(n.regla)),
+    ejemplos: c.ejemplos.filter((e) => e.palabra === p.id),
+    tiempos: tiemposDe(p),
+    formaDe: (porForma.get(clave(p.pt)) ?? []).filter((otra) => otra !== p),
+  });
 
   return {
-    ficha: (forma: string): Ficha | undefined => porForma.get(forma.normalize('NFC').toLowerCase()),
-    /** En los dos idiomas, sin tildes y con formas conjugadas. */
-    buscar(consulta: string): Ficha[] {
+    abrir,
+    /** La ficha de lo que se toca. Si la forma es una palabra por sí misma, gana la suya. */
+    ficha(forma: string): Ficha | undefined {
+      const candidatas = porForma.get(clave(forma)) ?? [];
+      const p = candidatas.find((x) => clave(x.pt) === clave(forma)) ?? candidatas[0];
+      return p && abrir(p);
+    },
+    /** En los dos idiomas, sin tildes, con formas y con cualquiera de las traducciones. */
+    buscar(consulta: string): Palabra[] {
       const q = paraBuscar(consulta);
       if (!q) return [];
-      return entradas
-        .filter((e) => [...e.formas, e.ficha.es].some((f) => paraBuscar(f).startsWith(q)))
-        .map((e) => e.ficha);
+      return entradas.filter((e) => [...e.formas, ...e.palabra.es].some((f) => paraBuscar(f).startsWith(q))).map((e) => e.palabra);
     },
   };
 }

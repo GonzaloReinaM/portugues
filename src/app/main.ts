@@ -4,7 +4,8 @@ import { pantallaEscribir } from '../features/ejercicios/escribir';
 import { pantallaEstado } from '../features/estado/estado';
 import { pantallaLibro } from '../features/libro/libro';
 import { crearDiccionario } from '../core/diccionario';
-import datos from '../generado/contenido.json';
+import generado from '../generado/contenido.json';
+import type { Contenido } from '../core/tipos';
 import { t } from '../i18n/t';
 import { abrirAlmacen, NoGuardado } from '../storage/db';
 import '../ui/estilos.css';
@@ -12,6 +13,9 @@ import { boton, el } from '../ui/el';
 import { crearFichas } from '../ui/ficha';
 import { detalleDe, pantallaEmergencia } from './emergencia';
 import { cajaNota } from './nota';
+
+// El JSON lo escribe scripts/contenido.mjs, que ya lo ha comprobado.
+const datos = generado as Contenido;
 
 const PANTALLAS = ['estado', 'libro', 'ejercicios', 'ajustes'] as const;
 type Pantalla = (typeof PANTALLAS)[number];

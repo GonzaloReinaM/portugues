@@ -32,3 +32,6 @@ button.palabra { width: auto; min-height: 0; margin: 0; padding: 0; border: 0; b
 .vistas button[aria-current='page'] { border-color: var(--acento); color: var(--acento); font-weight: 600; }
 li button { margin: 0; border: 0; padding: 0; min-height: 32px; display: flex; justify-content: space-between; gap: var(--hueco); text-align: left; }
 h2 { font-size: var(--letra); font-weight: 600; margin: 24px 0 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: var(--hueco) 8px var(--hueco) 0; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: top; }
+th { font-weight: 600; }

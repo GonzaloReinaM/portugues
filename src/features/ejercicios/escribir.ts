@@ -1,4 +1,5 @@
 import { corregir } from '../../core/corregir';
+import { traduccion } from '../../core/texto';
 import type { Palabra } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
@@ -31,7 +32,7 @@ export function pantallaEscribir(
       const resultado = corregir(campo.value, p.pt);
       await almacen.guardar({ respuesta: {
         ...almacen.origen(__VERSION__),
-        ejercicio: 'escribir', elemento: p.id, es: p.es, escrito: campo.value, buena: p.pt, resultado,
+        ejercicio: 'escribir', elemento: p.id, es: traduccion(p), escrito: campo.value, buena: p.pt, resultado,
       } });
       campo.readOnly = true;
       salida.replaceChildren(
@@ -52,7 +53,7 @@ export function pantallaEscribir(
 
     caja.replaceChildren(
       el('p', { className: 'gris', textContent: t('ejercicio.empezar') }),
-      el('h1', { textContent: palabra.es }),
+      el('h1', { textContent: traduccion(palabra) }),
       formulario,
     );
     queueMicrotask(() => { campo.focus(); });

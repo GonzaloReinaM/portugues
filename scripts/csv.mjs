@@ -23,3 +23,9 @@ export function leerCsv(texto) {
     return Object.fromEntries(cabecera.map((k, j) => [k, f[j].trim().normalize('NFC')]));
   });
 }
+
+/** Escribe las filas con las columnas en el orden dado. Lo lee igual `leerCsv`. */
+export function escribirCsv(columnas, filas) {
+  const celda = (v) => (/[",\n]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v);
+  return [columnas, ...filas.map((f) => columnas.map((c) => String(f[c] ?? '')))].map((f) => f.map(celda).join(',')).join('\n') + '\n';
+}

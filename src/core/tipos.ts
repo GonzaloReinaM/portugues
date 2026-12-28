@@ -1,42 +1,78 @@
+type Revision = 'sin revisar' | 'dudosa' | 'revisada por otro agente' | 'revisada por un brasileño';
+
+/** Algo en portugués con su traducción. */
+interface Par {
+  pt: string;
+  es: string;
+}
+
 export interface Palabra {
   id: string;
-  es: string;
   pt: string;
+  /** Una o varias traducciones. */
+  es: string[];
+  /** Aclara la traducción si es ambigua. */
+  pista: string;
+  tipo: string;
+  genero: string;
+  /** Plurales, femeninos y conjugaciones que cuentan como la misma palabra. */
+  formas: string[];
+  seDice: string;
+  parecido: string;
+  /** Nombres de las normas que sigue. */
+  norma: string[];
   punto: number;
-  norma: string;
+  orden: number;
+  bloques: Par[];
+  revision: Revision;
 }
 
 export interface Norma {
   id: string;
+  /** Su nombre, por ejemplo «ch → it». Es el que llevan las palabras. */
   regla: string;
   explicacion: string;
+  ejemplos: Par[];
+  irregulares: Par[];
+  punto: number;
+  revision: Revision;
 }
 
-export interface Ejemplo {
+export interface Ejemplo extends Par {
   id: string;
   palabra: string;
-  pt: string;
-  es: string;
+  /** Como se oye al hablar, si es distinto. */
+  hablada: string;
 }
 
+/** Un tiempo de un verbo. El verbo es una palabra, y sus estrellas son las de la palabra. */
 export interface Verbo {
   id: string;
-  es: string;
-  pt: string;
+  palabra: string;
+  verbo: string;
+  es: string[];
+  tiempo: string;
   eu: string;
   voce: string;
-  nos: string;
   voces: string;
+  nos: string;
+  irregular: boolean;
   punto: number;
+  revision: Revision;
 }
 
 export interface Estructura {
   id: string;
   titulo: string;
   linea: string;
-  tabla: string[][];
-  error: string;
   punto: number;
+  cabecera: string[];
+  filas: string[][];
+  ejemplos: Par[];
+  errores: { mal: string; bien: string; nota: string }[];
+  seOye: string;
+  notas: string[];
+  revision: Revision;
 }
 
 export interface Contenido {

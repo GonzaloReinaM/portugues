@@ -1,0 +1,145 @@
+import { describe, expect, it } from 'vitest';
+import { convertirMaterial, MATERIAL } from './convertir-material.mjs';
+import { escribirCsv, leerCsv } from './csv.mjs';
+import { leerGramatica } from './gramatica-md.mjs';
+import { paraLaApp } from './para-la-app.mjs';
+import { seleccionar } from './seleccionar.mjs';
+import { COLUMNAS, validar } from './validar.mjs';
+
+const fila = (tabla, campos) => ({ ...Object.fromEntries(MATERIAL[tabla].map((c) => [c, ''])), ...campos });
+const PAGINA = `# Gramática
+
+## 1. Pronombres
+
+Para decir quién.
+
+| Quién | Delante | Con com |
+|---|---|---|
+| yo | me | comigo |
+|  | te | contigo |
+
+- **Eu te ajudo.** Te ayudo.
+
+**Error típico**
+
+- Mal: Com mim. · Bien: **Comigo.** Va junto.
+- Mal: Ajudo-te · Bien: **Eu te ajudo**
+
+**Cómo se oye.** Te suena «chi».
+
+Otra nota.
+
+Fuente: memoria
+`;
+const PAGINAS = { 'gramatica-punto-01.md': leerGramatica(PAGINA) };
+const material = () => ({
+  palabras: [
+    fila('palabras', { id: 'w1', pt: 'conta', es: 'cuenta / nota, larga', pista: 'bar', tipo: 'sustantivo', genero: 'f', formas: 'conta|contas', puesto_uso: '9', parecido: 'con norma', punto: '1', frase_pt: 'A conta, por favor', frase_es: 'La cuenta, por favor', bloques: 'a conta = la cuenta|por conta = por cuenta', se_dice: 'cõta', forma_hablada: 'A conta, faz favor', fuente: 'lista', estado: 'dudosa' }),
+    fila('palabras', { id: 'w2', pt: 'ser', es: 'ser', punto: '2', estado: 'sin revisar' }),
+    fila('palabras', { id: 'w3', pt: 'copo', es: 'vaso', punto: '9', estado: 'sin revisar' }),
+  ],
+  'frases-por-norma': [fila('frases-por-norma', { id: 'n0001', pt: 'dente', es: 'diente', punto: '1', parecido: 'con norma', estado: 'sin revisar' })],
+  verbos: [fila('verbos', { id_palabra: 'w2', verbo: 'ser', es: 'ser', tiempo: 'presente', eu: 'sou', voce: 'é', voces: 'são', nos: 'somos', irregular: 'si', se_ensena_en_punto: '1', fuente: 'x', estado: 'sin revisar; una nota' })],
+  normas: [fila('normas', { id: 'n01', regla: 'El ue suele ser o', punto: '1', ejemplos: 'puerta > porta; nuevo > novo', excepciones: 'pues > pois', fuente: 'x', estado: 'sin revisar' })],
+  estructuras: [fila('estructuras', { id: 'g01', nombre: 'Pronombres', punto: '1', linea_uso: 'Para decir quién.', pagina: 'gramatica-punto-01.md, página 1', error_tipico: 'Mal: Com mim. Bien: Comigo. / Mal: Ajudo-te Bien: Eu te ajudo', fuente: 'y', estado: 'sin revisar' })],
+  valoracion: [fila('valoracion', { pt: 'conta', norma: 'ue->o, -ón/-o->-ão' })],
+  añadidas: [fila('añadidas', { pt: 'ser' })],
+  'por-norma': [fila('por-norma', { pt: 'dente', norma: 'ie->e' })],
+});
+const convertir = (cambio = () => undefined) => {
+  const m = material();
+  cambio(m);
+  return convertirMaterial(m, PAGINAS);
+};
+
+describe('convertir el material', () => {
+  it('llega entero hasta la app', () => {
+    const { palabras, ejemplos, verbos, normas, gramatica } = paraLaApp(convertir((m) => { m.palabras.forEach((p) => { p.fuente = 'lista'; }); }));
+    expect(palabras.find((p) => p.id === 'w1')).toEqual({
+      id: 'w1', pt: 'conta', es: ['cuenta', 'nota, larga'], pista: 'bar', tipo: 'sustantivo', genero: 'f', formas: ['conta', 'contas'],
+      parecido: 'con norma', punto: 1, orden: NaN, norma: ['ue → o', '-ón → -ão'], seDice: 'cõta', revision: 'dudosa',
+      bloques: [{ pt: 'a conta', es: 'la cuenta' }, { pt: 'por conta', es: 'por cuenta' }],
+    });
+    expect(ejemplos).toEqual([{ id: 'w1-f1', palabra: 'w1', pt: 'A conta, por favor', es: 'La cuenta, por favor', hablada: 'A conta, faz favor' }]);
+    expect(verbos).toEqual([{
+      id: 'w2-presente', palabra: 'w2', verbo: 'ser', es: ['ser'], tiempo: 'presente', eu: 'sou', voce: 'é', voces: 'são', nos: 'somos',
+      irregular: true, punto: 1, revision: 'sin revisar',
+    }]);
+    expect(normas).toEqual([{
+      id: 'n01', regla: 'ue → o', explicacion: 'El ue suele ser o', punto: 1, revision: 'sin revisar',
+      ejemplos: [{ es: 'puerta', pt: 'porta' }, { es: 'nuevo', pt: 'novo' }], irregulares: [{ es: 'pues', pt: 'pois' }],
+    }]);
+    expect(gramatica).toEqual([{
+      id: 'g01', titulo: 'Pronombres', linea: 'Para decir quién.', punto: 1, revision: 'sin revisar',
+      cabecera: ['Quién', 'Delante', 'Con com'], filas: [['yo', 'me', 'comigo'], ['', 'te', 'contigo']],
+      ejemplos: [{ pt: 'Eu te ajudo.', es: 'Te ayudo.' }], seOye: 'Te suena «chi».', notas: ['Otra nota.'],
+      errores: [{ mal: 'Com mim.', bien: 'Comigo.', nota: 'Va junto.' }, { mal: 'Ajudo-te', bien: 'Eu te ajudo', nota: '' }],
+    }]);
+  });
+  it('las palabras de más de cada norma no chocan con las normas', () => {
+    expect(convertir().palabras.map((p) => p.id)).toEqual(['w1', 'w2', 'w3', 'wn0001']);
+  });
+  it.each([
+    ['una columna desconocida', (m) => { m.palabras.forEach((p) => { p.nueva = ''; }); }, 'palabras.csv: sobra "nueva"'],
+    ['una columna que falta', (m) => { m.verbos.forEach((v) => { delete v.nos; }); }, 'verbos.csv: falta "nos"'],
+    ['una norma sin nombre conocido', (m) => { m.valoracion[0].norma = 'zz->a'; }, 'zz->a'],
+    ['una palabra con norma que no dice cuál', (m) => { m.valoracion[0].norma = ''; }, 'no dice cuál'],
+    ['una revisión desconocida', (m) => { m.palabras[0].estado = 'quizá'; }, 'quizá'],
+    ['una frase a medias', (m) => { m.palabras[0].frase_es = ''; }, 'incompleta'],
+    ['un campo que no vuelve igual', (m) => { m.normas[0].ejemplos = 'puerta = porta'; }, 'se pierde "ejemplos"'],
+    ['una página que no existe', (m) => { m.estructuras[0].pagina = 'gramatica-punto-01.md, página 7'; }, 'no encuentro la página'],
+    ['un error típico distinto en la tabla y en la página', (m) => { m.estructuras[0].error_tipico = 'Mal: x Bien: y'; }, 'errores típicos'],
+  ])('para con %s', (_caso, cambio, mensaje) => {
+    expect(() => convertir(cambio)).toThrow(mensaje);
+  });
+  it('una línea que no sabe leer en una página lo para', () => {
+    expect(() => leerGramatica('## 1. A\n\nLínea.\n\n**Otra cosa**\n')).toThrow('no sé leer');
+    expect(() => leerGramatica('## 1. A\n\nLínea.\n\n| a | b |\n|---|---|\n| c |\n')).toThrow('no tiene 2 columnas');
+  });
+});
+
+describe('elegir lo que va en la app', () => {
+  const nada = { palabrasHastaPunto: 0, palabras: [], normas: [], gramatica: [] };
+  const vacio = { palabras: [], ejemplos: [], verbos: [], normas: [], gramatica: [] };
+  it('hasta un punto, a mano o porque ya se publicó', () => {
+    const van = (s, registro = new Map()) => seleccionar(convertir(), vacio, { ...nada, ...s }, registro).palabras.map((p) => p.id);
+    expect(van({})).toEqual([]);
+    expect(van({ palabrasHastaPunto: 1 })).toEqual(['w1', 'wn0001']);
+    expect(van({ palabras: ['w2'] }, new Map([['w3', 'copo']]))).toEqual(['w2', 'w3']);
+  });
+  it('cada verbo y cada frase van con su palabra', () => {
+    const n = seleccionar(convertir(), vacio, { ...nada, palabras: ['w2'] }, new Map());
+    expect([n.verbos.length, n.ejemplos.length]).toEqual([1, 0]);
+  });
+  it('conserva lo que no sale del material, el orden y lo retirado', () => {
+    const actual = { ...vacio, palabras: [{ id: 'x1', orden: '1', estado: 'retirada' }, { id: 'w3', orden: '2', es: 'viejo', estado: 'retirada' }] };
+    const { palabras } = seleccionar(convertir(), actual, { ...nada, palabrasHastaPunto: 1 }, new Map([['w3', 'copo']]));
+    expect(palabras.map((p) => [p.id, p.orden, p.estado])).toEqual(
+      [['x1', '1', 'retirada'], ['w3', '2', 'retirada'], ['w1', '3', 'activa'], ['wn0001', '4', 'activa']]);
+    expect(palabras[1].es).toBe('vaso');
+  });
+});
+
+describe('validar y escribir', () => {
+  const elegido = () => seleccionar(convertir(), { palabras: [], ejemplos: [], verbos: [], normas: [], gramatica: [] },
+    { palabrasHastaPunto: 9, palabras: [], normas: ['n01'], gramatica: ['g01'] }, new Map());
+  it('lo convertido pasa el validador también después de escribirlo', () => {
+    const { gramatica, ...tablas } = elegido();
+    const leidas = Object.fromEntries(Object.entries(COLUMNAS).map(([n, c]) => [n, leerCsv(escribirCsv(c, tablas[n]))]));
+    expect(validar({ ...leidas, gramatica })).toEqual([]);
+    expect(leidas.palabras[0]).toMatchObject({ es: 'cuenta|nota, larga', orden: '1' });
+  });
+  it.each([
+    ['norma que no existe', (t) => { t.palabras[0].norma = 'zz'; }, 'la norma "zz" no existe'],
+    ['traducciones con barra', (t) => { t.palabras[0].es = 'a / b'; }, 'se separan con |'],
+    ['bloque sin traducción', (t) => { t.palabras[0].bloques = 'a conta'; }, 'bloque mal escrito'],
+    ['dos palabras iguales', (t) => { t.palabras[1].pt = 'conta'; }, '"conta" ya es w1'],
+    ['verbo sin su palabra', (t) => { t.verbos[0].palabra = 'w99'; }, 'la palabra w99 no existe'],
+    ['fila de gramática corta', (t) => { t.gramatica[0].filas[0] = ['yo']; }, 'otro número de columnas'],
+  ])('avisa de %s', (_caso, romper, mensaje) => {
+    const t = Object.fromEntries(Object.entries(COLUMNAS).map(([n, c]) => [n, leerCsv(escribirCsv(c, elegido()[n]))]));
+    const tablas = { ...t, gramatica: structuredClone(elegido().gramatica) };
+    romper(tablas);
+    expect(validar(tablas).join()).toContain(mensaje);
+  });
+});

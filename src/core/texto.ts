@@ -7,5 +7,8 @@ export const sinTildes = (s: string): string =>
     marca === CEDILLA || (marca === VIRGULILLA && todo[i - 1] === 'n') ? marca : '',
   );
 
+/** Las traducciones de una palabra, para enseñarlas. */
+export const traduccion = (p: { es: readonly string[] }): string => p.es.join(' / ');
+
 /** Para buscar: sin mayúsculas ni ninguna marca, tampoco ç ni ñ. */
 export const paraBuscar = (s: string): string => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
