@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import type { Contenido, Estado } from '../src/core/tipos';
 import generado from '../src/generado/contenido.json' with { type: 'json' };
-import { bajarCopia, boton, campo, conProgreso, darPorVistas, hastaLaPregunta, pocoContraste, practicar, test } from './comun';
+import { bajarCopia, boton, campo, conProgreso, darPorVistas, pocoContraste, practicar, test } from './comun';
 
 const { palabras } = generado as Contenido;
 const enInicio = (page: Page) => expect(page.getByRole('heading', { name: 'Inicio' })).toBeVisible();
@@ -55,7 +55,8 @@ test('salgo a mitad, cierro, y sigo donde iba', async ({ page, context }) => {
   await boton(otra, 'Salir').click();
   await boton(otra, 'Solo nuevas').waitFor({ state: 'detached' });
   await boton(otra, 'Repasar flojas').click();
-  await hastaLaPregunta(otra);
+  // Las de cero empiezan por un test.
+  await expect(otra.locator('.ejercicio').getByText(/^Quedan? \d/)).toBeVisible();
   const copia = await bajarCopia(otra);
   const tandas = copia.split('\n').filter((l) => l.includes('"cola"')).map((l) => JSON.parse(l) as { fin?: string });
   expect(tandas.filter((x) => !x.fin)).toHaveLength(1);

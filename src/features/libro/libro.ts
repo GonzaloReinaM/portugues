@@ -27,9 +27,11 @@ interface Entorno {
   /** El diccionario grande. Se carga al buscar. */
   grande: () => Promise<Grande>;
   practicar: (punto: number) => void;
+  /** Una página de gramática. */
+  practicarPagina: (id: string) => void;
 }
 
-export async function pantallaLibro({ contenido, diccionario, fichas, almacen, nota, alFallar, color, buscando, practicar, grande }: Entorno): Promise<HTMLElement> {
+export async function pantallaLibro({ contenido, diccionario, fichas, almacen, nota, alFallar, color, buscando, practicar, practicarPagina, grande }: Entorno): Promise<HTMLElement> {
   const estados = new Map((await almacen.estados()).map((e) => [e.id, e]));
   const ahora = new Date().toISOString();
   const cuerpo = el('div');
@@ -58,7 +60,8 @@ export async function pantallaLibro({ contenido, diccionario, fichas, almacen, n
 
   const estrellas = (id: string): HTMLElement => estrellasDe(id, estados.get(id), guardar, alFallar);
   const verbo = (v: Verbo): HTMLElement => paginaVerbo(v, estrellas(v.id));
-  const pagina = (g: Estructura): HTMLElement => plegado(g.titulo, () => [estrellas(g.id), paginaGramatica(g, fichas.texto)]);
+  const pagina = (g: Estructura): HTMLElement => plegado(g.titulo, () => [
+    estrellas(g.id), boton(t('libro.practicar'), () => { practicarPagina(g.id); }), paginaGramatica(g, fichas.texto)]);
 
   const vistas: Record<Vista, () => Node[]> = {
     vocabulario: () => [

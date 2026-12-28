@@ -114,6 +114,20 @@ export async function conProgreso(page: Page, estados: Estado[], mas: Partial<Da
   await boton(page, 'Inicio').click();
 }
 
+/** Escribe y comprueba. */
+export async function responder(page: Page, escrito: string): Promise<void> {
+  await campo(page).fill(escrito);
+  await boton(page, 'Comprobar').click();
+}
+
+/** Abre la app cortada de internet, ya con todo guardado. */
+export async function abrirSinRed(page: Page): Promise<void> {
+  await page.goto('./');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.context().setOffline(true);
+  await page.reload();
+}
+
 /** Textos con menos de 4,5 de contraste con su fondo. */
 export const pocoContraste = (page: Page) => page.evaluate(() => {
   const partes = (c: string) => (c.match(/[\d.]+/g) ?? []).map(Number);

@@ -6,13 +6,19 @@ import type { EnTanda } from './orden';
 import { traduccion } from './texto';
 import type { Contenido, Estructura, Norma, Palabra, Respuesta, Tanda } from './tipos';
 
-export type Modo = 'escribir' | 'memorizar' | 'frases' | 'gramatica' | 'normas';
+export type Modo = 'escribir' | 'memorizar' | 'frases' | 'gramatica' | 'normas' | 'flojas';
+/** Los que preguntan siempre de la misma forma. */
+type Suelto = Exclude<Modo, 'flojas'>;
 
 export interface Pregunta extends EnTanda {
   /** Lo que se compara con lo escrito. En un hueco, solo lo que falta. */
   palabra: Palabra;
   /** La frase con su hueco, partida por él. */
   hueco?: string[];
+  /** Se elige entre cuatro. */
+  test?: boolean;
+  /** Al mezclar ejercicios, de cuál es esta. */
+  ejercicio?: Respuesta['ejercicio'];
   /** Se escribe la frase entera. */
   entera?: Entera;
   /** De dónde sale, para enseñarlo entero: su palabra, su verbo o su página de gramática. */
@@ -63,7 +69,7 @@ function deNormas({ normas, palabras }: Contenido, frases: readonly Pregunta[]):
     })));
 }
 
-export function crearPreguntas(c: Contenido): Record<Modo, Pregunta[]> {
+export function crearPreguntas(c: Contenido): Record<Suelto, Pregunta[]> {
   const palabras = c.palabras.map(dePalabra);
   const entera = crearEnteras(c);
   const porId = new Map(c.palabras.map((p) => [p.id, p]));
@@ -101,7 +107,7 @@ export function crearPreguntas(c: Contenido): Record<Modo, Pregunta[]> {
 }
 
 /** Cada palabra o estructura una vez, para elegir entre ellas. */
-const elementos = (preguntas: readonly Pregunta[]) =>
+export const elementos = (preguntas: readonly Pregunta[]) =>
   [...new Map(preguntas.map((p) => [p.elemento, p])).values()].map((p) => ({ id: p.elemento, punto: p.punto, orden: p.orden, es: p.palabra.es }));
 
 /** Lo que se pide a mano. Una lista vacía es que da igual. */
@@ -126,7 +132,7 @@ export function cuantasHay(preguntas: readonly Pregunta[], filtro: Filtro, { est
 }
 
 /** Qué palabras o estructuras tocan en un ejercicio. Los huecos de palabras solo llevan las que ya se han visto. */
-export function tocan(modo: Exclude<Modo, 'normas'>, que: Que, preguntas: readonly Pregunta[], progreso: Progreso, ahora: string, filtro?: Filtro): string[] {
+export function tocan(modo: Exclude<Suelto, 'normas'>, que: Que, preguntas: readonly Pregunta[], progreso: Progreso, ahora: string, filtro?: Filtro): string[] {
   if (filtro) return elegir('seguir', elementos(preguntas), progreso, ahora, nivelesDe(filtro)).map((p) => p.id);
   const de = (q: Que): string[] => elegir(q, elementos(preguntas), progreso, ahora).map((p) => p.id);
   if (modo === 'frases') return de('flojas');
@@ -156,8 +162,8 @@ export const ultimaDe = (p: Pregunta, respuestas: readonly Respuesta[]): Respues
   respuestas.findLast((r) => (r.frase ?? r.elemento) === p.id);
 
 /** El ejercicio de una tanda guardada, si aún existe. */
-export const modoDe = ({ ejercicio }: Tanda): Modo | undefined =>
-  (['escribir', 'memorizar', 'frases', 'gramatica', 'normas'] as const).find((m) => m === ejercicio);
+export const modoDe = ({ ejercicio, material }: Tanda): Modo | undefined => (material === 'flojas' ? material
+  : (['escribir', 'memorizar', 'frases', 'gramatica', 'normas'] as const).find((m) => m === ejercicio));
 
 /** Las de un grupo de normas: primero las falladas la última vez, después las que hace más que no salen, y las demás al azar. De cada pareja, una. */
 export function tocanDeNormas(
@@ -171,7 +177,7 @@ export function tocanDeNormas(
     .filter((p, i, todas) => todas.findIndex((otra) => otra.deNorma?.par === p.deNorma?.par) === i);
 }
 
-const seEntiende = ({ entera }: Pregunta, vistas: ReadonlySet<string>): boolean =>
+export const seEntiende = ({ entera }: Pregunta, vistas: ReadonlySet<string>): boolean =>
   entera !== undefined && entera.palabras.every((x) => vistas.has(x.id) || x.parecido !== 'distinta');
 
 /**

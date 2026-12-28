@@ -1,5 +1,5 @@
 import { NIVELES } from '../../core/elegir';
-import { cuantasHay, type Filtro, type Modo, type Pregunta } from '../../core/preguntas';
+import { cuantasHay, type Filtro, type Pregunta } from '../../core/preguntas';
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
@@ -8,7 +8,7 @@ import { boton, el } from '../../ui/el';
 const MODOS = ['escribir', 'memorizar', 'frases', 'gramatica'] as const;
 
 export interface Eleccion extends Filtro {
-  modo: Exclude<Modo, 'normas'>;
+  modo: (typeof MODOS)[number];
 }
 
 /** Con una lista vacía da igual cuál. Tocar una la pone o la quita. */
@@ -16,7 +16,7 @@ const alternar = <T>(lista: readonly T[], x: T): T[] => (lista.includes(x) ? lis
 
 /** Qué ejercicio, de qué puntos y con qué estrellas. Dice cuántas hay antes de empezar. */
 export async function pantallaElegir(
-  preguntas: Record<Modo, Pregunta[]>, inicial: Eleccion, almacen: Almacen, nota: HTMLElement, empezar: (e: Eleccion) => void,
+  preguntas: Record<Eleccion['modo'], Pregunta[]>, inicial: Eleccion, almacen: Almacen, nota: HTMLElement, empezar: (e: Eleccion) => void,
 ): Promise<HTMLElement> {
   const estados = await almacen.estados();
   const puntos = [...new Set(MODOS.flatMap((m) => preguntas[m].map((p) => p.punto)))].sort((a, b) => a - b);

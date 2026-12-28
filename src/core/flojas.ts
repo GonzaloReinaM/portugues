@@ -1,0 +1,82 @@
+// Practicar lo flojo: a cada palabra, el ejercicio que piden sus estrellas, con lo que ya hay en el curso.
+import { elegir, FLOJAS, nivelDe, type Nivel, type Progreso } from './elegir';
+import { elementos, seEntiende, type Pregunta } from './preguntas';
+import type { Texto } from './textos';
+
+/** Todo lo que puede salir. Las frases de los textos van sueltas; en los chats, solo las que se escriben. */
+export function crearFlojas({ escribir, frases, gramatica }: Record<'escribir' | 'frases' | 'gramatica', Pregunta[]>, textos: readonly Texto[]): Pregunta[] {
+  const deTextos = textos.flatMap(({ tipo, frases: suyas }) => suyas.filter((f) => f.quien !== 'otro').flatMap(({ id, pt, es, entera }): Pregunta[] => {
+    const [palabra] = entera.palabras;
+    if (!palabra) return [];
+    const { punto, orden } = palabra;
+    return [{
+      id, elemento: id, ejercicio: tipo === 'chat' ? 'chats' : 'textos', ensenar: false, entera, de: palabra, punto, orden,
+      palabra: { ...palabra, pt, es: [es], pista: '', formas: [] },
+    }];
+  }));
+  return [
+    ...escribir,
+    ...escribir.map((p): Pregunta => ({ ...p, id: `${p.id}-test`, ensenar: false, test: true, ejercicio: 'memorizar' })),
+    ...frases.map((p): Pregunta => ({ ...p, ejercicio: 'frases' })),
+    ...gramatica.map((p): Pregunta => ({ ...p, ejercicio: 'gramatica' })),
+    ...deTextos,
+  ];
+}
+
+const lleva = (p: Pregunta, id: string): boolean => p.entera?.palabras.some((x) => x.id === id) ?? false;
+
+interface Lo {
+  preguntas: readonly Pregunta[];
+  progreso: Progreso;
+  ahora: string;
+  /** Las que se piden a mano. Sin ellas, las flojas que tocan. */
+  de?: readonly string[] | undefined;
+}
+
+/** Las palabras y estructuras que se van a practicar. */
+export const cualesFlojas = ({ preguntas, progreso, ahora, de }: Lo): readonly string[] =>
+  de ?? elegir('flojas', elementos(preguntas.filter((p) => !p.entera && !p.test && (!p.hueco || p.ejercicio === 'gramatica'))), progreso, ahora).map((p) => p.id);
+
+/** Todo lo que podría salir con esas, para saber cuándo salió por última vez. */
+export const candidatas = (preguntas: readonly Pregunta[], ids: readonly string[]): Pregunta[] =>
+  preguntas.filter((p) => ids.some((id) => p.elemento === id || lleva(p, id)));
+
+/** `ultima` dice cuándo salió una pregunta, o nada si no ha salido. */
+export function elegirFlojas(lo: Lo, ultima: (p: Pregunta) => string): Pregunta[] {
+  const { preguntas, progreso: { estados }, ahora, de } = lo;
+  const estadoDe = new Map(estados.map((e) => [e.id, e]));
+  const vistas = new Set(estadoDe.keys());
+  const nivel = (id: string): Nivel => nivelDe(estadoDe.get(id), ahora);
+  const tope = Math.max(0, ...preguntas.filter((p) => vistas.has(p.id)).map((p) => p.punto));
+  const otrasFlojas = (p: Pregunta, id: string): number => p.entera?.palabras.filter((x) => x.id !== id && FLOJAS.includes(nivel(x.id))).length ?? 0;
+
+  /** Por tipo de ejercicio. En cada uno, primero las que no han salido y, de ellas, las que llevan menos palabras flojas aparte de esta. */
+  function tipos(id: string): Pregunta[][] {
+    const suyas = preguntas.filter((p) => p.elemento === id && !p.entera);
+    const ordenadas = (lista: Pregunta[]): Pregunta[] =>
+      lista.toSorted((a, b) => ultima(a).localeCompare(ultima(b)) || otrasFlojas(a, id) - otrasFlojas(b, id));
+    const huecos = ordenadas(suyas.filter((p) => p.hueco));
+    const escribir = suyas.filter((p) => !p.hueco && !p.test);
+    // Una estructura solo tiene huecos.
+    if (!escribir.length) return huecos.map((p) => [p]);
+    const enteras = ordenadas(preguntas.filter((p) => lleva(p, id) && seEntiende(p, vistas)
+      && p.entera?.palabras.every((x) => vistas.has(x.id) || x.punto <= tope)));
+    const van = { nueva: [escribir, huecos], 0: [suyas.filter((p) => p.test), escribir], 1: [escribir, huecos], 2: [enteras, huecos], 3: [enteras] }[nivel(id)]
+      .filter((lista) => lista.length);
+    return van.length ? van : [escribir];
+  }
+
+  const primeras: Pregunta[] = [];
+  const despues: Pregunta[] = [];
+  const van = (id: string): boolean => primeras.some((p) => lleva(p, id));
+  for (const id of cualesFlojas(lo)) {
+    const [una, ...otras] = tipos(id).flatMap(([p]) => (p ? [p] : []));
+    if (!una) continue;
+    // Pedida a mano sale de varias formas. Con cero, el test y al final se escribe.
+    if (de ?? nivel(id) === 0) {
+      primeras.push(una);
+      despues.push(...otras.slice(0, 2));
+    } else if (!van(id)) primeras.push([una, ...otras].reduce((a, b) => (ultima(b) < ultima(a) ? b : a)));
+  }
+  return [...primeras, ...despues];
+}

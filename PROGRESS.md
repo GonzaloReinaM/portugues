@@ -5,6 +5,7 @@ Construidos seguidos, a petición del usuario, el 28 al 33, el uso diario entero
 Después, también seguidos, el 34, huecos en frases, el 48 y el 49, Memorizar, el 57, verbos y gramática, y del 40 las ocho páginas de gramática del punto 1. Del 47 están los botones de ejercicio en Inicio, pero aún no se elige de dónde ni cuáles.
 En la 0.6.15, el 41, las 42 expresiones del punto 1, y el 55 y el 56, las normas con su doble resultado. En la 0.6.17 se preguntan en las dos direcciones, con frases en todo mezclado, y la palabra fallada pasa a la lista general.
 En la 0.6.18, del 50 al 54: las frases enteras, con las 76 del punto 1 que solo llevan palabras conocidas, y al acabar de memorizar.
+En la 0.6.22, el 65: repasar flojas da a cada una el ejercicio de sus estrellas, y cada página de gramática del Libro tiene Practicar.
 En la 0.6.21, el 43 y el 44: buscador con las formas de los dos idiomas y un diccionario de 5.033 palabras.
 En la 0.6.20, el 47: elegir ejercicio, de qué puntos y con qué estrellas, y practicar un punto desde el Libro.
 En la 0.6.19, del 59 al 64: textos en las dos direcciones y chats, con dos de cada del punto 1.

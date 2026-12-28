@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { anotar, bajarCopia, elegirCopia, pocoContraste, sustituir, test } from './comun';
+import { abrirSinRed, anotar, bajarCopia, elegirCopia, pocoContraste, sustituir, test } from './comun';
 
 test('busco, toco una palabra, hago copia y la recupero', async ({ page }) => {
   await page.goto('./');
@@ -25,11 +25,8 @@ test('busco, toco una palabra, hago copia y la recupero', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Sustituir' })).toHaveCount(0);
 });
 
-test('sin red busco una que no está en el curso, y sale marcada como sin revisar', async ({ page, context }) => {
-  await page.goto('./');
-  await page.evaluate(() => navigator.serviceWorker.ready);
-  await context.setOffline(true);
-  await page.reload();
+test('sin red busco una que no está en el curso, y sale marcada como sin revisar', async ({ page }) => {
+  await abrirSinRed(page);
   await page.getByRole('button', { name: 'Libro' }).click();
   await page.getByRole('searchbox').fill('cuchillo');
   await expect(page.getByRole('heading', { name: 'Diccionario' })).toBeVisible();

@@ -47,7 +47,9 @@ export function cambiosDe(
   const elegido = dedo ? 'dedo' : arreglo?.motivo;
   // En las normas lo acertado es práctica. Una palabra del curso fallada pasa a la lista general, y se sabe porque lleva `frase`.
   const enNormas = respuesta.ejercicio === 'normas';
-  const repetida = esPractica(tanda, elemento) || (enNormas && !(mal && respuesta.frase));
+  // Al mezclar ejercicios, el test es para recordarla: cuenta cuando se escribe.
+  const enTest = respuesta.ejercicio === 'memorizar' && tanda.ejercicio !== 'memorizar';
+  const repetida = enTest || esPractica(tanda, elemento) || (enNormas && !(mal && respuesta.frase));
 
   function estadoNuevo(): Estado | undefined {
     if (repetida) return estrellas === undefined ? previo : ponerAMano(elemento, previo, estrellas);

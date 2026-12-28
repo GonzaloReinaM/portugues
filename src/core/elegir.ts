@@ -12,7 +12,8 @@ export type Que = 'seguir' | 'flojas' | 'nuevas';
 /** Cómo se lleva una palabra, para pedirla. */
 export const NIVELES = ['nueva', 0, 1, 2, 3] as const;
 export type Nivel = (typeof NIVELES)[number];
-const FLOJAS: readonly Nivel[] = [0, 1, 2];
+/** Las de 0, 1 y 2. */
+export const FLOJAS: readonly Nivel[] = [0, 1, 2];
 
 /** Un verde que se ha enfriado ya cuenta como 2. */
 export const nivelDe = (estado: Estado | undefined, ahora: string): Nivel => (estado ? alDia(estado, ahora).estrellas : 'nueva');

@@ -2,7 +2,7 @@ import { expect, type Page } from '@playwright/test';
 import { crearTextos, pasosDe, type Texto } from '../src/core/textos';
 import type { Contenido, Estado } from '../src/core/tipos';
 import generado from '../src/generado/contenido.json' with { type: 'json' };
-import { bajarCopia, boton, campo, conProgreso, pocoContraste, test } from './comun';
+import { bajarCopia, boton, campo, conProgreso, pocoContraste, responder, test } from './comun';
 
 const curso = generado as Contenido;
 const textos = crearTextos(curso);
@@ -13,10 +13,6 @@ const uno = (tipo: Texto['tipo']): Texto => {
 };
 const idDe = (pt: string): string => curso.palabras.find((p) => p.pt === pt)?.id ?? '';
 const enCaja = (page: Page, texto: Texto) => page.locator('.caja').filter({ hasText: texto.titulo });
-const responder = async (page: Page, escrito: string): Promise<void> => {
-  await campo(page).fill(escrito);
-  await boton(page, 'Comprobar').click();
-};
 const estrellasDe = (copia: string): Map<string, number> => new Map(copia.split('\n').filter((l) => l.includes('"estrellas"'))
   .map((l) => JSON.parse(l) as Estado).map((e) => [e.id, e.estrellas]));
 

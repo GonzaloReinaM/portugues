@@ -45,6 +45,7 @@ interface Entorno extends Pick<Pedido, 'de' | 'filtro'> {
   grupo?: string | undefined;
   /** Sigue con esas palabras en frases. */
   enFrases: (de: string[]) => void;
+  flojas: () => void;
   alFallar: (e: unknown) => void;
 }
 
@@ -82,8 +83,8 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
     const nueva = await nuevaTanda(pedido, cuales);
     if (!nueva) {
       const { rojo, amarillo } = contar(palabras, progreso.estados, new Date().toISOString());
-      const flojas = modo === 'escribir' && !entorno.filtro && que !== 'flojas' && rojo + amarillo > 0;
-      caja.replaceChildren(...sinNada(t(entorno.filtro ? 'libro.vacio' : `nada.${modo === 'escribir' ? que : modo}`), cabecera, entorno.salir, flojas ? () => { empezar('flojas').catch(alFallar); } : undefined));
+      const flojas = modo === 'escribir' && !entorno.filtro && rojo + amarillo > 0;
+      caja.replaceChildren(...sinNada(t(entorno.filtro ? 'libro.vacio' : `nada.${modo === 'escribir' ? que : modo}`), cabecera, entorno.salir, flojas ? entorno.flojas : undefined));
       return;
     }
     tanda = nueva;
@@ -117,7 +118,7 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
         vistas.add(pregunta.elemento);
         pintar();
       }));
-    } else if (tanda.fase === 'rondas' && aciertos < MEMORIZAR.test) {
+    } else if (pregunta.test || (tanda.fase === 'rondas' && aciertos < MEMORIZAR.test)) {
       caja.replaceChildren(...cuatro({
         pregunta, palabras, quedan, cabecera, alFallar, delPortugues: aciertos === 0, seguir: pintar, guardar: (elegida) => guardarElegida(pregunta, elegida),
       }));
@@ -136,7 +137,7 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
   }
 
   const respuestaDe = (p: Pregunta, escrito: string, resultado: Respuesta['resultado']): Respuesta => ({
-    ...almacen.origen(__VERSION__), ejercicio: tanda.ejercicio, elemento: p.elemento, ...(p.id !== p.elemento && { frase: p.id }),
+    ...almacen.origen(__VERSION__), ejercicio: p.ejercicio ?? tanda.ejercicio, elemento: p.elemento, ...(p.id !== p.elemento && !p.test && { frase: p.id }),
     es: traduccion(p.palabra), escrito, buena: p.palabra.pt, resultado,
   });
 
@@ -149,8 +150,8 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
   }
 
   async function acabar(): Promise<void> {
-    // Una que ya no esté en el curso se salta.
-    const falladas = preguntas.filter((p) => tanda.falladas.includes(p.id));
+    // Una que ya no esté en el curso se salta. Lo fallado en un test se repasa escribiendo.
+    const falladas = preguntas.filter((p) => !p.test && tanda.falladas.some((x) => x === p.id || x === `${p.id}-test`));
     const lista = await Promise.all(falladas.map(async (pregunta) => ({ pregunta, estado: await almacen.estado(pregunta.elemento) })));
     caja.replaceChildren(...finDeTanda(lista, {
       cabecera, almacen, alFallar, volver: entorno.salir,

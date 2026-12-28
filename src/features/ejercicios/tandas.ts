@@ -1,6 +1,7 @@
 import { MEMORIZAR, POR_TANDA } from '../../core/ajustes';
 import { empezarTanda } from '../../core/contestar';
 import type { Progreso, Que } from '../../core/elegir';
+import { candidatas, cualesFlojas, elegirFlojas } from '../../core/flojas';
 import { ordenar } from '../../core/orden';
 import { deFrases, filtrar, laMasAntigua, tocan, tocanDeNormas, ultimaDe, type Filtro, type Modo, type Pregunta } from '../../core/preguntas';
 import type { Tanda } from '../../core/tipos';
@@ -22,7 +23,7 @@ export interface Pedido {
 }
 
 /** De cada palabra o estructura que toca, la pregunta que hace más que no sale. */
-async function lasQueTocan({ modo, preguntas, almacen, que, grupo, progreso, de, vistas, filtro }: Pedido, fecha: string): Promise<Pregunta[]> {
+async function lasQueTocan(modo: Exclude<Modo, 'flojas'>, { preguntas, almacen, que, grupo, progreso, de, vistas, filtro }: Pedido, fecha: string): Promise<Pregunta[]> {
   if (modo === 'normas') {
     const con = await Promise.all(preguntas.map(async (pregunta) => ({ pregunta, ultima: ultimaDe(pregunta, await almacen.respuestasDe(pregunta.elemento)) })));
     return tocanDeNormas(con, grupo ?? '').slice(0, POR_TANDA);
@@ -38,13 +39,23 @@ async function lasQueTocan({ modo, preguntas, almacen, que, grupo, progreso, de,
   return (await Promise.all(suyas)).filter((p) => p !== undefined);
 }
 
+/** De lo flojo, a cada una lo suyo. */
+async function lasFlojas({ preguntas, almacen, progreso, de }: Pedido, ahora: string): Promise<Pregunta[]> {
+  const lo = { preguntas, progreso, ahora, de };
+  const posibles = [...new Set(candidatas(preguntas, cualesFlojas(lo)).map((p) => p.elemento))];
+  const respuestas = new Map(await Promise.all(posibles.map(async (id) => [id, await almacen.respuestasDe(id)] as const)));
+  return elegirFlojas(lo, (p) => ultimaDe(p, respuestas.get(p.elemento) ?? [])?.fecha ?? '');
+}
+
 /** Una tanda nueva con las que tocan o, al repasar, con las que se digan. Sin ninguna, nada. Lo fallado se repasa siempre escribiendo. */
 export async function nuevaTanda(pedido: Pedido, cuales?: Pregunta[]): Promise<Tanda | undefined> {
   const { modo, almacen, progreso, vistas, grupo } = pedido;
   const { id, fecha } = almacen.origen(__VERSION__);
-  const elegidas = cuales ?? await lasQueTocan(pedido, fecha);
+  const elegidas = cuales ?? await (modo === 'flojas' ? lasFlojas(pedido, fecha) : lasQueTocan(modo, pedido, fecha));
   if (!elegidas.length) return undefined;
   const cola = ordenar(elegidas, vistas).map((p) => p.id);
+  // Se guarda como escribir, y por el material se sabe que va mezclada.
+  if (modo === 'flojas') return { ...empezarTanda(id, 'escribir', cola, fecha, cuales && 'repaso'), material: modo };
   if (modo !== 'memorizar') return { ...empezarTanda(id, modo, cola, fecha, cuales && 'repaso'), ...(grupo && { material: grupo }) };
   if (cuales) return empezarTanda(id, 'escribir', cola, fecha, 'repaso');
   // Las que ya se conocen algo se saltan el test.

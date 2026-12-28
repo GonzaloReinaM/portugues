@@ -11,7 +11,9 @@ import { crearDetector } from '../core/detectar';
 import type { Color, Que } from '../core/elegir';
 import { crearGrande, type Grande } from '../core/buscar';
 import { crearDiccionario } from '../core/diccionario';
-import { crearPreguntas, modoDe, type Filtro, type Modo } from '../core/preguntas';
+import { FLOJAS } from '../core/elegir';
+import { crearFlojas } from '../core/flojas';
+import { crearPreguntas, cuantasHay, modoDe, type Filtro, type Modo } from '../core/preguntas';
 import { detalleDe } from '../core/texto';
 import { crearTextos, pasosDe, type Texto } from '../core/textos';
 import generado from '../generado/contenido.json';
@@ -62,13 +64,14 @@ async function arrancar(): Promise<void> {
   const diccionario = crearDiccionario(datos);
   let grande: Promise<Grande> | undefined;
   const detectar = crearDetector(datos, diccionario);
-  const preguntas = crearPreguntas(datos);
   const textos = crearTextos(datos);
+  const sueltas = crearPreguntas(datos);
+  const preguntas = { ...sueltas, flojas: crearFlojas(sueltas, textos) };
   const textoDe = ({ material }: Tanda): Texto | undefined => textos.find((x) => x.id === material);
-  const fichas = crearFichas(diccionario, almacen, alFallar);
   const nota = crearNota(almacen);
   arriba.append(nota.aviso);
   let actual: Pantalla | undefined;
+  const fichas = crearFichas(diccionario, almacen, alFallar);
   let turno = 0;
   /** Lo último que se eligió, mientras la app siga abierta. */
   let eleccion: Eleccion = { modo: 'escribir', puntos: [], niveles: [] };
@@ -79,6 +82,7 @@ async function arrancar(): Promise<void> {
     const vistas: Record<Pantalla, () => HTMLElement | Promise<HTMLElement>> = {
       inicio: () => pantallaInicio({
         palabras, almacen, nota: nota.icono,
+        flojasDe: (estados) => cuantasHay(preguntas.flojas, { puntos: [], niveles: FLOJAS }, { estados }, new Date().toISOString()),
         queHay: (tanda) => {
           const suyo = textoDe(tanda);
           const cual = modoDe(tanda);
@@ -103,6 +107,7 @@ async function arrancar(): Promise<void> {
           grande = undefined;
           throw e;
         })),
+        practicarPagina: (id) => { ir({ pantalla: 'ejercicios', modo: 'flojas', de: [id] }); },
         practicar: (punto) => {
           eleccion = { ...eleccion, puntos: [punto] };
           ir({ pantalla: 'elegir' });
@@ -124,7 +129,8 @@ async function arrancar(): Promise<void> {
       ejercicios: () => pantallaEjercicio({
         modo, preguntas: preguntas[modo], palabras, diccionario, detectar, almacen, fichas, nota: nota.icono, delante: (id) => { nota.delante(id); }, alFallar,
         que: sitio.que ?? 'seguir', grupo: sitio.grupo, de: sitio.de, filtro: sitio.filtro, parejas: datos.parejas,
-        // Es otra tanda en la misma pantalla.
+        // Son otra tanda en la misma pantalla.
+        flojas: () => { pintar({ pantalla: 'ejercicios', modo: 'flojas', que: 'flojas' }).catch(alFallar); },
         enFrases: (de) => { pintar({ pantalla: 'ejercicios', modo: 'frases', de }).catch(alFallar); }, salir: () => { ir({ pantalla: 'inicio' }); },
       }),
       ajustes: () => pantallaAjustes(almacen, nota.icono, alFallar),
