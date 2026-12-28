@@ -9,6 +9,7 @@ import { crearPanel } from '../ui/panel';
 export function crearNota(almacen: Almacen) {
   let pantalla = '';
   let elemento: string | undefined;
+  let alGuardar: (() => void) | undefined;
   const panel = crearPanel();
   const aviso = el('p', { className: 'gris', role: 'status' });
   const fallo = el('p', { role: 'alert' });
@@ -23,7 +24,7 @@ export function crearNota(almacen: Almacen) {
     guardar.disabled = true;
     fallo.textContent = '';
     almacen.guardarNota({ ...almacen.origen(__VERSION__), pantalla, texto, ...(elemento && { elemento }) })
-      .then(() => { campo.value = ''; aviso.textContent = t('nota.guardada'); panel.cerrar(); })
+      .then(() => { campo.value = ''; aviso.textContent = t('nota.guardada'); panel.cerrar(); alGuardar?.(); })
       .catch((error: unknown) => { fallo.textContent = t('error.guardar', { detalle: detalleDe(error) }); })
       .finally(() => { guardar.disabled = false; });
   };
@@ -37,7 +38,9 @@ export function crearNota(almacen: Almacen) {
   return {
     icono,
     aviso,
-    ir(nueva: string): void { pantalla = nueva; elemento = undefined; aviso.textContent = ''; },
+    ir(nueva: string): void { pantalla = nueva; elemento = undefined; alGuardar = undefined; aviso.textContent = ''; },
+    /** Lo que hace la pantalla de ahora al guardarse una. */
+    alGuardar(hacer: () => void): void { alGuardar = hacer; },
     /** La palabra que se tiene delante, si la hay. */
     delante(id?: string): void { elemento = id; },
   };

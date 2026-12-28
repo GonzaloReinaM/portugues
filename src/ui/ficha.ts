@@ -16,7 +16,7 @@ interface Vivo {
   respuestasDe: (id: string) => Promise<Respuesta[]>;
 }
 
-export function crearFichas(diccionario: Diccionario, vivo: Vivo, alFallar: (e: unknown) => void) {
+export function crearFichas(diccionario: Diccionario, vivo: Vivo, alFallar: (e: unknown) => void, practicar: (id: string) => (() => void) | undefined) {
   const panel = crearPanel();
   const caja = (...hijos: Node[]) => el('div', { className: 'caja' }, ...hijos);
 
@@ -32,6 +32,8 @@ export function crearFichas(diccionario: Diccionario, vivo: Vivo, alFallar: (e: 
       return;
     }
     const f = diccionario.abrir(p);
+    // En medio de un ejercicio no hay.
+    const ahora = practicar(p.id);
     panel.abrir(
       f.pt,
       el('h1', { className: 'grande', lang: 'pt-BR', textContent: f.pt }),
@@ -40,6 +42,7 @@ export function crearFichas(diccionario: Diccionario, vivo: Vivo, alFallar: (e: 
       ...(f.pista ? [el('p', { className: 'gris', textContent: f.pista })] : []),
       ...(f.seDice ? [el('p', { textContent: t('ficha.dice', { como: f.seDice }) })] : []),
       suyo,
+      ...(ahora ? [boton(t('ficha.practicar'), ahora)] : []),
       ...f.formaDe.map((otra) => boton(t('ficha.forma', { pt: otra.pt, es: traduccion(otra) }), () => { abrir(otra); })),
       ...f.normas.map(norma),
       ...f.tiempos.map((v) => caja(tablaVerbo(v))),

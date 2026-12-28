@@ -1,12 +1,9 @@
-import { appendFile, cp, mkdtemp, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import { expect, type Page } from '@playwright/test';
 import { importar } from '../src/core/importar';
 import type { Contenido } from '../src/core/tipos';
 import generado from '../src/generado/contenido.json' with { type: 'json' };
 import { anotar, bajarCopia, darPorVistas, practicar, test } from './comun';
-import { servir } from './servidor';
+import { servirDosVersiones } from './servidor';
 
 const campo = (page: Page) => page.getByRole('textbox', { name: 'Escribe en portugués' });
 const boton = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
@@ -211,10 +208,7 @@ test('Salir vuelve al principio y la nota sigue a mano', async ({ page }) => {
 });
 
 test('actualizar en una pestaña no toca lo escrito en la otra', async ({ page, context }) => {
-  const otraVersion = await mkdtemp(join(tmpdir(), 'version-'));
-  await cp('dist', otraVersion, { recursive: true });
-  await appendFile(join(otraVersion, 'sw.js'), '\n// otra versión');
-  const servidor = await servir('dist');
+  const servidor = await servirDosVersiones();
   const nueva = (p: Page) => p.getByRole('button', { name: 'Hay una versión nueva' });
   const marcar = (p: Page) => p.evaluate(() => { document.body.dataset['sinRecargar'] = 'si'; });
   const marcada = (p: Page) => p.locator('body[data-sin-recargar]');
@@ -227,7 +221,7 @@ test('actualizar en una pestaña no toca lo escrito en la otra', async ({ page, 
     await campo(page).fill('a medias');
     await marcar(page);
 
-    servidor.publicar(otraVersion);
+    servidor.publicarOtra();
     const otra = await context.newPage();
     await otra.goto(servidor.url);
     await expect(nueva(otra)).toBeVisible();
@@ -248,7 +242,6 @@ test('actualizar en una pestaña no toca lo escrito en la otra', async ({ page, 
     await expect(nueva(page)).toHaveCount(0);
   } finally {
     await servidor.cerrar();
-    await rm(otraVersion, { recursive: true });
   }
 });
 

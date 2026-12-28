@@ -2,8 +2,20 @@ import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
 import { descargar, recuperar } from './copia';
+import { misNotas } from './notas';
 
-export async function pantallaAjustes(almacen: Almacen, nota: HTMLElement, alFallar: (e: unknown) => void): Promise<HTMLElement> {
+interface Entorno {
+  almacen: Almacen;
+  nota: HTMLElement;
+  /** Avisa cuando se apunta una nota. */
+  alApuntar: (hacer: () => void) => void;
+  nombre: (id: string) => string | undefined;
+  buscarVersion: () => Promise<'nueva' | 'ultima' | 'fallo'>;
+  actualizar: () => Promise<void>;
+  alFallar: (e: unknown) => void;
+}
+
+export async function pantallaAjustes({ almacen, nota, alApuntar, nombre, buscarVersion, actualizar, alFallar }: Entorno): Promise<HTMLElement> {
   const protegido = await navigator.storage.persisted();
   const aviso = el('p', { className: 'gris' });
   const ultima = el('p', { className: 'gris' });
@@ -16,18 +28,35 @@ export async function pantallaAjustes(almacen: Almacen, nota: HTMLElement, alFal
   }
   await pintarUltima();
 
+  const notas = misNotas(async () => (await almacen.todo()).notas, nombre, alFallar);
+  alApuntar(() => { notas.refrescar(); });
+
+  const version = el('div', { role: 'status' });
+  const buscar = boton(t('version.buscar'), () => {
+    buscar.disabled = true;
+    version.replaceChildren(el('p', { className: 'gris', textContent: t('version.buscando') }));
+    buscarVersion().then((que) => {
+      version.replaceChildren(que === 'nueva'
+        ? boton(t('version.nueva'), () => { actualizar().catch(alFallar); }, 'uno')
+        : el('p', { className: 'gris', textContent: t(`version.${que}`) }));
+    }).catch(alFallar).finally(() => { buscar.disabled = false; });
+  });
+
   return el('section', {},
     el('header', { className: 'cabecera entre' }, el('h1', { textContent: t('tab.ajustes') }), nota),
     boton(t('ajustes.descargar'), () => {
       descargar(almacen).then(async () => { aviso.textContent = t('ajustes.descargado'); await pintarUltima(); }).catch(alFallar);
     }, 'uno'),
-    recuperar(almacen, alFallar, () => { aviso.textContent = t('ajustes.recuperado'); }),
+    recuperar(almacen, alFallar, () => { aviso.textContent = t('ajustes.recuperado'); notas.refrescar(); }),
     aviso,
     ultima,
     el('p', { className: 'gris', textContent: t(protegido ? 'ajustes.protegido.si' : 'ajustes.protegido.no') }),
+    notas.caja,
+    el('p', { className: 'gris', textContent: t('ajustes.version', { v: __VERSION__ }) }),
+    buscar,
+    version,
     el('p', { className: 'gris', textContent: t('ajustes.licencia') }),
     el('p', { className: 'gris', textContent: t('ajustes.diccionario') }),
     el('p', { className: 'gris', textContent: t('ajustes.letra') }),
-    el('p', { className: 'gris', textContent: t('ajustes.version', { v: __VERSION__ }) }),
   );
 }

@@ -161,6 +161,8 @@ button.linea { border-color: transparent; background: none; color: var(--enlace)
 .palabra-y-puntos .altavoz { margin-left: auto; }
 .suyas { display: flex; align-items: center; gap: var(--hueco); min-height: var(--toque); }
 .suyas p { margin: 0; }
+li.nota { display: block; }
+li.nota p { margin: 0; overflow-wrap: anywhere; }
 summary { min-height: var(--toque); padding: 12px 0; border-bottom: 1px solid var(--linea); font-weight: 600; }
 /* En un chat solo se mueve la conversación. Lo que hay que decir y el campo no se van. Al revés, el último mensaje sigue a la vista al salir el teclado. */
 .ejercicio.chat { height: calc(100dvh - 4px); }

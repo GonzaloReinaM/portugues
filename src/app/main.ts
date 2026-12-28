@@ -1,4 +1,3 @@
-import { registerSW } from 'virtual:pwa-register';
 import { pantallaAjustes } from '../features/ajustes/ajustes';
 import { pantallaEjercicio } from '../features/ejercicios/ejercicio';
 import { pantallaElegir, type Eleccion } from '../features/ejercicios/elegir';
@@ -13,6 +12,7 @@ import { crearGrande, type Grande } from '../core/buscar';
 import { crearDiccionario } from '../core/diccionario';
 import { FLOJAS } from '../core/elegir';
 import { crearFlojas } from '../core/flojas';
+import { crearNombres } from '../core/nombres';
 import { crearPreguntas, cuantasHay, modoDe, type Filtro, type Modo } from '../core/preguntas';
 import { detalleDe } from '../core/texto';
 import { crearTextos, pasosDe, type Texto } from '../core/textos';
@@ -25,6 +25,7 @@ import { boton, el } from '../ui/el';
 import { crearFichas } from '../ui/ficha';
 import { pantallaEmergencia } from './emergencia';
 import { crearNota } from './nota';
+import { actualizar, alHaberVersion, buscarVersion } from './version';
 
 // El JSON lo escribe scripts/contenido.mjs, que ya lo ha comprobado.
 const datos = generado as Contenido;
@@ -68,10 +69,13 @@ async function arrancar(): Promise<void> {
   const sueltas = crearPreguntas(datos);
   const preguntas = { ...sueltas, flojas: crearFlojas(sueltas, textos) };
   const textoDe = ({ material }: Tanda): Texto | undefined => textos.find((x) => x.id === material);
+  const nombre = crearNombres(datos, preguntas.normas);
   const nota = crearNota(almacen);
   arriba.append(nota.aviso);
   let actual: Pantalla | undefined;
-  const fichas = crearFichas(diccionario, almacen, alFallar);
+  /** Lo que se pide a mano, una palabra o una página de gramática. */
+  const practicarSolo = (id: string): void => { ir({ pantalla: 'ejercicios', modo: 'flojas', de: [id] }); };
+  const fichas = crearFichas(diccionario, almacen, alFallar, (id) => (actual === 'ejercicios' || actual === 'texto' ? undefined : () => { practicarSolo(id); }));
   let turno = 0;
   /** Lo último que se eligió, mientras la app siga abierta. */
   let eleccion: Eleccion = { modo: 'escribir', puntos: [], niveles: [] };
@@ -107,7 +111,7 @@ async function arrancar(): Promise<void> {
           grande = undefined;
           throw e;
         })),
-        practicarPagina: (id) => { ir({ pantalla: 'ejercicios', modo: 'flojas', de: [id] }); },
+        practicarPagina: practicarSolo,
         practicar: (punto) => {
           eleccion = { ...eleccion, puntos: [punto] };
           ir({ pantalla: 'elegir' });
@@ -133,7 +137,7 @@ async function arrancar(): Promise<void> {
         flojas: () => { pintar({ pantalla: 'ejercicios', modo: 'flojas', que: 'flojas' }).catch(alFallar); },
         enFrases: (de) => { pintar({ pantalla: 'ejercicios', modo: 'frases', de }).catch(alFallar); }, salir: () => { ir({ pantalla: 'inicio' }); },
       }),
-      ajustes: () => pantallaAjustes(almacen, nota.icono, alFallar),
+      ajustes: () => pantallaAjustes({ almacen, nota: nota.icono, alApuntar: (hacer) => { nota.alGuardar(hacer); }, nombre, buscarVersion, actualizar, alFallar }),
     };
     actual = pantalla;
     turno += 1;
@@ -178,24 +182,9 @@ async function arrancar(): Promise<void> {
   navigator.storage.persist().catch(alFallar);
 }
 
-// La versión nueva espera a que la aceptes. Aceptarla en una pestaña no recarga las demás, que pueden tener algo a medias.
-let aceptada = false;
-const activar = registerSW({
-  onNeedRefresh() {
-    versionNueva.replaceChildren(boton(t('version.nueva'), () => { actualizar().catch(alFallar); }));
-  },
-  onNeedReload() {
-    if (aceptada) location.reload();
-  },
+alHaberVersion(() => {
+  versionNueva.replaceChildren(boton(t('version.nueva'), () => { actualizar().catch(alFallar); }));
 });
-
-async function actualizar(): Promise<void> {
-  aceptada = true;
-  const registro = await navigator.serviceWorker.getRegistration();
-  // Si ya no espera ninguna es que se activó desde otra pestaña, y basta con volver a cargar.
-  if (registro?.waiting) await activar();
-  else location.reload();
-}
 
 // Si no llega a la primera pantalla, al menos se pueden sacar los datos.
 arrancar().catch((e: unknown) => {
