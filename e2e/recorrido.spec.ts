@@ -11,6 +11,8 @@ test('contesto sin conexión, se conserva y lo descargo', async ({ page, context
   await context.setOffline(true);
   await page.reload();
 
+  await expect(page.getByRole('heading', { name: 'Estado' })).toBeVisible();
+  await page.getByRole('button', { name: 'Ejercicios' }).click();
   await page.getByRole('textbox', { name: 'Escribe en portugués' }).fill('noite');
   await page.getByRole('button', { name: 'Ver traducción' }).click();
   await expect(page.getByText('Bien', { exact: true })).toBeVisible();

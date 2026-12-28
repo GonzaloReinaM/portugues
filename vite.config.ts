@@ -1,7 +1,10 @@
+import { execSync } from 'node:child_process';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import paquete from './package.json' with { type: 'json' };
 
-const VERSION = '0.1.0';
+// Cambia sola en cada publicación: número de package.json y commit.
+const VERSION = `${paquete.version}+${execSync('git rev-parse --short HEAD').toString().trim()}`;
 
 export default defineConfig(({ command }) => ({
   base: '/portugues/',
@@ -29,7 +32,8 @@ export default defineConfig(({ command }) => ({
         theme_color: '#ffffff',
         icons: [
           { src: 'icono-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'icono-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icono-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: 'icono-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
     }),

@@ -12,4 +12,4 @@
 | 7. Enviar a Claude y actualización | Sin empezar (ya hay descarga de respuestas) |
 | 8. Contenido de los puntos 1 y 2 | Sin empezar |
 
-Última revisión del arquitecto: ninguna.
+Última revisión del arquitecto: 4aef138 (28/12). Sus puntos 2 a 5 arreglados; el 1 es un ajuste de Pages.

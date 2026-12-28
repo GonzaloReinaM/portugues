@@ -43,7 +43,7 @@ async function arrancar(): Promise<void> {
     b.dataset['pantalla'] = p;
     nav.append(b);
   }
-  await ir('ejercicios');
+  await ir('estado');
   await navigator.storage.persist();
 }
 
