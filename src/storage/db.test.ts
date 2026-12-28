@@ -63,4 +63,35 @@ describe('almacén', () => {
     expect(await nueva.estados()).toEqual([]);
     nueva.cerrar();
   });
+
+  it('recuerda por dónde iba la tanda y deja de ofrecerla al terminar', async () => {
+    const tanda = { id: 't1', ejercicio: 'escribir' as const, cola: ['w1', 'w2'], posicion: 1, falladas: ['w1'], inicio: '2027-01-01' };
+    const a = await abrirAlmacen('tandas');
+    await a.guardarTanda(tanda);
+    a.cerrar();
+    const b = await abrirAlmacen('tandas');
+    expect(await b.tandaAbierta()).toEqual(tanda);
+    await b.guardarTanda({ ...tanda, fin: '2027-01-02' });
+    expect(await b.tandaAbierta()).toBeUndefined();
+    b.cerrar();
+  });
+
+  it('pasar de la versión 2 a la nueva conserva las estrellas', async () => {
+    const vieja = await openDB('dos', 2, {
+      upgrade(db) {
+        db.createObjectStore('respuestas', { keyPath: 'id' });
+        db.createObjectStore('notas', { keyPath: 'id' });
+        db.createObjectStore('ajustes');
+        db.createObjectStore('estados', { keyPath: 'id' });
+      },
+    });
+    const estado = { id: 'w0001', estrellas: 3, aMano: true, aciertoEnFrase: false };
+    await vieja.put('estados', estado);
+    vieja.close();
+
+    const nueva = await abrirAlmacen('dos');
+    expect(await nueva.estados()).toEqual([estado]);
+    expect(await nueva.tandaAbierta()).toBeUndefined();
+    nueva.cerrar();
+  });
 });

@@ -6,6 +6,7 @@ Se sigue el plan de 50 pasos del brain (`30-personal/portugues/plan-pasos.md`), 
 |---|---|
 | 1. Base de respuestas y notas | Hecho |
 | 2. Base de las estrellas | Hecho. Base en versión 2. La copia todavía no las incluye (paso 5) |
-| 3. Base de las tandas | Siguiente |
+| 3. Base de las tandas | Hecho. Base en versión 3 |
+| 4. Reglas de las estrellas | Siguiente |
 
 Última revisión del arquitecto: e02d2ec (28/12). Sus cinco puntos, arreglados en 0.2.1.

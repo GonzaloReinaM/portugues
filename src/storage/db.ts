@@ -1,12 +1,13 @@
 // Única puerta a la base de datos del móvil.
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
-import type { Datos, Estado, Nota, Origen, Respuesta } from '../core/tipos';
+import type { Datos, Estado, Nota, Origen, Respuesta, Tanda } from '../core/tipos';
 
 interface Esquema extends DBSchema {
   respuestas: { key: string; value: Respuesta };
   notas: { key: string; value: Nota };
   ajustes: { key: string; value: string };
   estados: { key: string; value: Estado };
+  tandas: { key: string; value: Tanda };
 }
 
 // Cada cambio de forma es un paso nuevo al final. Los publicados no se tocan.
@@ -18,6 +19,9 @@ const PASOS: ((db: IDBPDatabase<Esquema>) => void)[] = [
   },
   (db) => {
     db.createObjectStore('estados', { keyPath: 'id' });
+  },
+  (db) => {
+    db.createObjectStore('tandas', { keyPath: 'id' });
   },
 ];
 
@@ -68,6 +72,14 @@ export async function abrirAlmacen(nombre = 'portugues') {
     },
     async estados(): Promise<Estado[]> {
       return db.getAll('estados');
+    },
+    async guardarTanda(t: Tanda): Promise<void> {
+      await db.put('tandas', t);
+    },
+    /** La tanda sin terminar más reciente, si la hay. */
+    async tandaAbierta(): Promise<Tanda | undefined> {
+      const abiertas = (await db.getAll('tandas')).filter((t) => !t.fin);
+      return abiertas.sort((a, b) => a.inicio.localeCompare(b.inicio)).at(-1);
     },
     /** Sustituye todo por la copia en una sola operación: o entra entera o no entra. */
     async reemplazar(datos: Datos): Promise<void> {

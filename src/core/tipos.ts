@@ -81,6 +81,18 @@ export interface Estado {
   enfriaEl?: string;
 }
 
+/** Una tanda de ejercicios, con lo necesario para seguir donde iba. */
+export interface Tanda {
+  id: string;
+  ejercicio: 'escribir';
+  /** Ids en el orden en que se preguntan. Puede crecer si una fallada vuelve. */
+  cola: string[];
+  posicion: number;
+  falladas: string[];
+  inicio: string;
+  fin?: string;
+}
+
 export interface Datos {
   respuestas: Respuesta[];
   notas: Nota[];
