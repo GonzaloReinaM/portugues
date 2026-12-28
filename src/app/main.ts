@@ -32,6 +32,8 @@ interface Sitio {
   modo?: Modo;
   que?: Que | Tanda;
   grupo?: string;
+  /** Palabras recién memorizadas, para verlas en frases. */
+  de?: string[];
 }
 
 const aviso = el('p', { className: 'aviso', role: 'status' });
@@ -73,7 +75,9 @@ async function arrancar(): Promise<void> {
       normas: () => pantallaNormas(preguntas.normas, nota.icono, (grupo) => { ir({ pantalla: 'ejercicios', modo: 'normas', grupo }); }),
       ejercicios: () => pantallaEjercicio({
         modo, preguntas: preguntas[modo], palabras, diccionario, detectar, almacen, fichas, nota: nota.icono, delante: (id) => { nota.delante(id); }, alFallar,
-        que: sitio.que ?? 'seguir', grupo: sitio.grupo, salir: () => { ir({ pantalla: 'inicio' }); },
+        que: sitio.que ?? 'seguir', grupo: sitio.grupo, de: sitio.de, parejas: datos.parejas,
+        // Es otra tanda en la misma pantalla.
+        enFrases: (de) => { pintar({ pantalla: 'ejercicios', modo: 'frases', de }).catch(alFallar); }, salir: () => { ir({ pantalla: 'inicio' }); },
       }),
       ajustes: () => pantallaAjustes(almacen, nota.icono, alFallar),
     };

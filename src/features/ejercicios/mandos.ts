@@ -4,7 +4,7 @@ import type { MotivoDeFallo } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import { boton, el } from '../../ui/el';
 
-const MOTIVOS = ['no-la-sabia', 'no-me-salio', 'otra', 'mal-escrita'] as const satisfies MotivoDeFallo[];
+export const MOTIVOS = ['no-la-sabia', 'no-me-salio', 'otra', 'mal-escrita'] as const satisfies MotivoDeFallo[];
 
 /** Lo que se puede cambiar de una respuesta ya corregida. Solo sale lo que tiene sentido en cada caso. */
 export function mandos(

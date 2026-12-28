@@ -17,7 +17,7 @@ export interface Arreglo {
   reescrito?: { texto: string; resultado: Respuesta['resultado'] };
 }
 
-interface Cambios {
+export interface Cambios {
   respuesta: Respuesta;
   estados: Estado[];
   marcas: Marca[];

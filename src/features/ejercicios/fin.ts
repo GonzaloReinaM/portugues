@@ -14,6 +14,8 @@ interface Salidas {
   ficha: (p: Pregunta) => void;
   repasar: () => void;
   otra: () => void;
+  /** Tras memorizar, las mismas en frases. */
+  enFrases?: (() => void) | undefined;
   volver: () => void;
 }
 
@@ -21,7 +23,9 @@ interface Salidas {
 export function finDeTanda(falladas: { pregunta: Pregunta; estado: Estado | undefined }[], salidas: Salidas): Node[] {
   const otra = boton(t('fin.otra'), salidas.otra);
   const volver = boton(t('fin.volver'), salidas.volver);
-  const repasar = falladas.length ? [boton(t('fin.repasar'), salidas.repasar, 'uno')] : [];
+  const { enFrases } = salidas;
+  const frases = enFrases ? [boton(t('fin.frases'), enFrases, 'uno')] : [];
+  const repasar = [...frases, ...(falladas.length ? [boton(t('fin.repasar'), salidas.repasar, enFrases ? '' : 'uno')] : [])];
   if (!repasar.length) otra.className = 'uno';
   // Están donde estaba Siguiente.
   const botones = [...repasar, otra, volver];

@@ -34,5 +34,6 @@ const pantalla = opciones.has('fin')
   }))
   : await pantallaEjercicio({
     modo: 'escribir', preguntas, palabras, diccionario, detectar: crearDetector(datos, diccionario), almacen, fichas, nota, delante: nada, salir: nada, alFallar, que: 'seguir',
+    parejas: datos.parejas, enFrases: nada,
   });
 document.body.append(el('main', {}, pantalla));

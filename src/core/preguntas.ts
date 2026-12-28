@@ -1,5 +1,6 @@
 // Lo que se puede preguntar en cada ejercicio, sacado del contenido.
 import { elegir, type Progreso, type Que } from './elegir';
+import { crearEnteras, type Entera } from './frases';
 import { enGrupo, type DeNorma } from './normas';
 import type { EnTanda } from './orden';
 import { traduccion } from './texto';
@@ -12,6 +13,8 @@ export interface Pregunta extends EnTanda {
   palabra: Palabra;
   /** La frase con su hueco, partida por él. */
   hueco?: string[];
+  /** Se escribe la frase entera. */
+  entera?: Entera;
   /** De dónde sale, para enseñarlo entero: su palabra, su verbo o su página de gramática. */
   de: Palabra | Estructura | Norma;
   /** Otras que valen igual. */
@@ -62,8 +65,14 @@ function deNormas({ normas, palabras }: Contenido, frases: readonly Pregunta[]):
 
 export function crearPreguntas(c: Contenido): Record<Modo, Pregunta[]> {
   const palabras = c.palabras.map(dePalabra);
+  const entera = crearEnteras(c);
   const porId = new Map(c.palabras.map((p) => [p.id, p]));
-  const frases = c.ejemplos.flatMap((e): Pregunta[] => {
+  const enteras = c.ejemplos.flatMap((e): Pregunta[] => {
+    const p = porId.get(e.palabra);
+    const trozos = entera(e.pt);
+    return p && trozos ? [{ ...dePalabra(p), id: `${e.id}-entera`, ensenar: false, entera: trozos, palabra: { ...p, pt: e.pt, es: [e.es], pista: '', formas: [] } }] : [];
+  });
+  const huecos = c.ejemplos.flatMap((e): Pregunta[] => {
     const p = porId.get(e.palabra);
     const conjugadas = c.verbos.filter((v) => v.palabra === e.palabra).flatMap((v) => [v.eu, v.voce, v.voces, v.nos]);
     const partida = p && partir(e.pt, [p.pt, ...p.formas, ...conjugadas]);
@@ -88,7 +97,7 @@ export function crearPreguntas(c: Contenido): Record<Modo, Pregunta[]> {
       palabra: suelta({ id: de.id, pt: h.respuesta, es: [h.es], tipo: esVerbo ? 'verbo' : '', punto, orden, revision }),
     }];
   });
-  return { escribir: palabras, memorizar: palabras, frases, gramatica, normas: deNormas(c, frases) };
+  return { escribir: palabras, memorizar: palabras, frases: [...huecos, ...enteras], gramatica, normas: deNormas(c, huecos) };
 }
 
 /** Cada palabra o estructura una vez, para elegir entre ellas. */
@@ -112,8 +121,8 @@ export function enLista(p: Pregunta): { pt: string; es: string } {
   return { pt: frase ?? palabra.pt, es: traduccion(palabra) };
 }
 
-/** Al practicar una norma, solo tienen estrellas las que son palabras del curso y se escriben en portugués. */
-export const conEstrellas = ({ deNorma, id, elemento }: Pregunta): boolean => !deNorma || id !== elemento;
+/** Una frase entera no tiene: las tiene cada palabra. Al practicar una norma, solo tienen las que son palabras del curso y se escriben en portugués. */
+export const conEstrellas = ({ deNorma, entera, id, elemento }: Pregunta): boolean => !entera && (!deNorma || id !== elemento);
 
 /** De las preguntas de un elemento, la que hace más que no sale. */
 export function laMasAntigua(preguntas: readonly Pregunta[], respuestas: readonly Respuesta[]): Pregunta | undefined {
@@ -138,6 +147,16 @@ export function tocanDeNormas(
     .sort((a, b) => a.lugar.localeCompare(b.lugar) || a.n - b.n)
     .map(({ pregunta }) => pregunta)
     .filter((p, i, todas) => todas.findIndex((otra) => otra.deNorma?.par === p.deNorma?.par) === i);
+}
+
+/**
+ * De una palabra, si toca en hueco o en una frase entera. Entera desde dos estrellas, o si se pide así,
+ * y nunca con una palabra distinta del español que aún no se haya visto.
+ */
+export function deFrases(preguntas: readonly Pregunta[], estrellas: number, vistas: ReadonlySet<string>): Pregunta[] {
+  const huecos = preguntas.filter((p) => p.hueco);
+  const enteras = preguntas.filter((p) => p.entera?.palabras.every((x) => vistas.has(x.id) || x.parecido !== 'distinta'));
+  return estrellas >= 2 && enteras.length ? enteras : huecos;
 }
 
 /** Cuatro para elegir: la buena y tres del mismo tipo que no valgan también. */

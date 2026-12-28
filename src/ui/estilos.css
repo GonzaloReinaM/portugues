@@ -40,13 +40,14 @@ html { background: var(--fondo); }
 body { margin: 0; font: var(--letra)/1.5 Figtree, system-ui, sans-serif; color: var(--texto); background: var(--fondo); }
 main { max-width: 480px; margin: 0 auto; padding: 4px var(--borde) calc(var(--toque) + 40px); }
 h1 { font-size: var(--letra-titulo); line-height: 1.15; font-weight: 800; margin: 0 0 var(--hueco); }
-input, button, select { font: inherit; color: inherit; min-height: var(--toque); border: 1px solid var(--linea); border-radius: var(--radio); background: var(--fondo); }
-input, select { width: 100%; padding: 0 14px; }
-input::placeholder { color: var(--gris); opacity: 1; }
+input, button, select, textarea { font: inherit; color: inherit; min-height: var(--toque); border: 1px solid var(--linea); border-radius: var(--radio); background: var(--fondo); }
+input, select, textarea { width: 100%; padding: 0 14px; }
+textarea { display: block; padding: 10px 14px; resize: none; }
+:is(input, textarea)::placeholder { color: var(--gris); opacity: 1; }
 button { padding: 0 16px; width: 100%; margin-top: var(--hueco); border-color: var(--boton); background: var(--boton); font-weight: 600; }
 button:active { filter: brightness(0.9); }
 button:disabled { opacity: 0.5; }
-:is(button, input, select):focus-visible { outline: 3px solid var(--enlace); outline-offset: 2px; }
+:is(button, input, select, textarea):focus-visible { outline: 3px solid var(--enlace); outline-offset: 2px; }
 button.uno { background: var(--marca); border-color: var(--marca); color: var(--sobre-marca); font-weight: 600; }
 ul { list-style: none; padding: 0; margin: 0; }
 li { display: flex; justify-content: space-between; gap: var(--hueco); padding: var(--hueco) 0; border-bottom: 1px solid var(--linea); }
@@ -109,6 +110,9 @@ select { margin-top: var(--hueco); }
 .caja p { margin: 0; }
 .fuerte { font-weight: 600; }
 .frase { line-height: 2; }
+.entera { font-size: 22px; font-weight: 700; margin: 4px 0; }
+.entera button.palabra { font-weight: inherit; min-height: var(--toque); }
+.entera button.palabra.marcada { background: var(--mal-fondo); color: var(--mal-texto); }
 .fila { align-items: center; padding: 0; }
 .fila > button.abre { flex: 1; min-width: 0; display: block; margin: 0; padding: 10px 0; border: 0; border-radius: 0; background: none; text-align: left; font-weight: 400; overflow-wrap: anywhere; }
 .fila span { display: block; }

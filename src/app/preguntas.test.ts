@@ -2,8 +2,9 @@
 import { describe, expect, it } from 'vitest';
 import { corregirPregunta, crearDetector } from '../core/detectar';
 import { crearDiccionario } from '../core/diccionario';
+import { compararFrase } from '../core/frases';
 import { enGrupo, resultadoDeNorma } from '../core/normas';
-import { conEstrellas, crearPreguntas, enLista, laMasAntigua, opciones, partir, tocan, tocanDeNormas } from '../core/preguntas';
+import { conEstrellas, crearPreguntas, deFrases, enLista, laMasAntigua, opciones, partir, tocan, tocanDeNormas } from '../core/preguntas';
 import type { Contenido, Estado, Respuesta } from '../core/tipos';
 import generado from '../generado/contenido.json';
 
@@ -30,9 +31,9 @@ describe('partir una frase', () => {
 });
 
 describe('los huecos del curso', () => {
-  const huecos = [...preguntas.frases, ...preguntas.gramatica];
+  const huecos = [...preguntas.frases.filter((p) => p.hueco), ...preguntas.gramatica];
   it('casi todas las frases dan un hueco, y todos los de gramática salen', () => {
-    expect(preguntas.frases.length).toBeGreaterThan(curso.ejemplos.length * 0.95);
+    expect(preguntas.frases.filter((p) => p.hueco).length).toBeGreaterThan(curso.ejemplos.length * 0.95);
     expect(preguntas.gramatica).toHaveLength(curso.huecos.length);
   });
   it('la respuesta que falta es buena, y la frase no la enseña en otro sitio', () => {
@@ -40,7 +41,7 @@ describe('los huecos del curso', () => {
       expect(detectar(palabra.pt, palabra).que, id).toBe('buena');
       expect(hueco.length, id).toBeGreaterThan(1);
     }
-    for (const { id, palabra, hueco = [] } of preguntas.frases) {
+    for (const { id, palabra, hueco = [] } of preguntas.frases.filter((p) => p.hueco)) {
       const sueltas = hueco.join(' ').toLowerCase().match(/\p{L}+/gu);
       expect(sueltas ?? [], id).not.toContain(palabra.pt);
     }
@@ -92,6 +93,35 @@ it('el test de 4 lleva la buena una vez y ninguna otra que también valga', () =
     expect(cuatro.filter((x) => x.es.some((es) => p.es.includes(es))).map((x) => x.id)).toEqual([p.id]);
     for (const otra of cuatro) if (otra !== p) expect(detectar(otra.pt, p).resultado, `${otra.pt} por ${p.pt}`).toBe('mal');
   }
+});
+
+describe('las frases enteras', () => {
+  const enteras = preguntas.frases.filter((p) => p.entera);
+  it('hay setenta o más, y todo trozo lleva a una palabra o a una página', () => {
+    expect(enteras.length).toBeGreaterThanOrEqual(70);
+    for (const { id, entera, palabra } of enteras) {
+      expect(entera?.trozos.map((x) => x.texto).join(''), id).toBe(palabra.pt);
+      for (const { texto, de } of entera?.trozos ?? []) expect(/[\p{L}\d]/u.test(texto), `${id}: ${texto}`).toBe(de !== undefined);
+      // La buena, tal cual y como se habla, siempre vale.
+      expect(compararFrase(palabra.pt, palabra.pt, curso.parejas).resultado, id).toBe('bien');
+    }
+  });
+  it('no tiene estrellas propias', () => { expect(enteras.some(conEstrellas)).toBe(false); });
+  it('lo que el material da como forma hablada también vale', () => {
+    const habladas = curso.ejemplos.filter((e) => e.hablada && enteras.some((p) => p.id === `${e.id}-entera`));
+    expect(habladas.length).toBeGreaterThan(20);
+    const fallan = habladas.filter((e) => compararFrase(e.hablada, e.pt, curso.parejas).resultado === 'mal').map((e) => `${e.pt} | ${e.hablada}`);
+    expect(fallan).toEqual([]);
+  });
+  it('la entera sale desde dos estrellas, y nunca con una distinta sin ver', () => {
+    const p = enteras.find((x) => x.entera?.palabras.some((w) => w.parecido === 'distinta' && w.id !== x.elemento));
+    if (!p?.entera) throw new Error('falta');
+    const suyas = preguntas.frases.filter((x) => x.elemento === p.elemento);
+    const todas = new Set(p.entera.palabras.map((w) => w.id));
+    expect(deFrases(suyas, 2, todas)).toContain(p);
+    expect(deFrases(suyas, 1, todas).every((x) => x.hueco)).toBe(true);
+    expect(deFrases(suyas, 3, new Set([p.elemento]))).not.toContain(p);
+  });
 });
 
 describe('las normas', () => {

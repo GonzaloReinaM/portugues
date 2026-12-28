@@ -2,7 +2,7 @@ import { MEMORIZAR, POR_TANDA } from '../../core/ajustes';
 import { empezarTanda } from '../../core/contestar';
 import type { Progreso, Que } from '../../core/elegir';
 import { ordenar } from '../../core/orden';
-import { laMasAntigua, tocan, tocanDeNormas, ultimaDe, type Modo, type Pregunta } from '../../core/preguntas';
+import { deFrases, laMasAntigua, tocan, tocanDeNormas, ultimaDe, type Modo, type Pregunta } from '../../core/preguntas';
 import type { Tanda } from '../../core/tipos';
 import type { Almacen } from '../../storage/db';
 
@@ -13,18 +13,25 @@ interface Pedido {
   que: Que;
   /** En las normas, cuáles. */
   grupo: string | undefined;
+  /** En las frases, las palabras que se acaban de memorizar. */
+  de?: readonly string[] | undefined;
   progreso: Progreso;
   vistas: ReadonlySet<string>;
 }
 
 /** De cada palabra o estructura que toca, la pregunta que hace más que no sale. */
-async function lasQueTocan({ modo, preguntas, almacen, que, grupo, progreso }: Pedido, fecha: string): Promise<Pregunta[]> {
+async function lasQueTocan({ modo, preguntas, almacen, que, grupo, progreso, de, vistas }: Pedido, fecha: string): Promise<Pregunta[]> {
   if (modo === 'normas') {
     const con = await Promise.all(preguntas.map(async (pregunta) => ({ pregunta, ultima: ultimaDe(pregunta, await almacen.respuestasDe(pregunta.elemento)) })));
     return tocanDeNormas(con, grupo ?? '').slice(0, POR_TANDA);
   }
-  const suyas = tocan(modo, que, preguntas, progreso, fecha)
-    .map(async (id) => laMasAntigua(preguntas.filter((p) => p.elemento === id), await almacen.respuestasDe(id)));
+  const estrellas = new Map(progreso.estados.map((e) => [e.id, e.estrellas]));
+  const suyas = (de ?? tocan(modo, que, preguntas, progreso, fecha)).map(async (id) => {
+    const todas = preguntas.filter((p) => p.elemento === id);
+    // Las recién memorizadas van en frases enteras, tengan las estrellas que tengan.
+    const cuales = modo === 'frases' ? deFrases(todas, de ? 3 : estrellas.get(id) ?? 0, vistas) : todas;
+    return laMasAntigua(cuales, await almacen.respuestasDe(id));
+  });
   return (await Promise.all(suyas)).filter((p) => p !== undefined);
 }
 

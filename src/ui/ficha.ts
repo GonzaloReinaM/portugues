@@ -74,7 +74,8 @@ export function crearFichas(diccionario: Diccionario, vivo: Vivo, alFallar: (e: 
   /** Una frase con su traducción. */
   const ejemplo = (e: Pick<Ejemplo, 'pt' | 'es'>): HTMLElement => caja(el('p', {}, texto(e.pt)), el('p', { className: 'gris', textContent: e.es }));
 
-  return { abrir, texto, norma, ejemplo, cerrar: panel.cerrar };
+  const mostrar = (nombre: string, ...hijos: Node[]): void => { panel.abrir(nombre, ...hijos); };
+  return { abrir, mostrar, texto, norma, ejemplo, cerrar: panel.cerrar };
 }
 
 export type Fichas = ReturnType<typeof crearFichas>;

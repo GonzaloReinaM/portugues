@@ -2,7 +2,7 @@ import { t } from '../i18n/t';
 import { boton, el } from './el';
 
 /** Las letras que faltan en un teclado español. Escriben donde está el cursor. */
-export function filaTeclas(campo: HTMLInputElement): HTMLElement {
+export function filaTeclas(campo: HTMLInputElement | HTMLTextAreaElement): HTMLElement {
   return el('div', { className: 'teclas' }, ...t('ejercicio.teclas').split(' ').map((letra) => {
     const tecla = boton(letra, () => {
       campo.setRangeText(letra, campo.selectionStart ?? campo.value.length, campo.selectionEnd ?? campo.value.length, 'end');

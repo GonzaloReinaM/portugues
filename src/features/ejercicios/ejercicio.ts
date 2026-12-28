@@ -8,7 +8,7 @@ import { resultadoDeNorma } from '../../core/normas';
 import { pasoDe, retomar } from '../../core/orden';
 import { conEstrellas, type Modo, type Pregunta } from '../../core/preguntas';
 import { detalleDe, traduccion } from '../../core/texto';
-import type { Estado, MotivoDeFallo, Palabra, Respuesta, Tanda, Vale } from '../../core/tipos';
+import type { Contenido, Estado, MotivoDeFallo, Palabra, Respuesta, Tanda, Vale } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
@@ -19,6 +19,7 @@ import { crearCabecera, pausar } from './cabecera';
 import { correccion } from './correccion';
 import { cuatro } from './cuatro';
 import { enunciado } from './enunciado';
+import { preguntarFrase } from './frase';
 import { finDeTanda, sinNada } from './fin';
 import { mandos } from './mandos';
 import { nuevaTanda } from './tandas';
@@ -28,6 +29,7 @@ interface Entorno {
   modo: Modo;
   preguntas: Pregunta[];
   palabras: Palabra[];
+  parejas: Contenido['parejas'];
   diccionario: Diccionario;
   detectar: Detector;
   almacen: Almacen;
@@ -41,6 +43,10 @@ interface Entorno {
   que: Que | Tanda;
   /** En las normas, cuáles. */
   grupo?: string | undefined;
+  /** En las frases, las palabras que se acaban de memorizar. */
+  de?: readonly string[] | undefined;
+  /** Sigue con esas palabras en frases. */
+  enFrases: (de: string[]) => void;
   alFallar: (e: unknown) => void;
 }
 
@@ -74,7 +80,7 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
   /** Una tanda nueva con las que tocan o, al repasar, con las que se digan. */
   async function empezar(que: Que, cuales?: Pregunta[]): Promise<void> {
     const progreso = await leer();
-    const pedido = { modo, preguntas, almacen, que, grupo: tanda.material ?? entorno.grupo, progreso, vistas };
+    const pedido = { modo, preguntas, almacen, que, grupo: tanda.material ?? entorno.grupo, de: tanda.id ? undefined : entorno.de, progreso, vistas };
     const nueva = await nuevaTanda(pedido, cuales);
     if (!nueva) {
       const { rojo, amarillo } = contar(palabras, progreso.estados, new Date().toISOString());
@@ -117,6 +123,11 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
       caja.replaceChildren(...cuatro({
         pregunta, palabras, quedan, cabecera, alFallar, delPortugues: aciertos === 0, seguir: pintar, guardar: (elegida) => guardarElegida(pregunta, elegida),
       }));
+    } else if (pregunta.entera) {
+      caja.replaceChildren(...preguntarFrase(pregunta, pregunta.entera, {
+        quedan, cabecera, almacen, valen, parejas: entorno.parejas, fichas, alFallar, tanda, respuestaDe, seguir: pintar,
+        guardada: (cambio) => { ({ tanda } = cambio); if (cambio.vale) valen.push(cambio.vale); },
+      }));
     } else preguntar(pregunta, quedan);
   }
 
@@ -147,6 +158,7 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
       cabecera, almacen, alFallar, volver: entorno.salir,
       ficha: (p) => { fichas.abrir(p.de); },
       repasar: () => { empezar(queSeguir, falladas).catch(alFallar); },
+      enFrases: modo === 'memorizar' && tanda.fase === 'final' ? () => { entorno.enFrases([...new Set(tanda.cola)]); } : undefined,
       otra: () => { empezar(queSeguir).catch(alFallar); },
     }));
   }
