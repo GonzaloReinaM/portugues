@@ -1,11 +1,13 @@
 import { COLORES, colorDe, type Color } from '../../core/elegir';
 import type { Diccionario } from '../../core/diccionario';
-import type { Contenido, Estado, Palabra } from '../../core/tipos';
+import type { Contenido, Estado, Estructura, Palabra, Verbo } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
 import type { Fichas } from '../../ui/ficha';
-import { listaFichas, paginaGramatica, paginaVerbo, plegado } from './listas';
+import { estrellasDe } from '../../ui/estrellas';
+import { paginaGramatica } from '../../ui/gramatica';
+import { listaFichas, paginaVerbo, plegado } from './listas';
 
 const VISTAS = ['vocabulario', 'verbos', 'gramatica', 'puntos'] as const;
 type Vista = (typeof VISTAS)[number];
@@ -48,19 +50,23 @@ export async function pantallaLibro({ contenido, diccionario, fichas, almacen, n
     }));
   }
 
+  const estrellas = (id: string): HTMLElement => estrellasDe(id, estados.get(id), guardar, alFallar);
+  const verbo = (v: Verbo): HTMLElement => paginaVerbo(v, estrellas(v.id));
+  const pagina = (g: Estructura): HTMLElement => plegado(g.titulo, () => [estrellas(g.id), paginaGramatica(g, fichas.texto)]);
+
   const vistas: Record<Vista, () => Node[]> = {
     vocabulario: () => [
       filtros(),
       el('p', { className: 'gris', textContent: t('libro.sinRevisar') }),
       lista(porNombre.filter((p) => !filtro || colorDe(estados.get(p.id), ahora) === filtro)),
     ],
-    verbos: () => contenido.verbos.map(paginaVerbo),
-    gramatica: () => contenido.gramatica.map((g) => paginaGramatica(g, fichas)),
+    verbos: () => contenido.verbos.map(verbo),
+    gramatica: () => contenido.gramatica.map(pagina),
     puntos: () => [...new Set(contenido.palabras.map((p) => p.punto))].sort((a, b) => a - b).flatMap((n) => [
       el('h2', { textContent: t('libro.punto', { n }) }),
-      ...contenido.gramatica.filter((g) => g.punto === n).map((g) => plegado(g.titulo, () => [paginaGramatica(g, fichas)])),
+      ...contenido.gramatica.filter((g) => g.punto === n).map(pagina),
       ...[contenido.verbos.filter((v) => v.punto === n)].filter((l) => l.length)
-        .map((l) => plegado(t('libro.verbos'), () => l.map(paginaVerbo))),
+        .map((l) => plegado(t('libro.verbos'), () => l.map(verbo))),
       plegado(t('libro.vocabulario'), () => [lista(porNombre.filter((p) => p.punto === n))]),
     ]),
   };

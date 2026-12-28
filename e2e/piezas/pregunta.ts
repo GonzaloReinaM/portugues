@@ -3,9 +3,10 @@
 import '../../src/ui/estilos.css';
 import { crearDetector } from '../../src/core/detectar';
 import { crearDiccionario } from '../../src/core/diccionario';
+import { crearPreguntas } from '../../src/core/preguntas';
 import type { Contenido } from '../../src/core/tipos';
 import { crearCabecera } from '../../src/features/ejercicios/cabecera';
-import { pantallaEscribir } from '../../src/features/ejercicios/escribir';
+import { pantallaEjercicio } from '../../src/features/ejercicios/ejercicio';
 import { finDeTanda } from '../../src/features/ejercicios/fin';
 import generado from '../../src/generado/contenido.json';
 import { abrirAlmacen } from '../../src/storage/db';
@@ -26,11 +27,12 @@ const nada = (): void => undefined;
 const alFallar = (e: unknown): void => { document.body.prepend(el('p', { textContent: String(e) })); };
 const fichas = crearFichas(diccionario, almacen, alFallar);
 const nota = el('span');
+const preguntas = crearPreguntas({ ...datos, palabras }).escribir;
 const pantalla = opciones.has('fin')
-  ? el('section', { className: 'ejercicio' }, ...finDeTanda(palabras.map((palabra, i) => ({ palabra, estado: vistas[i] })), {
-    cabecera: crearCabecera(nota, nada), almacen, alFallar, ficha: fichas.abrir, repasar: nada, otra: nada, volver: nada,
+  ? el('section', { className: 'ejercicio' }, ...finDeTanda(preguntas.map((pregunta, i) => ({ pregunta, estado: vistas[i] })), {
+    cabecera: crearCabecera(nota, nada), almacen, alFallar, ficha: (p) => { fichas.abrir(p.de); }, repasar: nada, otra: nada, volver: nada,
   }))
-  : await pantallaEscribir({
-    palabras, diccionario, detectar: crearDetector(datos, diccionario), almacen, fichas, nota, delante: nada, salir: nada, alFallar, que: 'seguir',
+  : await pantallaEjercicio({
+    modo: 'escribir', preguntas, palabras, diccionario, detectar: crearDetector(datos, diccionario), almacen, fichas, nota, delante: nada, salir: nada, alFallar, que: 'seguir',
   });
 document.body.append(el('main', {}, pantalla));

@@ -75,12 +75,20 @@ export interface Estructura {
   revision: Revision;
 }
 
+/** Una frase con `___` donde falta algo. `elemento` es el verbo o la página de gramática que se practica. */
+interface Hueco extends Par {
+  id: string;
+  elemento: string;
+  respuesta: string;
+}
+
 export interface Contenido {
   palabras: Palabra[];
   normas: Norma[];
   ejemplos: Ejemplo[];
   verbos: Verbo[];
   gramatica: Estructura[];
+  huecos: Hueco[];
   /** Palabras distintas que solo cambian en una tilde. Es una lista cerrada. */
   parejas: Par[][];
   /** Plurales que significan otra cosa (*vocês* no es *você*), así que no valen por su singular. Lista cerrada. */

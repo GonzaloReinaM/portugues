@@ -1,5 +1,5 @@
-import { traduccion } from '../../core/texto';
-import type { Estado, Palabra } from '../../core/tipos';
+import { enLista, type Pregunta } from '../../core/preguntas';
+import type { Estado } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
@@ -11,14 +11,14 @@ interface Salidas {
   cabecera: Cabecera;
   almacen: Almacen;
   alFallar: (e: unknown) => void;
-  ficha: (p: Palabra) => void;
+  ficha: (p: Pregunta) => void;
   repasar: () => void;
   otra: () => void;
   volver: () => void;
 }
 
 /** Lo fallado con sus estrellas, que se pueden cambiar, y por dónde seguir. Sin nota ni porcentaje. */
-export function finDeTanda(falladas: { palabra: Palabra; estado: Estado | undefined }[], salidas: Salidas): Node[] {
+export function finDeTanda(falladas: { pregunta: Pregunta; estado: Estado | undefined }[], salidas: Salidas): Node[] {
   const otra = boton(t('fin.otra'), salidas.otra);
   const volver = boton(t('fin.volver'), salidas.volver);
   const repasar = falladas.length ? [boton(t('fin.repasar'), salidas.repasar, 'uno')] : [];
@@ -30,8 +30,8 @@ export function finDeTanda(falladas: { palabra: Palabra; estado: Estado | undefi
     salidas.cabecera('', el('h1', { textContent: t('fin.hecho') })),
     ...(falladas.length ? [
       el('h2', { textContent: t('fin.falladas') }),
-      el('ul', {}, ...falladas.map(({ palabra, estado }) =>
-        fila(palabra.pt, traduccion(palabra), () => { salidas.ficha(palabra); }, estrellasDe(palabra.id, estado, (e) => salidas.almacen.guardar({ estados: [e] }), salidas.alFallar)))),
+      el('ul', {}, ...falladas.map(({ pregunta: p, estado }) =>
+        fila(enLista(p).pt, enLista(p).es, () => { salidas.ficha(p); }, estrellasDe(p.elemento, estado, (e) => salidas.almacen.guardar({ estados: [e] }), salidas.alFallar)))),
     ] : []),
     el('div', { className: 'pie' }, ...repasar, el('div', { className: 'arreglos' }, otra, volver)),
   ];

@@ -4,6 +4,9 @@ import { dia } from './dias';
 import { alDia } from './estrellas';
 import type { Estado, Marca, Palabra } from './tipos';
 
+/** Lo que hace falta de una palabra o estructura para elegirla. */
+type Elegible = Pick<Palabra, 'id' | 'es' | 'punto' | 'orden'>;
+
 export type Que = 'seguir' | 'flojas' | 'nuevas';
 
 export const COLORES = ['rojo', 'amarillo', 'verde', 'gris'] as const;
@@ -22,26 +25,26 @@ export function colorDe(estado: Estado | undefined, ahora: string): Color {
   return estrellas === 0 ? 'rojo' : 'amarillo';
 }
 
-export function contar(palabras: readonly Palabra[], estados: readonly Estado[], ahora: string): Record<Color, number> {
+export function contar(palabras: readonly { id: string }[], estados: readonly Estado[], ahora: string): Record<Color, number> {
   const de = new Map(estados.map((e) => [e.id, e]));
   const cuenta: Record<Color, number> = { rojo: 0, amarillo: 0, verde: 0, gris: 0 };
   for (const p of palabras) cuenta[colorDe(de.get(p.id), ahora)] += 1;
   return cuenta;
 }
 
-interface Floja {
-  palabra: Palabra;
+interface Floja<P> {
+  palabra: P;
   estado: Estado;
 }
 
 /** Primero las mal escritas la última vez, después las que hace más que no salen y, si empatan, las de menos estrellas. */
-function flojasPorOrden(palabras: readonly Palabra[], { estados, marcas }: Progreso, ahora: string): Floja[] {
+function flojasPorOrden<P extends Elegible>(palabras: readonly P[], { estados, marcas }: Progreso, ahora: string): Floja<P>[] {
   const de = new Map(estados.map((e) => [e.id, alDia(e, ahora)]));
   // Una respuesta de un repaso no toca el estado, así que su fecha no es la del último fallo.
   const malEscritas = new Set(marcas
     .filter((m) => (m.motivo ?? m.propuesto) === 'mal-escrita' && de.get(m.elemento)?.ultimoFallo === m.fecha)
     .map((m) => m.elemento));
-  const lugar = ({ palabra, estado: e }: Floja): number[] => [
+  const lugar = ({ palabra, estado: e }: Floja<P>): number[] => [
     malEscritas.has(palabra.id) && (e.ultimoAcierto ?? '') < (e.ultimoFallo ?? '') ? 0 : 1,
     e.vistaEl ? dia(e.vistaEl) : 0,
     e.estrellas,
@@ -55,16 +58,16 @@ function flojasPorOrden(palabras: readonly Palabra[], { estados, marcas }: Progr
 }
 
 /** Las que tocan. Las nuevas van repartidas entre las flojas. Dos con la misma traducción no van juntas. */
-export function elegir(que: Que, palabras: readonly Palabra[], progreso: Progreso, ahora: string): Palabra[] {
+export function elegir<P extends Elegible>(que: Que, palabras: readonly P[], progreso: Progreso, ahora: string): P[] {
   const vistas = new Set(progreso.estados.map((e) => e.id));
   const flojas = flojasPorOrden(palabras, progreso, ahora);
-  const acertadaHoy = ({ estado: { ultimoAcierto } }: Floja): boolean => ultimoAcierto !== undefined && dia(ultimoAcierto) === dia(ahora);
+  const acertadaHoy = ({ estado: { ultimoAcierto } }: Floja<P>): boolean => ultimoAcierto !== undefined && dia(ultimoAcierto) === dia(ahora);
   const pendientes = flojas.filter((f) => !acertadaHoy(f)).map((f) => f.palabra);
   const nuevas = palabras.filter((p) => !vistas.has(p.id)).sort((a, b) => a.punto - b.punto || a.orden - b.orden);
 
   const usadas = new Set<string>();
-  const tomar = (lista: readonly Palabra[], cuantas: number): Palabra[] => {
-    const tomadas: Palabra[] = [];
+  const tomar = (lista: readonly P[], cuantas: number): P[] => {
+    const tomadas: P[] = [];
     for (const p of lista) {
       if (tomadas.length >= cuantas) break;
       if (p.es.some((es) => usadas.has(es))) continue;

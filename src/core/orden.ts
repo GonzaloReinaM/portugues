@@ -1,17 +1,24 @@
-import type { Palabra, Tanda } from './tipos';
+import type { Tanda } from './tipos';
+
+/** Algo que se pregunta. `elemento` es la palabra o estructura cuyas estrellas cambian. */
+export interface EnTanda {
+  id: string;
+  elemento: string;
+  /** La primera vez se enseña antes de preguntarlo. */
+  ensenar: boolean;
+}
 
 /** Preguntas que van entre enseñar una palabra y preguntarla, si las hay. */
 const EN_MEDIO = 2;
 
-/** Solo se enseñan antes las distintas del español que aún no se han visto. */
-const hayQueEnsenar = (p: Palabra | undefined, vistas: ReadonlySet<string>): boolean => p?.parecido === 'distinta' && !vistas.has(p.id);
+const hayQueEnsenar = (p: EnTanda | undefined, vistas: ReadonlySet<string>): boolean => p !== undefined && p.ensenar && !vistas.has(p.elemento);
 
 /** El orden en que se preguntan: una que hay que enseñar deja pasar antes a otras dos. */
-export function ordenar(tanda: readonly Palabra[], vistas: ReadonlySet<string>): Palabra[] {
-  const cola: Palabra[] = [];
-  const enseñadas: { palabra: Palabra; toca: number }[] = [];
+export function ordenar<P extends EnTanda>(tanda: readonly P[], vistas: ReadonlySet<string>): P[] {
+  const cola: P[] = [];
+  const enseñadas: { palabra: P; toca: number }[] = [];
   let pantallas = 0;
-  const preguntar = (p: Palabra | undefined): void => {
+  const preguntar = (p: P | undefined): void => {
     if (!p) return;
     cola.push(p);
     pantallas += 1;
@@ -27,14 +34,14 @@ export function ordenar(tanda: readonly Palabra[], vistas: ReadonlySet<string>):
   return cola;
 }
 
-/** Una pantalla de la tanda: enseñar la palabra o preguntarla. */
-interface Paso {
-  palabra: Palabra;
+/** Una pantalla de la tanda: enseñar algo o preguntarlo. */
+interface Paso<P> {
+  palabra: P;
   ver: boolean;
 }
 
 /** Lo que toca ahora. Sale solo de la cola y de por dónde va, así que da igual si se acaba de empezar o se retoma. */
-export function pasoDe({ cola, posicion }: Tanda, palabras: readonly Palabra[], vistas: ReadonlySet<string>): Paso | undefined {
+export function pasoDe<P extends EnTanda>({ cola, posicion }: Tanda, palabras: readonly P[], vistas: ReadonlySet<string>): Paso<P> | undefined {
   const [esta, ...luego] = cola.slice(posicion, posicion + EN_MEDIO + 1).map((id) => palabras.find((p) => p.id === id));
   const nueva = [esta, ...luego].find((p) => hayQueEnsenar(p, vistas));
   const palabra = nueva ?? esta;
@@ -42,5 +49,5 @@ export function pasoDe({ cola, posicion }: Tanda, palabras: readonly Palabra[], 
 }
 
 /** Al retomarla, lo que queda por preguntar y ya no está en el curso se salta. */
-export const retomar = (tanda: Tanda, palabras: readonly Palabra[]): Tanda =>
+export const retomar = (tanda: Tanda, palabras: readonly { id: string }[]): Tanda =>
   ({ ...tanda, cola: tanda.cola.filter((id, i) => i < tanda.posicion || palabras.some((p) => p.id === id)) });

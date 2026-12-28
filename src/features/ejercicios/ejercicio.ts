@@ -2,8 +2,10 @@ import { cambiosDe, empezarTanda, type Arreglo } from '../../core/contestar';
 import { recordando, type Detector } from '../../core/detectar';
 import type { Diccionario } from '../../core/diccionario';
 import { siguienteNivel, type Estrellas } from '../../core/estrellas';
-import { elegir, type Que } from '../../core/elegir';
+import type { Que } from '../../core/elegir';
+import { MEMORIZAR } from '../../core/ajustes';
 import { ordenar, pasoDe, retomar } from '../../core/orden';
+import { laMasAntigua, tocan, type Modo, type Pregunta } from '../../core/preguntas';
 import { detalleDe, traduccion } from '../../core/texto';
 import type { Estado, MotivoDeFallo, Palabra, Respuesta, Tanda, Vale } from '../../core/tipos';
 import { t } from '../../i18n/t';
@@ -14,11 +16,14 @@ import { puntos } from '../../ui/puntos';
 import { filaTeclas } from '../../ui/teclas';
 import { crearCabecera, pausar } from './cabecera';
 import { correccion } from './correccion';
+import { cuatro } from './cuatro';
 import { finDeTanda, sinNada } from './fin';
 import { mandos } from './mandos';
-import { verPalabra } from './ver';
+import { ver as ensenarAntes } from './ver';
 
 interface Entorno {
+  modo: Modo;
+  preguntas: Pregunta[];
   palabras: Palabra[];
   diccionario: Diccionario;
   detectar: Detector;
@@ -42,8 +47,8 @@ interface Contestada {
   tanda: Tanda;
 }
 
-export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
-  const { palabras, diccionario, detectar, almacen, fichas, alFallar } = entorno;
+export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> {
+  const { modo, preguntas, palabras, diccionario, detectar, almacen, fichas, alFallar } = entorno;
   const caja = el('section', { className: 'ejercicio' });
   const cabecera = crearCabecera(entorno.nota, entorno.salir);
   /** De una retomada no se sabe cómo se eligió. */
@@ -61,17 +66,28 @@ export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
     return progreso;
   }
 
-  /** Una tanda nueva con las que tocan o, al repasar, con las que se digan. */
-  async function empezar(que: Que, cuales?: Palabra[]): Promise<void> {
+  /** De cada palabra o estructura que toca, la pregunta que hace más que no sale. */
+  async function lasQueTocan(elementos: string[]): Promise<Pregunta[]> {
+    const suyas = elementos.map(async (id) => laMasAntigua(preguntas.filter((p) => p.elemento === id), await almacen.respuestasDe(id)));
+    return (await Promise.all(suyas)).filter((p) => p !== undefined);
+  }
+
+  /** Una tanda nueva con las que tocan o, al repasar, con las que se digan. Lo fallado se repasa siempre escribiendo. */
+  async function empezar(que: Que, cuales?: Pregunta[]): Promise<void> {
     const progreso = await leer();
     const { id, fecha } = almacen.origen(__VERSION__);
-    const elegidas = cuales ?? elegir(que, palabras, progreso, fecha);
+    const elegidas = cuales ?? await lasQueTocan(tocan(modo, que, preguntas, progreso, fecha));
     if (!elegidas.length) {
-      const hayFlojas = que !== 'flojas' && elegir('flojas', palabras, progreso, fecha).length > 0;
-      caja.replaceChildren(...sinNada(t(`nada.${que}`), cabecera, entorno.salir, hayFlojas ? () => { empezar('flojas').catch(alFallar); } : undefined));
+      const hayFlojas = que !== 'flojas' && tocan('escribir', 'flojas', preguntas, progreso, fecha).length > 0;
+      caja.replaceChildren(...sinNada(t(`nada.${modo === 'escribir' ? que : modo}`), cabecera, entorno.salir, hayFlojas ? () => { empezar('flojas').catch(alFallar); } : undefined));
       return;
     }
-    tanda = empezarTanda(id, 'escribir', ordenar(elegidas, vistas).map((p) => p.id), fecha, cuales && 'repaso');
+    const memorizando = modo === 'memorizar' && !cuales;
+    tanda = empezarTanda(id, modo === 'memorizar' && cuales ? 'escribir' : modo, ordenar(elegidas, vistas).map((p) => p.id), fecha,
+      memorizando ? 'rondas' : cuales && 'repaso');
+    // Las que ya se conocen algo se saltan el test.
+    const conocidas = memorizando ? progreso.estados.filter((e) => e.estrellas > 0 && tanda.cola.includes(e.id)) : [];
+    tanda.aciertos = Object.fromEntries(conocidas.map((e) => [e.id, MEMORIZAR.test]));
     await almacen.abrirTanda(tanda);
     pintar();
   }
@@ -79,42 +95,70 @@ export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
   /** Sigue por donde se dejó. */
   async function seguirCon(aMedias: Tanda): Promise<void> {
     await leer();
-    tanda = retomar(aMedias, palabras);
+    tanda = retomar(aMedias, preguntas);
+    const yaSalieron = tanda.cola.slice(0, tanda.posicion);
+    for (const p of preguntas) if (yaSalieron.includes(p.id)) vistas.add(p.elemento);
     pintar();
   }
 
   /** La pantalla que toca según por dónde va la tanda. */
   function pintar(): void {
-    const paso = pasoDe(tanda, palabras, vistas);
-    entorno.delante(paso?.palabra.id);
+    const paso = pasoDe(tanda, preguntas, vistas);
+    entorno.delante(paso?.palabra.elemento);
     if (!paso) {
       acabar().catch(alFallar);
       return;
     }
-    const { palabra, ver } = paso;
+    const { palabra: pregunta, ver } = paso;
     const n = tanda.cola.length - tanda.posicion;
-    const quedan = t(n === 1 ? 'ejercicio.queda' : 'ejercicio.quedan', { n });
+    const quedan = tanda.fase === 'rondas' ? cuantasSabidas() : t(n === 1 ? 'ejercicio.queda' : 'ejercicio.quedan', { n });
+    const aciertos = tanda.aciertos[pregunta.id] ?? 0;
     if (ver) {
-      caja.replaceChildren(...verPalabra(diccionario.abrir(palabra), quedan, cabecera, fichas, () => {
-        vistas.add(palabra.id);
+      caja.replaceChildren(...ensenarAntes(pregunta, diccionario, quedan, cabecera, fichas, () => {
+        vistas.add(pregunta.elemento);
         pintar();
       }));
-    } else preguntar(palabra, quedan);
+    } else if (tanda.fase === 'rondas' && aciertos < MEMORIZAR.test) {
+      caja.replaceChildren(...cuatro({
+        pregunta, palabras, quedan, cabecera, alFallar, delPortugues: aciertos === 0, seguir: pintar, guardar: (elegida) => guardarElegida(pregunta, elegida),
+      }));
+    } else preguntar(pregunta, quedan);
+  }
+
+  /** En las rondas las palabras vuelven, así que se cuentan las sabidas y no las preguntas. */
+  function cuantasSabidas(): string {
+    const total = new Set(tanda.cola).size;
+    return t('ejercicio.sabidas', { total, n: Object.values(tanda.aciertos).filter((a) => a >= MEMORIZAR.sabida).length });
+  }
+
+  const respuestaDe = (p: Pregunta, escrito: string, resultado: Respuesta['resultado']): Respuesta => ({
+    ...almacen.origen(__VERSION__), ejercicio: tanda.ejercicio, elemento: p.elemento, ...(p.hueco && { frase: p.id }),
+    es: traduccion(p.palabra), escrito, buena: p.palabra.pt, resultado,
+  });
+
+  async function guardarElegida(p: Pregunta, elegida: Palabra): Promise<void> {
+    const bien = elegida.id === p.palabra.id;
+    const respuesta = respuestaDe(p, elegida.pt, bien ? 'bien' : 'mal');
+    const cambio = cambiosDe(respuesta, bien ? undefined : 'no-la-sabia', await almacen.estado(p.elemento), tanda);
+    await almacen.guardar(cambio);
+    tanda = cambio.tanda;
   }
 
   async function acabar(): Promise<void> {
     // Una que ya no esté en el curso se salta.
-    const falladas = palabras.filter((p) => tanda.falladas.includes(p.id));
-    const lista = await Promise.all(falladas.map(async (palabra) => ({ palabra, estado: await almacen.estado(palabra.id) })));
+    const falladas = preguntas.filter((p) => tanda.falladas.includes(p.id));
+    const lista = await Promise.all(falladas.map(async (pregunta) => ({ pregunta, estado: await almacen.estado(pregunta.elemento) })));
     caja.replaceChildren(...finDeTanda(lista, {
       cabecera, almacen, alFallar, volver: entorno.salir,
-      ficha: (p) => { fichas.abrir(p); },
+      ficha: (p) => { fichas.abrir(p.de); },
       repasar: () => { empezar(queSeguir, falladas).catch(alFallar); },
       otra: () => { empezar(queSeguir).catch(alFallar); },
     }));
   }
 
-  function preguntar(palabra: Palabra, quedan: string): void {
+  function preguntar(pregunta: Pregunta, quedan: string): void {
+    const { palabra, elemento, hueco } = pregunta;
+    const corregir = (texto: string) => recordando(detectar, valen, texto, palabra, pregunta.hueco ? pregunta.id : palabra.id);
     const campo = el('input', {
       type: 'text', lang: 'pt-BR', autocomplete: 'off', spellcheck: false,
       ariaLabel: t('ejercicio.empezar'), placeholder: t('ejercicio.empezar'),
@@ -141,7 +185,7 @@ export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
       const cambio = cambiosDe(c.respuesta, c.motivo, c.previo, c.tanda, nuevo);
       await almacen.guardar(cambio);
       tanda = cambio.tanda;
-      vistas.add(palabra.id);
+      vistas.add(elemento);
       valen = [...valen.filter((v) => v.id !== c.respuesta.id), ...(cambio.vale ? [cambio.vale] : [])];
       contestada = c;
       arreglo = nuevo ?? {};
@@ -153,7 +197,7 @@ export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
     function ensenar(c: Contestada): void {
       const { reescrito } = arreglo;
       const cuenta = reescrito && (arreglo.vale || reescrito.resultado !== 'mal') ? reescrito.texto : c.respuesta.escrito;
-      const vista = recordando(detectar, valen, cuenta, palabra);
+      const vista = corregir(cuenta);
       // En un acierto el campo se queda, sin verse, para que siga el teclado. En un fallo se quita y se cierra.
       if (vista.resultado === 'mal') campo.remove();
       else campo.classList.add('fantasma');
@@ -163,7 +207,7 @@ export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
       const lasSuyas = puntos(estrellas, () => { cambiar({ ...arreglo, estrellas: siguienteNivel(estrellas) }); });
       lasSuyas.onmousedown = (e) => { e.preventDefault(); };
       salida.replaceChildren(
-        ...correccion(vista, diccionario.abrir(palabra), fichas, lasSuyas),
+        ...correccion(vista, pregunta, diccionario, fichas, lasSuyas),
         ...mandos(vista, c.motivo, arreglo, cambiar, reescribir));
       ok.textContent = t('ejercicio.siguiente');
     }
@@ -202,12 +246,8 @@ export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
       if (ok.disabled) return;
       esperar((async () => {
         const escrito = enBlanco ? '' : campo.value;
-        const { resultado, motivo } = recordando(detectar, valen, escrito, palabra);
-        const respuesta: Respuesta = {
-          ...almacen.origen(__VERSION__),
-          ejercicio: 'escribir', elemento: palabra.id, es: traduccion(palabra), escrito, buena: palabra.pt, resultado,
-        };
-        await guardar({ respuesta, motivo, previo: await almacen.estado(palabra.id), tanda });
+        const { resultado, motivo } = corregir(escrito);
+        await guardar({ respuesta: respuestaDe(pregunta, escrito, resultado), motivo, previo: await almacen.estado(elemento), tanda });
       })(), conPausa);
     }
 
@@ -224,7 +264,7 @@ export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
     function comprobarReescrita(c: Contestada): void {
       if (ok.disabled) return;
       const texto = campo.value.trim();
-      const reescrito = { texto, resultado: recordando(detectar, valen, texto, palabra).resultado };
+      const reescrito = { texto, resultado: corregir(texto).resultado };
       esperar(guardar(c, texto ? { ...arreglo, reescrito } : arreglo), conPausa);
     }
 
@@ -236,7 +276,9 @@ export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
     };
 
     caja.replaceChildren(
-      cabecera(quedan, el('h1', { textContent: traduccion(palabra) }), el('p', { textContent: palabra.pista })),
+      hueco
+        ? cabecera(quedan, el('p', { textContent: traduccion(palabra) }), el('h1', { lang: 'pt-BR', textContent: hueco.join(t('ejercicio.hueco')) }))
+        : cabecera(quedan, el('h1', { textContent: traduccion(palabra) }), el('p', { textContent: palabra.pista })),
       formulario,
     );
     pausar([ok, noSe]);

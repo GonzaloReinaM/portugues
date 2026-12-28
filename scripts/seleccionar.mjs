@@ -11,6 +11,8 @@ export function seleccionar(todo, actual, { palabrasHastaPunto, palabras, normas
     normas: todo.normas.filter((n) => normas.includes(n.id) || registro.has(n.id)),
     gramatica: todo.gramatica.filter((g) => gramatica.includes(g.id) || registro.has(g.id)),
   };
+  const conEstrellas = new Set([...van.verbos, ...van.gramatica].map((f) => f.id));
+  van.huecos = todo.huecos.filter((h) => conEstrellas.has(h.elemento));
   const nuevo = Object.fromEntries(Object.entries(van).map(([tabla, filas]) => {
     const nuevas = new Map(filas.map((f) => [f.id, f]));
     const yaEstaban = actual[tabla].map((f) => {

@@ -535,3 +535,84 @@ w0772-presente,provar
 w0128-presente,voltar
 g0001,Pronombres
 g01,Yo, tú, usted: pronombres y tratamientos
+g02,A gente: nosotros al hablar
+g03,El, la, un, una: artículos
+g04,Mi, tu, su: posesivos
+g05,Las preposiciones
+g06,Las contracciones
+g07,Decir que no
+g08,Me, te, mí, conmigo
+h001,Eu
+h002,você
+h003,a senhora
+h004,o senhor
+h005,Vocês
+h006,mora
+h007,está
+h008,A gente
+h009,a
+h010,vai
+h011,O
+h012,A
+h013,uma
+h014,O
+h015,Os
+h016,minha
+h017,seu
+h018,dela
+h019,dele
+h020,nossa
+h021,da
+h022,em
+h023,sem
+h024,com
+h025,Até
+h026,na
+h027,do
+h028,ao
+h029,pela
+h030,no
+h031,não
+h032,nada
+h033,Ninguém
+h034,não
+h035,nenhum
+h036,te
+h037,me
+h038,mim
+h039,comigo
+h040,a senhora
+hv_ser_1,sou
+hv_ser_2,é
+hv_ser_3,são
+hv_ser_4,é
+hv_ser_5,são
+hv_estar_1,estou
+hv_estar_2,está
+hv_estar_3,estão
+hv_estar_4,está
+hv_estar_5,é
+hv_ter_1,tenho
+hv_ter_2,tenho
+hv_ter_3,tem
+hv_ter_4,têm
+hv_ter_5,tem
+hv_ir_1,vou
+hv_ir_2,Vamos
+hv_ir_3,vai
+hv_ir_4,vai
+hv_ir_5,vão
+hv_falar_1,falo
+hv_falar_2,fala
+hv_falar_3,falam
+hv_falar_4,fala
+hv_comer_1,como
+hv_comer_2,comem
+hv_comer_3,come
+hv_comer_4,entendo
+hv_comer_5,conhece
+hv_abrir_1,abre
+hv_abrir_2,abro
+hv_abrir_3,abrem
+hv_abrir_4,abre
+hv_abrir_5,abrem

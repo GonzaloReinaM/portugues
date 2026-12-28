@@ -1,0 +1,75 @@
+id,elemento,pt,respuesta,es,estado
+h001,g01,___ moro na Espanha.,Eu,Yo vivo en España.,activa
+h002,g01,"Amor, ___ está em casa?",você,"Cariño, ¿estás en casa?",activa
+h003,g01,"Dona Ana, ___ está bem?",a senhora,"Doña Ana, ¿está usted bien?",activa
+h004,g01,"Seu João, ___ é daqui?",o senhor,"Don João, ¿es usted de aquí?",activa
+h005,g01,___ falam espanhol?,Vocês,¿Habláis español?,activa
+h006,g02,A gente ___ aqui. (morar),mora,Vivimos aquí.,activa
+h007,g02,A gente ___ em casa. (estar),está,Estamos en casa.,activa
+h008,g02,___ come arroz e feijão.,A gente,Comemos arroz con alubias.,activa
+h009,g02,O irmão dele mora com ___ gente.,a,Su hermano (de él) vive con nosotros.,activa
+h010,g02,A gente ___ à praia. (ir),vai,Vamos a la playa.,activa
+h011,g03,___ pai dela é simpático.,O,El padre de ella es majo.,activa
+h012,g03,___ porta está aberta.,A,La puerta está abierta.,activa
+h013,g03,Eu tenho ___ pergunta.,uma,Tengo una pregunta.,activa
+h014,g03,___ leite está aqui.,O,La leche está aquí.,activa
+h015,g03,___ pais dela moram aqui.,Os,Los padres de ella viven aquí.,activa
+h016,g04,Eu moro com a ___ mãe. (mi),minha,Vivo con mi madre.,activa
+h017,g04,O ___ pai está no trabalho? (tu),seu,¿Tu padre está en el trabajo?,activa
+h018,g04,A casa ___ é grande. (de ella),dela,Su casa (de ella) es grande.,activa
+h019,g04,O irmão ___ mora aqui. (de él),dele,Su hermano (de él) vive aquí.,activa
+h020,g04,A ___ casa é aqui. (nuestra),nossa,Nuestra casa está aquí.,activa
+h021,g05,Eu sou ___ Espanha. (de + a),da,Soy de España.,activa
+h022,g05,Hoje a gente come ___ casa.,em,Hoy comemos en casa.,activa
+h023,g05,"Um café ___ açúcar, por favor.",sem,"Un café sin azúcar, por favor.",activa
+h024,g05,Eu moro ___ os meus pais.,com,Vivo con mis padres.,activa
+h025,g05,___ amanhã!,Até,¡Hasta mañana!,activa
+h026,g06,A chave está ___ porta. (em + a),na,La llave está en la puerta.,activa
+h027,g06,É o carro ___ meu pai. (de + o),do,Es el coche de mi padre.,activa
+h028,g06,Eu vou ___ mercado. (a + o),ao,Voy al súper.,activa
+h029,g06,A gente passa ___ praça. (por + a),pela,Pasamos por la plaza.,activa
+h030,g06,Ela está ___ trabalho. (em + o),no,Ella está en el trabajo.,activa
+h031,g07,Eu ___ sou daqui.,não,Yo no soy de aquí.,activa
+h032,g07,Não entendo ___.,nada,No entiendo nada.,activa
+h033,g07,___ entende o meu sotaque.,Ninguém,Nadie entiende mi acento.,activa
+h034,g07,Eu também ___.,não,Yo tampoco.,activa
+h035,g07,Não tenho ___ problema.,nenhum,No tengo ningún problema.,activa
+h036,g08,Eu ___ amo. (a ti),te,Te quiero.,activa
+h037,g08,Você ___ ajuda? (a mí),me,¿Me ayudas?,activa
+h038,g08,É um presente para ___. (yo),mim,Es un regalo para mí.,activa
+h039,g08,Você vai ___? (con + yo),comigo,¿Vienes conmigo?,activa
+h040,g08,"Eu ajudo ___. (usted, mujer)",a senhora,La ayudo a usted.,activa
+hv_ser_1,w0003-presente,Eu ___ novo aqui na cidade,sou,Soy nuevo aquí en la ciudad,activa
+hv_ser_2,w0003-presente,Ela ___ a minha namorada,é,Ella es mi novia,activa
+hv_ser_3,w0003-presente,Vocês ___ os pais dela?,são,¿Sois los padres de ella?,activa
+hv_ser_4,w0003-presente,— De onde ___ a sua família? — É da Espanha.,é,— ¿De dónde es tu familia? — Es de España.,activa
+hv_ser_5,w0003-presente,Os seus pais ___ muito simpáticos,são,Tus padres son muy simpáticos,activa
+hv_estar_1,w0007-presente,Eu ___ aqui com os seus pais,estou,Estoy aquí con tus padres,activa
+hv_estar_2,w0007-presente,A sua mãe ___ na cozinha,está,Tu madre está en la cocina,activa
+hv_estar_3,w0007-presente,"— E os seus pais, como ___? — Estão bem.",estão,"— ¿Y tus padres, cómo están? — Están bien.",activa
+hv_estar_4,w0007-presente,A gente ___ na casa dela,está,Estamos en casa de ella,activa
+hv_estar_5,w0003-presente,A padaria ___ do outro lado da rua (ser),é,La panadería está al otro lado de la calle,activa
+hv_ter_1,w0016-presente,Eu não ___ nenhum problema com ele,tenho,No tengo ningún problema con él,activa
+hv_ter_2,w0016-presente,Hoje eu não ___ tempo,tenho,Hoy no tengo tiempo,activa
+hv_ter_3,w0016-presente,"— A senhora ___ alguma pergunta? — Não, nenhuma.",tem,"— ¿Usted tiene alguna pregunta? — No, ninguna.",activa
+hv_ter_4,w0016-presente,Os meus pais ___ uma casa na praia,têm,Mis padres tienen una casa en la playa,activa
+hv_ter_5,w0016-presente,Aqui a gente ___ mais liberdade,tem,Aquí tenemos más libertad,activa
+hv_ir_1,w0008-presente,Eu ___ para casa,vou,Me voy a casa,activa
+hv_ir_2,w0008-presente,"— ___ para casa, amor? — Bora!",Vamos,"— ¿Nos vamos a casa, cariño? — ¡Venga!",activa
+hv_ir_3,w0008-presente,— O senhor ___ com a gente? — Vou.,vai,— ¿Usted viene con nosotros? — Voy.,activa
+hv_ir_4,w0008-presente,A gente ___ à praia amanhã,vai,Mañana vamos a la playa,activa
+hv_ir_5,w0008-presente,Os seus pais ___ com a gente?,vão,¿Tus padres vienen con nosotros?,activa
+hv_falar_1,w0021-presente,"Eu ___ pouco, mas entendo bastante",falo,"Hablo poco, pero entiendo bastante",activa
+hv_falar_2,w0021-presente,Ele ___ com o meu pai,fala,Él habla con mi padre,activa
+hv_falar_3,w0021-presente,— Os seus pais ___ espanhol? — Um pouco.,falam,— ¿Tus padres hablan español? — Un poco.,activa
+hv_falar_4,w0021-presente,A gente ___ todo dia,fala,Hablamos todos los días,activa
+hv_comer_1,w0023-presente,Eu nunca ___ carne de noite,como,Nunca como carne por la noche,activa
+hv_comer_2,w0023-presente,— Onde vocês ___ nos fins de semana? — Na casa dela.,comem,— ¿Dónde coméis los fines de semana? — En casa de ella.,activa
+hv_comer_3,w0023-presente,Hoje a gente ___ em casa,come,Hoy comemos en casa,activa
+hv_comer_4,w0069-presente,Eu ___ um pouco de português (entender),entendo,Entiendo un poco de portugués,activa
+hv_comer_5,w0086-presente,"— Você ___ um bom lugar para comer? — Conheço, sim.",conhece,— ¿Conoces un buen sitio para comer? — Sí.,activa
+hv_abrir_1,w0026-presente,Você ___ a porta para mim?,abre,¿Me abres la puerta?,activa
+hv_abrir_2,w0026-presente,Eu ___ a porta para a senhora,abro,Le abro la puerta a usted,activa
+hv_abrir_3,w0026-presente,Os meus pais ___ a porta,abrem,Mis padres abren la puerta,activa
+hv_abrir_4,w0026-presente,A gente ___ a porta cedo,abre,Abrimos la puerta temprano,activa
+hv_abrir_5,w0026-presente,Vocês ___ amanhã?,abrem,¿Abrís mañana?,activa

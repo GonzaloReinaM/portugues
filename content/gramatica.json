@@ -129,5 +129,562 @@
   "revision": "sin revisar",
   "nota": "",
   "estado": "activa"
+ },
+ {
+  "id": "g02",
+  "titulo": "A gente: nosotros al hablar",
+  "linea": "A gente quiere decir «nosotros». El verbo va como con «él», en singular.",
+  "punto": 1,
+  "cabecera": [
+   "Español",
+   "Al hablar (lo normal)",
+   "También"
+  ],
+  "filas": [
+   [
+    "nosotros somos",
+    "a gente é",
+    "nós somos"
+   ],
+   [
+    "nosotros estamos",
+    "a gente está",
+    "nós estamos"
+   ],
+   [
+    "nosotros vamos",
+    "a gente vai",
+    "nós vamos"
+   ],
+   [
+    "nosotros comemos",
+    "a gente come",
+    "nós comemos"
+   ],
+   [
+    "con nosotros",
+    "com a gente",
+    "conosco (más formal)"
+   ],
+   [
+    "nuestra casa",
+    "a nossa casa",
+    "a casa da gente"
+   ]
+  ],
+  "ejemplos": [
+   {
+    "pt": "A gente mora aqui.",
+    "es": "Vivimos aquí."
+   },
+   {
+    "pt": "A gente vai para casa?",
+    "es": "¿Nos vamos a casa?"
+   },
+   {
+    "pt": "O irmão dele mora com a gente.",
+    "es": "Su hermano (de él) vive con nosotros."
+   }
+  ],
+  "errores": [
+   {
+    "mal": "A gente vamos.",
+    "bien": "A gente vai.",
+    "nota": "Aunque signifique «nosotros», el verbo va en singular."
+   },
+   {
+    "mal": "(para «la gente de aquí») A gente daqui",
+    "bien": "As pessoas daqui.",
+    "nota": "A gente suele ser «nosotros», no «la gente». Gente sola sirve para llamar a varios: «Tchau, gente!»."
+   }
+  ],
+  "seOye": "Suena «a zhẽchi». Con estar: «a gente tá».",
+  "notas": [],
+  "fuente": "https://en.wikipedia.org/wiki/Personal_pronouns_in_Portuguese ; https://elon.io/grammar/portuguese-brazil/register/tu-voce-o-senhor",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
+ },
+ {
+  "id": "g03",
+  "titulo": "El, la, un, una: artículos",
+  "linea": "Van delante del nombre, casi como en español.",
+  "punto": 1,
+  "cabecera": [
+   "",
+   "Masculino",
+   "Femenino"
+  ],
+  "filas": [
+   [
+    "el, la",
+    "o amigo",
+    "a casa"
+   ],
+   [
+    "los, las",
+    "os amigos",
+    "as casas"
+   ],
+   [
+    "un, una",
+    "um dia",
+    "uma noite"
+   ],
+   [
+    "unos, unas",
+    "uns dias",
+    "umas noites"
+   ],
+   [
+    "cambian de género",
+    "o leite (la leche)",
+    "a ponte (el puente)"
+   ],
+   [
+    "con nombres (al hablar, se puede)",
+    "o João",
+    "a Ana"
+   ]
+  ],
+  "ejemplos": [
+   {
+    "pt": "A casa é grande.",
+    "es": "La casa es grande."
+   },
+   {
+    "pt": "A Ana está na porta.",
+    "es": "Ana está en la puerta."
+   },
+   {
+    "pt": "O leite está aqui.",
+    "es": "La leche está aquí."
+   }
+  ],
+  "errores": [
+   {
+    "mal": "El pai, la mãe",
+    "bien": "O pai, a mãe",
+    "nota": "El y la no existen: es o y a."
+   },
+   {
+    "mal": "A leite, o ponte",
+    "bien": "O leite, a ponte",
+    "nota": "Apréndelos con su artículo."
+   }
+  ],
+  "seOye": "O suena «u» y os «us». Ante vocal la s zumba, como una abeja: «os amigos» se dice todo seguido.",
+  "notas": [],
+  "fuente": "https://brasilescola.uol.com.br/gramatica/artigo.htm ; géneros que cambian y sonido: del-espanol-al-portugues.md y de memoria",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
+ },
+ {
+  "id": "g04",
+  "titulo": "Mi, tu, su: posesivos",
+  "linea": "Meu, seu y nosso cambian según la cosa, no según el dueño. Dele y dela van detrás y cambian según el dueño.",
+  "punto": 1,
+  "cabecera": [
+   "Español",
+   "Portugués (masc. / fem.)",
+   "Ejemplo"
+  ],
+  "filas": [
+   [
+    "mi",
+    "meu / minha",
+    "meu pai, minha mãe"
+   ],
+   [
+    "tu (de você)",
+    "seu / sua",
+    "seu pai, sua mãe"
+   ],
+   [
+    "su (de usted)",
+    "seu / sua. También: ... do senhor, da senhora",
+    "a casa da senhora"
+   ],
+   [
+    "vuestro (de ustedes)",
+    "... de vocês",
+    "a casa de vocês"
+   ],
+   [
+    "nuestro",
+    "nosso / nossa",
+    "nossa casa"
+   ],
+   [
+    "su (de él, de ella)",
+    "... dele / ... dela",
+    "a casa dela"
+   ],
+   [
+    "su (de ellos, de ellas)",
+    "... deles / ... delas",
+    "a casa deles"
+   ]
+  ],
+  "ejemplos": [
+   {
+    "pt": "A minha mãe está em casa.",
+    "es": "Mi madre está en casa."
+   },
+   {
+    "pt": "O pai dele é da Espanha.",
+    "es": "Su padre (de él) es de España."
+   },
+   {
+    "pt": "Meus pais moram aqui.",
+    "es": "Mis padres viven aquí."
+   }
+  ],
+  "errores": [
+   {
+    "mal": "(hablando de ella) A sua mãe é simpática.",
+    "bien": "A mãe dela é simpática.",
+    "nota": "Sua se suele entender como «tu»."
+   },
+   {
+    "mal": "Meu mãe",
+    "bien": "Minha mãe",
+    "nota": "Con cosa femenina, minha."
+   }
+  ],
+  "seOye": "Puedes decir «meu pai» o «o meu pai», las dos valen. Ojo: «seu João» es «don João», no «tu João». Con tu oirás teu y tua (solo reconocer).",
+  "notas": [
+   "En plural se añade s: meus, minhas, seus, suas, nossos, nossas."
+  ],
+  "fuente": "https://elon.io/grammar/portuguese-brazil/determiners/articles-with-possessives ; https://en.wikipedia.org/wiki/Personal_pronouns_in_Portuguese ; teu y seu João: de memoria",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
+ },
+ {
+  "id": "g05",
+  "titulo": "Las preposiciones",
+  "linea": "Las palabras cortas que unen: de dónde, a dónde, con quién, para quién.",
+  "punto": 1,
+  "cabecera": [
+   "Portugués",
+   "Español",
+   "Ejemplo"
+  ],
+  "filas": [
+   [
+    "de",
+    "de",
+    "sou da Espanha"
+   ],
+   [
+    "em",
+    "en",
+    "estou em casa"
+   ],
+   [
+    "para (hablado: pra)",
+    "para, a",
+    "vou para casa"
+   ],
+   [
+    "a",
+    "a",
+    "a pé (a pie)"
+   ],
+   [
+    "com / sem",
+    "con / sin",
+    "com leite, sem açúcar"
+   ],
+   [
+    "por",
+    "por",
+    "por aqui"
+   ],
+   [
+    "até",
+    "hasta",
+    "até amanhã (hasta mañana)"
+   ],
+   [
+    "desde",
+    "desde",
+    "desde janeiro"
+   ],
+   [
+    "entre / sobre / contra",
+    "entre / sobre / contra",
+    "entre nós (entre nosotros)"
+   ]
+  ],
+  "ejemplos": [
+   {
+    "pt": "Eu vou para casa.",
+    "es": "Me voy a casa."
+   },
+   {
+    "pt": "Ela mora na Espanha.",
+    "es": "Ella vive en España."
+   },
+   {
+    "pt": "Um café sem açúcar para mim.",
+    "es": "Un café sin azúcar para mí."
+   }
+  ],
+  "errores": [
+   {
+    "mal": "Vou a casa.",
+    "bien": "Vou para casa.",
+    "nota": "Para ir a casa, para (hablado: «vou pra casa»)."
+   },
+   {
+    "mal": "Estou en casa.",
+    "bien": "Estou em casa.",
+    "nota": "Es em, con m. Suena nasal, «ẽi»."
+   }
+  ],
+  "seOye": "Para se oye pra. De suena «yi». Al hablar, para ir a un sitio también se oye no y na: «vou no bar».",
+  "notas": [],
+  "fuente": "https://brasilescola.uol.com.br/gramatica/preposicao.htm ; https://mundoeducacao.uol.com.br/gramatica/preposicao.htm ; uso hablado: gramatica.md y de memoria",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
+ },
+ {
+  "id": "g06",
+  "titulo": "Las contracciones",
+  "linea": "De, em, a y por se pegan con el artículo y forman una sola palabra. Es obligatorio (con um se puede elegir).",
+  "punto": 1,
+  "cabecera": [
+   "",
+   "+ o / a",
+   "+ os / as"
+  ],
+  "filas": [
+   [
+    "de (de)",
+    "do / da",
+    "dos / das"
+   ],
+   [
+    "em (en)",
+    "no / na",
+    "nos / nas"
+   ],
+   [
+    "a (a)",
+    "ao / à",
+    "aos / às"
+   ],
+   [
+    "por (por)",
+    "pelo / pela",
+    "pelos / pelas"
+   ],
+   [
+    "para, hablado",
+    "pro / pra",
+    "pros / pras"
+   ]
+  ],
+  "ejemplos": [
+   {
+    "pt": "A casa dos seus pais é linda.",
+    "es": "La casa de tus padres es preciosa."
+   },
+   {
+    "pt": "O banheiro é no segundo andar.",
+    "es": "El baño está en el segundo piso."
+   },
+   {
+    "pt": "A gente vai ao mercado.",
+    "es": "Vamos al súper."
+   }
+  ],
+  "errores": [
+   {
+    "mal": "Em a casa de o amigo",
+    "bien": "Na casa do amigo",
+    "nota": "Nunca se dejan separadas."
+   },
+   {
+    "mal": "No vou",
+    "bien": "Não vou",
+    "nota": "No significa «en el». «No» es não."
+   }
+  ],
+  "seOye": "También: em + um = num, numa. De + ele, ela = dele, dela. Al hablar oirás pro y pra, y «no» en vez de «ao»: «vou no mercado».",
+  "notas": [],
+  "fuente": "https://mundoeducacao.uol.com.br/gramatica/preposicao.htm ; https://brasilescola.uol.com.br/gramatica/preposicao.htm",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
+ },
+ {
+  "id": "g07",
+  "titulo": "Decir que no",
+  "linea": "Não va delante del verbo. Para contestar que no, suele salir dos veces: «Não, não sou».",
+  "punto": 1,
+  "cabecera": [
+   "Español",
+   "Portugués",
+   "Ejemplo"
+  ],
+  "filas": [
+   [
+    "no",
+    "não",
+    "Não sou daqui."
+   ],
+   [
+    "no, no soy",
+    "não, não ...",
+    "Não, não sou."
+   ],
+   [
+    "nunca",
+    "nunca",
+    "Nunca como carne."
+   ],
+   [
+    "nada",
+    "não ... nada",
+    "Não entendo nada."
+   ],
+   [
+    "nadie",
+    "ninguém",
+    "Não entendo ninguém. / Ninguém entende."
+   ],
+   [
+    "ningún",
+    "nenhum, nenhuma",
+    "Não tenho nenhum problema."
+   ],
+   [
+    "tampoco",
+    "também não",
+    "Eu também não."
+   ],
+   [
+    "todavía no",
+    "ainda não",
+    "Ainda não."
+   ]
+  ],
+  "ejemplos": [
+   {
+    "pt": "Você é daqui? Não, sou da Espanha.",
+    "es": "¿Eres de aquí? No, soy de España."
+   },
+   {
+    "pt": "Não entendo nada.",
+    "es": "No entiendo nada."
+   },
+   {
+    "pt": "Eu não como carne, não.",
+    "es": "Yo no como carne, qué va."
+   }
+  ],
+  "errores": [
+   {
+    "mal": "Eu no falo português.",
+    "bien": "Eu não falo português.",
+    "nota": "No es «en el»."
+   },
+   {
+    "mal": "Ninguém não entende.",
+    "bien": "Ninguém entende.",
+    "nota": "Si ninguém o nunca van delante, sobra não."
+   },
+   {
+    "mal": "Eu tampoco.",
+    "bien": "Eu também não.",
+    "nota": "Tampoco no existe en portugués."
+   }
+  ],
+  "seOye": "Não suena por la nariz. Al final de la frase, un segundo não da énfasis y es informal. Delante del verbo oirás a veces «num» (solo reconocer). Para decir que sí, de momento copia las frases: «Sou, sim», «Vamos, sim». Se explica en el punto 2.",
+  "notas": [],
+  "fuente": "https://elon.io/grammar/portuguese-brazil/sentences/negative-sentences ; num y também não: de memoria",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
+ },
+ {
+  "id": "g08",
+  "titulo": "Me, te, mí, conmigo",
+  "linea": "Me, te y nos van delante del verbo. Después de una preposición cambian algunas formas.",
+  "punto": 1,
+  "cabecera": [
+   "Quién",
+   "Delante del verbo",
+   "Con «para» / con «com»"
+  ],
+  "filas": [
+   [
+    "yo",
+    "me",
+    "para mim / comigo"
+   ],
+   [
+    "tú",
+    "te",
+    "para você / com você, contigo"
+   ],
+   [
+    "usted",
+    "(se pone detrás: ajudo a senhora)",
+    "para a senhora / com a senhora"
+   ],
+   [
+    "él, ella",
+    "(punto 3)",
+    "para ele / com ela"
+   ],
+   [
+    "nosotros",
+    "nos (o ajuda a gente, detrás)",
+    "para a gente / com a gente"
+   ],
+   [
+    "vosotros, ustedes",
+    "(detrás: ajudo vocês)",
+    "para vocês / com vocês"
+   ]
+  ],
+  "ejemplos": [
+   {
+    "pt": "Eu te ajudo.",
+    "es": "Te ayudo."
+   },
+   {
+    "pt": "Você me entende?",
+    "es": "¿Me entiendes?"
+   },
+   {
+    "pt": "Você fala comigo?",
+    "es": "¿Hablas conmigo?"
+   }
+  ],
+  "errores": [
+   {
+    "mal": "Você vai com mim? / É para eu.",
+    "bien": "Você vai comigo? / É para mim.",
+    "nota": "«Con mí» no existe. Después de para va mim, si no sigue un verbo."
+   },
+   {
+    "mal": "Ajudo-te.",
+    "bien": "Eu te ajudo.",
+    "nota": "En Brasil va delante. Detrás suena a Portugal o a libro."
+   }
+  ],
+  "seOye": "Te suena «chi», me «mi» y mim «mĩ». Con você se usa mucho te: «eu te amo». Con o senhor y a senhora no uses te.",
+  "notas": [],
+  "fuente": "https://en.wikipedia.org/wiki/Personal_pronouns_in_Portuguese ; https://elon.io/grammar/portuguese-brazil/register/tu-voce-o-senhor",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
  }
 ]

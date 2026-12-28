@@ -16,6 +16,8 @@ export const MATERIAL = {
   valoracion: ['pt', 'es', 'pista', 'genero', 'parecido', 'norma', 'contexto', 'hablada', 'falso_amigo', 'fuente', 'duda'],
   añadidas: ['pt', 'es', 'tipo', 'genero', 'parecido', 'norma', 'contexto', 'fuente'],
   'por-norma': ['pt', 'es', 'norma', 'punto', 'puesto_uso', 'fuente'],
+  'huecos-gramatica': ['id', 'estructura', 'frase_pt_con_hueco', 'respuesta', 'es'],
+  'huecos-verbos': ['id', 'verbo', 'frase_pt_con_hueco', 'respuesta', 'es'],
 };
 const REVISIONES = ['sin revisar', 'dudosa', 'revisada por otro agente', 'revisada por un brasileño'];
 
@@ -54,6 +56,23 @@ function convertirPalabras(tablas) {
     if (pt) ejemplos.push({ id: `${id}-f1`, palabra: id, pt, es, hablada, estado: 'activa' });
   }
   return { palabras, ejemplos };
+}
+
+/** Los huecos de una estructura y los de un verbo van juntos. Los de un verbo son de su presente. */
+function convertirHuecos(tablas, verbos) {
+  const deVerbo = (verbo) => {
+    const id = verbos.find((v) => v.verbo === verbo && v.tiempo === 'presente')?.id;
+    if (!id) throw new Error(`huecos-verbos: no hay presente de "${verbo}"`);
+    return id;
+  };
+  const hueco = (elemento, { id, frase_pt_con_hueco: pt, respuesta, es }) => {
+    if (pt.split('___').length !== 2 || !respuesta || !es) throw new Error(`${id}: el hueco está mal escrito`);
+    return { id, elemento, pt, respuesta, es, estado: 'activa' };
+  };
+  return [
+    ...tablas['huecos-gramatica'].map((h) => hueco(h.estructura, h)),
+    ...tablas['huecos-verbos'].map((h) => hueco(deVerbo(h.verbo), h)),
+  ];
 }
 
 /** Al revés, para comprobar que con lo convertido se puede escribir otra vez el material. */
@@ -121,5 +140,5 @@ export function convertirMaterial(tablas, paginas) {
     })),
   };
   comprobarVuelta(tablas, convertido);
-  return { ...convertido, gramatica: tablas.estructuras.map((e) => convertirEstructura(e, paginas)) };
+  return { ...convertido, huecos: convertirHuecos(tablas, convertido.verbos), gramatica: tablas.estructuras.map((e) => convertirEstructura(e, paginas)) };
 }

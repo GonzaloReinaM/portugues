@@ -168,7 +168,8 @@ describe('la fallada vuelve', () => {
     expect(tras(en(7), 'mal')).toMatchObject({ cola, fin: el(HOY), falladas: ['h'] });
   });
   it('dos veces como mucho', () => {
-    let tanda = en(0);
+    // Larga, para que ninguna de las tres sea la última, que no vuelve nunca.
+    let tanda = { ...en(0), cola: Array.from('abcdefghijklmnopqrst') };
     let falladas = 0;
     while (!tanda.fin) {
       const esA = tanda.cola[tanda.posicion] === 'a';

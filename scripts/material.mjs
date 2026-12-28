@@ -20,7 +20,7 @@ const deGramatica = readdirSync(carpeta).filter((f) => /^gramatica-punto-\d+\.md
 const todo = convertirMaterial(tablas, Object.fromEntries(deGramatica.map((f) => [f, leerGramatica(leer(f))])));
 console.log(`Convertido sin perder nada: ${Object.entries(todo).map(([n, f]) => `${f.length} ${n}`).join(', ')}`);
 
-const pendientes = readdirSync(carpeta).filter((f) => ['expresiones.csv', 'parejas.csv', 'excepciones-normas.csv'].includes(f) || f.startsWith('huecos-'));
+const pendientes = readdirSync(carpeta).filter((f) => ['expresiones.csv', 'parejas.csv', 'excepciones-normas.csv', 'huecos-normas.csv'].includes(f));
 console.log(`Todavía sin convertir, cada uno en su paso: ${pendientes.join(', ')}`);
 
 const actual = {

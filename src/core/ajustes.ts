@@ -18,3 +18,6 @@ export const DIAS_SIN_COPIA = 7;
 
 /** Una fallada vuelve tras estas preguntas, y no más de estas veces. */
 export const VUELVE = { tras: 4, veces: 2 };
+
+/** Memorizar: aciertos que son de test, con cuántos se sabe, y preguntas que van en medio. */
+export const MEMORIZAR = { test: 2, sabida: 5, enMedio: 3 };

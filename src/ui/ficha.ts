@@ -1,19 +1,13 @@
 // Panel con la ficha de una palabra, y texto en el que cada palabra conocida se toca.
 import type { Diccionario } from '../core/diccionario';
 import { traduccion } from '../core/texto';
-import type { Ejemplo, Estado, Norma, Palabra, Respuesta, Verbo } from '../core/tipos';
+import type { Ejemplo, Estado, Estructura, Norma, Palabra, Respuesta } from '../core/tipos';
 import { t } from '../i18n/t';
 import { altavoz } from './altavoz';
 import { boton, el } from './el';
 import { estrellasDe } from './estrellas';
+import { paginaGramatica, tablaVerbo } from './gramatica';
 import { crearPanel } from './panel';
-
-export function tablaVerbo(v: Verbo): HTMLElement {
-  const formas = [['verbo.eu', v.eu], ['verbo.voce', v.voce], ['verbo.nos', v.nos], ['verbo.voces', v.voces]] as const;
-  return el('ul', {}, ...formas.map(([quien, forma]) =>
-    el('li', {}, el('span', { className: 'gris', textContent: t(quien) }), el('span', { lang: 'pt-BR', textContent: forma })),
-  ));
-}
 
 /** De dónde sale lo que el usuario lleva hecho con cada palabra. */
 interface Vivo {
@@ -26,10 +20,14 @@ export function crearFichas(diccionario: Diccionario, vivo: Vivo, alFallar: (e: 
   const panel = crearPanel();
   const caja = (...hijos: Node[]) => el('div', { className: 'caja' }, ...hijos);
 
-  function abrir(p: Palabra): void {
-    const f = diccionario.abrir(p);
+  function abrir(p: Palabra | Estructura): void {
     const suyo = el('div', { className: 'suyas' });
     pintarSuyo(p.id, suyo).catch(alFallar);
+    if ('titulo' in p) {
+      panel.abrir(p.titulo, el('h1', { textContent: p.titulo }), suyo, paginaGramatica(p, texto));
+      return;
+    }
+    const f = diccionario.abrir(p);
     panel.abrir(
       f.pt,
       el('h1', { className: 'grande', lang: 'pt-BR', textContent: f.pt }),
@@ -49,7 +47,8 @@ export function crearFichas(diccionario: Diccionario, vivo: Vivo, alFallar: (e: 
   /** Sus estrellas y lo último que se escribió. */
   async function pintarSuyo(id: string, sitio: HTMLElement): Promise<void> {
     const [estado, respuestas] = await Promise.all([vivo.estado(id), vivo.respuestasDe(id)]);
-    const ultima = respuestas.findLast((r) => r.escrito);
+    // En Memorizar hay test, y ahí no se escribe. En un hueco lo escrito es otra forma.
+    const ultima = respuestas.findLast((r) => r.escrito && r.ejercicio === 'escribir');
     sitio.replaceChildren(
       estrellasDe(id, estado, (e) => vivo.guardar({ estados: [e] }), alFallar),
       ...(ultima ? [el('p', { className: 'gris', textContent: t('ficha.ultimo', {
@@ -69,7 +68,7 @@ export function crearFichas(diccionario: Diccionario, vivo: Vivo, alFallar: (e: 
     el('p', { className: 'fuerte', textContent: n.regla }), el('p', { className: 'gris', textContent: n.explicacion }));
 
   /** Una frase con su traducción. */
-  const ejemplo = (e: Ejemplo): HTMLElement => caja(el('p', {}, texto(e.pt)), el('p', { className: 'gris', textContent: e.es }));
+  const ejemplo = (e: Pick<Ejemplo, 'pt' | 'es'>): HTMLElement => caja(el('p', {}, texto(e.pt)), el('p', { className: 'gris', textContent: e.es }));
 
   return { abrir, texto, norma, ejemplo, cerrar: panel.cerrar };
 }

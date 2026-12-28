@@ -101,10 +101,10 @@ export function crearDetector({ palabras, parejas, plurales, equivalentes }: Con
 
 export type Detector = ReturnType<typeof crearDetector>;
 
-/** Lo que se dio por bueno para una palabra es bueno las siguientes veces. */
-export function recordando(detectar: Detector, valen: readonly Vale[], escrito: string, p: Palabra): Deteccion {
+/** Lo que se dio por bueno es bueno las siguientes veces. En un hueco, solo en esa frase. */
+export function recordando(detectar: Detector, valen: readonly Vale[], escrito: string, p: Palabra, frase = p.id): Deteccion {
   const d = detectar(escrito, p);
-  const recordada = valen.some((v) => v.elemento === p.id && normalizar(v.escrito) === normalizar(escrito));
+  const recordada = valen.some((v) => v.elemento === frase && normalizar(v.escrito) === normalizar(escrito));
   if (d.resultado !== 'mal' || !recordada) return d;
   const sinMarcas = (texto: string): Marcado => ({ texto, marcas: [] });
   return { que: 'buena', resultado: 'bien', forma: d.suyo.texto, suyo: sinMarcas(d.suyo.texto), buena: sinMarcas(d.buena.texto) };

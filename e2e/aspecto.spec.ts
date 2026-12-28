@@ -82,7 +82,10 @@ test('al recuperar una copia se pone el modo que traía', async ({ page }) => {
 
 test('la letra es la misma sin red', async ({ page, context }) => {
   await page.goto('./');
+  await expect(page.getByRole('heading', { name: 'Inicio' })).toBeVisible();
   await page.evaluate(() => navigator.serviceWorker.ready);
+  // La primera carga aún puede estar pidiendo la letra. Cortar ahí la red sería otro caso.
+  await page.evaluate(async () => { await document.fonts.ready; });
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Inicio' })).toBeVisible();

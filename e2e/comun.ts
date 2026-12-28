@@ -1,14 +1,15 @@
 // Lo que usan todos los recorridos. Cualquier error de la página hace fallar la prueba.
 import { readFileSync } from 'node:fs';
 import { expect, test as base, type Page } from '@playwright/test';
-import type { Contenido } from '../src/core/tipos';
+import { exportar } from '../src/core/exportar';
+import type { Contenido, Datos, Estado } from '../src/core/tipos';
 import generado from '../src/generado/contenido.json' with { type: 'json' };
 
 export const test = base.extend<{ sinErrores: undefined }>({
   sinErrores: [async ({ context }, use) => {
     const errores: string[] = [];
     context.on('weberror', (e) => { errores.push(e.error().message); });
-    context.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
+    context.on('console', (m) => { if (m.type() === 'error') errores.push(`${m.text()} ${m.location().url}`); });
     await use(undefined);
     expect(errores).toEqual([]);
   }, { auto: true }],
@@ -102,6 +103,15 @@ export async function elegirCopia(page: Page, texto: string): Promise<void> {
 export async function sustituir(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Sustituir' }).click();
   await expect(page.getByText('Copia recuperada')).toBeVisible();
+}
+
+/** Entra con un progreso hecho a medida. */
+export async function conProgreso(page: Page, estados: Estado[], mas: Partial<Datos> = {}): Promise<void> {
+  const vacio: Datos = { respuestas: [], notas: [], estados: [], tandas: [], marcas: [], valen: [], ajustes: [{ id: 'perfil', valor: 'p1' }] };
+  await page.goto('./');
+  await elegirCopia(page, exportar({ ...vacio, ...mas, estados }, '0.0.0', '2027-01-05T10:00:00.000Z'));
+  await sustituir(page);
+  await boton(page, 'Inicio').click();
 }
 
 /** Textos con menos de 4,5 de contraste con su fondo. */

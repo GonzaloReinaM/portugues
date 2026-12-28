@@ -143,6 +143,14 @@ button.contador { margin: 0; padding: 4px 0; min-height: 60px; border: 0; backgr
 .rojo::before { background: var(--rojo); }
 .amarillo::before { background: var(--amarillo); }
 .verde::before { background: var(--verde); }
+button.modo { margin: 0; padding: 10px 4px; border: 0; background: var(--suave); font-size: 14px; }
+.modos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: var(--hueco); }
+.modo span { display: block; line-height: 1.25; }
+.modo .dibujo { font-size: 28px; line-height: 1.4; }
+.opciones button { min-height: 56px; }
+.opciones button:disabled { opacity: 1; }
+button.acertada { border-color: var(--bien-fondo); background: var(--bien-fondo); color: var(--bien-texto); }
+button.errada { border-color: var(--mal-fondo); background: var(--mal-fondo); color: var(--mal-texto); }
 button.seguir { display: flex; align-items: center; justify-content: space-between; min-height: 64px; border-color: var(--tinte); background: var(--tinte); }
 button.linea { border-color: transparent; background: none; color: var(--enlace); font-weight: 400; }
 .altavoz { display: inline-flex; align-items: center; }

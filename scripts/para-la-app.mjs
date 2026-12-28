@@ -15,6 +15,7 @@ const TABLAS = {
   verbos: (v) => ({ ...v, es: lista(v.es), irregular: v.irregular === 'si', punto: Number(v.punto) }),
   normas: (n) => ({ ...n, ejemplos: conPares(n.ejemplos), irregulares: conPares(n.irregulares), punto: Number(n.punto) }),
   gramatica: (g) => g,
+  huecos: (h) => h,
 };
 
 export function paraLaApp(tablas) {

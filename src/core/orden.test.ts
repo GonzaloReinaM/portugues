@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { empezarTanda } from './contestar';
-import { ordenar, pasoDe, retomar } from './orden';
-import type { Palabra } from './tipos';
+import { ordenar, pasoDe, retomar, type EnTanda } from './orden';
 
-const palabra = (id: string, parecido: string) => ({ id, parecido }) as Palabra;
+const palabra = (id: string, parecido: string): EnTanda => ({ id, elemento: id, ensenar: parecido === 'distinta' });
 /** Las pantallas de una tanda entera, una tras otra. */
-function recorrer(palabras: Palabra[], vistas: Set<string>): { palabra: Palabra; ver: boolean }[] {
+function recorrer(palabras: EnTanda[], vistas: Set<string>): { palabra: EnTanda; ver: boolean }[] {
   let tanda = empezarTanda('t', 'escribir', ordenar(palabras, vistas).map((p) => p.id), '');
   const pasos = [];
   for (let paso = pasoDe(tanda, palabras, vistas); paso; paso = pasoDe(tanda, palabras, vistas)) {

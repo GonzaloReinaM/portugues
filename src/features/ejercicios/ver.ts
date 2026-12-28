@@ -1,21 +1,28 @@
+import type { Diccionario } from '../../core/diccionario';
+import type { Pregunta } from '../../core/preguntas';
 import { traduccion } from '../../core/texto';
 import { t } from '../../i18n/t';
-import type { Ficha } from '../../core/diccionario';
 import { altavoz } from '../../ui/altavoz';
 import { boton, el } from '../../ui/el';
 import type { Fichas } from '../../ui/ficha';
+import { paginaGramatica, tablaVerbo } from '../../ui/gramatica';
 import { pausar, type Cabecera } from './cabecera';
 
-/** Enseña una palabra nueva con una frase. No guarda nada: eso es de la pregunta, que viene después. */
-export function verPalabra(f: Ficha, quedan: string, cabecera: Cabecera, fichas: Fichas, seguir: () => void): Node[] {
+/** Enseña algo nuevo antes de preguntarlo: una palabra con una frase, las formas de un verbo o una página de gramática. */
+export function ver(p: Pregunta, diccionario: Diccionario, quedan: string, cabecera: Cabecera, fichas: Fichas, seguir: () => void): Node[] {
   const ok = boton(t('ejercicio.seguir'), seguir, 'uno');
-  pausar([ok], () => { ok.focus(); });
+  pausar([ok], () => { ok.focus({ preventScroll: true }); });
+  const pie = (...clases: string[]): HTMLElement => el('div', { className: ['acciones', ...clases].join(' ') }, ok);
+  if ('titulo' in p.de) {
+    return [cabecera(quedan, el('h1', { textContent: p.de.titulo })), paginaGramatica(p.de, fichas.texto), pie('pie')];
+  }
+  const f = diccionario.abrir(p.de);
   return [
-    cabecera(quedan, el('p', { textContent: t('ejercicio.nueva') }), el('h1', { className: 'grande', lang: 'pt-BR', textContent: f.pt })),
+    cabecera(quedan, el('p', { textContent: t(p.hueco ? 'ejercicio.verbo' : 'ejercicio.nueva') }), el('h1', { className: 'grande', lang: 'pt-BR', textContent: f.pt })),
     el('p', { className: 'traduccion', textContent: traduccion(f) }),
     el('p', { className: 'gris', textContent: f.pista }),
     altavoz(f.pt),
-    ...f.ejemplos.slice(0, 1).map(fichas.ejemplo),
-    el('div', { className: 'acciones' }, ok),
+    ...(p.hueco ? f.tiempos.map(tablaVerbo) : f.ejemplos.slice(0, 1).map(fichas.ejemplo)),
+    pie(),
   ];
 }

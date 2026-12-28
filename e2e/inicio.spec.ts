@@ -1,20 +1,11 @@
 import { expect, type Page } from '@playwright/test';
-import { exportar } from '../src/core/exportar';
-import type { Contenido, Datos, Estado } from '../src/core/tipos';
+import type { Contenido, Estado } from '../src/core/tipos';
 import generado from '../src/generado/contenido.json' with { type: 'json' };
-import { bajarCopia, boton, campo, darPorVistas, elegirCopia, hastaLaPregunta, pocoContraste, practicar, sustituir, test } from './comun';
+import { bajarCopia, boton, campo, conProgreso, darPorVistas, hastaLaPregunta, pocoContraste, practicar, test } from './comun';
 
 const { palabras } = generado as Contenido;
 const enInicio = (page: Page) => expect(page.getByRole('heading', { name: 'Inicio' })).toBeVisible();
 
-/** Entra con un progreso hecho a medida. */
-async function conProgreso(page: Page, estados: Estado[], mas: Partial<Datos> = {}): Promise<void> {
-  const vacio: Datos = { respuestas: [], notas: [], estados: [], tandas: [], marcas: [], valen: [], ajustes: [{ id: 'perfil', valor: 'p1' }] };
-  await page.goto('./');
-  await elegirCopia(page, exportar({ ...vacio, ...mas, estados }, '0.0.0', '2027-01-05T10:00:00.000Z'));
-  await sustituir(page);
-  await boton(page, 'Inicio').click();
-}
 const estado = (i: number, estrellas: Estado['estrellas'], mas: Partial<Estado> = {}): Estado =>
   ({ id: palabras[i]?.id ?? '', estrellas, aMano: false, aciertoEnFrase: false, ...mas });
 

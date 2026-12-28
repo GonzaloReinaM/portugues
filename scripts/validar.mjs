@@ -10,6 +10,7 @@ export const COLUMNAS = {
   ejemplos: ['id', 'palabra', 'pt', 'es', 'hablada', 'estado'],
   verbos: ['id', 'palabra', 'verbo', 'es', 'tiempo', 'eu', 'voce', 'voces', 'nos', 'irregular', 'punto', 'fuente', 'revision', 'nota', 'estado'],
   normas: ['id', 'regla', 'explicacion', 'ejemplos', 'irregulares', 'punto', 'fuente', 'revision', 'nota', 'estado'],
+  huecos: ['id', 'elemento', 'pt', 'respuesta', 'es', 'estado'],
 };
 const OBLIGATORIAS = {
   palabras: ['es', 'pt', 'punto', 'orden', 'revision'],
@@ -17,6 +18,7 @@ const OBLIGATORIAS = {
   ejemplos: ['palabra', 'pt', 'es'],
   verbos: ['palabra', 'verbo', 'es', 'tiempo', 'eu', 'voce', 'nos', 'voces', 'punto'],
   gramatica: ['titulo', 'linea', 'cabecera', 'filas', 'punto'],
+  huecos: ['elemento', 'pt', 'respuesta', 'es'],
 };
 export const TABLAS = Object.keys(OBLIGATORIAS);
 
@@ -64,6 +66,11 @@ export function validar(tablas) {
     for (const f of activas(nombre)) if (!palabras.has(f.palabra)) errores.push(`${f.id}: la palabra ${f.palabra} no existe`);
   }
   for (const n of activas('normas')) if (!NORMAS.has(n.regla)) errores.push(`${n.id}: la norma "${n.regla}" no existe`);
+  const conEstrellas = new Set([...activas('gramatica'), ...activas('verbos')].map((f) => f.id));
+  for (const h of activas('huecos')) {
+    if (!conEstrellas.has(h.elemento)) errores.push(`${h.id}: no hay verbo ni gramática ${h.elemento}`);
+    if (h.pt.split('___').length !== 2) errores.push(`${h.id}: tiene que haber un hueco, y solo uno`);
+  }
   for (const g of activas('gramatica')) {
     if (g.filas.some((f) => f.length !== g.cabecera.length)) errores.push(`${g.id}: hay una fila con otro número de columnas`);
   }

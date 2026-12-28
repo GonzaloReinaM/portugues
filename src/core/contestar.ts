@@ -1,10 +1,10 @@
 // Junta todo lo que cambia con una respuesta, para guardarlo de una vez.
-import { acertar, fallar, ponerAMano, type Estrellas } from './estrellas';
-import { VUELVE } from './ajustes';
+import { acertar, fallar, ponerAMano, type Donde, type Estrellas } from './estrellas';
+import { avanzar, esPractica } from './avanzar';
 import { idMarca, type Estado, type Marca, type MotivoDeFallo, type Respuesta, type Tanda, type Vale } from './tipos';
 
 /** Una tanda en `repaso` es solo práctica: guarda las respuestas y no toca las estrellas. */
-export const empezarTanda = (id: string, ejercicio: Tanda['ejercicio'], cola: string[], inicio: string, fase?: 'repaso'): Tanda =>
+export const empezarTanda = (id: string, ejercicio: Tanda['ejercicio'], cola: string[], inicio: string, fase?: 'repaso' | 'rondas'): Tanda =>
   ({ id, ejercicio, cola, posicion: 0, ...(fase && { fase }), aciertos: {}, falladas: [], inicio });
 
 /** Lo que el usuario cambia tras ver la corrección. Vacío es dejarlo como salió. */
@@ -26,6 +26,8 @@ interface Cambios {
   quitar?: { marcas?: string[]; vale?: string };
 }
 
+const dondeFue = ({ ejercicio, frase }: Respuesta): Donde => (frase ? 'hueco' : ejercicio === 'memorizar' ? 'memorizar' : 'escribir');
+
 /**
  * Lo que se guarda con una respuesta. `motivo` es el que se propone. `previo` y `tanda` son los de antes de responder,
  * también al cambiar algo después: así da igual cuántas veces se cambie, y se puede deshacer.
@@ -43,13 +45,12 @@ export function cambiosDe(
   const resultado = vale ? 'bien' : dedo ? reescrito.resultado : respuesta.resultado;
   const mal = resultado === 'mal';
   const elegido = dedo ? 'dedo' : arreglo?.motivo;
-  // Solo cuenta la primera vez que sale en la tanda, y nunca al repasar.
-  const repetida = tanda.fase === 'repaso' || tanda.cola.slice(0, tanda.posicion).includes(elemento);
+  const repetida = esPractica(tanda, elemento);
 
   function estadoNuevo(): Estado | undefined {
     if (repetida) return estrellas === undefined ? previo : ponerAMano(elemento, previo, estrellas);
     if (mal) return fallar(elemento, previo, fecha, arreglo?.motivo ?? motivo, estrellas);
-    const subida = acertar(elemento, previo, fecha, 'escribir');
+    const subida = acertar(elemento, previo, fecha, dondeFue(respuesta));
     return estrellas === undefined || estrellas === subida.estrellas ? subida : ponerAMano(elemento, subida, estrellas);
   }
   const nuevo = estadoNuevo();
@@ -60,23 +61,12 @@ export function cambiosDe(
     ...(repetida ? {} : { ...(previo && { antes: previo }), ...(nuevo && { despues: nuevo }) }),
   };
   const conMarca = mal || dedo;
-  const posicion = tanda.posicion + 1;
-  const cola = [...tanda.cola];
-  // Una fallada vuelve un poco después. La última ya no: para eso está el repaso.
-  const veces = cola.slice(0, posicion).filter((x) => x === elemento).length;
-  if (mal && veces <= VUELVE.veces && posicion < cola.length) cola.splice(posicion + VUELVE.tras, 0, elemento);
   return {
     respuesta: { ...respuesta, resultado, tanda: tanda.id, ...(reescrito && { reescrito: reescrito.texto }) },
     estados: nuevo && (arreglo || !repetida) ? [nuevo] : [],
     marcas: conMarca ? [marca] : [],
-    tanda: {
-      ...tanda,
-      cola,
-      posicion,
-      falladas: mal && !tanda.falladas.includes(elemento) ? [...tanda.falladas, elemento] : tanda.falladas,
-      ...(posicion >= cola.length && { fin: fecha }),
-    },
-    ...(vale && { vale: { id, fecha, elemento, escrito: reescrito?.texto ?? respuesta.escrito } }),
+    tanda: avanzar(tanda, elemento, mal, fecha),
+    ...(vale && { vale: { id, fecha, elemento: respuesta.frase ?? elemento, escrito: reescrito?.texto ?? respuesta.escrito } }),
     // Lo que se guardó antes y ya no toca.
     ...(arreglo && { quitar: { ...(!conMarca && { marcas: [marca.id] }), ...(!vale && { vale: id }) } }),
   };

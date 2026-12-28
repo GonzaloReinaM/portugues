@@ -1,11 +1,12 @@
 import { registerSW } from 'virtual:pwa-register';
 import { pantallaAjustes } from '../features/ajustes/ajustes';
-import { pantallaEscribir } from '../features/ejercicios/escribir';
+import { pantallaEjercicio } from '../features/ejercicios/ejercicio';
 import { pantallaInicio } from '../features/inicio/inicio';
 import { pantallaLibro } from '../features/libro/libro';
 import { crearDetector } from '../core/detectar';
 import type { Color, Que } from '../core/elegir';
 import { crearDiccionario } from '../core/diccionario';
+import { crearPreguntas, type Modo } from '../core/preguntas';
 import { detalleDe } from '../core/texto';
 import generado from '../generado/contenido.json';
 import type { Contenido, Tanda } from '../core/tipos';
@@ -28,6 +29,7 @@ interface Sitio {
   pantalla: Pantalla;
   color?: Color;
   buscando?: boolean;
+  modo?: Modo;
   que?: Que | Tanda;
 }
 
@@ -47,6 +49,7 @@ async function arrancar(): Promise<void> {
   aplicarModo(leerModo(await almacen.ajuste('tema')));
   const diccionario = crearDiccionario(datos);
   const detectar = crearDetector(datos, diccionario);
+  const preguntas = crearPreguntas(datos);
   const fichas = crearFichas(diccionario, almacen, alFallar);
   const nota = crearNota(almacen);
   arriba.append(nota.aviso);
@@ -54,20 +57,20 @@ async function arrancar(): Promise<void> {
   let turno = 0;
 
   async function pintar(sitio: Sitio): Promise<void> {
-    const { pantalla } = sitio;
+    const { pantalla, modo = 'escribir' } = sitio;
     const { palabras } = datos;
     const vistas: Record<Pantalla, () => HTMLElement | Promise<HTMLElement>> = {
       inicio: () => pantallaInicio({
-        palabras, almacen, nota: nota.icono,
-        practicar: (que) => { ir({ pantalla: 'ejercicios', que }); },
+        palabras, preguntas, almacen, nota: nota.icono,
+        practicar: (cual, que) => { ir({ pantalla: 'ejercicios', modo: cual, que }); },
         libro: (color) => { ir({ pantalla: 'libro', ...(color ? { color } : { buscando: true }) }); },
         ajustes: () => { ir({ pantalla: 'ajustes' }); },
       }),
       libro: () => pantallaLibro({
         contenido: datos, diccionario, fichas, almacen, nota: nota.icono, alFallar, color: sitio.color, buscando: sitio.buscando ?? false,
       }),
-      ejercicios: () => pantallaEscribir({
-        palabras, diccionario, detectar, almacen, fichas, nota: nota.icono, delante: (id) => { nota.delante(id); }, alFallar,
+      ejercicios: () => pantallaEjercicio({
+        modo, preguntas: preguntas[modo], palabras, diccionario, detectar, almacen, fichas, nota: nota.icono, delante: (id) => { nota.delante(id); }, alFallar,
         que: sitio.que ?? 'seguir', salir: () => { ir({ pantalla: 'inicio' }); },
       }),
       ajustes: () => pantallaAjustes(almacen, nota.icono, alFallar),
