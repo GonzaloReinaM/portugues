@@ -26,8 +26,8 @@ export function recuperar(almacen: Almacen, alFallar: (e: unknown) => void, alTe
   async function confirmar(copia: Datos & { fecha: string }): Promise<void> {
     const ahora = await almacen.todo();
     caja.replaceChildren(
-      el('p', { textContent: t('ajustes.confirmar', { fecha: fechaLegible(copia.fecha), r: copia.respuestas.length, n: copia.notas.length }) }),
-      el('p', { textContent: t('ajustes.perderas', { r: ahora.respuestas.length, n: ahora.notas.length }) }),
+      el('p', { textContent: t('ajustes.confirmar', { fecha: fechaLegible(copia.fecha), r: copia.respuestas.length, n: copia.notas.length, e: copia.estados.length }) }),
+      el('p', { textContent: t('ajustes.perderas', { r: ahora.respuestas.length, n: ahora.notas.length, e: ahora.estados.length }) }),
       boton(t('ajustes.antes'), () => { descargar(almacen).catch(alFallar); }),
       boton(t('ajustes.sustituir'), () => {
         // El cuadro se quita primero: un segundo toque borraría lo guardado después.

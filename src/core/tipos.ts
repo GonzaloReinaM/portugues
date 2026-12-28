@@ -100,4 +100,6 @@ export interface Tanda {
 export interface Datos {
   respuestas: Respuesta[];
   notas: Nota[];
+  estados: Estado[];
+  tandas: Tanda[];
 }

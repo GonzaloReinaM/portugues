@@ -83,15 +83,19 @@ export async function abrirAlmacen(nombre = 'portugues') {
     },
     /** Sustituye todo por la copia en una sola operación: o entra entera o no entra. */
     async reemplazar(datos: Datos): Promise<void> {
-      const tx = db.transaction(['respuestas', 'notas'], 'readwrite', { durability: 'strict' });
+      const tx = db.transaction(['respuestas', 'notas', 'estados', 'tandas'], 'readwrite', { durability: 'strict' });
       const respuestas = tx.objectStore('respuestas');
       const notas = tx.objectStore('notas');
+      const estados = tx.objectStore('estados');
+      const tandas = tx.objectStore('tandas');
       const fin = tx.done;
       const pedidos: Promise<unknown>[] = [];
       try {
-        pedidos.push(respuestas.clear(), notas.clear());
+        pedidos.push(respuestas.clear(), notas.clear(), estados.clear(), tandas.clear());
         for (const r of datos.respuestas) pedidos.push(respuestas.put(r));
         for (const n of datos.notas) pedidos.push(notas.put(n));
+        for (const e of datos.estados) pedidos.push(estados.put(e));
+        for (const t of datos.tandas) pedidos.push(tandas.put(t));
         await Promise.all(pedidos);
       } catch (e) {
         // Sin abortar, el borrado ya pedido se confirmaría aunque falle lo demás.
@@ -112,6 +116,8 @@ export async function abrirAlmacen(nombre = 'portugues') {
       return {
         respuestas: porFecha(await db.getAll('respuestas')),
         notas: porFecha(await db.getAll('notas')),
+        estados: await db.getAll('estados'),
+        tandas: await db.getAll('tandas'),
       };
     },
     cerrar(): void {

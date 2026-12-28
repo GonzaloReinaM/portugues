@@ -18,7 +18,7 @@ describe('almacén', () => {
   it('recuperar una copia sustituye lo que había', async () => {
     const a = await abrirAlmacen('copia');
     await a.guardarNota({ ...a.origen('1'), pantalla: 'libro', texto: 'vieja' });
-    await a.reemplazar({ respuestas: [], notas: [{ ...a.origen('1'), pantalla: 'libro', texto: 'de la copia' }] });
+    await a.reemplazar({ estados: [], tandas: [], respuestas: [], notas: [{ ...a.origen('1'), pantalla: 'libro', texto: 'de la copia' }] });
     expect((await a.todo()).notas.map((n) => n.texto)).toEqual(['de la copia']);
     a.cerrar();
   });
@@ -27,7 +27,7 @@ describe('almacén', () => {
     const a = await abrirAlmacen('mitad');
     await a.guardarNota({ ...a.origen('1'), pantalla: 'libro', texto: 'intacta' });
     const rota = { ...a.origen('1'), pantalla: 'libro', texto: 'sin id', id: undefined as unknown as string };
-    await expect(a.reemplazar({ respuestas: [], notas: [rota] })).rejects.toThrow();
+    await expect(a.reemplazar({ estados: [], tandas: [], respuestas: [], notas: [rota] })).rejects.toThrow();
     expect((await a.todo()).notas.map((n) => n.texto)).toEqual(['intacta']);
     a.cerrar();
   });

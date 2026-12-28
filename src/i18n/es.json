@@ -40,7 +40,7 @@
   "verbo.nos": "nós",
   "verbo.voces": "vocês, eles",
   "ajustes.recuperar": "Recuperar una copia",
-  "ajustes.confirmar": "La copia es del {fecha} y tiene {r} respuestas y {n} notas.",
+  "ajustes.confirmar": "La copia es del {fecha} y tiene {r} respuestas, {n} notas y {e} palabras con estrellas.",
   "ajustes.sustituir": "Sustituir",
   "ajustes.cancelar": "Cancelar",
   "ajustes.recuperado": "Copia recuperada",
@@ -48,6 +48,6 @@
   "ajustes.copia.ultima": "Última copia {fecha}. Comprueba que está en Descargas",
   "copia.formato": "Ese fichero no es una copia de esta app",
   "copia.incompleta": "La copia está incompleta",
-  "ajustes.perderas": "En el móvil hay {r} respuestas y {n} notas, que se sustituyen.",
+  "ajustes.perderas": "En el móvil hay {r} respuestas, {n} notas y {e} palabras con estrellas, que se sustituyen.",
   "ajustes.antes": "Descargar antes lo que hay"
 }
