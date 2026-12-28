@@ -1,4 +1,5 @@
-import type { Palabra } from './tipos';
+import { POR_TANDA } from './ajustes';
+import type { Estado, Palabra } from './tipos';
 
 /** Una pantalla de la tanda: enseñar la palabra o preguntarla. */
 export interface Paso {
@@ -25,4 +26,11 @@ export function ordenar(tanda: readonly Palabra[], vistas: ReadonlySet<string>):
   }
   while (enseñadas.length) preguntarEnseñada();
   return pasos;
+}
+
+/** Las de la tanda que viene. Primero las que no han salido, por su orden, y después las que hace más que no salen. */
+export function siguientes(palabras: readonly Palabra[], estados: readonly Estado[]): Palabra[] {
+  const salio = new Map(estados.map((e) => [e.id, e.vistaEl ?? '']));
+  const cuando = (p: Palabra): string => salio.get(p.id) ?? '';
+  return palabras.toSorted((a, b) => (cuando(a) < cuando(b) ? -1 : Number(cuando(a) > cuando(b)))).slice(0, POR_TANDA);
 }

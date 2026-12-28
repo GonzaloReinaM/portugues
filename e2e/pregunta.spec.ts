@@ -77,7 +77,7 @@ test('dos toques en Comprobar guardan una respuesta y no se saltan la correcció
   const otra = await boton(page, 'Siguiente').boundingBox();
   if (!otra) throw new Error('sin botón');
   await dosToques(page, otra.x + otra.width - 20, otra.y + otra.height / 2);
-  await expect(page.getByText('Quedan 230')).toBeVisible();
+  await expect(page.getByText('Quedan 9')).toBeVisible();
   await expect(boton(page, 'Comprobar')).toBeEnabled();
   expect(await respuestas(page)).toHaveLength(1);
 });
@@ -88,14 +88,14 @@ test('dos toques en No la sé, o dos veces Intro, tampoco se saltan la correcci�
   if (!caja) throw new Error('sin botón');
   await dosToques(page, caja.x + caja.width / 2, caja.y + caja.height - 6);
   await expect(boton(page, 'Siguiente')).toBeEnabled();
-  await expect(page.getByText('Quedan 231')).toBeVisible();
+  await expect(page.getByText('Quedan 10')).toBeVisible();
   await boton(page, 'Siguiente').click();
   await expect(boton(page, 'Comprobar')).toBeEnabled();
   await campo(page).press('Enter');
   await page.waitForTimeout(150);
   await page.keyboard.press('Enter');
   await expect(boton(page, 'Siguiente')).toBeEnabled();
-  await expect(page.getByText('Quedan 230')).toBeVisible();
+  await expect(page.getByText('Quedan 9')).toBeVisible();
 });
 
 test('Comprobar es más ancho que No la sé', async ({ page }) => {
@@ -114,13 +114,13 @@ test('dos toques antes de que acabe de guardar cuentan como uno', async ({ page 
 
 test('Intro comprueba y después pasa a la siguiente', async ({ page }) => {
   await abrir(page);
-  await expect(page.getByText('Quedan 231')).toBeVisible();
+  await expect(page.getByText('Quedan 10')).toBeVisible();
   await campo(page).fill('oi');
   await campo(page).press('Enter');
   await expect(page.getByText('Bien', { exact: true })).toBeVisible();
   await expect(boton(page, 'Siguiente')).toBeEnabled();
   await page.keyboard.press('Enter');
-  await expect(page.getByText('Quedan 230')).toBeVisible();
+  await expect(page.getByText('Quedan 9')).toBeVisible();
   await expect(campo(page)).toHaveValue('');
   expect(await respuestas(page)).toHaveLength(1);
 });

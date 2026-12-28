@@ -14,7 +14,7 @@ test('una palabra nueva se enseña con su frase, y la pregunta viene después', 
   await expect(page.getByRole('heading', { name: 'oi' })).toBeVisible();
   await expect(page.getByText('hola', { exact: true })).toBeVisible();
   await expect(page.locator('.caja')).toHaveCount(1);
-  await expect(page.getByText('Quedan 231')).toBeVisible();
+  await expect(page.getByText('Quedan 10')).toBeVisible();
 
   // Con un doble toque no se salta la que viene. Con Intro también se sigue.
   await seguir.click();
@@ -27,7 +27,7 @@ test('una palabra nueva se enseña con su frase, y la pregunta viene después', 
   await seguir.click();
   await expect(page.getByRole('heading', { name: 'hola' })).toBeVisible();
   await expect(page.getByRole('textbox', { name: 'Escribe en portugués' })).toBeFocused();
-  await expect(page.getByText('Quedan 231')).toBeVisible();
+  await expect(page.getByText('Quedan 10')).toBeVisible();
 
   const { respuestas, estados } = importar(await bajarCopia(page));
   expect({ respuestas, estados }).toEqual({ respuestas: [], estados: [] });

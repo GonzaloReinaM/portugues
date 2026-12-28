@@ -2,7 +2,7 @@ import { cambiosDe, empezarTanda, type Arreglo } from '../../core/contestar';
 import { recordando, type Detector } from '../../core/detectar';
 import type { Diccionario } from '../../core/diccionario';
 import { siguienteNivel, type Estrellas } from '../../core/estrellas';
-import { ordenar, type Paso } from '../../core/orden';
+import { ordenar, siguientes, type Paso } from '../../core/orden';
 import { detalleDe, traduccion } from '../../core/texto';
 import type { Estado, MotivoDeFallo, Palabra, Respuesta, Tanda, Vale } from '../../core/tipos';
 import { t } from '../../i18n/t';
@@ -13,6 +13,7 @@ import { puntos } from '../../ui/puntos';
 import { filaTeclas } from '../../ui/teclas';
 import { crearCabecera, pausar } from './cabecera';
 import { correccion } from './correccion';
+import { finDeTanda } from './fin';
 import { mandos } from './mandos';
 import { verPalabra } from './ver';
 
@@ -44,11 +45,12 @@ export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
   let tanda = empezarTanda('', 'escribir', [], '');
   let valen: Vale[] = [];
 
-  async function empezar(): Promise<void> {
+  /** Una tanda con las que tocan o, al repasar, con las que se digan. */
+  async function empezar(cuales?: Palabra[]): Promise<void> {
     const guardado = await almacen.todo();
     valen = guardado.valen;
     const vistas = new Set(guardado.estados.map((e) => e.id));
-    const pasos = ordenar(palabras, vistas);
+    const pasos = ordenar(cuales ?? siguientes(palabras, guardado.estados), vistas);
     const { id, fecha } = almacen.origen(__VERSION__);
     tanda = empezarTanda(id, 'escribir', pasos.filter((p) => !p.ver).map((p) => p.palabra.id), fecha);
     pintar(pasos, 0);
@@ -57,8 +59,7 @@ export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
   function pintar(pasos: Paso[], i: number): void {
     const paso = pasos[i];
     if (!paso) {
-      caja.replaceChildren(
-        cabecera('', el('h1', { textContent: t('ejercicio.fin') })), boton(t('ejercicio.otra'), () => { empezar().catch(alFallar); }, 'uno'));
+      acabar().catch(alFallar);
       return;
     }
     const n = pasos.slice(i).filter((p) => !p.ver).length;
@@ -66,6 +67,18 @@ export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
     const siguiente = (): void => { pintar(pasos, i + 1); };
     if (paso.ver) caja.replaceChildren(...verPalabra(diccionario.abrir(paso.palabra), quedan, cabecera, fichas, siguiente));
     else preguntar(paso.palabra, quedan, siguiente);
+  }
+
+  async function acabar(): Promise<void> {
+    // Una que ya no esté en el curso se salta.
+    const falladas = palabras.filter((p) => tanda.falladas.includes(p.id));
+    const lista = await Promise.all(falladas.map(async (palabra) => ({ palabra, estado: await almacen.estado(palabra.id) })));
+    caja.replaceChildren(...finDeTanda(lista, {
+      cabecera, almacen, alFallar, volver: entorno.salir,
+      ficha: (p) => { fichas.abrir(p); },
+      repasar: () => { empezar(falladas).catch(alFallar); },
+      otra: () => { empezar().catch(alFallar); },
+    }));
   }
 
   function preguntar(palabra: Palabra, quedan: string, siguiente: () => void): void {
