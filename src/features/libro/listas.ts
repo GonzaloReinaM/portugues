@@ -3,11 +3,11 @@ import type { Estructura, Palabra, Verbo } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import { el } from '../../ui/el';
 import { tablaVerbo, type Fichas } from '../../ui/ficha';
+import { fila } from '../../ui/fila';
 
 export function listaFichas(entradas: Palabra[], fichas: Fichas): HTMLElement {
   return el('ul', {}, ...entradas.map((f) =>
-    el('li', {}, el('button', { type: 'button', onclick: () => { fichas.abrir(f); } },
-      el('span', { className: 'gris', textContent: traduccion(f) }), el('span', { lang: 'pt-BR', textContent: f.pt }))),
+    fila(f.pt, traduccion(f), () => { fichas.abrir(f); }),
   ));
 }
 

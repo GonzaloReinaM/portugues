@@ -8,7 +8,7 @@ test('busco, toco una palabra, hago copia y la recupero', async ({ page }) => {
   await page.getByRole('searchbox').fill('corazon');
   await page.getByRole('button', { name: /coração/ }).click();
   const ficha = page.getByRole('dialog');
-  await expect(ficha.getByText('Norma -ón → -ão')).toBeVisible();
+  await expect(ficha.getByText('-ón → -ão')).toBeVisible();
   await expect(ficha.getByText('Meu coração bate forte.')).toBeVisible();
   await ficha.getByRole('button', { name: 'Você' }).click();
   await expect(ficha.getByRole('heading', { name: 'você' })).toBeVisible();

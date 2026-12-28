@@ -29,8 +29,8 @@ export default defineConfig(({ command }) => ({
         display: 'standalone',
         orientation: 'portrait',
         // El color del icono, en los dos modos: el manifiesto no sabe cuál se ha elegido y en blanco daría un fogonazo.
-        background_color: '#2f6f5e',
-        theme_color: '#2f6f5e',
+        background_color: '#1746d1',
+        theme_color: '#1746d1',
         icons: [
           { src: 'icono-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icono-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

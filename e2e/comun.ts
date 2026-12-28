@@ -20,7 +20,10 @@ export async function acertarLaPrimera(page: Page, palabra = 'oi'): Promise<void
   await expect(page.getByText('Bien', { exact: true })).toBeVisible();
 }
 
+/** Las versiones de antes de la 0.6.4 llevaban la caja de nota a la vista. */
 export async function anotar(page: Page, texto: string): Promise<void> {
+  const icono = page.getByRole('button', { name: 'Apuntar una nota' });
+  if (await icono.count()) await icono.click();
   await page.getByPlaceholder('Nota para Claude').fill(texto);
   await page.getByRole('button', { name: 'Guardar nota' }).click();
   await expect(page.getByText('Nota guardada')).toBeVisible();

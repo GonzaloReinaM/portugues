@@ -13,7 +13,7 @@ import { boton, el } from '../ui/el';
 import { crearFichas } from '../ui/ficha';
 import { aplicarModo, leerModo } from '../ui/modo';
 import { detalleDe, pantallaEmergencia } from './emergencia';
-import { cajaNota } from './nota';
+import { crearNota } from './nota';
 
 // El JSON lo escribe scripts/contenido.mjs, que ya lo ha comprobado.
 const datos = generado as Contenido;
@@ -24,7 +24,8 @@ type Pantalla = (typeof PANTALLAS)[number];
 const aviso = el('p', { className: 'aviso', role: 'status' });
 const contenido = el('div');
 const nav = el('nav');
-document.body.append(el('main', {}, aviso, contenido), nav);
+const arriba = el('div', { className: 'arriba' });
+document.body.append(el('main', {}, arriba, aviso, contenido), nav);
 
 function alFallar(e: unknown): void {
   aviso.textContent = t(e instanceof NoGuardado ? 'error.guardar' : 'error.otro', { detalle: detalleDe(e) });
@@ -35,6 +36,8 @@ async function arrancar(): Promise<void> {
   aplicarModo(leerModo(await almacen.ajuste('tema')));
   const diccionario = crearDiccionario(datos);
   const fichas = crearFichas(diccionario);
+  const nota = crearNota(almacen);
+  arriba.append(nota.aviso, nota.icono);
 
   async function ir(pantalla: Pantalla): Promise<void> {
     const vistas: Record<Pantalla, () => HTMLElement | Promise<HTMLElement>> = {
@@ -44,7 +47,8 @@ async function arrancar(): Promise<void> {
       ajustes: () => pantallaAjustes(almacen, alFallar),
     };
     fichas.cerrar();
-    contenido.replaceChildren(await vistas[pantalla](), cajaNota(almacen, pantalla, alFallar));
+    nota.ir(pantalla);
+    contenido.replaceChildren(await vistas[pantalla]());
     for (const b of nav.querySelectorAll('button')) {
       b.ariaCurrent = b.dataset['pantalla'] === pantalla ? 'page' : null;
     }
@@ -69,5 +73,6 @@ const actualizar = registerSW({
 // Si no llega a la primera pantalla, al menos se pueden sacar los datos.
 arrancar().catch((e: unknown) => {
   nav.remove();
+  arriba.remove();
   contenido.replaceChildren(pantallaEmergencia(e));
 });

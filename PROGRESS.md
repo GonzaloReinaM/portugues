@@ -1,6 +1,6 @@
 # Por dónde vamos
 
-Hecho hasta el paso 17 de 71. Construido el 18, colores, letra y modo oscuro. Sigue el 19, las piezas comunes.
+Hecho hasta el paso 17 de 71. Construidos el 18, colores, letra y modo oscuro, y el 19, las piezas comunes. Sigue el 20, la pantalla de la pregunta.
 Del 12 está hecho el altavoz, que funciona en el móvil. Faltan las otras seis respuestas del usuario.
 El botón «Probar el altavoz» de Ajustes es provisional.
 

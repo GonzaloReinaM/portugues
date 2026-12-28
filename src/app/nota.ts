@@ -1,20 +1,41 @@
 import { t } from '../i18n/t';
 import type { Almacen } from '../storage/db';
 import { el } from '../ui/el';
+import { botonIcono } from '../ui/icono';
+import { crearPanel } from '../ui/panel';
+import { detalleDe } from './emergencia';
 
-/** Caja de nota presente en todas las pantallas. */
-export function cajaNota(almacen: Almacen, pantalla: string, alFallar: (e: unknown) => void): HTMLElement {
+/** Icono de nota, presente en todas las pantallas. Lo escrito se queda si el panel se cierra sin guardar. */
+export function crearNota(almacen: Almacen) {
+  let pantalla = '';
+  const panel = crearPanel();
+  const aviso = el('p', { className: 'gris', role: 'status' });
+  const fallo = el('p', { role: 'alert' });
   const campo = el('input', { type: 'text', ariaLabel: t('nota.etiqueta'), placeholder: t('nota.etiqueta') });
-  const aviso = el('p', { className: 'gris' });
-  const formulario = el('form', { className: 'nota' }, campo,
-    el('button', { type: 'submit', textContent: t('nota.guardar') }), aviso);
+  const guardar = el('button', { type: 'submit', className: 'uno', textContent: t('nota.guardar') });
+  const formulario = el('form', {}, campo, guardar, fallo);
+
   formulario.onsubmit = (e) => {
     e.preventDefault();
     const texto = campo.value.trim();
-    if (!texto) return;
+    if (!texto || guardar.disabled) return;
+    guardar.disabled = true;
+    fallo.textContent = '';
     almacen.guardarNota({ ...almacen.origen(__VERSION__), pantalla, texto })
-      .then(() => { campo.value = ''; aviso.textContent = t('nota.guardada'); })
-      .catch(alFallar);
+      .then(() => { campo.value = ''; aviso.textContent = t('nota.guardada'); panel.cerrar(); })
+      .catch((error: unknown) => { fallo.textContent = t('error.guardar', { detalle: detalleDe(error) }); })
+      .finally(() => { guardar.disabled = false; });
   };
-  return formulario;
+
+  const icono = botonIcono('nota', t('nota.abrir'), () => {
+    aviso.textContent = '';
+    fallo.textContent = '';
+    panel.abrir(t('nota.etiqueta'), el('h1', { textContent: t('nota.etiqueta') }), formulario);
+    campo.focus();
+  });
+  return {
+    icono,
+    aviso,
+    ir(nueva: string): void { pantalla = nueva; aviso.textContent = ''; },
+  };
 }
