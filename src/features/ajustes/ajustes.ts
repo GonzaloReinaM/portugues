@@ -3,9 +3,8 @@ import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
 import { eleccionDeModo } from './aspecto';
 import { descargar, recuperar } from './copia';
-import { pruebaDeVoz } from './voz';
 
-export async function pantallaAjustes(almacen: Almacen, alFallar: (e: unknown) => void): Promise<HTMLElement> {
+export async function pantallaAjustes(almacen: Almacen, nota: HTMLElement, alFallar: (e: unknown) => void): Promise<HTMLElement> {
   const protegido = await navigator.storage.persisted();
   const aviso = el('p', { className: 'gris' });
   const ultima = el('p', { className: 'gris' });
@@ -21,7 +20,7 @@ export async function pantallaAjustes(almacen: Almacen, alFallar: (e: unknown) =
   await modo.repintar();
 
   return el('section', {},
-    el('h1', { textContent: t('tab.ajustes') }),
+    el('header', { className: 'cabecera entre' }, el('h1', { textContent: t('tab.ajustes') }), nota),
     boton(t('ajustes.descargar'), () => {
       descargar(almacen).then(async () => { aviso.textContent = t('ajustes.descargado'); await pintarUltima(); }).catch(alFallar);
     }, 'uno'),
@@ -29,7 +28,6 @@ export async function pantallaAjustes(almacen: Almacen, alFallar: (e: unknown) =
     aviso,
     ultima,
     modo.caja,
-    pruebaDeVoz(),
     el('p', { className: 'gris', textContent: t(protegido ? 'ajustes.protegido.si' : 'ajustes.protegido.no') }),
     el('p', { className: 'gris', textContent: t('ajustes.licencia') }),
     el('p', { className: 'gris', textContent: t('ajustes.letra') }),

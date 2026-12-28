@@ -86,9 +86,9 @@ test('Siguiente se ve sin bajar, también con la frase y la norma más largas', 
   for (const { pt } of [...largas, ...fraseLarga]) {
     await abrir(page, pt);
     await contestar(page, 'corpo');
-    const [siguiente, ultima, barra] = await Promise.all([boton(page, 'Siguiente'), page.locator('.arreglos'), page.locator('nav')].map((l) => l.boundingBox()));
-    if (!siguiente || !ultima || !barra) throw new Error('falta algo');
-    expect(siguiente.y + siguiente.height, pt).toBeLessThanOrEqual(barra.y);
+    const [siguiente, ultima] = await Promise.all([boton(page, 'Siguiente'), page.locator('.arreglos')].map((l) => l.boundingBox()));
+    if (!siguiente || !ultima) throw new Error('falta algo');
+    expect(siguiente.y + siguiente.height, pt).toBeLessThanOrEqual(730);
     expect(ultima.y + ultima.height, pt).toBeLessThanOrEqual(siguiente.y);
   }
 });
@@ -97,11 +97,10 @@ test('con el teclado abierto, en un acierto se ven la buena y Siguiente', async 
   await page.setViewportSize({ width: 412, height: 400 });
   await abrir(page, 'família');
   await contestar(page, 'familias');
-  const barra = await page.locator('nav').boundingBox();
   const siguiente = await boton(page, 'Siguiente').boundingBox();
   const tambien = await page.getByText('También vale famílias').boundingBox();
-  if (!barra || !siguiente || !tambien) throw new Error('falta algo');
-  expect(siguiente.y + siguiente.height).toBeLessThanOrEqual(barra.y);
+  if (!siguiente || !tambien) throw new Error('falta algo');
+  expect(siguiente.y + siguiente.height).toBeLessThanOrEqual(400);
   expect(tambien.y + tambien.height).toBeLessThanOrEqual(siguiente.y);
 });
 

@@ -107,6 +107,17 @@ describe('guardar', () => {
     expect(await b.tandaAbierta()).toBeUndefined();
     b.cerrar();
   });
+
+  it('al empezar otra se cierran todas las que estaban a medias', async () => {
+    const a = await abrirAlmacen('abrir tanda');
+    await a.guardar({ tanda });
+    await a.guardar({ tanda: { ...tanda, id: 'otra' } });
+    const nueva = { ...tanda, id: 'nueva', inicio: '2027-02-02' };
+    await a.abrirTanda(nueva);
+    expect(await a.tandaAbierta()).toEqual(nueva);
+    expect((await a.todo()).tandas.map((x) => [x.id, x.fin]).toSorted()).toEqual([['nueva', undefined], ['otra', '2027-02-02'], [tanda.id, '2027-02-02']].toSorted());
+    a.cerrar();
+  });
 });
 
 describe('recuperar una copia', () => {

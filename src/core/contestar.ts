@@ -1,5 +1,6 @@
 // Junta todo lo que cambia con una respuesta, para guardarlo de una vez.
 import { acertar, fallar, ponerAMano, type Estrellas } from './estrellas';
+import { VUELVE } from './ajustes';
 import { idMarca, type Estado, type Marca, type MotivoDeFallo, type Respuesta, type Tanda, type Vale } from './tipos';
 
 /** Una tanda en `repaso` es solo práctica: guarda las respuestas y no toca las estrellas. */
@@ -60,15 +61,20 @@ export function cambiosDe(
   };
   const conMarca = mal || dedo;
   const posicion = tanda.posicion + 1;
+  const cola = [...tanda.cola];
+  // Una fallada vuelve un poco después. La última ya no: para eso está el repaso.
+  const veces = cola.slice(0, posicion).filter((x) => x === elemento).length;
+  if (mal && veces <= VUELVE.veces && posicion < cola.length) cola.splice(posicion + VUELVE.tras, 0, elemento);
   return {
     respuesta: { ...respuesta, resultado, tanda: tanda.id, ...(reescrito && { reescrito: reescrito.texto }) },
     estados: nuevo && (arreglo || !repetida) ? [nuevo] : [],
     marcas: conMarca ? [marca] : [],
     tanda: {
       ...tanda,
+      cola,
       posicion,
       falladas: mal && !tanda.falladas.includes(elemento) ? [...tanda.falladas, elemento] : tanda.falladas,
-      ...(posicion >= tanda.cola.length && { fin: fecha }),
+      ...(posicion >= cola.length && { fin: fecha }),
     },
     ...(vale && { vale: { id, fecha, elemento, escrito: reescrito?.texto ?? respuesta.escrito } }),
     // Lo que se guardó antes y ya no toca.

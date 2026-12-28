@@ -3,12 +3,12 @@ import { LLENO } from '../src/core/datos-de-prueba';
 import { exportar } from '../src/core/exportar';
 import { importar } from '../src/core/importar';
 import type { Estado } from '../src/core/tipos';
-import { bajarCopia, elegirCopia, hastaLaPregunta, sustituir, test } from './comun';
+import { bajarCopia, elegirCopia, practicar, sustituir, test } from './comun';
 
 test('una palabra nueva se enseña con su frase, y la pregunta viene después', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 760 });
   await page.goto('./');
-  await page.getByRole('button', { name: 'Ejercicios' }).click();
+  await practicar(page);
   const seguir = page.getByRole('button', { name: 'Seguir' });
   await expect(page.getByText('Palabra nueva')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'oi' })).toBeVisible();
@@ -38,10 +38,14 @@ test('la que ya tiene estrellas se pregunta directamente', async ({ page }) => {
   await page.goto('./');
   await elegirCopia(page, exportar({ ...LLENO, tandas: [], marcas: [], estados: [oi] }, '0.0.0', '2027-01-05T10:00:00.000Z'));
   await sustituir(page);
-  await page.getByRole('button', { name: 'Ejercicios' }).click();
-  await expect(page.getByRole('heading', { name: 'hola' })).toBeVisible();
-  await page.getByRole('button', { name: 'No la sé' }).click();
-  await page.getByRole('button', { name: 'Siguiente' }).click();
+  await practicar(page);
+  // Antes se enseñan las nuevas que vienen enseguida, pero *oi* no.
   await expect(page.getByRole('heading', { name: 'obrigado' })).toBeVisible();
-  await hastaLaPregunta(page);
+  while (await page.getByText('Palabra nueva').isVisible()) {
+    await expect(page.getByRole('heading', { name: 'oi', exact: true })).toHaveCount(0);
+    const antes = await page.locator('h1').textContent();
+    await page.getByRole('button', { name: 'Seguir' }).click();
+    await expect(page.locator('h1')).not.toHaveText(antes ?? '');
+  }
+  await expect(page.getByRole('heading', { name: 'hola' })).toBeVisible();
 });

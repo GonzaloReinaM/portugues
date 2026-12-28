@@ -1,39 +1,75 @@
+import { COLORES, colorDe, type Color } from '../../core/elegir';
 import type { Diccionario } from '../../core/diccionario';
-import type { Contenido, Palabra } from '../../core/tipos';
+import type { Contenido, Estado, Palabra } from '../../core/tipos';
 import { t } from '../../i18n/t';
+import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
 import type { Fichas } from '../../ui/ficha';
-import { listaFichas, paginaGramatica, paginaVerbo } from './listas';
+import { listaFichas, paginaGramatica, paginaVerbo, plegado } from './listas';
 
-const VISTAS = ['puntos', 'gramatica', 'verbos', 'vocabulario'] as const;
+const VISTAS = ['vocabulario', 'verbos', 'gramatica', 'puntos'] as const;
 type Vista = (typeof VISTAS)[number];
 
-export function pantallaLibro(contenido: Contenido, diccionario: Diccionario, fichas: Fichas): HTMLElement {
+interface Entorno {
+  contenido: Contenido;
+  diccionario: Diccionario;
+  fichas: Fichas;
+  almacen: Almacen;
+  nota: HTMLElement;
+  alFallar: (e: unknown) => void;
+  /** Al llegar desde un contador de Inicio, solo las de ese color. */
+  color?: Color | undefined;
+  buscando: boolean;
+}
+
+export async function pantallaLibro({ contenido, diccionario, fichas, almacen, nota, alFallar, color, buscando }: Entorno): Promise<HTMLElement> {
+  const estados = new Map((await almacen.estados()).map((e) => [e.id, e]));
+  const ahora = new Date().toISOString();
   const cuerpo = el('div');
   const barra = el('div', { className: 'vistas' });
   const campo = el('input', { type: 'search', ariaLabel: t('libro.buscar'), placeholder: t('libro.buscar'), autocomplete: 'off' });
-  let vista: Vista = 'puntos';
+  let vista: Vista = 'vocabulario';
+  let filtro = color;
 
-  const porNombre = (l: Palabra[]) => l.toSorted((a, b) => a.pt.localeCompare(b.pt, 'pt'));
-  const vocabulario = () => porNombre(contenido.palabras);
+  const guardar = async (e: Estado): Promise<void> => {
+    await almacen.guardar({ estados: [e] });
+    estados.set(e.id, e);
+  };
+  const lista = (palabras: Palabra[]): HTMLElement => (palabras.length
+    ? listaFichas(palabras, fichas, estados, guardar, alFallar)
+    : el('p', { className: 'gris', textContent: t('libro.vacio') }));
+  const porNombre = contenido.palabras.toSorted((a, b) => a.pt.localeCompare(b.pt, 'pt'));
+
+  function filtros(): HTMLElement {
+    return el('div', { className: 'vistas', role: 'group' }, ...[undefined, ...COLORES].map((c) => {
+      const b = boton(c ? t(`color.${c}`) : t('libro.todas'), () => { filtro = c; pintar(); });
+      b.ariaPressed = String(c === filtro);
+      return b;
+    }));
+  }
 
   const vistas: Record<Vista, () => Node[]> = {
+    vocabulario: () => [
+      filtros(),
+      el('p', { className: 'gris', textContent: t('libro.sinRevisar') }),
+      lista(porNombre.filter((p) => !filtro || colorDe(estados.get(p.id), ahora) === filtro)),
+    ],
+    verbos: () => contenido.verbos.map(paginaVerbo),
+    gramatica: () => contenido.gramatica.map((g) => paginaGramatica(g, fichas)),
     puntos: () => [...new Set(contenido.palabras.map((p) => p.punto))].sort((a, b) => a - b).flatMap((n) => [
       el('h2', { textContent: t('libro.punto', { n }) }),
-      ...contenido.gramatica.filter((g) => g.punto === n).map((g) => paginaGramatica(g, fichas)),
-      ...contenido.verbos.filter((v) => v.punto === n).map(paginaVerbo),
-      listaFichas(vocabulario().filter((f) => f.punto === n), fichas),
+      ...contenido.gramatica.filter((g) => g.punto === n).map((g) => plegado(g.titulo, () => [paginaGramatica(g, fichas)])),
+      ...[contenido.verbos.filter((v) => v.punto === n)].filter((l) => l.length)
+        .map((l) => plegado(t('libro.verbos'), () => l.map(paginaVerbo))),
+      plegado(t('libro.vocabulario'), () => [lista(porNombre.filter((p) => p.punto === n))]),
     ]),
-    gramatica: () => contenido.gramatica.map((g) => paginaGramatica(g, fichas)),
-    verbos: () => contenido.verbos.map(paginaVerbo),
-    vocabulario: () => [el('p', { className: 'gris', textContent: t('libro.sinRevisar') }), listaFichas(vocabulario(), fichas)],
   };
 
   function pintar(): void {
     const consulta = campo.value.trim();
     if (consulta) {
       const halladas = diccionario.buscar(consulta);
-      cuerpo.replaceChildren(halladas.length ? listaFichas(halladas, fichas) : el('p', { className: 'gris', textContent: t('libro.nada') }));
+      cuerpo.replaceChildren(halladas.length ? lista(halladas) : el('p', { className: 'gris', textContent: t('libro.nada') }));
     } else cuerpo.replaceChildren(...vistas[vista]());
     for (const b of barra.querySelectorAll('button')) b.ariaCurrent = !consulta && b.dataset['vista'] === vista ? 'page' : null;
   }
@@ -45,5 +81,6 @@ export function pantallaLibro(contenido: Contenido, diccionario: Diccionario, fi
   }
   campo.oninput = pintar;
   pintar();
-  return el('section', {}, barra, campo, cuerpo);
+  if (buscando) queueMicrotask(() => { campo.focus(); });
+  return el('section', {}, el('header', { className: 'cabecera' }, el('div', { className: 'entre' }, campo, nota), barra), cuerpo);
 }

@@ -5,7 +5,7 @@ import { expect, type Page } from '@playwright/test';
 import { importar } from '../src/core/importar';
 import type { Contenido } from '../src/core/tipos';
 import generado from '../src/generado/contenido.json' with { type: 'json' };
-import { anotar, bajarCopia, darPorVistas, test } from './comun';
+import { anotar, bajarCopia, darPorVistas, practicar, test } from './comun';
 import { servir } from './servidor';
 
 const campo = (page: Page) => page.getByRole('textbox', { name: 'Escribe en portugués' });
@@ -23,7 +23,7 @@ async function dosToques(page: Page, x: number, y: number): Promise<void> {
 async function abrir(page: Page): Promise<void> {
   await page.goto('./');
   await darPorVistas(page);
-  await boton(page, 'Ejercicios').click();
+  await practicar(page);
   await expect(boton(page, 'Comprobar')).toBeEnabled();
 }
 
@@ -38,7 +38,7 @@ test('con el teclado abierto se ve todo, también con la traducción y la pista 
     if (h.nextElementSibling) h.nextElementSibling.textContent = textos[1] ?? '';
   }, [es, pista]);
   await expect(page.getByText(pista)).toBeVisible();
-  const abajo = await page.locator('nav').evaluate((n) => n.getBoundingClientRect().top);
+  const abajo = 400;
   for (const pieza of [page.locator('h1'), page.getByText(pista), campo(page), boton(page, 'ç'), boton(page, 'No la sé'), boton(page, 'Comprobar')]) {
     const caja = await pieza.boundingBox();
     expect(caja?.y).toBeGreaterThanOrEqual(0);
@@ -91,11 +91,12 @@ test('dos toques en No la sé, o dos veces Intro, tampoco se saltan la correcci�
   await expect(page.getByText('Quedan 10')).toBeVisible();
   await boton(page, 'Siguiente').click();
   await expect(boton(page, 'Comprobar')).toBeEnabled();
+  const segunda = await page.locator('h1').textContent();
   await campo(page).press('Enter');
   await page.waitForTimeout(150);
   await page.keyboard.press('Enter');
   await expect(boton(page, 'Siguiente')).toBeEnabled();
-  await expect(page.getByText('Quedan 9')).toBeVisible();
+  await expect(page.locator('h1')).toHaveText(segunda ?? '');
 });
 
 test('Comprobar es más ancho que No la sé', async ({ page }) => {
@@ -152,7 +153,7 @@ test('si no se puede guardar lo dice, no pasa y lo escrito sigue', async ({ page
 test('si falla solo guardar las estrellas, no queda nada ni se ve la corrección', async ({ page }) => {
   await abrir(page);
   const antes = (await guardado(page)).estados;
-  await boton(page, 'Ejercicios').click();
+  await practicar(page);
   await page.evaluate(() => {
     const put = Object.getOwnPropertyDescriptor(IDBObjectStore.prototype, 'put')?.value as (...x: unknown[]) => IDBRequest<IDBValidKey>;
     IDBObjectStore.prototype.put = function poner(this: IDBObjectStore, ...x: unknown[]) {
@@ -165,7 +166,7 @@ test('si falla solo guardar las estrellas, no queda nada ni se ve la corrección
   await expect(page.getByText('No se ha podido guardar. sin sitio')).toBeVisible();
   await expect(page.getByText('No es esa')).toHaveCount(0);
   const { respuestas: unas, estados, marcas, tandas } = await guardado(page);
-  expect({ unas, estados, marcas, tandas }).toEqual({ unas: [], estados: antes, marcas: [], tandas: [] });
+  expect({ unas, estados, marcas, tandas }).toMatchObject({ unas: [], estados: antes, marcas: [], tandas: tandas.map(() => ({ posicion: 0 })) });
 });
 
 test('cerrar nada más ver la corrección deja una respuesta y un cambio, y la copia lo lleva', async ({ page, context }) => {
@@ -205,7 +206,7 @@ test('Salir vuelve al principio y la nota sigue a mano', async ({ page }) => {
   await abrir(page);
   await expect(boton(page, 'Apuntar una nota')).toHaveCount(1);
   await boton(page, 'Salir').click();
-  await expect(page.getByRole('heading', { name: 'Estado' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Inicio' })).toBeVisible();
   await expect(boton(page, 'Apuntar una nota')).toBeVisible();
 });
 
@@ -222,7 +223,7 @@ test('actualizar en una pestaña no toca lo escrito en la otra', async ({ page, 
     await page.evaluate(() => navigator.serviceWorker.ready);
     await page.reload();
     await darPorVistas(page);
-    await boton(page, 'Ejercicios').click();
+    await practicar(page);
     await campo(page).fill('a medias');
     await marcar(page);
 
@@ -233,7 +234,7 @@ test('actualizar en una pestaña no toca lo escrito en la otra', async ({ page, 
     await marcar(otra);
     await nueva(otra).click();
     await expect(marcada(otra)).toHaveCount(0);
-    await expect(otra.getByRole('heading', { name: 'Estado' })).toBeVisible();
+    await expect(otra.getByRole('heading', { name: 'Inicio' })).toBeVisible();
     await expect(nueva(otra)).toHaveCount(0);
 
     await expect(marcada(page)).toHaveCount(1);
@@ -243,7 +244,7 @@ test('actualizar en una pestaña no toca lo escrito en la otra', async ({ page, 
     await boton(page, 'Salir').click();
     await nueva(page).click();
     await expect(marcada(page)).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: 'Estado' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Inicio' })).toBeVisible();
     await expect(nueva(page)).toHaveCount(0);
   } finally {
     await servidor.cerrar();
@@ -254,6 +255,7 @@ test('actualizar en una pestaña no toca lo escrito en la otra', async ({ page, 
 test('la nota lleva la palabra que había delante, y fuera del ejercicio ninguna', async ({ page }) => {
   await abrir(page);
   await anotar(page, 'en la pregunta');
+  await boton(page, 'Salir').click();
   await boton(page, 'Libro').click();
   await anotar(page, 'en el libro');
   const oi = (generado as Contenido).palabras.find((p) => p.pt === 'oi')?.id;

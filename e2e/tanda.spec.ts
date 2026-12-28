@@ -3,11 +3,9 @@ import { importar } from '../src/core/importar';
 import { traduccion } from '../src/core/texto';
 import type { Contenido } from '../src/core/tipos';
 import generado from '../src/generado/contenido.json' with { type: 'json' };
-import { bajarCopia, hastaLaPregunta, pocoContraste, test } from './comun';
+import { bajarCopia, boton, campo, hastaLaPregunta, pocoContraste, practicar, test } from './comun';
 
 const { palabras } = generado as Contenido;
-const boton = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: true });
-const campo = (page: Page) => page.getByRole('textbox', { name: 'Escribe en portugués' });
 const falladas = (page: Page) => page.locator('.fila .fuerte').allTextContents();
 
 async function contestar(page: Page, escribe: string): Promise<void> {
@@ -17,14 +15,14 @@ async function contestar(page: Page, escribe: string): Promise<void> {
   await expect(boton(page, 'Siguiente')).toBeEnabled();
 }
 
-/** Contesta hasta el final. Las que se digan, mal. Devuelve lo preguntado, en su orden. */
+/** Contesta hasta el final. Las que se digan, mal la primera vez, y vuelven. Devuelve lo preguntado, en su orden. */
 async function contestarTodo(page: Page, mal: number[]): Promise<string[]> {
   const salen: string[] = [];
   const fin = page.getByRole('heading', { name: 'Hecho' });
   do {
     await hastaLaPregunta(page);
     const es = await page.locator('h1').textContent();
-    const p = palabras.find((x) => traduccion(x) === es && !salen.includes(x.pt));
+    const p = palabras.find((x) => traduccion(x) === es);
     if (!p) throw new Error(`no se sabe qué pide «${String(es)}»`);
     await contestar(page, mal.includes(salen.length) ? 'xyz' : p.pt);
     salen.push(p.pt);
@@ -41,11 +39,14 @@ test('una tanda entera sin red, con fallos, repasarlos y lo que queda en la copi
   await page.reload();
   await context.setOffline(true);
   await page.reload();
-  await boton(page, 'Ejercicios').click();
+  await practicar(page);
 
   const salen = await contestarTodo(page, [1, 4, 8]);
-  expect(salen).toHaveLength(10);
-  const mal = salen.filter((_, i) => [1, 4, 8].includes(i));
+  // Las tres falladas vuelven una vez y se aciertan.
+  expect(salen).toHaveLength(13);
+  const mal = [1, 4, 8].map((i) => salen[i] ?? '');
+  expect(salen.slice(9).filter((pt) => mal.includes(pt)).length).toBeGreaterThan(0);
+  expect(new Set(salen).size).toBe(10);
   expect((await falladas(page)).toSorted()).toEqual(mal.toSorted());
   await expect(page.getByText('%')).toHaveCount(0);
 
@@ -56,28 +57,29 @@ test('una tanda entera sin red, con fallos, repasarlos y lo que queda en la copi
   await expect(boton(page, 'Repasar estas')).toHaveCount(0);
   await expect(boton(page, 'Volver al inicio')).toBeEnabled();
   await boton(page, 'Volver al inicio').click();
-  await expect(page.getByRole('heading', { name: 'Estado' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Inicio' })).toBeVisible();
 
   const { respuestas, estados, tandas } = importar(await bajarCopia(page));
-  expect(respuestas).toHaveLength(13);
+  expect(respuestas).toHaveLength(16);
   const estrellas = new Map(estados.map((e) => [e.id, e.estrellas]));
   expect(salen.map((pt) => estrellas.get(palabras.find((p) => p.pt === pt)?.id ?? ''))).toEqual(salen.map((pt) => (mal.includes(pt) ? 0 : 1)));
-  expect(tandas.map((x) => [x.cola.length, x.falladas.length, x.fin !== undefined, x.fase]).toSorted()).toEqual([[10, 3, true, undefined], [3, 0, true, 'repaso']]);
+  expect(tandas.map((x) => [x.cola.length, x.falladas.length, x.fin !== undefined, x.fase]).toSorted()).toEqual([[13, 3, true, undefined], [3, 0, true, 'repaso']]);
 
-  // Otra tanda no repite lo que acaba de salir.
-  await boton(page, 'Ejercicios').click();
+  // Otra tanda no repite lo que se acaba de acertar.
+  await practicar(page);
   await hastaLaPregunta(page);
   await expect(page.getByText('Quedan 10')).toBeVisible();
-  expect(salen.map((pt) => traduccion(palabras.find((p) => p.pt === pt) ?? { es: [] }))).not.toContain(await page.locator('h1').textContent());
+  expect(salen.filter((pt) => !mal.includes(pt)).map((pt) => traduccion(palabras.find((p) => p.pt === pt) ?? { es: [] }))).not.toContain(await page.locator('h1').textContent());
 });
 
 const LAMINA = 'http://localhost:4174/portugues/e2e/piezas/pregunta.html?';
 
 test('lo dado por bueno no sale, y las estrellas de la lista se cambian y se guardan', async ({ page }) => {
   await page.goto(`${LAMINA}${encodeURIComponent('coração,copo,noite')}`);
-  for (const vale of [false, true, false]) {
+  // Las falladas vuelven dos veces. La dada por buena, no.
+  for (let i = 0; i < 7; i += 1) {
     await contestar(page, 'xyz');
-    if (vale) {
+    if (i === 1) {
       await boton(page, 'También vale').click();
       await expect(boton(page, 'Deshacer')).toBeVisible();
     }
@@ -112,11 +114,10 @@ test('con todo fallado los botones se ven sin bajar', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 730 });
   await page.goto(`${LAMINA}${encodeURIComponent(palabras.slice(0, 10).map((p) => p.pt).join(','))}#fin=1`);
   await expect(page.locator('.fila')).toHaveCount(10);
-  const barra = await page.locator('nav').boundingBox();
   for (const nombre of ['Repasar estas', 'Otra tanda', 'Volver al inicio']) {
     const caja = await boton(page, nombre).boundingBox();
-    if (!barra || !caja) throw new Error('falta algo');
-    expect(caja.y + caja.height).toBeLessThanOrEqual(barra.y);
+    if (!caja) throw new Error('falta algo');
+    expect(caja.y + caja.height).toBeLessThanOrEqual(730);
     expect(caja.height).toBeGreaterThanOrEqual(48);
   }
   // La última fila no se queda tapada al bajar.

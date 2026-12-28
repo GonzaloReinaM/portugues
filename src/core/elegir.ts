@@ -1,0 +1,93 @@
+// Qué palabras entran en una tanda (especificación, apartado 9) y cuántas hay de cada color.
+import { DIAS_SIN_COPIA, NUEVAS_POR_TANDA, POR_TANDA } from './ajustes';
+import { dia } from './dias';
+import { alDia } from './estrellas';
+import type { Estado, Marca, Palabra } from './tipos';
+
+export type Que = 'seguir' | 'flojas' | 'nuevas';
+
+export const COLORES = ['rojo', 'amarillo', 'verde', 'gris'] as const;
+export type Color = (typeof COLORES)[number];
+
+export interface Progreso {
+  estados: readonly Estado[];
+  marcas: readonly Marca[];
+}
+
+/** Un verde que se ha enfriado ya cuenta como amarillo. */
+export function colorDe(estado: Estado | undefined, ahora: string): Color {
+  if (!estado) return 'gris';
+  const { estrellas } = alDia(estado, ahora);
+  if (estrellas === 3) return 'verde';
+  return estrellas === 0 ? 'rojo' : 'amarillo';
+}
+
+export function contar(palabras: readonly Palabra[], estados: readonly Estado[], ahora: string): Record<Color, number> {
+  const de = new Map(estados.map((e) => [e.id, e]));
+  const cuenta: Record<Color, number> = { rojo: 0, amarillo: 0, verde: 0, gris: 0 };
+  for (const p of palabras) cuenta[colorDe(de.get(p.id), ahora)] += 1;
+  return cuenta;
+}
+
+interface Floja {
+  palabra: Palabra;
+  estado: Estado;
+}
+
+/** Primero las mal escritas la última vez, después las que hace más que no salen y, si empatan, las de menos estrellas. */
+function flojasPorOrden(palabras: readonly Palabra[], { estados, marcas }: Progreso, ahora: string): Floja[] {
+  const de = new Map(estados.map((e) => [e.id, alDia(e, ahora)]));
+  // Una respuesta de un repaso no toca el estado, así que su fecha no es la del último fallo.
+  const malEscritas = new Set(marcas
+    .filter((m) => (m.motivo ?? m.propuesto) === 'mal-escrita' && de.get(m.elemento)?.ultimoFallo === m.fecha)
+    .map((m) => m.elemento));
+  const lugar = ({ palabra, estado: e }: Floja): number[] => [
+    malEscritas.has(palabra.id) && (e.ultimoAcierto ?? '') < (e.ultimoFallo ?? '') ? 0 : 1,
+    e.vistaEl ? dia(e.vistaEl) : 0,
+    e.estrellas,
+  ];
+  return palabras
+    .flatMap((palabra) => {
+      const estado = de.get(palabra.id);
+      return estado && estado.estrellas < 3 ? [{ palabra, estado, lugar: lugar({ palabra, estado }) }] : [];
+    })
+    .sort((a, b) => a.lugar.map((x, i) => x - (b.lugar[i] ?? 0)).find((x) => x !== 0) ?? 0);
+}
+
+/** Las que tocan. Las nuevas van repartidas entre las flojas. Dos con la misma traducción no van juntas. */
+export function elegir(que: Que, palabras: readonly Palabra[], progreso: Progreso, ahora: string): Palabra[] {
+  const vistas = new Set(progreso.estados.map((e) => e.id));
+  const flojas = flojasPorOrden(palabras, progreso, ahora);
+  const acertadaHoy = ({ estado: { ultimoAcierto } }: Floja): boolean => ultimoAcierto !== undefined && dia(ultimoAcierto) === dia(ahora);
+  const pendientes = flojas.filter((f) => !acertadaHoy(f)).map((f) => f.palabra);
+  const nuevas = palabras.filter((p) => !vistas.has(p.id)).sort((a, b) => a.punto - b.punto || a.orden - b.orden);
+
+  const usadas = new Set<string>();
+  const tomar = (lista: readonly Palabra[], cuantas: number): Palabra[] => {
+    const tomadas: Palabra[] = [];
+    for (const p of lista) {
+      if (tomadas.length >= cuantas) break;
+      if (p.es.some((es) => usadas.has(es))) continue;
+      tomadas.push(p);
+      for (const es of p.es) usadas.add(es);
+    }
+    return tomadas;
+  };
+
+  if (que === 'nuevas') return tomar(nuevas, POR_TANDA);
+  if (que === 'flojas') return tomar([...pendientes, ...flojas.filter(acertadaHoy).map((f) => f.palabra)], POR_TANDA);
+  const primeras = tomar(pendientes, POR_TANDA - NUEVAS_POR_TANDA);
+  const deNuevas = tomar(nuevas, POR_TANDA - primeras.length);
+  const tanda = [...primeras, ...tomar(pendientes.filter((p) => !primeras.includes(p)), POR_TANDA - primeras.length - deNuevas.length)];
+  for (const [i, p] of deNuevas.entries()) tanda.splice(2 + 3 * i, 0, p);
+  return tanda;
+}
+
+/** Hace una semana o más que no se baja la copia, y se ha practicado después. */
+export function tocaCopia(estados: readonly Estado[], ultima: string | undefined, ahora: string): boolean {
+  const fechas = estados.flatMap((e) => [e.primerAcierto, e.ultimoFallo, e.vistaEl].filter((f) => f !== undefined)).sort();
+  const desde = ultima ?? fechas[0];
+  const practicado = fechas.at(-1);
+  if (!desde || !practicado || dia(ahora) - dia(desde) < DIAS_SIN_COPIA) return false;
+  return ultima === undefined || practicado > ultima;
+}

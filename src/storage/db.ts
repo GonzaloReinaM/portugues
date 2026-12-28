@@ -125,6 +125,23 @@ export async function abrirAlmacen(nombre = 'portugues') {
     async respuestasDe(elemento: string): Promise<Respuesta[]> {
       return db.getAllFromIndex('respuestas', 'porElemento', IDBKeyRange.bound([elemento], [elemento, '\uffff']));
     },
+    /** Lo que hace falta para una tanda, sin leer todas las respuestas. */
+    async progreso(): Promise<Pick<Datos, 'estados' | 'marcas' | 'valen'>> {
+      const tx = db.transaction(['estados', 'marcas', 'valen']);
+      const [estados, marcas, valen] = await Promise.all([
+        tx.objectStore('estados').getAll(), tx.objectStore('marcas').getAll(), tx.objectStore('valen').getAll(),
+      ]);
+      return { estados, marcas, valen };
+    },
+    /** Guarda una tanda nueva y cierra las que estuvieran a medias. Lo contestado en ellas cuenta. */
+    async abrirTanda(nueva: Tanda): Promise<void> {
+      await guardando(async () => {
+        const viejas = (await db.getAll('tandas')).filter((t) => !t.fin && t.id !== nueva.id);
+        await escribir((tx, apuntar) => {
+          for (const t of [...viejas.map((v) => ({ ...v, fin: nueva.inicio })), nueva]) apuntar(tx.objectStore('tandas').put(t));
+        });
+      });
+    },
     /** La tanda sin terminar más reciente, si la hay. */
     async tandaAbierta(): Promise<Tanda | undefined> {
       const abiertas = (await db.getAll('tandas')).filter((t) => !t.fin);

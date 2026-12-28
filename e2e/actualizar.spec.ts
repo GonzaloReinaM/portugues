@@ -48,7 +48,7 @@ for (const { version, base } of PUBLICADAS) {
 
       await context.setOffline(true);
       await page.reload();
-      await expect(page.getByRole('heading', { name: 'Estado' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Inicio' })).toBeVisible();
     } finally {
       await servidor.cerrar();
     }

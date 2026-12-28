@@ -9,7 +9,7 @@ import { pantallaEscribir } from '../../src/features/ejercicios/escribir';
 import { finDeTanda } from '../../src/features/ejercicios/fin';
 import generado from '../../src/generado/contenido.json';
 import { abrirAlmacen } from '../../src/storage/db';
-import { boton, el } from '../../src/ui/el';
+import { el } from '../../src/ui/el';
 import { crearFichas } from '../../src/ui/ficha';
 
 const datos = generado as Contenido;
@@ -24,13 +24,13 @@ await almacen.guardar({ estados: vistas });
 const diccionario = crearDiccionario(datos);
 const nada = (): void => undefined;
 const alFallar = (e: unknown): void => { document.body.prepend(el('p', { textContent: String(e) })); };
-const fichas = crearFichas(diccionario);
+const fichas = crearFichas(diccionario, almacen, alFallar);
 const nota = el('span');
 const pantalla = opciones.has('fin')
   ? el('section', { className: 'ejercicio' }, ...finDeTanda(palabras.map((palabra, i) => ({ palabra, estado: vistas[i] })), {
     cabecera: crearCabecera(nota, nada), almacen, alFallar, ficha: fichas.abrir, repasar: nada, otra: nada, volver: nada,
   }))
   : await pantallaEscribir({
-    palabras, diccionario, detectar: crearDetector(datos, diccionario), almacen, fichas, nota, delante: nada, salir: nada, alFallar,
+    palabras, diccionario, detectar: crearDetector(datos, diccionario), almacen, fichas, nota, delante: nada, salir: nada, alFallar, que: 'seguir',
   });
-document.body.append(el('main', {}, pantalla), el('nav', {}, boton('Barra', nada)));
+document.body.append(el('main', {}, pantalla));

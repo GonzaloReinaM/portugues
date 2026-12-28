@@ -49,7 +49,7 @@ describe('por dónde va la tanda', () => {
     const bien = cambiosDe(respuesta('bien'), undefined, undefined, tanda());
     expect(bien.respuesta.tanda).toBe('t1');
     expect(bien.tanda).toEqual(tanda({ posicion: 1 }));
-    expect(cambiosDe(respuesta('mal'), 'otra', undefined, tanda()).tanda).toEqual(tanda({ posicion: 1, falladas: ['w1'] }));
+    expect(cambiosDe(respuesta('mal'), 'otra', undefined, tanda()).tanda).toEqual(tanda({ cola: ['w1', 'w2', 'w3', 'w1'], posicion: 1, falladas: ['w1'] }));
   });
 
   it('se cierra con la última', () => {
@@ -150,5 +150,34 @@ describe('repasar es solo práctica', () => {
   });
   it('a mano sí se cambian', () => {
     expect(cambiosDe(respuesta('mal'), 'otra', mala, repaso, { estrellas: 0 }).estados).toMatchObject([{ estrellas: 0, aMano: true }]);
+  });
+});
+
+describe('la fallada vuelve', () => {
+  const cola = 'abcdefgh'.split('');
+  const tras = (tanda: Tanda, resultado: Respuesta['resultado'], arreglo?: Arreglo) =>
+    cambiosDe({ ...respuesta(resultado), elemento: tanda.cola[tanda.posicion] ?? '' }, undefined, undefined, tanda, arreglo).tanda;
+  const en = (posicion: number) => ({ ...empezarTanda('t', 'escribir', cola, el(HOY)), posicion });
+
+  it('cinco ejercicios después, y al final si quedan menos', () => {
+    expect(tras(en(0), 'mal').cola.join('')).toBe('abcdeafgh');
+    expect(tras(en(5), 'mal').cola.join('')).toBe('abcdefghf');
+  });
+  it('acertada no vuelve, y la última tampoco', () => {
+    expect(tras(en(0), 'bien').cola).toEqual(cola);
+    expect(tras(en(7), 'mal')).toMatchObject({ cola, fin: el(HOY), falladas: ['h'] });
+  });
+  it('dos veces como mucho', () => {
+    let tanda = en(0);
+    let falladas = 0;
+    while (!tanda.fin) {
+      const esA = tanda.cola[tanda.posicion] === 'a';
+      falladas += Number(esA);
+      tanda = tras(tanda, esA ? 'mal' : 'bien');
+    }
+    expect(falladas).toBe(3);
+  });
+  it('si se da por buena después, ya no vuelve', () => {
+    expect(tras(en(0), 'mal', { vale: true }).cola).toEqual(cola);
   });
 });

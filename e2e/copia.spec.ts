@@ -15,7 +15,7 @@ test('todo lo guardado sobrevive a descargar y recuperar en un navegador limpio'
   await elegirCopia(page, exportar(LLENO, '0.0.0', '2027-01-05T10:00:00.000Z'));
   await sustituir(page);
 
-  await acertarLaPrimera(page);
+  await acertarLaPrimera(page, 'oi', /^Solo nuevas$/);
   await anotar(page, 'viaja en la copia');
   const copia = await bajarCopia(page);
 

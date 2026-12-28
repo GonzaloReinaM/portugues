@@ -8,14 +8,13 @@ test('contesto sin conexión, se conserva y lo descargo', async ({ page, context
   await context.setOffline(true);
   await page.reload();
 
-  await expect(page.getByRole('heading', { name: 'Estado' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Inicio' })).toBeVisible();
   await darPorVistas(page);
   await acertarLaPrimera(page);
   await anotar(page, 'prueba de nota');
 
   await page.reload();
-  await page.getByRole('button', { name: 'Estado' }).click();
-  await expect(page.getByText('Respuestas guardadas: 1')).toBeVisible();
+  await expect(page.getByRole('button', { name: '1 A medias' })).toBeVisible();
 
   const texto = await bajarCopia(page);
   expect(texto).toContain('"escrito":"oi"');

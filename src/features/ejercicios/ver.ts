@@ -1,6 +1,7 @@
 import { traduccion } from '../../core/texto';
 import { t } from '../../i18n/t';
 import type { Ficha } from '../../core/diccionario';
+import { altavoz } from '../../ui/altavoz';
 import { boton, el } from '../../ui/el';
 import type { Fichas } from '../../ui/ficha';
 import { pausar, type Cabecera } from './cabecera';
@@ -13,6 +14,7 @@ export function verPalabra(f: Ficha, quedan: string, cabecera: Cabecera, fichas:
     cabecera(quedan, el('p', { textContent: t('ejercicio.nueva') }), el('h1', { className: 'grande', lang: 'pt-BR', textContent: f.pt })),
     el('p', { className: 'traduccion', textContent: traduccion(f) }),
     el('p', { className: 'gris', textContent: f.pista }),
+    altavoz(f.pt),
     ...f.ejemplos.slice(0, 1).map(fichas.ejemplo),
     el('div', { className: 'acciones' }, ok),
   ];

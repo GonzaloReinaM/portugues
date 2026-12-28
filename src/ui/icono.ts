@@ -4,6 +4,7 @@ import { el } from './el';
 const TRAZOS = {
   nota: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
   cerrar: 'M6 6l12 12M18 6L6 18',
+  altavoz: 'M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11',
 };
 const SVG = 'http://www.w3.org/2000/svg';
 

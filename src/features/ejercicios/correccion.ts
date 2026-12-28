@@ -1,6 +1,7 @@
 import type { Deteccion } from '../../core/detectar';
 import type { Ficha } from '../../core/diccionario';
 import { t } from '../../i18n/t';
+import { altavoz } from '../../ui/altavoz';
 import { el } from '../../ui/el';
 import type { Fichas } from '../../ui/ficha';
 
@@ -21,7 +22,7 @@ export function correccion(d: Deteccion, f: Ficha, fichas: Fichas, estrellas: HT
     el('div', { className: 'palabra-y-puntos' },
       el('button', { type: 'button', className: 'pedida grande', lang: 'pt-BR', onclick: () => { fichas.abrir(f); } },
         ...marcado(f.pt, esLaPedida ? d.buena.marcas : [], 'buena')),
-      estrellas),
+      altavoz(f.pt), estrellas),
     ...(d.forma ? [el('p', {}, t('ejercicio.tambien'), el('span', { lang: 'pt-BR' }, ...marcado(d.forma, d.buena.marcas, 'buena')))] : []),
     ...(acierto ? [] : [...f.normas.map(fichas.norma), ...f.ejemplos.slice(0, 1).map(fichas.ejemplo)]),
   ];

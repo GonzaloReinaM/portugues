@@ -19,8 +19,9 @@ for (const modo of ['Claro', 'Oscuro']) {
     expect(await pocoContraste(page)).toEqual([]);
     await acertarLaPrimera(page);
     expect(await pocoContraste(page)).toEqual([]);
-    for (const pantalla of ['Estado', 'Libro']) {
-      await page.getByRole('button', { name: pantalla }).click();
+    await page.getByRole('button', { name: 'Salir' }).click();
+    for (const pantalla of ['Inicio', 'Libro']) {
+      await page.getByRole('button', { name: pantalla, exact: true }).click();
       expect(await pocoContraste(page)).toEqual([]);
     }
     await page.getByRole('searchbox').fill('noite');
@@ -34,7 +35,7 @@ test('oscuro sigue al volver a abrir', async ({ page }) => {
   await page.goto('./');
   await elegir(page, 'Oscuro');
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Estado' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Inicio' })).toBeVisible();
   expect(await fondo(page)).toBe(FONDO.oscuro);
   await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', FONDO.oscuro);
 });
@@ -84,7 +85,7 @@ test('la letra es la misma sin red', async ({ page, context }) => {
   await page.evaluate(() => navigator.serviceWorker.ready);
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Estado' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Inicio' })).toBeVisible();
   const letra = await page.evaluate(async () => {
     await document.fonts.ready;
     return { estados: [...document.fonts].map((f) => `${f.family} ${f.status}`), cuerpo: getComputedStyle(document.body).fontFamily };

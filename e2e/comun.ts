@@ -14,9 +14,12 @@ export const test = base.extend<{ sinErrores: undefined }>({
   }, { auto: true }],
 });
 
+export const boton = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: true });
+export const campo = (page: Page) => page.getByRole('textbox', { name: 'Escribe en portugués' });
+
 /** Da por vistas todas las palabras, para llegar a la pregunta sin que se enseñen antes. Con la app ya abierta. */
 export async function darPorVistas(page: Page): Promise<void> {
-  await expect(page.getByRole('heading', { name: 'Estado' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Inicio' })).toBeVisible();
   await page.evaluate(async (ids) => {
     const base = await new Promise<IDBDatabase>((bien, mal) => {
       const pedida = indexedDB.open('portugues');
@@ -33,8 +36,7 @@ export async function darPorVistas(page: Page): Promise<void> {
 /** Pasa las palabras nuevas que se enseñan hasta llegar a una pregunta. Las versiones de antes de la 0.6.6 no las enseñaban. */
 export async function hastaLaPregunta(page: Page): Promise<void> {
   const seguir = page.getByRole('button', { name: 'Seguir', exact: true });
-  const campo = page.getByRole('textbox', { name: 'Escribe en portugués' });
-  await expect(seguir.or(campo)).toBeVisible();
+  await expect(seguir.or(campo(page))).toBeVisible();
   while (await seguir.isVisible()) {
     const antes = await page.locator('h1').textContent();
     await seguir.click();
@@ -42,9 +44,18 @@ export async function hastaLaPregunta(page: Page): Promise<void> {
   }
 }
 
+/** Empieza una tanda desde donde se esté. Hasta la 0.6.12 los ejercicios eran una pestaña. */
+export async function practicar(page: Page, con = /^(Ejercicios|Empezar|Seguir practicando)$/): Promise<void> {
+  const empezar = page.getByRole('button', { name: con });
+  const inicio = page.getByRole('button', { name: 'Inicio', exact: true });
+  await expect(empezar.or(inicio).first()).toBeVisible();
+  if (!await empezar.isVisible()) await inicio.click();
+  await empezar.click();
+}
+
 /** La primera palabra es *oi*. Las versiones publicadas de antes empezaban por *noite*. */
-export async function acertarLaPrimera(page: Page, palabra = 'oi'): Promise<void> {
-  await page.getByRole('button', { name: 'Ejercicios' }).click();
+export async function acertarLaPrimera(page: Page, palabra = 'oi', con?: RegExp): Promise<void> {
+  await practicar(page, con);
   await hastaLaPregunta(page);
   await page.getByRole('textbox', { name: 'Escribe en portugués' }).fill(palabra);
   // Hasta la 0.6.4 el botón se llamaba de otra manera.
@@ -61,8 +72,10 @@ export async function anotar(page: Page, texto: string): Promise<void> {
   await expect(page.getByText('Nota guardada')).toBeVisible();
 }
 
-/** Va a Ajustes si no está ya. Volver a tocar la pestaña pinta de nuevo la pantalla. */
+/** Va a Ajustes si no está ya. En un ejercicio no hay pestañas, así que antes se sale. */
 async function irAAjustes(page: Page): Promise<void> {
+  const salir = page.getByRole('button', { name: 'Salir', exact: true });
+  if (await salir.isVisible()) await salir.click();
   const pestana = page.getByRole('button', { name: 'Ajustes' });
   if (await pestana.getAttribute('aria-current') !== 'page') await pestana.click();
 }

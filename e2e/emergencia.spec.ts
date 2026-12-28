@@ -47,7 +47,7 @@ test('sin datos que leer, la emergencia lo dice', async ({ page }) => {
 
 test('si algo no cabe en la copia, la emergencia avisa', async ({ page }) => {
   await page.goto('./');
-  await expect(page.getByRole('heading', { name: 'Estado' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Inicio' })).toBeVisible();
   await dejarSinAbrir(page, [{ id: 'rota' }]);
   await bajarCon(page, 'Descargar mis datos');
   await expect(page.getByText('hay datos que no se pueden recuperar', { exact: false })).toBeVisible();

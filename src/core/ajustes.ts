@@ -9,3 +9,12 @@ export const DIAS_MAL_ESCRITA = 3;
 
 /** Palabras de una tanda. */
 export const POR_TANDA = 10;
+
+/** De ellas, las que no se han visto nunca al seguir practicando. */
+export const NUEVAS_POR_TANDA = 3;
+
+/** Días sin bajar la copia tras los que se recuerda. */
+export const DIAS_SIN_COPIA = 7;
+
+/** Una fallada vuelve tras estas preguntas, y no más de estas veces. */
+export const VUELVE = { tras: 4, veces: 2 };
