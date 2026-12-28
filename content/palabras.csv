@@ -1,11 +1,11 @@
 id,es,pt,punto,norma,estado
-w0001,noche,noite,1,n0002,activa
-w0002,corazón,coração,1,n0001,activa
-w0003,autobús,ônibus,1,,activa
-w0004,mañana (el día siguiente),amanhã,1,n0004,activa
+w0214,noche,noite,1,n0002,activa
+w0427,corazón,coração,1,n0001,activa
+w0591,autobús,ônibus,1,,activa
+w0192,mañana (el día siguiente),amanhã,1,n0004,activa
 w0005,no,não,1,,activa
-w0006,lección,lição,1,,activa
-w0007,vaso,copo,1,,activa
-w0008,trabajo,trabalho,1,n0003,activa
-w0009,también,também,1,,activa
-w0010,tú,você,1,,activa
+x0001,lección,lição,1,,activa
+w0910,vaso,copo,1,,activa
+w0115,trabajo,trabalho,1,n0003,activa
+w0078,también,também,1,,activa
+w0011,tú,você,1,,activa

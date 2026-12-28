@@ -29,10 +29,10 @@ export function pantallaEscribir(
 
     async function responder(p: Palabra): Promise<void> {
       const resultado = corregir(campo.value, p.pt);
-      await almacen.guardarRespuesta({
+      await almacen.guardar({ respuesta: {
         ...almacen.origen(__VERSION__),
-        ejercicio: 'escribir', palabra: p.id, es: p.es, escrito: campo.value, buena: p.pt, resultado,
-      });
+        ejercicio: 'escribir', elemento: p.id, es: p.es, escrito: campo.value, buena: p.pt, resultado,
+      } });
       campo.readOnly = true;
       salida.replaceChildren(
         el('p', { textContent: t(`ejercicio.${resultado}`) }),

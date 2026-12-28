@@ -1,3 +1,4 @@
+import { FORMATO, PIEZAS, TIPOS } from './formato';
 import type { Datos } from './tipos';
 
 /**
@@ -6,18 +7,9 @@ import type { Datos } from './tipos';
  */
 export function exportar(datos: Datos, version: string, fecha: string): string {
   const lineas = [
-    { tipo: 'meta', formato: 2, version, fecha },
-    ...datos.respuestas.map((r) => ({ tipo: 'respuesta', ...r })),
-    ...datos.notas.map((n) => ({ tipo: 'nota', ...n })),
-    ...datos.estados.map((e) => ({ tipo: 'estado', ...e })),
-    ...datos.tandas.map((t) => ({ tipo: 'tanda', ...t })),
-    {
-      tipo: 'fin',
-      respuestas: datos.respuestas.length,
-      notas: datos.notas.length,
-      estados: datos.estados.length,
-      tandas: datos.tandas.length,
-    },
+    { tipo: 'meta', formato: FORMATO, version, fecha },
+    ...PIEZAS.flatMap((p) => datos[p].map((r) => ({ tipo: TIPOS[p], ...r }))),
+    { tipo: 'fin', ...Object.fromEntries(PIEZAS.map((p) => [p, datos[p].length])) },
   ];
   return lineas.map((l) => JSON.stringify(l)).join('\n') + '\n';
 }

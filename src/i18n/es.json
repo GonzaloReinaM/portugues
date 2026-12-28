@@ -49,5 +49,6 @@
   "copia.formato": "Ese fichero no es una copia de esta app",
   "copia.incompleta": "La copia está incompleta",
   "ajustes.perderas": "En el móvil hay {r} respuestas, {n} notas y {e} palabras con estrellas, que se sustituyen.",
-  "ajustes.antes": "Descargar antes lo que hay"
+  "ajustes.antes": "Descargar antes lo que hay",
+  "copia.nueva": "Esa copia es de una versión más nueva. Actualiza la app y vuelve a probar"
 }

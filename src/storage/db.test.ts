@@ -1,9 +1,35 @@
 import 'fake-indexeddb/auto';
 import { openDB } from 'idb';
 import { describe, expect, it } from 'vitest';
-import { abrirAlmacen } from './db';
+import { LLENO } from '../core/datos-de-prueba';
+import { sinDatos } from '../core/formato';
+import { idMarca, type Estado, type Tanda } from '../core/tipos';
+import { abrirAlmacen, type Cambio } from './db';
 
-describe('almacén', () => {
+const estado = (id: string, estrellas: Estado['estrellas']): Estado => ({ id, estrellas, aMano: false, aciertoEnFrase: false });
+const tanda: Tanda = {
+  id: 't1', ejercicio: 'escribir', cola: ['w0427', 'w0214'], posicion: 1, aciertos: {}, falladas: ['w0427'], inicio: '2027-01-01',
+};
+const nota = { id: 'n1', dispositivo: 'd1', perfil: 'p1', fecha: '2026-12-28', version: '1', pantalla: 'libro', texto: 'antes' };
+const respuestaVieja = {
+  id: 'r0', dispositivo: 'd1', perfil: 'p1', fecha: '2026-12-28', version: '1', ejercicio: 'escribir',
+  palabra: 'w0001', es: 'noche', escrito: 'noite', buena: 'noite', resultado: 'bien',
+};
+
+/** Crea una base como la que dejaba cada versión publicada. Se escribe a mano: no puede salir del código de ahora. */
+async function baseVieja(nombre: string, version: 1 | 2 | 3) {
+  return openDB(nombre, version, {
+    upgrade(db) {
+      db.createObjectStore('respuestas', { keyPath: 'id' });
+      db.createObjectStore('notas', { keyPath: 'id' });
+      db.createObjectStore('ajustes');
+      if (version >= 2) db.createObjectStore('estados', { keyPath: 'id' });
+      if (version >= 3) db.createObjectStore('tandas', { keyPath: 'id' });
+    },
+  });
+}
+
+describe('guardar', () => {
   it('lo guardado sigue al cerrar y volver a abrir, con el mismo dispositivo', async () => {
     const uno = await abrirAlmacen('prueba');
     const origen = uno.origen('1');
@@ -15,83 +41,146 @@ describe('almacén', () => {
     dos.cerrar();
   });
 
-  it('recuperar una copia sustituye lo que había', async () => {
-    const a = await abrirAlmacen('copia');
-    await a.guardarNota({ ...a.origen('1'), pantalla: 'libro', texto: 'vieja' });
-    await a.reemplazar({ estados: [], tandas: [], respuestas: [], notas: [{ ...a.origen('1'), pantalla: 'libro', texto: 'de la copia' }] });
-    expect((await a.todo()).notas.map((n) => n.texto)).toEqual(['de la copia']);
+  it('una respuesta entra con su marca, sus estrellas y su tanda', async () => {
+    const a = await abrirAlmacen('junto');
+    const { respuestas: [respuesta], marcas, estados, valen: [vale] } = LLENO;
+    if (!respuesta || !vale) throw new Error('faltan datos de prueba');
+    await a.guardar({ respuesta, marcas, estados, vale, tanda });
     a.cerrar();
-  });
-
-  it('si la copia falla a mitad, se queda lo que había', async () => {
-    const a = await abrirAlmacen('mitad');
-    await a.guardarNota({ ...a.origen('1'), pantalla: 'libro', texto: 'intacta' });
-    const rota = { ...a.origen('1'), pantalla: 'libro', texto: 'sin id', id: undefined as unknown as string };
-    await expect(a.reemplazar({ estados: [], tandas: [], respuestas: [], notas: [rota] })).rejects.toThrow();
-    expect((await a.todo()).notas.map((n) => n.texto)).toEqual(['intacta']);
-    a.cerrar();
-  });
-
-  it('guarda las estrellas y las cambia sin duplicar', async () => {
-    const a = await abrirAlmacen('estrellas');
-    expect(await a.estado('w0001')).toBeUndefined();
-    await a.guardarEstado({ id: 'w0001', estrellas: 1, aMano: false, aciertoEnFrase: false });
-    await a.guardarEstado({ id: 'w0001', estrellas: 2, aMano: true, aciertoEnFrase: false });
-    a.cerrar();
-    const b = await abrirAlmacen('estrellas');
-    expect(await b.estados()).toEqual([{ id: 'w0001', estrellas: 2, aMano: true, aciertoEnFrase: false }]);
+    const b = await abrirAlmacen('junto');
+    expect(await b.todo()).toMatchObject({ respuestas: [respuesta], marcas, estados, valen: [vale], tandas: [tanda] });
     b.cerrar();
   });
 
-  it('pasar de la base publicada (versión 1) a la nueva no pierde nada', async () => {
-    // La forma de la versión 1 se escribe aquí a mano: es la que hay en el móvil.
-    const vieja = await openDB('antigua', 1, {
-      upgrade(db) {
-        db.createObjectStore('respuestas', { keyPath: 'id' });
-        db.createObjectStore('notas', { keyPath: 'id' });
-        db.createObjectStore('ajustes');
-      },
-    });
-    const nota = { id: 'n1', dispositivo: 'd1', perfil: 'p1', fecha: '2026-12-28', version: '1', pantalla: 'libro', texto: 'antes' };
-    await vieja.put('notas', nota);
-    await vieja.put('ajustes', 'd1', 'dispositivo');
-    vieja.close();
+  // Cada pieza se rompe por separado: con cualquiera que falle no debe quedar nada.
+  const sinId = undefined as unknown as string;
+  const rotas: [string, (c: Required<Omit<Cambio, 'quitar'>>) => Cambio][] = [
+    ['la respuesta', (c) => ({ ...c, respuesta: { ...c.respuesta, id: sinId } })],
+    ['las estrellas', (c) => ({ ...c, estados: [{ ...estado('w1', 1), id: sinId }] })],
+    ['la marca', (c) => ({ ...c, marcas: c.marcas.map((m) => ({ ...m, id: sinId })) })],
+    ['la tanda', (c) => ({ ...c, tanda: { ...c.tanda, id: sinId } })],
+    ['el «también vale»', (c) => ({ ...c, vale: { ...c.vale, id: sinId } })],
+  ];
+  it.each(rotas)('si falla %s, no queda nada a medias', async (que, romper) => {
+    const a = await abrirAlmacen(`rota ${que}`);
+    await a.guardar({ estados: [estado('w0427', 2)] });
+    const antes = await a.todo();
+    const { respuestas: [respuesta], marcas, estados, valen: [vale] } = LLENO;
+    if (!respuesta || !vale) throw new Error('faltan datos de prueba');
+    await expect(a.guardar(romper({ respuesta, marcas, estados, vale, tanda }))).rejects.toThrow();
+    expect(await a.todo()).toEqual(antes);
+    a.cerrar();
+  });
 
-    const nueva = await abrirAlmacen('antigua');
-    expect((await nueva.todo()).notas).toEqual([nota]);
-    expect(nueva.origen('2').dispositivo).toBe('d1');
-    expect(await nueva.estados()).toEqual([]);
-    nueva.cerrar();
+  it('cambiar el motivo no duplica la marca, y se puede deshacer entero', async () => {
+    const a = await abrirAlmacen('deshacer');
+    const marca = { id: idMarca('r1', 'w1'), fecha: '2027-01-01', respuesta: 'r1', elemento: 'w1' };
+    await a.guardar({ marcas: [{ ...marca, motivo: 'otra' }], estados: [estado('w1', 1)] });
+    await a.guardar({ marcas: [{ ...marca, motivo: 'no-la-sabia' }], estados: [estado('w1', 0)] });
+    expect((await a.todo()).marcas).toEqual([{ ...marca, motivo: 'no-la-sabia' }]);
+    expect((await a.estado('w1'))?.estrellas).toBe(0);
+    const vale = { id: 'r1', fecha: '2027-01-01', elemento: 'w1', escrito: 'x' };
+    await a.guardar({ quitar: { marcas: [marca.id], estados: ['w1'] }, vale });
+    await a.guardar({ quitar: { vale: 'r1' } });
+    expect(await a.todo()).toMatchObject({ marcas: [], estados: [], valen: [] });
+    a.cerrar();
+  });
+
+  it('encuentra lo escrito para una palabra, por orden', async () => {
+    const a = await abrirAlmacen('por palabra');
+    const r = LLENO.respuestas[0];
+    if (!r) throw new Error('faltan datos de prueba');
+    await a.guardar({ respuesta: { ...r, id: 'b', fecha: '2027-02-02', escrito: 'segunda' } });
+    await a.guardar({ respuesta: { ...r, id: 'c', elemento: 'w04270' } });
+    await a.guardar({ respuesta: { ...r, id: 'z', fecha: '2027-01-01', escrito: 'primera' } });
+    expect((await a.respuestasDe('w0427')).map((x) => x.escrito)).toEqual(['primera', 'segunda']);
+    a.cerrar();
   });
 
   it('recuerda por dónde iba la tanda y deja de ofrecerla al terminar', async () => {
-    const tanda = { id: 't1', ejercicio: 'escribir' as const, cola: ['w1', 'w2'], posicion: 1, falladas: ['w1'], inicio: '2027-01-01' };
     const a = await abrirAlmacen('tandas');
-    await a.guardarTanda(tanda);
+    await a.guardar({ tanda });
     a.cerrar();
     const b = await abrirAlmacen('tandas');
     expect(await b.tandaAbierta()).toEqual(tanda);
-    await b.guardarTanda({ ...tanda, fin: '2027-01-02' });
+    await b.guardar({ tanda: { ...tanda, fin: '2027-01-02' } });
     expect(await b.tandaAbierta()).toBeUndefined();
     b.cerrar();
   });
+});
 
-  it('pasar de la versión 2 a la nueva conserva las estrellas', async () => {
-    const vieja = await openDB('dos', 2, {
-      upgrade(db) {
-        db.createObjectStore('respuestas', { keyPath: 'id' });
-        db.createObjectStore('notas', { keyPath: 'id' });
-        db.createObjectStore('ajustes');
-        db.createObjectStore('estados', { keyPath: 'id' });
-      },
-    });
-    const estado = { id: 'w0001', estrellas: 3, aMano: true, aciertoEnFrase: false };
-    await vieja.put('estados', estado);
+describe('recuperar una copia', () => {
+  it('sustituye lo que había y trae todas las piezas llenas', async () => {
+    const a = await abrirAlmacen('copia');
+    await a.guardarNota({ ...a.origen('1'), pantalla: 'libro', texto: 'vieja' });
+    await a.guardar({ estados: [estado('w9', 3)] });
+    await a.reemplazar(LLENO);
+    expect(await a.todo()).toEqual(LLENO);
+    a.cerrar();
+  });
+
+  it('en otro móvil sigue siendo la misma persona, con su propio dispositivo', async () => {
+    const a = await abrirAlmacen('otro movil');
+    const { dispositivo } = a.origen('1');
+    await a.anotarCopia('2027-01-01');
+    await a.reemplazar({ ...LLENO, ajustes: [...LLENO.ajustes, { id: 'dispositivo', valor: 'ajeno' }] });
+    expect(a.origen('1')).toMatchObject({ perfil: 'p1', dispositivo });
+    expect(await a.ultimaCopia()).toBe('2027-01-01');
+    a.cerrar();
+    const b = await abrirAlmacen('otro movil');
+    expect(b.origen('1')).toMatchObject({ perfil: 'p1', dispositivo });
+    b.cerrar();
+  });
+
+  it('si falla a mitad, se queda lo que había', async () => {
+    const a = await abrirAlmacen('mitad');
+    await a.guardarNota({ ...a.origen('1'), pantalla: 'libro', texto: 'intacta' });
+    const rota = { ...a.origen('1'), pantalla: 'libro', texto: 'sin id', id: undefined as unknown as string };
+    await expect(a.reemplazar({ ...sinDatos(), notas: [rota] })).rejects.toThrow();
+    expect((await a.todo()).notas.map((n) => n.texto)).toEqual(['intacta']);
+    a.cerrar();
+  });
+});
+
+describe('actualizar desde una versión anterior', () => {
+  it.each([1, 2, 3] as const)('de la base %i a la nueva no se pierde nada', async (version) => {
+    const nombre = `desde ${String(version)}`;
+    const vieja = await baseVieja(nombre, version);
+    await vieja.put('notas', nota);
+    await vieja.put('respuestas', respuestaVieja);
+    await vieja.put('ajustes', 'd1', 'dispositivo');
+    // w0001 y w0010 cambian de número, y w0005 se queda.
+    if (version >= 2) for (const id of ['w0001', 'w0005', 'w0010']) await vieja.put('estados', { ...estado(id, 3), ultimoAcierto: '2026-12-27' });
+    if (version >= 3) await vieja.put('tandas', { id: 't', ejercicio: 'escribir', cola: ['w0001', 'w0007'], posicion: 1, falladas: ['w0007'], inicio: '2026-12-28' });
     vieja.close();
 
-    const nueva = await abrirAlmacen('dos');
-    expect(await nueva.estados()).toEqual([estado]);
-    expect(await nueva.tandaAbierta()).toBeUndefined();
+    const nueva = await abrirAlmacen(nombre);
+    const datos = await nueva.todo();
+    expect(datos.notas).toEqual([nota]);
+    const { palabra, ...resto } = respuestaVieja;
+    expect(palabra).toBe('w0001');
+    expect(datos.respuestas).toEqual([{ ...resto, elemento: 'w0214' }]);
+    expect(await nueva.respuestasDe('w0214')).toHaveLength(1);
+    expect(nueva.origen('2').dispositivo).toBe('d1');
+    expect(datos.estados.map((e) => [e.id, e.estrellas, e.vistaEl])).toEqual(
+      version >= 2 ? [['w0005', 3, '2026-12-27'], ['w0011', 3, '2026-12-27'], ['w0214', 3, '2026-12-27']] : [],
+    );
+    expect((await nueva.tandaAbierta())?.cola).toEqual(version >= 3 ? ['w0214', 'w0910'] : undefined);
     nueva.cerrar();
+  });
+
+  it('si la conversión falla, la base se queda como estaba', async () => {
+    const vieja = await baseVieja('conversion rota', 3);
+    await vieja.put('notas', nota);
+    await vieja.put('respuestas', respuestaVieja);
+    vieja.close();
+    const { PASOS } = await import('./pasos');
+    PASOS.push(() => Promise.reject(new Error('paso roto')));
+    await expect(abrirAlmacen('conversion rota')).rejects.toThrow();
+    PASOS.pop();
+    const otra = await openDB('conversion rota');
+    expect(otra.version).toBe(3);
+    expect(await otra.getAll('respuestas')).toEqual([respuestaVieja]);
+    otra.close();
   });
 });

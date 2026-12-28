@@ -1,14 +1,12 @@
 # Por dónde vamos
 
-Se sigue el plan de 50 pasos del brain (`30-personal/portugues/plan-pasos.md`), un paso cada vez.
+Se sigue el plan de 71 pasos del brain (`30-personal/portugues/plan-pasos.md`), un paso cada vez.
+Qué hace la app lo dice `especificacion.md`, en la misma carpeta.
 
 | Paso | Estado |
 |---|---|
-| 1. Base de respuestas y notas | Hecho |
-| 2. Base de las estrellas | Hecho. Base en versión 2. La copia todavía no las incluye (paso 5) |
-| 3. Base de las tandas | Hecho. Base en versión 3 |
-| 4. Reglas de las estrellas | Hecho, en `src/core/estrellas.ts`. Aún no las usa ninguna pantalla |
-| 5. Copia y fichero con todo lo nuevo | Hecho. Formato 2, el 1 sigue valiendo |
-| 6. Revisión 1 del arquitecto | Siguiente |
+| 1 a 7 | Hechos |
+| 8. Cerrar la base de datos | Construido. Base en versión 4 y copia en formato 3 |
+| 9. Arreglar las estrellas y meter las reglas nuevas | Siguiente |
 
-Última revisión del arquitecto: e02d2ec (28/12). Sus cinco puntos, arreglados en 0.2.1.
+Última revisión: dos auditorías del 28/12 sobre el paso 5.

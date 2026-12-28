@@ -1,9 +1,8 @@
 // Reglas de las estrellas (especificación, apartado 8). Sin estado registrado, la palabra está gris.
 import { PLAZOS } from './ajustes';
-import type { Estado } from './tipos';
+import type { Estado, Motivo } from './tipos';
 
 export type Estrellas = Estado['estrellas'];
-export type Motivo = 'no-la-sabia' | 'no-me-salio' | 'otra' | 'mal-escrita' | 'gramatica';
 
 const DIA = 24 * 60 * 60 * 1000;
 const dia = (iso: string): string => new Date(iso).toLocaleDateString('sv');
@@ -53,7 +52,7 @@ export function acertar(id: string, previo: Estado | undefined, ahora: string, e
 }
 
 /** Estrellas que se proponen al marcar un fallo. Una palabra gris que se falla queda en rojo. */
-export function propuesta(motivo: Motivo, previo: Estado | undefined): Estrellas {
+export function propuesta(motivo: Exclude<Motivo, 'dedo'>, previo: Estado | undefined): Estrellas {
   if (motivo === 'no-la-sabia' || !previo) return motivo === 'no-me-salio' ? 1 : 0;
   if (motivo === 'no-me-salio') return 1;
   if (motivo === 'mal-escrita') return previo.estrellas;
