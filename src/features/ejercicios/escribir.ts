@@ -1,0 +1,61 @@
+import { corregir } from '../../core/corregir';
+import type { Palabra } from '../../core/tipos';
+import { t } from '../../i18n/t';
+import type { Almacen } from '../../storage/db';
+import { boton, el } from '../../ui/el';
+
+export function pantallaEscribir(
+  palabras: Palabra[],
+  almacen: Almacen,
+  alFallar: (e: unknown) => void,
+): HTMLElement {
+  const caja = el('section');
+
+  function pintar(i: number): void {
+    const palabra = palabras[i];
+    if (!palabra) {
+      caja.replaceChildren(el('h1', { textContent: t('ejercicio.fin') }), boton(t('ejercicio.otra'), () => { pintar(0); }, 'uno'));
+      return;
+    }
+    const campo = el('input', { type: 'text', lang: 'pt-BR', autocomplete: 'off', spellcheck: false, ariaLabel: t('ejercicio.empezar') });
+    campo.setAttribute('autocorrect', 'off');
+    campo.setAttribute('autocapitalize', 'none');
+    const salida = el('div');
+    const ok = el('button', { type: 'submit', className: 'uno', textContent: t('ejercicio.ver') });
+    const formulario = el('form', {}, campo, salida, ok);
+    let visto = false;
+
+    async function responder(p: Palabra): Promise<void> {
+      const resultado = corregir(campo.value, p.pt);
+      await almacen.guardarRespuesta({
+        ...almacen.origen(__VERSION__),
+        ejercicio: 'escribir', palabra: p.id, es: p.es, escrito: campo.value, buena: p.pt, resultado,
+      });
+      campo.readOnly = true;
+      salida.replaceChildren(
+        el('p', { textContent: t(`ejercicio.${resultado}`) }),
+        el('p', { textContent: t('ejercicio.buena', { texto: p.pt }) }),
+      );
+      ok.textContent = t('ejercicio.siguiente');
+      visto = true;
+    }
+
+    formulario.onsubmit = (e) => {
+      e.preventDefault();
+      if (visto) { pintar(i + 1); return; }
+      if (ok.disabled) return;
+      ok.disabled = true;
+      responder(palabra).catch(alFallar).finally(() => { ok.disabled = false; });
+    };
+
+    caja.replaceChildren(
+      el('p', { className: 'gris', textContent: t('ejercicio.empezar') }),
+      el('h1', { textContent: palabra.es }),
+      formulario,
+    );
+    queueMicrotask(() => { campo.focus(); });
+  }
+
+  pintar(0);
+  return caja;
+}

@@ -1,0 +1,72 @@
+// Única puerta a la base de datos del móvil.
+import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
+import type { Nota, Origen, Respuesta } from '../core/tipos';
+
+interface Esquema extends DBSchema {
+  respuestas: { key: string; value: Respuesta };
+  notas: { key: string; value: Nota };
+  ajustes: { key: string; value: string };
+}
+
+// Cada cambio de forma es un paso nuevo al final. Los publicados no se tocan.
+const PASOS: ((db: IDBPDatabase<Esquema>) => void)[] = [
+  (db) => {
+    db.createObjectStore('respuestas', { keyPath: 'id' });
+    db.createObjectStore('notas', { keyPath: 'id' });
+    db.createObjectStore('ajustes');
+  },
+];
+
+export async function abrirAlmacen(nombre = 'portugues') {
+  const db = await openDB<Esquema>(nombre, PASOS.length, {
+    upgrade(base, anterior) {
+      for (const paso of PASOS.slice(anterior)) paso(base);
+    },
+    blocking() {
+      db.close();
+    },
+  });
+
+  async function identidad(clave: 'dispositivo' | 'perfil'): Promise<string> {
+    const tx = db.transaction('ajustes', 'readwrite');
+    let valor = await tx.store.get(clave);
+    if (!valor) {
+      valor = crypto.randomUUID();
+      await tx.store.put(valor, clave);
+    }
+    await tx.done;
+    return valor;
+  }
+  const dispositivo = await identidad('dispositivo');
+  const perfil = await identidad('perfil');
+
+  const origen = (version: string): Origen => ({
+    id: crypto.randomUUID(),
+    dispositivo,
+    perfil,
+    version,
+    fecha: new Date().toISOString(),
+  });
+
+  return {
+    origen,
+    async guardarRespuesta(r: Respuesta): Promise<void> {
+      await db.add('respuestas', r);
+    },
+    async guardarNota(n: Nota): Promise<void> {
+      await db.add('notas', n);
+    },
+    async todo() {
+      const porFecha = <T extends Origen>(l: T[]) => l.sort((a, b) => a.fecha.localeCompare(b.fecha));
+      return {
+        respuestas: porFecha(await db.getAll('respuestas')),
+        notas: porFecha(await db.getAll('notas')),
+      };
+    },
+    cerrar(): void {
+      db.close();
+    },
+  };
+}
+
+export type Almacen = Awaited<ReturnType<typeof abrirAlmacen>>;

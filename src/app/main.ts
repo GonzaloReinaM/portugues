@@ -1,0 +1,57 @@
+import { registerSW } from 'virtual:pwa-register';
+import { pantallaAjustes } from '../features/ajustes/ajustes';
+import { pantallaEscribir } from '../features/ejercicios/escribir';
+import { pantallaEstado } from '../features/estado/estado';
+import { pantallaLibro } from '../features/libro/libro';
+import palabras from '../generado/palabras.json';
+import { t } from '../i18n/t';
+import { abrirAlmacen } from '../storage/db';
+import '../ui/estilos.css';
+import { boton, el } from '../ui/el';
+import { cajaNota } from './nota';
+
+const PANTALLAS = ['estado', 'libro', 'ejercicios', 'ajustes'] as const;
+type Pantalla = (typeof PANTALLAS)[number];
+
+const aviso = el('p', { className: 'aviso', role: 'status' });
+const contenido = el('div');
+const nav = el('nav');
+document.body.append(el('main', {}, aviso, contenido), nav);
+
+function alFallar(e: unknown): void {
+  aviso.textContent = t('error.guardar', { detalle: e instanceof Error ? e.message : String(e) });
+}
+
+async function arrancar(): Promise<void> {
+  const almacen = await abrirAlmacen();
+
+  async function ir(pantalla: Pantalla): Promise<void> {
+    const vistas: Record<Pantalla, () => HTMLElement | Promise<HTMLElement>> = {
+      estado: () => pantallaEstado(almacen),
+      libro: () => pantallaLibro(palabras),
+      ejercicios: () => pantallaEscribir(palabras, almacen, alFallar),
+      ajustes: () => pantallaAjustes(almacen, alFallar),
+    };
+    contenido.replaceChildren(await vistas[pantalla](), cajaNota(almacen, pantalla, alFallar));
+    for (const b of nav.querySelectorAll('button')) {
+      b.ariaCurrent = b.dataset['pantalla'] === pantalla ? 'page' : null;
+    }
+  }
+
+  for (const p of PANTALLAS) {
+    const b = boton(t(`tab.${p}`), () => { ir(p).catch(alFallar); });
+    b.dataset['pantalla'] = p;
+    nav.append(b);
+  }
+  await ir('ejercicios');
+  await navigator.storage.persist();
+}
+
+// La versión nueva espera a que la aceptes.
+const actualizar = registerSW({
+  onNeedRefresh() {
+    aviso.replaceChildren(boton(t('version.nueva'), () => { void actualizar(true); }));
+  },
+});
+
+arrancar().catch(alFallar);

@@ -2,53 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#ffffff">
-<title>Prueba</title>
-<link rel="manifest" href="manifest.webmanifest">
+<title>Português</title>
 <link rel="icon" href="icono-192.png">
-<style>
-*{box-sizing:border-box}
-body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1f1f1e;background:#fff}
-main{max-width:480px;margin:0 auto;padding:24px 20px 40px}
-.gris{color:#6b6b68;font-size:14px;margin:0}
-h1{font-size:22px;font-weight:600;margin:28px 0 12px}
-input{width:100%;font:inherit;padding:12px 14px;border:1px solid #d5d5d0;border-radius:10px;background:#fff;color:inherit}
-input:focus{outline:2px solid #2f6f5e;border-color:transparent}
-button{font:inherit;min-height:48px;padding:0 16px;border-radius:10px;border:1px solid #d5d5d0;background:#fff;color:inherit;width:100%;margin-top:12px}
-button.uno{background:#2f6f5e;border-color:#2f6f5e;color:#fff}
-#res p{margin:14px 0 0}
-#res b{font-weight:600}
-dl{margin:36px 0 0;padding-top:16px;border-top:1px solid #ecece8;display:grid;grid-template-columns:1fr auto;gap:6px 16px;font-size:14px}
-dt{color:#6b6b68}dd{margin:0;text-align:right}
-[hidden]{display:none!important}
-</style>
 </head>
 <body>
-<main>
-<p class="gris" id="paso"></p>
-<form id="f" autocomplete="off">
-<h1 id="es"></h1>
-<input id="a" type="text" lang="pt-BR" aria-label="En portugués" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
-<input id="b" type="email" lang="pt-BR" aria-label="En portugués" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" hidden>
-<div id="res" hidden><p>Buena <b id="buena"></b></p><p>Tuya <b id="tuya"></b></p></div>
-<button class="uno" id="ok">Ver traducción</button>
-</form>
-<div id="fin" hidden>
-<h1>Hecho</h1>
-<button class="uno" id="enviar">Enviar a Claude</button>
-<button id="otra">Repetir las 10</button>
-<p class="gris" id="aviso" style="margin-top:12px"></p>
-</div>
-<dl>
-<dt>Instalada</dt><dd id="d1"></dd>
-<dt>Lista para usar sin conexión</dt><dd id="d2"></dd>
-<dt>Conexión ahora</dt><dd id="d3"></dd>
-<dt>Respuestas guardadas</dt><dd id="d4"></dd>
-<dt>Guardado protegido</dt><dd id="d5"></dd>
-<dt>Versión</dt><dd id="d6"></dd>
-</dl>
-</main>
-<script src="app.js"></script>
+<script type="module" src="/src/app/main.ts"></script>
 </body>
 </html>
