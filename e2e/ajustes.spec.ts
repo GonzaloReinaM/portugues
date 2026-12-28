@@ -99,10 +99,13 @@ test('compartir manda el fichero entero a otra app, y cerrar el menú sin elegir
   await expect(page.getByText('Sin copia todavía')).toBeVisible();
   await expect(page.locator('.aviso').last()).toBeEmpty();
   await boton(page, 'Compartir mis respuestas').click();
-  await expect(page.getByText('Última copia', { exact: false })).toBeVisible();
-  const [mandado = ''] = await page.evaluate(() => (window as unknown as { mandados: string[] }).mandados);
+  const mandados = (): Promise<string[]> => page.evaluate(() => (window as unknown as { mandados: string[] }).mandados);
+  await expect.poll(async () => (await mandados()).length).toBe(1);
+  const [mandado = ''] = await mandados();
   expect(mandado).toMatch(/^portugues-\d{12}\.txt /);
   expect(mandado.split('\n').length).toBeGreaterThan(1);
+  // No se sabe si la otra app lo ha guardado.
+  await expect(page.getByText('Sin copia todavía')).toBeVisible();
 });
 
 test('un aviso de error se va al cambiar de pantalla', async ({ page }) => {

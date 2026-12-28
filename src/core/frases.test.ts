@@ -47,4 +47,5 @@ it('están bien las escritas igual o con otra tilde, y no las que faltan', () =>
   const palabra = (id: string) => ({ texto: id, de: { id, pt: id } });
   const entera = { trozos: [palabra('você'), { texto: ' ' }, palabra('fala'), { texto: ', ' }, palabra('mãe'), { texto: '.' }], palabras: [] } as unknown as Entera;
   expect(acertadas(entera, ver('voce mãe', 'Você fala, mãe.'))).toEqual(['você', 'mãe']);
+  expect(acertadas(entera, ver('voce mãe', 'Você fala, mãe.'), ['mãe'])).toEqual(['você']);
 });

@@ -59,6 +59,8 @@ export const marcasDe = ({ palabras, noSabidas }: Leido): ArregloDeFrase['marcad
 interface Contestada {
   respuesta: Respuesta;
   comparada: Comparada;
+  /** Lleva algo dicho de otra manera, así que lo comparado no es justo lo que se escribió. */
+  otraManera: boolean;
   palabras: DeLaFrase[];
 }
 
@@ -124,10 +126,13 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string; o
   async function comparar(escrito: string): Promise<Contestada> {
     const vale = [...con.valen.filter((v) => v.elemento === pregunta.id).map((v) => v.escrito), ...(pregunta.otras ?? [])];
     const recordada = vale.some((v) => normalizar(v) === normalizar(escrito));
-    const comparada = compararFrase(recordada ? pt : comoLaBuena(escrito, pt), pt, con.parejas);
-    const bien = acertadas(entera, comparada);
+    const { frase, cambiadas } = comoLaBuena(escrito, pt);
+    const comparada = compararFrase(recordada ? pt : frase, pt, con.parejas);
+    // La que se dijo de otra manera vale, pero no cuenta como sabida.
+    const bien = acertadas(entera, comparada, recordada ? [] : cambiadas);
     return {
       comparada,
+      otraManera: cambiadas.length > 0,
       respuesta: con.respuestaDe(escrito, comparada.resultado),
       palabras: [
         ...await Promise.all(entera.palabras.map(async ({ id }) => ({ id, acertada: bien.includes(id), previo: await almacen.estado(id) }))),
@@ -167,7 +172,7 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string; o
     } });
   }
 
-  function ensenar({ comparada: { buenas, suyas, resultado }, respuesta: { escrito } }: Contestada): void {
+  function ensenar({ otraManera, comparada: { buenas, suyas, resultado }, respuesta: { escrito } }: Contestada): void {
     const mal = resultado === 'mal' && !arreglo.vale;
     const suMarca = marcadas(arreglo);
     const buena = trozosTocables(entera, fichas, porQue, (n, id) => {
@@ -181,8 +186,8 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string; o
     ok.textContent = t('ejercicio.siguiente');
     salida.replaceChildren(
       el('p', { className: mal ? 'etiqueta' : 'etiqueta bien', textContent: t(mal ? (escrito ? (largo ? 'frase.compara' : 'frase.casi') : 'correccion.vacio') : 'correccion.buena') }),
-      ...(largo && escrito ? [el('p', { className: 'gris', lang: 'pt-BR', textContent: escrito })] : []),
-      ...(!largo && escrito && resultado !== 'bien' ? [el('p', { lang: 'pt-BR' }, ...suyas.flatMap(({ texto, como }) => [el('span', { className: CLASES[como], textContent: texto }), ' ']))] : []),
+      ...(escrito && (largo || (otraManera && mal)) ? [el('p', { className: 'gris', lang: 'pt-BR', textContent: escrito })] : []),
+      ...(!largo && !otraManera && escrito && resultado !== 'bien' ? [el('p', { lang: 'pt-BR' }, ...suyas.flatMap(({ texto, como }) => [el('span', { className: CLASES[como], textContent: texto }), ' ']))] : []),
       el('div', { className: 'palabra-y-puntos' }, el('p', { className: largo ? 'entera larga' : 'entera', lang: 'pt-BR' }, ...buena), altavoz(pt)),
       ...(mal ? [el('p', { className: 'gris', textContent: t('frase.toca') })] : []),
       ...(mal && escrito ? [boton(t('arreglo.vale'), () => { cambiar({ marcadas: {}, vale: true }); })] : []),

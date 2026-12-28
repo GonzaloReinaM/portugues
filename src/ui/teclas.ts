@@ -6,6 +6,7 @@ export function filaTeclas(campo: HTMLInputElement | HTMLTextAreaElement): HTMLE
   return el('div', { className: 'teclas' }, ...t('ejercicio.teclas').split(' ').map((letra) => {
     const tecla = boton(letra, () => {
       campo.setRangeText(letra, campo.selectionStart ?? campo.value.length, campo.selectionEnd ?? campo.value.length, 'end');
+      campo.dispatchEvent(new Event('input'));
       campo.focus();
     });
     tecla.lang = 'pt-BR';

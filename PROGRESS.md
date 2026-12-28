@@ -5,6 +5,7 @@ Construidos seguidos, a petición del usuario, el 28 al 33, el uso diario entero
 Después, también seguidos, el 34, huecos en frases, el 48 y el 49, Memorizar, el 57, verbos y gramática, y del 40 las ocho páginas de gramática del punto 1. Del 47 están los botones de ejercicio en Inicio, pero aún no se elige de dónde ni cuáles.
 En la 0.6.15, el 41, las 42 expresiones del punto 1, y el 55 y el 56, las normas con su doble resultado. En la 0.6.17 se preguntan en las dos direcciones, con frases en todo mezclado, y la palabra fallada pasa a la lista general.
 En la 0.6.18, del 50 al 54: las frases enteras, con las 76 del punto 1 que solo llevan palabras conocidas, y al acabar de memorizar.
+En la 0.6.27, los arreglos de la revisión de la 0.6.26 y los chats corregidos.
 En la 0.6.26, lo leído y lo escrito a medias no se pierde, más respuestas valen, frases y textos de viaje, y buscar también en las frases.
 En la 0.6.25, aspecto más limpio, textos largos por nivel y tema que se leen enteros, y el punto 2 y las palabras del 3.
 En la 0.6.24, lo del arquitecto: no se pierden estrellas puestas a mano ni marcas de los chats, y en Frases se enseña antes de preguntar.
@@ -16,4 +17,4 @@ En la 0.6.19, del 59 al 64: textos en las dos direcciones y chats, con dos de ca
 En la 0.6.16 se quita el modo oscuro, porque el usuario usa solo el claro.
 Del 12 está hecho el altavoz, que funciona en el móvil. Faltan las otras seis respuestas del usuario.
 
-Última revisión: cierre del bloque A, el 28/12, sobre la 0.6.1. Lo que se encontró en la app está arreglado en la 0.6.2.
+Última revisión: el 28/12, sobre la 0.6.26. Lo que se encontró está arreglado en la 0.6.27.

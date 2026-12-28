@@ -62,6 +62,9 @@ test('leer un texto: lo que no toco pasa a 1, lo que toco no, y lo marcado sale 
   expect(await pocoContraste(page)).toEqual([]);
   await palabra('avó').first().click();
   await page.getByRole('dialog').getByRole('button', { name: 'Cerrar' }).click();
+  // La que solo se tocó tampoco se da por sabida si se cierra la app en medio.
+  await page.reload();
+  await page.getByRole('button', { name: /Seguir donde ibas/ }).click();
   // Está entero, y cada párrafo enseña y esconde su traducción.
   await expect(page.locator('.leyendo')).toHaveText(texto.frases.map((f) => f.pt));
   const primera = boton(page, 'Traducción').first();
@@ -238,6 +241,10 @@ test('elijo nivel y tema, leo un texto largo y toco una palabra que no es del cu
 test('lo marcado al leer y lo que se dejó a medio escribir siguen ahí al volver, también tras cerrar la app', async ({ page }) => {
   const texto = textos.find((x) => x.tipo === 'texto' && x.nivel === 2);
   if (!texto) throw new Error('falta');
+  const traducir = async (): Promise<void> => {
+    await boton(page, 'Textos').click();
+    await enCaja(page, texto).getByRole('button', { name: 'Traducir' }).click();
+  };
   await page.goto('./');
   await boton(page, 'Textos').click();
   await enCaja(page, texto).locator('.abre').click();
@@ -253,15 +260,26 @@ test('lo marcado al leer y lo que se dejó a medio escribir siguen ahí al volve
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(200);
   await boton(page, 'Salir').click();
 
-  await boton(page, 'Textos').click();
-  await enCaja(page, texto).getByRole('button', { name: 'Traducir' }).click();
+  await traducir();
   await campo(page).fill('Ontem eu');
   // En un párrafo Intro no lo da por acabado.
   await campo(page).press('Enter');
-  await expect(campo(page)).toHaveValue('Ontem eu\n');
+  await boton(page, 'ã').click();
+  await expect(campo(page)).toHaveValue('Ontem eu\nã');
   await boton(page, 'Salir').click();
-  await page.getByRole('button', { name: /Seguir donde ibas/ }).click();
-  await expect(campo(page)).toHaveValue('Ontem eu\n');
+
+  // Al acabar de leerlo ya no queda nada apuntado, y lo de traducir sigue.
+  await boton(page, 'Textos').click();
+  await enCaja(page, texto).locator('.abre').click();
+  await expect(page.locator('.leyendo .marcada').first()).toBeAttached();
+  await boton(page, 'Terminar').click();
+  await boton(page, 'Ver la lista').click();
+  await enCaja(page, texto).locator('.abre').click();
+  await expect(page.locator('.leyendo').first()).toBeVisible();
+  await expect(page.locator('.leyendo .marcada')).toHaveCount(0);
+  await boton(page, 'Salir').click();
+  await traducir();
+  await expect(campo(page)).toHaveValue('Ontem eu\nã');
 });
 
 test('en el Libro se busca una frase por dos palabras sueltas, y las de viaje están juntas', async ({ page }) => {

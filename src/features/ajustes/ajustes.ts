@@ -47,7 +47,7 @@ export async function pantallaAjustes({ almacen, nota, alApuntar, nombre, buscar
     boton(t('ajustes.descargar'), () => {
       descargar(almacen).then(async () => { aviso.textContent = t('ajustes.descargado'); await pintarUltima(); }).catch(alFallar);
     }, 'uno'),
-    ...(puedeCompartir() ? [boton(t('ajustes.compartir'), () => { compartir(almacen).then(pintarUltima).catch(alFallar); })] : []),
+    ...(puedeCompartir() ? [boton(t('ajustes.compartir'), () => { compartir(almacen).catch(alFallar); })] : []),
     recuperar(almacen, alFallar, () => { aviso.textContent = t('ajustes.recuperado'); notas.refrescar(); }),
     aviso,
     ultima,

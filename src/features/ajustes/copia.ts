@@ -23,7 +23,7 @@ export async function descargar(almacen: Almacen): Promise<void> {
   await almacen.anotarCopia(bajar(await almacen.todo()));
 }
 
-/** Lo manda a otra app, como la de Claude, sin pasar por Descargas. Si el móvil no puede compartir ficheros, no sale. */
+/** Lo manda a otra app, como la de Claude, sin pasar por Descargas. No cuenta como copia: no se sabe si la otra app lo ha guardado. Si el móvil no puede compartir ficheros, no sale. */
 export const puedeCompartir = (): boolean => 'canShare' in navigator && navigator.canShare({ files: [new File([''], nombreDe(''), { type: 'text/plain' })] });
 
 export async function compartir(almacen: Almacen): Promise<void> {
@@ -36,7 +36,6 @@ export async function compartir(almacen: Almacen): Promise<void> {
     if (e instanceof DOMException && e.name === 'AbortError') return;
     throw e;
   }
-  await almacen.anotarCopia(ahora);
 }
 
 /** Elegir fichero, comprobarlo entero y pedir confirmación antes de tocar nada. */

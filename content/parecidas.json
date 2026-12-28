@@ -4,7 +4,9 @@
     [{ "pt": "esta", "es": "esta" }, { "pt": "está", "es": "está" }],
     [{ "pt": "avó", "es": "abuela" }, { "pt": "avô", "es": "abuelo" }],
     [{ "pt": "nos", "es": "nos / en los" }, { "pt": "nós", "es": "nosotros" }],
-    [{ "pt": "pode", "es": "puede" }, { "pt": "pôde", "es": "pudo" }]
+    [{ "pt": "pode", "es": "puede" }, { "pt": "pôde", "es": "pudo" }],
+    [{ "pt": "vem", "es": "viene" }, { "pt": "vêm", "es": "vienen" }],
+    [{ "pt": "tem", "es": "tiene" }, { "pt": "têm", "es": "tienen" }]
   ],
   "plurales": [
     [{ "pt": "você", "es": "tú" }, { "pt": "vocês", "es": "vosotros" }],

@@ -150,8 +150,8 @@ export function compararFrase(escrita: string, buena: string, parejas: Contenido
 }
 
 /** Las palabras del curso que están bien en lo escrito. Que falte una no la cuenta como fallo. */
-export function acertadas({ trozos }: Entera, { buenas }: Comparada): string[] {
+export function acertadas({ trozos }: Entera, { buenas }: Comparada, noEscritas: readonly string[] = []): string[] {
   const palabras = trozos.filter(({ texto }) => LETRAS.test(texto));
-  const bien = palabras.flatMap(({ de }, i) => (de && 'pt' in de && (buenas[i] === 'igual' || buenas[i] === 'tilde') ? [de.id] : []));
+  const bien = palabras.flatMap(({ de, texto }, i) => (de && 'pt' in de && !noEscritas.includes(texto.toLowerCase()) && (buenas[i] === 'igual' || buenas[i] === 'tilde') ? [de.id] : []));
   return [...new Set(bien)];
 }

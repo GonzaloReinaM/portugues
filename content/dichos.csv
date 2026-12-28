@@ -199,7 +199,7 @@ c03-26,c03,yo,"Sem açúcar, por favor!","¡Sin azúcar, por favor!",activa
 c04-01,c04,otro,Oi! Você tá em casa?,¡Hola! ¿Estás en casa?,activa
 c04-02,c04,yo,"Oi! Estou, sim.","¡Hola! Sí, estoy.",activa
 c04-03,c04,otro,Eu não acho a minha chave.,No encuentro mi llave.,activa
-c04-04,c04,yo,A chave da casa?,¿La llave de casa?,activa
+c04-04,c04,yo,A chave de casa?,¿La llave de casa?,activa
 c04-05,c04,otro,É! Tô na rua e tá chovendo.,¡Sí! Estoy en la calle y está lloviendo.,activa
 c04-06,c04,yo,Onde você está?,¿Dónde estás?,activa
 c04-07,c04,otro,No mercado. Você pode olhar na mesa?,En el supermercado. ¿Puedes mirar en la mesa?,activa
@@ -214,7 +214,7 @@ c04-15,c04,otro,O gato dorme o dia todo.,El gato duerme todo el día.,activa
 c04-16,c04,yo,A chave está com o gato!,¡La llave la tiene el gato!,activa
 c04-17,c04,otro,Sério? Onde?,¿En serio? ¿Dónde?,activa
 c04-18,c04,yo,O gato dorme em cima dela.,El gato duerme encima de ella.,activa
-c04-19,c04,otro,"Que gato! Pega a chave, por favor.","¡Vaya gato! Coge la llave, por favor.",activa
+c04-19,c04,otro,"Ai, esse gato! Pega a chave, por favor.","¡Ay, ese gato! Coge la llave, por favor.",activa
 c04-20,c04,yo,Ele não quer.,Él no quiere.,activa
 c04-21,c04,otro,Dá comida pra ele.,Dale comida.,activa
 c04-22,c04,yo,Boa ideia! Já tenho a chave.,¡Buena idea! Ya tengo la llave.,activa
@@ -224,12 +224,12 @@ c04-25,c04,otro,Você quer alguma coisa do mercado?,¿Quieres algo del supermerc
 c04-26,c04,yo,"Sim, comida pro gato!","¡Sí, comida para el gato!",activa
 c05-01,c05,otro,"E aí, já chegou na rodoviária?","¿Qué tal, ya has llegado a la estación de autobuses?",activa
 c05-02,c05,yo,"Já, estou no ônibus.","Sí, ya estoy en el autobús.",activa
-c05-03,c05,otro,"Que bom! Senta na janela, a vista é linda.","¡Qué bien! Siéntate en la ventana, la vista es preciosa.",activa
+c05-03,c05,otro,"Que bom! Senta na janela, a vista é linda.","¡Qué bien! Siéntate en la ventanilla, la vista es preciosa.",activa
 c05-04,c05,yo,Tem uma senhora no meu lugar.,Hay una señora en mi sitio.,activa
 c05-05,c05,otro,"Fala com ela, ué.",Pues habla con ella.,activa
 c05-06,c05,yo,Ela diz que o lugar é dela.,Ella dice que el sitio es suyo.,activa
 c05-07,c05,otro,Olha a sua passagem. Qual é o número?,Mira tu billete. ¿Qué número es?,activa
-c05-08,c05,yo,"É o doze, na janela.","Es el doce, en la ventana.",activa
+c05-08,c05,yo,"É o doze, na janela.","Es el doce, en la ventanilla.",activa
 c05-09,c05,otro,E o dela?,¿Y el de ella?,activa
 c05-10,c05,yo,O dela também é o doze!,¡El de ella también es el doce!,activa
 c05-11,c05,otro,Que estranho. Ela vai pra onde?,Qué raro. ¿Ella adónde va?,activa
@@ -247,7 +247,7 @@ c05-22,c05,yo,"Espera, a senhora está aqui com ele!","¡Espera, la señora est�
 c05-23,c05,otro,Com o motorista?,¿Con el conductor?,activa
 c05-24,c05,yo,"Não, com o meu casaco!","¡No, con mi abrigo!",activa
 c05-25,c05,otro,Que amor de pessoa! E você já tá no ônibus certo?,¡Qué encanto de persona! ¿Y ya estás en el autobús correcto?,activa
-c05-26,c05,yo,"Agora sim, e tenho a janela.","Ahora sí, y tengo la ventana.",activa
+c05-26,c05,yo,"Agora sim, e tenho a janela.","Ahora sí, y tengo la ventanilla.",activa
 c05-27,c05,otro,Então boa viagem! Me avisa quando chegar.,¡Entonces buen viaje! Avísame cuando llegues.,activa
 c05-28,c05,yo,"Pode deixar, te mando uma foto.","Tranquilo, te mando una foto.",activa
 c06-01,c06,otro,"Moço, desculpa, você pode me ajudar?","Joven, perdona, ¿me puedes ayudar?",activa
@@ -334,15 +334,15 @@ c08-28,c08,yo,"Então boa festa, amanhã você me conta o resto!","¡Entonces bu
 l25-01,l25,,"Eu estou no aeroporto com a minha mala. A moça do balcão olha a balança e diz: ""A mala está muito pesada. O senhor precisa tirar três quilos."" Atrás de mim tem uma fila enorme.","Estoy en el aeropuerto con mi maleta. La chica del mostrador mira la báscula y dice: ""La maleta pesa mucho. Tiene que quitar tres kilos"". Detrás de mí hay una cola enorme.",activa
 l25-02,l25,,"Eu abro a mala no chão. Tiro dois livros, um casaco e um par de sapatos. Visto o casaco, guardo os livros na mochila e fico com os sapatos na mão. Que calor!","Abro la maleta en el suelo. Saco dos libros, un abrigo y un par de zapatos. Me pongo el abrigo, guardo los libros en la mochila y me quedo con los zapatos en la mano. ¡Qué calor!",activa
 l25-03,l25,,"A moça pesa a mala de novo e sorri: ""Agora sim. Boa viagem!"" Um homem da fila olha para mim e pergunta: ""Está frio no Brasil?"" Eu digo que não, mas a minha mãe acha que sim.","La chica pesa la maleta otra vez y sonríe: ""Ahora sí. ¡Buen viaje!"". Un hombre de la cola me mira y pregunta: ""¿Hace frío en Brasil?"". Yo digo que no, pero mi madre cree que sí.",activa
-l26-01,l26,,"O avião vai sair em dez minutos. Eu estou na janela e, do meu lado, senta uma senhora de cabelo branco. Ela segura uma caixa no colo e não quer guardar em cima. ""É muito importante"", explica para a comissária.","El avión va a salir en diez minutos. Yo estoy en la ventanilla y, a mi lado, se sienta una señora de pelo blanco. Lleva una caja en el regazo y no quiere guardarla arriba. ""Es muy importante"", le explica a la azafata.",activa
+l26-01,l26,,"O avião vai sair em dez minutos. Eu estou na janela e, do meu lado, senta uma senhora de cabelo branco. Ela segura uma caixa no colo e não quer guardar em cima. ""É muito importante"", explica para a comissária.","El avión va a salir en diez minutos. Yo estoy en la ventanilla y, a mi lado, se sienta una señora de pelo blanco. Sujeta una caja en el regazo y no quiere guardarla arriba. ""Es muy importante"", le explica a la azafata.",activa
 l26-02,l26,,"O avião começa a subir e a senhora fecha os olhos. ""É a primeira vez que eu viajo de avião"", ela me conta. Eu digo que está tudo bem, mas também tenho medo. Ela pega a minha mão e não solta mais.","El avión empieza a subir y la señora cierra los ojos. ""Es la primera vez que viajo en avión"", me cuenta. Le digo que todo va bien, pero yo también tengo miedo. Me coge la mano y ya no la suelta.",activa
 l26-03,l26,,"Depois do jantar, ela fala da neta, que mora no Brasil e vai casar no sábado. Eu pergunto o que tem na caixa. ""O vestido"", ela responde. ""É o mesmo que eu usei no meu casamento.""","Después de la cena habla de su nieta, que vive en Brasil y se casa el sábado. Le pregunto qué hay en la caja. ""El vestido"", responde. ""Es el mismo que llevé yo en mi boda"".",activa
 l26-04,l26,,"O avião chega e todo mundo levanta com pressa, menos nós dois. Na saída, uma moça corre e abraça a avó. A senhora olha para mim e diz para a neta: ""Coitado, ele tem muito medo. Eu cuidei dele a viagem inteira.""","El avión llega y todo el mundo se levanta con prisa, menos nosotros dos. En la salida, una chica corre y abraza a su abuela. La señora me mira y le dice a su nieta: ""Pobrecillo, tiene mucho miedo. Lo he cuidado todo el viaje"".",activa
-c09-01,c09,otro,"Oi, bom dia! Seu passaporte, por favor.","¡Hola, buenos días! Su pasaporte, por favor.",activa
+c09-01,c09,otro,"Oi, bom dia! Seu passaporte, por favor.","¡Hola, buenos días! Tu pasaporte, por favor.",activa
 c09-02,c09,yo,Bom dia! Aqui está.,¡Buenos días! Aquí está.,activa
-c09-03,c09,otro,Obrigada. Vai despachar mala?,Gracias. ¿Va a facturar maleta?,activa
+c09-03,c09,otro,Obrigada. Vai despachar mala?,Gracias. ¿Vas a facturar maleta?,activa
 c09-04,c09,yo,"Vou, só essa aqui.","Sí, solo esta.",activa
-c09-05,c09,otro,Pode colocar na balança. E essa mochila?,Puede ponerla en la báscula. ¿Y esa mochila?,activa
+c09-05,c09,otro,Pode colocar na balança. E essa mochila?,Puedes ponerla en la báscula. ¿Y esa mochila?,activa
 c09-06,c09,yo,Essa vai comigo.,Esa va conmigo.,activa
 c09-07,c09,otro,Tá certo. Você quer janela ou corredor?,Muy bien. ¿Quieres ventanilla o pasillo?,activa
 c09-08,c09,yo,"Janela, por favor.","Ventanilla, por favor.",activa
@@ -369,7 +369,7 @@ c10-02,c10,yo,"Boa noite! Sou eu, sim. Posso colocar a mala atrás?","¡Buenas n
 c10-03,c10,otro,"Pode deixar que eu coloco. Tá pesada, hein?","Deja, ya la pongo yo. Pesa, ¿eh?",activa
 c10-04,c10,yo,Tá mesmo. Eu vou ficar bastante tempo.,Pues sí. Me voy a quedar bastante tiempo.,activa
 c10-05,c10,otro,Que legal! Você é de onde?,¡Qué bien! ¿De dónde eres?,activa
-c10-06,c10,yo,Eu sou da Espanha. Cheguei agora há pouco.,Soy de España. Acabo de llegar.,activa
+c10-06,c10,yo,Eu sou da Espanha. Cheguei agora há pouco.,Soy de España. He llegado hace poco.,activa
 c10-07,c10,otro,Bem-vindo! Primeira vez no Brasil?,¡Bienvenido! ¿Primera vez en Brasil?,activa
 c10-08,c10,yo,"É a primeira, sim. Tô cansado, mas muito feliz.","Sí, la primera. Estoy cansado, pero muy feliz.",activa
 c10-09,c10,otro,Imagino. Quer que eu ligue o ar?,Me lo imagino. ¿Quieres que ponga el aire?,activa

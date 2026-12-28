@@ -208,3 +208,7 @@ describe('las normas', () => {
     expect(orden).toEqual(expect.arrayContaining([vueltas[0], vueltas[1]]));
   });
 });
+
+it.each([['vem', 'Eles vêm hoje.'], ['tem', 'Eles têm fome.']])('*%s* y su plural solo cambian en la tilde, y no valen el uno por el otro', (una, frase) => {
+  expect(compararFrase(`eles ${una} ${frase.split(' ')[2] ?? ''}`, frase, curso.parejas).resultado).toBe('mal');
+});

@@ -20,3 +20,13 @@ export const paraBuscar = (s: string): string => s.normalize('NFD').replace(/\p{
 
 /** Lo que dice un error, sea lo que sea lo que se ha lanzado. */
 export const detalleDe = (e: unknown): string => (e instanceof Error ? e.message : String(e));
+
+/** Algo guardado como texto. Si no se puede leer, como si no hubiera nada. */
+export function leido(guardado: string | undefined): object {
+  try {
+    const que: unknown = JSON.parse(guardado ?? '{}');
+    return typeof que === 'object' && que ? que : {};
+  } catch {
+    return {};
+  }
+}

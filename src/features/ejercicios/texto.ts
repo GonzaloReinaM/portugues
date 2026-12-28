@@ -50,7 +50,9 @@ export async function pantallaTexto(entorno: Entorno): Promise<HTMLElement> {
     : { ...empezarTanda(id, esChat ? 'chats' : 'textos', pasos.map((p) => p.id), fecha), material: texto.id, ...(fase && { fase }) };
   await almacen.abrirTanda(tanda);
 
+  let borrador: Awaited<ReturnType<typeof abrirBorrador>> | undefined;
   const guardada = (cambio: Cambios): void => {
+    borrador?.cerrar();
     ({ tanda } = cambio);
     if (cambio.vale) valen.push(cambio.vale);
   };
@@ -71,31 +73,32 @@ export async function pantallaTexto(entorno: Entorno): Promise<HTMLElement> {
     const n = tanda.cola.length - tanda.posicion;
     const quedan = t(n === 1 ? 'ejercicio.queda' : 'ejercicio.quedan', { n });
     const { leidas, escribe } = paso;
-    const borrador = await abrirBorrador(almacen, [texto.id, fase, paso.id].join(' '), alFallar);
-    for (const p of borrador.tocadas) tocadas.add(p);
+    const suyo = await abrirBorrador(almacen, [texto.id, fase, paso.id].join(' '), alFallar);
+    borrador = suyo;
+    for (const p of suyo.tocadas) tocadas.add(p);
     const leido: Leido = {
-      palabras: [...new Map(leidas.flatMap((f) => f.entera.palabras).map((p) => [p.id, p])).values()], tocadas, noSabidas: new Set(borrador.noSabidas),
+      palabras: [...new Map(leidas.flatMap((f) => f.entera.palabras).map((p) => [p.id, p])).values()], tocadas, noSabidas: new Set(suyo.noSabidas),
       repintar: () => {
         for (const b of caja.querySelectorAll<HTMLElement>('.leyendo .palabra')) b.classList.toggle('marcada', leido.noSabidas.has(b.dataset['de'] ?? ''));
-        borrador.apuntar({ noSabidas: [...leido.noSabidas], tocadas: [...tocadas] });
+        suyo.apuntar({ noSabidas: [...leido.noSabidas] });
       },
     };
     const tocar = (p: Palabra): void => { preguntarSiLaSabia(p, leido); };
-    const charla = esChat ? [conversacion(texto.frases, leidas.at(-1) ?? escribe, new Set(leidas), { fichas, tocar, suyo, alFallar })] : [];
+    const charla = esChat ? [conversacion(texto.frases, leidas.at(-1) ?? escribe, new Set(leidas), { fichas, tocar, suyo: loEscrito, alFallar })] : [];
     if (escribe) {
       const [arriba, formulario] = preguntarFrase(escribe, escribe.entera, {
         quedan, cabecera, almacen, valen, parejas: entorno.parejas, fichas, alFallar, tanda, leido, guardada, seguir: pintar,
-        borrador,
+        borrador: suyo,
         respuestaDe: (escrito, resultado) => respuestaDe(escribe, escrito, resultado),
       });
       caja.replaceChildren(arriba, ...charla, formulario);
     } else caja.replaceChildren(cabecera(esChat ? quedan : t('textos.palabras', { n: largo(texto) }), el('h1', { textContent: texto.titulo })), ...(esChat ? charla : []), ...leer(leidas, leido, tocar));
     if (leido.noSabidas.size) leido.repintar();
     if (escribe || esChat) return;
-    if (borrador.donde) requestAnimationFrame(() => { scrollTo(0, borrador.donde); });
+    if (suyo.donde) requestAnimationFrame(() => { scrollTo(0, suyo.donde); });
     const seguir = new AbortController();
     addEventListener('scrollend', () => {
-      if (caja.isConnected && tanda.cola[tanda.posicion] === paso.id) borrador.apuntar({ donde: scrollY });
+      if (caja.isConnected && tanda.cola[tanda.posicion] === paso.id) suyo.apuntar({ donde: scrollY });
       else seguir.abort();
     }, { signal: seguir.signal });
   }
@@ -104,6 +107,7 @@ export async function pantallaTexto(entorno: Entorno): Promise<HTMLElement> {
   function preguntarSiLaSabia(p: Palabra, leido: Leido): void {
     const { noSabidas } = leido;
     tocadas.add(p.id);
+    borrador?.apuntar({ tocadas: [...tocadas] });
     panelDe(fichas, p, {
       motivos: ['no-la-sabia'], marcada: noSabidas.has(p.id) ? 'no-la-sabia' : undefined, bien: t('leer.sabia'),
       marcar: (m) => {
@@ -140,7 +144,7 @@ export async function pantallaTexto(entorno: Entorno): Promise<HTMLElement> {
 
   const susRespuestas = async (elemento: string): Promise<Respuesta[]> => (await almacen.respuestasDe(elemento)).filter((r) => r.tanda === tanda.id);
   /** Lo que se escribió en vez de la buena. */
-  const suyo = async (elemento: string): Promise<string> => {
+  const loEscrito = async (elemento: string): Promise<string> => {
     const escrito = (await susRespuestas(elemento)).at(-1)?.escrito;
     return escrito ? t('chat.tuyo', { escrito }) : t('chat.nada');
   };
@@ -157,7 +161,7 @@ export async function pantallaTexto(entorno: Entorno): Promise<HTMLElement> {
       otra: entorno.lista, textoOtra: t('textos.lista'), repasar: () => { entorno.repasar([...marcadas]); },
       ...(fase === LEER && { tras: { texto: t('leer.traducir'), hacer: entorno.traducir } }),
       entero: fase === LEER ? [] : [el('h2', { textContent: texto.titulo }), ...(esChat
-        ? [conversacion(texto.frases, undefined, new Set(), { fichas, tocar: fichas.abrir, suyo, alFallar })]
+        ? [conversacion(texto.frases, undefined, new Set(), { fichas, tocar: fichas.abrir, suyo: loEscrito, alFallar })]
         : texto.frases.map((f) => fichas.ejemplo(f)))],
     }));
     scrollTo(0, 0);

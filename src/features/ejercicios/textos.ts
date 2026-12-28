@@ -1,4 +1,5 @@
 import { aMedias, LEER, listar, type EnLista, type Texto } from '../../core/textos';
+import { leido } from '../../core/texto';
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
@@ -18,7 +19,7 @@ interface Entorno {
 export async function pantallaTextos({ tipo, textos, almacen, nota, abrir, alFallar }: Entorno): Promise<HTMLElement> {
   const [tandas, estados, guardado, antes] = await Promise.all([almacen.tandas(), almacen.estados(), almacen.ajuste('ocultar-hechos'), almacen.ajuste('textos')]);
   /** Lo que se eligió la última vez. */
-  const elegido: { nivel?: Texto['nivel'] | undefined; tema: string } = { tema: '', ...JSON.parse(antes ?? '{}') as object };
+  const elegido: { nivel?: Texto['nivel'] | undefined; tema: string } = { tema: '', ...leido(antes) };
   const elegir = (cambio: Partial<typeof elegido>): void => {
     Object.assign(elegido, cambio);
     almacen.guardarAjuste('textos', JSON.stringify(elegido)).catch(alFallar);
