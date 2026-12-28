@@ -2,7 +2,7 @@ import { corregir, corregirPalabra, formasQueValen, normalizar, type Resultado }
 import type { Diccionario } from './diccionario';
 import { comparar, tildesDistintas } from './letras';
 import { traduccion } from './texto';
-import type { Contenido, Motivo, Palabra } from './tipos';
+import type { Contenido, MotivoDeFallo, Palabra, Vale } from './tipos';
 
 /** Un texto con los sitios de las letras que hay que señalar. */
 interface Marcado {
@@ -15,7 +15,7 @@ export interface Deteccion {
   que: 'vacio' | 'buena' | 'pareja' | 'tilde' | 'verbo' | 'otra' | 'mal-escrita' | 'nada';
   resultado: Resultado;
   /** El que se propone. Sin él, se elige. */
-  motivo?: Exclude<Motivo, 'dedo'>;
+  motivo?: MotivoDeFallo;
   suyo: Marcado;
   /** Aquello con lo que se compara: la que se pedía o la forma que más se parece. */
   buena: Marcado;
@@ -96,3 +96,12 @@ export function crearDetector({ palabras, parejas, equivalentes }: Contenido, di
 }
 
 export type Detector = ReturnType<typeof crearDetector>;
+
+/** Lo que se dio por bueno para una palabra es bueno las siguientes veces. */
+export function recordando(detectar: Detector, valen: readonly Vale[], escrito: string, p: Palabra): Deteccion {
+  const d = detectar(escrito, p);
+  const recordada = valen.some((v) => v.elemento === p.id && normalizar(v.escrito) === normalizar(escrito));
+  if (d.resultado !== 'mal' || !recordada) return d;
+  const sinMarcas = (texto: string): Marcado => ({ texto, marcas: [] });
+  return { que: 'buena', resultado: 'bien', forma: d.suyo.texto, suyo: sinMarcas(d.suyo.texto), buena: sinMarcas(d.buena.texto) };
+}

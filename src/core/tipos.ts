@@ -107,6 +107,8 @@ export interface Respuesta extends Origen {
   tanda?: string;
   es: string;
   escrito: string;
+  /** Lo segundo que se escribió, si se fue el dedo. Lo primero sigue en `escrito`. */
+  reescrito?: string;
   buena: string;
   resultado: 'bien' | 'tildes' | 'mal';
   /** Solo en normas, que llevan dos resultados. */
@@ -140,7 +142,10 @@ export interface Estado {
   seEnfrio?: boolean;
 }
 
-export type Motivo = 'no-la-sabia' | 'no-me-salio' | 'otra' | 'mal-escrita' | 'gramatica' | 'dedo';
+type Motivo = 'no-la-sabia' | 'no-me-salio' | 'otra' | 'mal-escrita' | 'gramatica' | 'dedo';
+
+/** Los que se eligen. «dedo» no lo es: sale de reescribirla bien. */
+export type MotivoDeFallo = Exclude<Motivo, 'dedo'>;
 
 /** Qué se tuvo mal en una respuesta. Guarda el estado de antes para poder deshacer. */
 export interface Marca {

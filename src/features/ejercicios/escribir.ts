@@ -1,16 +1,19 @@
-import { cambiosDe, empezarTanda } from '../../core/contestar';
-import type { Detector } from '../../core/detectar';
+import { cambiosDe, empezarTanda, type Arreglo } from '../../core/contestar';
+import { recordando, type Detector } from '../../core/detectar';
 import type { Diccionario } from '../../core/diccionario';
+import { siguienteNivel, type Estrellas } from '../../core/estrellas';
 import { ordenar, type Paso } from '../../core/orden';
 import { detalleDe, traduccion } from '../../core/texto';
-import type { Palabra } from '../../core/tipos';
+import type { Estado, MotivoDeFallo, Palabra, Respuesta, Tanda, Vale } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
 import type { Fichas } from '../../ui/ficha';
+import { puntos } from '../../ui/puntos';
 import { filaTeclas } from '../../ui/teclas';
 import { crearCabecera, pausar } from './cabecera';
 import { correccion } from './correccion';
+import { mandos } from './mandos';
 import { verPalabra } from './ver';
 
 interface Entorno {
@@ -25,15 +28,26 @@ interface Entorno {
   alFallar: (e: unknown) => void;
 }
 
+/** Una respuesta dada, con lo que había antes de darla. */
+interface Contestada {
+  respuesta: Respuesta;
+  motivo: MotivoDeFallo | undefined;
+  previo: Estado | undefined;
+  tanda: Tanda;
+}
+
 export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
   const { palabras, diccionario, detectar, almacen, fichas, alFallar } = entorno;
   const caja = el('section', { className: 'ejercicio' });
   const cabecera = crearCabecera(entorno.nota, entorno.salir);
   /** Solo avanza cuando la respuesta ya está guardada. */
   let tanda = empezarTanda('', 'escribir', [], '');
+  let valen: Vale[] = [];
 
   async function empezar(): Promise<void> {
-    const vistas = new Set((await almacen.estados()).map((e) => e.id));
+    const guardado = await almacen.todo();
+    valen = guardado.valen;
+    const vistas = new Set(guardado.estados.map((e) => e.id));
     const pasos = ordenar(palabras, vistas);
     const { id, fecha } = almacen.origen(__VERSION__);
     tanda = empezarTanda(id, 'escribir', pasos.filter((p) => !p.ver).map((p) => p.palabra.id), fecha);
@@ -69,42 +83,107 @@ export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
     ok.onmousedown = (e) => { e.preventDefault(); };
     const acciones = el('div', { className: 'acciones' }, noSe, ok);
     const formulario = el('form', { className: 'pregunta' }, campo, teclas, salida, acciones);
-    let visto = false;
+    /** Lo contestado y cómo estaba todo antes. Sin ello, aún se está preguntando. */
+    let contestada: Contestada | undefined;
+    let arreglo: Arreglo = {};
+    let estrellas: Estrellas | undefined;
+    /** Se ha pulsado «se me fue el dedo» y se está escribiendo otra vez. */
+    let reescribiendo = false;
 
-    async function guardar(enBlanco: boolean): Promise<void> {
-      const escrito = enBlanco ? '' : campo.value;
-      const deteccion = detectar(escrito, palabra);
-      const { resultado, motivo } = deteccion;
-      const cambio = cambiosDe({
-        ...almacen.origen(__VERSION__),
-        ejercicio: 'escribir', elemento: palabra.id, es: traduccion(palabra), escrito, buena: palabra.pt, resultado,
-      }, motivo, await almacen.estado(palabra.id), tanda);
+    /** Guarda lo que cambie y solo entonces lo enseña. */
+    async function guardar(c: Contestada, nuevo?: Arreglo): Promise<void> {
+      const cambio = cambiosDe(c.respuesta, c.motivo, c.previo, c.tanda, nuevo);
       await almacen.guardar(cambio);
       tanda = cambio.tanda;
+      valen = [...valen.filter((v) => v.id !== c.respuesta.id), ...(cambio.vale ? [cambio.vale] : [])];
+      contestada = c;
+      arreglo = nuevo ?? {};
+      reescribiendo = false;
+      estrellas = cambio.estados[0]?.estrellas ?? c.previo?.estrellas;
+      ensenar(c);
+    }
+
+    function ensenar(c: Contestada): void {
+      const { reescrito } = arreglo;
+      const cuenta = reescrito && reescrito.resultado !== 'mal' ? reescrito.texto : c.respuesta.escrito;
+      const vista = recordando(detectar, valen, cuenta, palabra);
       // En un acierto el campo se queda, sin verse, para que siga el teclado. En un fallo se quita y se cierra.
-      if (resultado === 'mal') campo.remove();
+      if (vista.resultado === 'mal') campo.remove();
       else campo.classList.add('fantasma');
       teclas.hidden = true;
       noSe.hidden = true;
       acciones.classList.add('pie');
-      salida.replaceChildren(...correccion(deteccion, diccionario.abrir(palabra), fichas));
+      const lasSuyas = puntos(estrellas, () => { cambiar({ ...arreglo, estrellas: siguienteNivel(estrellas) }); });
+      lasSuyas.onmousedown = (e) => { e.preventDefault(); };
+      salida.replaceChildren(
+        ...correccion(vista, diccionario.abrir(palabra), fichas, lasSuyas),
+        ...mandos(vista, c.motivo, arreglo, cambiar, reescribir));
       ok.textContent = t('ejercicio.siguiente');
-      visto = true;
     }
+
+    function reescribir(): void {
+      if (ok.disabled) return;
+      reescribiendo = true;
+      campo.value = '';
+      campo.classList.remove('fantasma');
+      formulario.prepend(campo);
+      teclas.hidden = false;
+      acciones.classList.remove('pie');
+      salida.replaceChildren();
+      ok.textContent = t('ejercicio.comprobar');
+      pausar([ok]);
+      campo.focus();
+    }
+
+    /** Mientras guarda no se puede tocar nada más. Si falla, lo dice y todo sigue como estaba. */
+    function esperar(trabajo: Promise<void>, alAcabar: () => void): void {
+      ok.disabled = true;
+      noSe.disabled = true;
+      salida.querySelector('.error')?.remove();
+      trabajo
+        .catch((e: unknown) => {
+          if (contestada && !reescribiendo) ensenar(contestada);
+          salida.append(el('p', { className: 'error', textContent: t('error.guardar', { detalle: detalleDe(e) }) }));
+        })
+        .finally(alAcabar);
+    }
+    const conPausa = (): void => { pausar([ok, noSe], () => { if (contestada && !campo.isConnected) ok.focus(); }); };
 
     function contestar(enBlanco: boolean): void {
       if (ok.disabled) return;
-      ok.disabled = true;
-      noSe.disabled = true;
-      guardar(enBlanco)
-        .catch((e: unknown) => { salida.replaceChildren(el('p', { textContent: t('error.guardar', { detalle: detalleDe(e) }) })); })
-        .finally(() => { pausar([ok, noSe], () => { if (visto && !campo.isConnected) ok.focus(); }); });
+      esperar((async () => {
+        const escrito = enBlanco ? '' : campo.value;
+        const { resultado, motivo } = recordando(detectar, valen, escrito, palabra);
+        const respuesta: Respuesta = {
+          ...almacen.origen(__VERSION__),
+          ejercicio: 'escribir', elemento: palabra.id, es: traduccion(palabra), escrito, buena: palabra.pt, resultado,
+        };
+        await guardar({ respuesta, motivo, previo: await almacen.estado(palabra.id), tanda });
+      })(), conPausa);
+    }
+
+    function cambiar(nuevo: Arreglo): void {
+      if (ok.disabled || !contestada) return;
+      esperar(guardar(contestada, nuevo), () => {
+        ok.disabled = false;
+        // Lo que se ha tocado se pinta de nuevo y pierde el foco. Así Intro sigue pasando a la siguiente.
+        if (!campo.isConnected) ok.focus();
+      });
+    }
+
+    /** Sin escribir nada vuelve a la corrección, y aún se puede reescribir. */
+    function comprobarReescrita(c: Contestada): void {
+      if (ok.disabled) return;
+      const texto = campo.value.trim();
+      const reescrito = { texto, resultado: detectar(texto, palabra).resultado };
+      esperar(guardar(c, texto ? { ...arreglo, reescrito } : arreglo), conPausa);
     }
 
     formulario.onsubmit = (e) => {
       e.preventDefault();
-      if (visto) siguiente();
-      else contestar(false);
+      if (!contestada) contestar(false);
+      else if (reescribiendo) comprobarReescrita(contestada);
+      else if (!ok.disabled) siguiente();
     };
 
     caja.replaceChildren(

@@ -12,7 +12,7 @@ const despues: Required<Estado> = {
 export const LLENO: { [P in keyof Datos]: Required<Datos[P][number]>[] } = {
   respuestas: [{
     ...origen('r1', 3), ejercicio: 'normas', elemento: 'w0427', frase: 'f1', tanda: 't1',
-    es: 'corazón', escrito: 'corazão', buena: 'coração', resultado: 'mal', norma: 'bien',
+    es: 'corazón', escrito: 'corazão', reescrito: 'corasão', buena: 'coração', resultado: 'mal', norma: 'bien',
   }],
   notas: [{ ...origen('n1', 3), pantalla: 'escribir', elemento: 'w0427', texto: 'esto me aburre' }],
   estados: [despues],

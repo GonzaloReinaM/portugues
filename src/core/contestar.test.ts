@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { cambiosDe, empezarTanda } from './contestar';
-import type { Estado, Motivo, Respuesta, Tanda } from './tipos';
+import { cambiosDe, empezarTanda, type Arreglo } from './contestar';
+import type { Estado, MotivoDeFallo, Respuesta, Tanda } from './tipos';
 
 const el = (d: number, h = 12) => new Date(2027, 0, d, h).toISOString();
 const HOY = 100;
@@ -13,7 +13,7 @@ const respuesta = (resultado: Respuesta['resultado'], elemento = 'w1', id = 'r1'
 const tanda = (mas: Partial<Tanda> = {}): Tanda => ({ ...empezarTanda('t1', 'escribir', ['w1', 'w2', 'w3'], el(HOY, 11)), ...mas });
 
 describe('estrellas que deja una respuesta', () => {
-  it.each<[string, Estado | undefined, Respuesta['resultado'], Exclude<Motivo, 'dedo'> | undefined, Estado['estrellas']]>([
+  it.each<[string, Estado | undefined, Respuesta['resultado'], MotivoDeFallo | undefined, Estado['estrellas']]>([
     ['sin ver, la buena', undefined, 'bien', undefined, 1],
     ['sin ver, sin una tilde', undefined, 'tildes', undefined, 1],
     ['sin ver, no la sé', undefined, 'mal', 'no-la-sabia', 0],
@@ -65,5 +65,70 @@ describe('por dónde va la tanda', () => {
     expect(mal.estados).toEqual([]);
     expect(mal.marcas).toEqual([{ id: 'r2/w1', fecha: el(HOY), respuesta: 'r2', elemento: 'w1', propuesto: 'no-la-sabia' }]);
     expect(mal.tanda.falladas).toEqual(['w1']);
+  });
+});
+
+describe('lo que se cambia antes de pasar a la siguiente', () => {
+  /** Estaba en 2 y se ha escrito mal. */
+  const tras = (arreglo?: Arreglo, previo: Estado | undefined = con(2)) =>
+    cambiosDe(respuesta('mal'), 'mal-escrita', previo, tanda(), arreglo);
+
+  it.each<[string, Arreglo, Estado['estrellas'], boolean]>([
+    ['no la sabía', { motivo: 'no-la-sabia' }, 0, false],
+    ['me la sé, no me salió', { motivo: 'no-me-salio' }, 1, false],
+    ['puse otra palabra', { motivo: 'otra' }, 1, false],
+    ['mal escrita', { motivo: 'mal-escrita' }, 2, false],
+    ['pone 3 a mano', { estrellas: 3 }, 3, true],
+  ])('%s', (_que, arreglo, queda, aMano) => {
+    const { respuesta: r, estados: [e], marcas, tanda: t } = tras(arreglo);
+    expect(e).toMatchObject({ estrellas: queda, aMano });
+    expect(marcas).toMatchObject([{ id: 'r1/w1', propuesto: 'mal-escrita', antes: con(2), despues: e }]);
+    expect(marcas[0]?.motivo).toBe(arreglo.motivo);
+    // Es la misma respuesta, y la tanda no avanza otra vez.
+    expect([r.id, r.resultado, t.posicion, t.falladas]).toEqual(['r1', 'mal', 1, ['w1']]);
+  });
+
+  it('también vale cuenta como un acierto y se recuerda', () => {
+    const cambio = tras({ vale: true });
+    expect(cambio.estados).toEqual(cambiosDe(respuesta('bien'), undefined, con(2), tanda()).estados);
+    expect(cambio).toMatchObject({
+      respuesta: { id: 'r1', resultado: 'bien', escrito: 'y' }, marcas: [], tanda: { posicion: 1, falladas: [] },
+      vale: { id: 'r1', fecha: el(HOY), elemento: 'w1', escrito: 'y' }, quitar: { marcas: ['r1/w1'] },
+    });
+  });
+
+  it('deshacer deja lo mismo que había tras corregir, y ya no se recuerda', () => {
+    const { quitar, vale, ...queda } = tras({});
+    expect(queda).toEqual(tras());
+    expect(vale).toBeUndefined();
+    expect(quitar).toEqual({ vale: 'r1' });
+  });
+
+  it('se me fue el dedo, bien reescrita, es un acierto que conserva lo primero', () => {
+    const cambio = tras({ reescrito: { texto: 'z', resultado: 'bien' } });
+    expect(cambio.respuesta).toMatchObject({ escrito: 'y', reescrito: 'z', resultado: 'bien' });
+    expect(cambio.estados).toEqual(cambiosDe(respuesta('bien'), undefined, con(2), tanda()).estados);
+    expect(cambio.marcas).toMatchObject([{ propuesto: 'mal-escrita', motivo: 'dedo' }]);
+    expect(cambio.tanda.falladas).toEqual([]);
+  });
+
+  it('se me fue el dedo, mal reescrita, deja todo como estaba', () => {
+    const { respuesta: r, estados, marcas, tanda: t } = tras({ reescrito: { texto: 'w', resultado: 'mal' } });
+    expect(r).toEqual({ ...tras().respuesta, reescrito: 'w' });
+    expect({ estados, marcas, t }).toEqual({ estados: tras().estados, marcas: tras().marcas, t: tras().tanda });
+  });
+
+  it('en un acierto también se cambian a mano', () => {
+    const bien = (arreglo: Arreglo) => cambiosDe(respuesta('bien'), undefined, con(1), tanda(), arreglo).estados[0];
+    expect(bien({ estrellas: 3 })).toMatchObject({ estrellas: 3, aMano: true, ultimoAcierto: el(HOY) });
+    // Volver a las que tocaban no es ponerlas a mano.
+    expect(bien({ estrellas: 2 })).toMatchObject({ estrellas: 2, aMano: false });
+  });
+
+  it('en una repetida solo cambian a mano, y se puede volver atrás', () => {
+    const dos = tanda({ cola: ['w1', 'w1'], posicion: 1 });
+    const con1 = (arreglo: Arreglo) => cambiosDe(respuesta('mal'), 'otra', con(1), dos, arreglo).estados;
+    expect(con1({ motivo: 'no-la-sabia' })).toEqual([con(1)]);
+    expect(con1({ estrellas: 3 })).toMatchObject([{ estrellas: 3, aMano: true }]);
   });
 });

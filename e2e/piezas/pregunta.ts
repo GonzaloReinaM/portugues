@@ -14,11 +14,13 @@ const pedidas = decodeURIComponent(location.search.slice(1)).split(',');
 const palabras = datos.palabras.filter((p) => pedidas.includes(p.pt));
 const almacen = await abrirAlmacen();
 // Todas vistas, para que se pregunten sin enseñarlas.
-const vistas = palabras.map((p) => ({ id: p.id, estrellas: 0 as const, aMano: false, aciertoEnFrase: false }));
+const estrellas = Number(new URLSearchParams(location.hash.slice(1)).get('estrellas') ?? 0) as 0 | 1 | 2 | 3;
+const vistas = palabras.map((p) => ({ id: p.id, estrellas, aMano: false, aciertoEnFrase: false }));
+await almacen.guardar({ estados: vistas });
 const diccionario = crearDiccionario(datos);
 const nada = (): void => undefined;
 const pantalla = await pantallaEscribir({
-  palabras, diccionario, detectar: crearDetector(datos, diccionario), almacen: { ...almacen, estados: () => Promise.resolve(vistas) },
+  palabras, diccionario, detectar: crearDetector(datos, diccionario), almacen,
   fichas: crearFichas(diccionario), nota: el('span'), salir: nada, alFallar: (e) => { throw e; },
 });
 document.body.append(el('main', {}, pantalla), el('nav', {}, boton('Barra', nada)));

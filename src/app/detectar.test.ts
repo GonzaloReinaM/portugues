@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import generado from '../generado/contenido.json';
-import { crearDetector } from '../core/detectar';
+import { crearDetector, recordando } from '../core/detectar';
 import { crearDiccionario } from '../core/diccionario';
 import type { Contenido, Palabra } from '../core/tipos';
 
@@ -113,4 +113,17 @@ describe('más de treinta del punto 1', () => {
 
 it('la respuesta buena de cada palabra del curso es acierto', () => {
   for (const p of curso.palabras) expect(detectar(p.pt.toUpperCase(), p), p.pt).toMatchObject({ que: 'buena', resultado: 'bien' });
+});
+
+describe('lo que se dio por bueno', () => {
+  const [oi, copo] = ['oi', 'copo'].map((pt) => contenido.palabras.find((p) => p.pt === pt));
+  if (!oi || !copo) throw new Error('faltan palabras');
+  const valen = [{ id: 'r1', fecha: '2027-01-01', elemento: copo.id, escrito: 'Vaso ' }];
+  it('vale la próxima vez, solo para esa palabra y solo eso', () => {
+    expect(recordando(detectar, valen, 'vaso', copo)).toMatchObject({ que: 'buena', resultado: 'bien', forma: 'vaso' });
+    expect(recordando(detectar, valen, 'vaso', oi).resultado).toBe('mal');
+    expect(recordando(detectar, valen, 'vasoo', copo).resultado).toBe('mal');
+    expect(recordando(detectar, [], 'vaso', copo).resultado).toBe('mal');
+    expect(recordando(detectar, valen, 'copo', copo)).toEqual(detectar('copo', copo));
+  });
 });

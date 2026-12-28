@@ -1,9 +1,12 @@
 // Reglas de las estrellas (especificación, apartado 8). Sin estado registrado, la palabra está gris.
 import { DIAS_MAL_ESCRITA, PLAZOS } from './ajustes';
 import { dia, sumarDias } from './dias';
-import type { Estado, Motivo } from './tipos';
+import type { Estado, MotivoDeFallo } from './tipos';
 
 export type Estrellas = Estado['estrellas'];
+
+/** Al tocarlas suben de una en una, y del verde vuelven a empezar. */
+export const siguienteNivel = (e: Estrellas | undefined): Estrellas => (e === undefined || e === 3 ? 0 : e + 1) as Estrellas;
 
 /** Dónde se ha acertado. */
 export type Donde = 'escribir' | 'memorizar' | 'conjugar' | 'hueco' | 'frase' | 'texto' | 'chat';
@@ -69,7 +72,7 @@ function malEscritas(e: Estado | undefined, ahora: string): string[] {
 }
 
 /** Estrellas que se proponen al marcar un fallo. Una gris que se falla queda en rojo. Sin motivo, baja una. */
-export function propuesta(motivo: Exclude<Motivo, 'dedo'> | undefined, previo: Estado | undefined, ahora: string): Estrellas {
+export function propuesta(motivo: MotivoDeFallo | undefined, previo: Estado | undefined, ahora: string): Estrellas {
   if (motivo === 'no-me-salio') return 1;
   if (motivo === 'no-la-sabia' || !previo) return 0;
   const { estrellas } = alDia(previo, ahora);
@@ -85,7 +88,7 @@ export function fallar(
   id: string,
   previo: Estado | undefined,
   ahora: string,
-  motivo: Exclude<Motivo, 'dedo'> | undefined,
+  motivo: MotivoDeFallo | undefined,
   elegidas?: Estrellas,
 ): Estado {
   const antes = previo ? alDia(previo, ahora) : vacio(id, 0);

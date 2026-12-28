@@ -45,7 +45,7 @@ const estado = conForma<Estado>({
 
 const FORMAS: { [P in Pieza]: Prueba } = {
   respuestas: conForma<Respuesta>({
-    ...origen, ejercicio, elemento: id, frase: opcional(id), tanda: opcional(id), es: texto, escrito: texto, buena: texto,
+    ...origen, ejercicio, elemento: id, frase: opcional(id), tanda: opcional(id), es: texto, escrito: texto, reescrito: opcional(texto), buena: texto,
     resultado: uno('bien', 'tildes', 'mal'), norma: opcional(uno('bien', 'mal')),
   }),
   notas: conForma<Nota>({ ...origen, pantalla: texto, elemento: opcional(id), texto }),

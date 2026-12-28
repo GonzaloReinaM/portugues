@@ -42,13 +42,13 @@ html { background: var(--fondo); }
 body { margin: 0; font: var(--letra)/1.5 Figtree, system-ui, sans-serif; color: var(--texto); background: var(--fondo); }
 main { max-width: 480px; margin: 0 auto; padding: 4px var(--borde) calc(var(--toque) + 40px); }
 h1 { font-size: var(--letra-titulo); line-height: 1.15; font-weight: 800; margin: 0 0 var(--hueco); }
-input, button { font: inherit; color: inherit; min-height: var(--toque); border: 1px solid var(--linea); border-radius: var(--radio); background: var(--fondo); }
-input { width: 100%; padding: 0 14px; }
+input, button, select { font: inherit; color: inherit; min-height: var(--toque); border: 1px solid var(--linea); border-radius: var(--radio); background: var(--fondo); }
+input, select { width: 100%; padding: 0 14px; }
 input::placeholder { color: var(--gris); opacity: 1; }
 button { padding: 0 16px; width: 100%; margin-top: var(--hueco); border-color: var(--boton); background: var(--boton); font-weight: 600; }
 button:active { filter: brightness(0.9); }
 button:disabled { opacity: 0.5; }
-button:focus-visible, input:focus-visible { outline: 3px solid var(--enlace); outline-offset: 2px; }
+:is(button, input, select):focus-visible { outline: 3px solid var(--enlace); outline-offset: 2px; }
 button.uno { background: var(--marca); border-color: var(--marca); color: var(--sobre-marca); font-weight: 600; }
 ul { list-style: none; padding: 0; margin: 0; }
 li { display: flex; justify-content: space-between; gap: var(--hueco); padding: var(--hueco) 0; border-bottom: 1px solid var(--linea); }
@@ -78,6 +78,9 @@ nav button[aria-current='page'] { color: var(--enlace); font-weight: 600; }
 .pregunta .etiqueta { width: fit-content; padding: 4px 12px; border-radius: var(--radio); background: var(--mal-fondo); color: var(--mal-texto); font-weight: 600; }
 .pregunta .bien { background: var(--bien-fondo); color: var(--bien-texto); }
 .suyo { font-size: 22px; }
+.palabra-y-puntos { display: flex; align-items: center; justify-content: space-between; gap: var(--hueco); }
+.arreglos { display: flex; gap: 8px; }
+.arreglos button { flex: 1; padding: 0 8px; }
 .falla { color: var(--rojo); font-weight: 800; text-decoration: underline wavy 2px; text-underline-offset: 5px; }
 .buena { color: var(--bien-texto); text-decoration: underline 3px; text-decoration-skip-ink: none; text-underline-offset: 5px; }
 button.pedida { width: fit-content; margin: 0; padding: 0; border: 0; background: none; font-weight: 800; text-align: left; }
@@ -100,6 +103,7 @@ button.palabra { width: auto; font-weight: 400; min-height: 0; margin: 0; paddin
 button.icono { flex: none; display: grid; place-items: center; width: var(--toque); margin: 0; padding: 0; border: 0; background: none; color: var(--gris); }
 .grande { font-size: var(--letra-palabra); line-height: 1.1; padding-top: var(--hueco); overflow-wrap: anywhere; }
 .caja { margin-top: var(--hueco); padding: var(--hueco) 14px; border-radius: var(--radio); background: var(--suave); }
+select { margin-top: var(--hueco); }
 .caja p { margin: 0; }
 .fuerte { font-weight: 600; }
 .frase { line-height: 2; }

@@ -20,7 +20,7 @@ async function contestar(page: Page, escribe: string): Promise<void> {
 test('mal escrita: la letra marcada, la buena, la norma y una frase', async ({ page }) => {
   await abrir(page, 'coração');
   await contestar(page, 'corazao');
-  await expect(page.getByText('Mal escrita')).toBeVisible();
+  await expect(page.locator('.etiqueta')).toHaveText('Mal escrita');
   await expect(page.getByText('corazao', { exact: true })).toBeVisible();
   expect(await marcas(page, '.falla')).toBe('z');
   expect(await marcas(page, '.buena')).toBe('ç');
@@ -86,7 +86,7 @@ test('Siguiente se ve sin bajar, también con la frase y la norma más largas', 
   for (const { pt } of [...largas, ...fraseLarga]) {
     await abrir(page, pt);
     await contestar(page, 'corpo');
-    const [siguiente, ultima, barra] = await Promise.all([boton(page, 'Siguiente'), page.locator('.caja').last(), page.locator('nav')].map((l) => l.boundingBox()));
+    const [siguiente, ultima, barra] = await Promise.all([boton(page, 'Siguiente'), page.locator('.arreglos'), page.locator('nav')].map((l) => l.boundingBox()));
     if (!siguiente || !ultima || !barra) throw new Error('falta algo');
     expect(siguiente.y + siguiente.height, pt).toBeLessThanOrEqual(barra.y);
     expect(ultima.y + ultima.height, pt).toBeLessThanOrEqual(siguiente.y);

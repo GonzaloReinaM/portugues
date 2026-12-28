@@ -1,37 +1,76 @@
 // Junta todo lo que cambia con una respuesta, para guardarlo de una vez.
-import { acertar, fallar } from './estrellas';
-import { idMarca, type Estado, type Marca, type Motivo, type Respuesta, type Tanda } from './tipos';
+import { acertar, fallar, ponerAMano, type Estrellas } from './estrellas';
+import { idMarca, type Estado, type Marca, type MotivoDeFallo, type Respuesta, type Tanda, type Vale } from './tipos';
 
 export const empezarTanda = (id: string, ejercicio: Tanda['ejercicio'], cola: string[], inicio: string): Tanda =>
   ({ id, ejercicio, cola, posicion: 0, aciertos: {}, falladas: [], inicio });
 
-/** Lo que se guarda con una respuesta. `motivo` es el que se propone y `previo`, el estado de antes de responder. */
+/** Lo que el usuario cambia tras ver la corrección. Vacío es dejarlo como salió. */
+export interface Arreglo {
+  motivo?: MotivoDeFallo;
+  estrellas?: Estrellas;
+  /** «También vale». */
+  vale?: boolean;
+  /** «Se me fue el dedo». */
+  reescrito?: { texto: string; resultado: Respuesta['resultado'] };
+}
+
+interface Cambios {
+  respuesta: Respuesta;
+  estados: Estado[];
+  marcas: Marca[];
+  tanda: Tanda;
+  vale?: Vale;
+  quitar?: { marcas?: string[]; vale?: string };
+}
+
+/**
+ * Lo que se guarda con una respuesta. `motivo` es el que se propone. `previo` y `tanda` son los de antes de responder,
+ * también al cambiar algo después: así da igual cuántas veces se cambie, y se puede deshacer.
+ */
 export function cambiosDe(
   respuesta: Respuesta,
-  motivo: Exclude<Motivo, 'dedo'> | undefined,
+  motivo: MotivoDeFallo | undefined,
   previo: Estado | undefined,
   tanda: Tanda,
-): { respuesta: Respuesta; estados: Estado[]; marcas: Marca[]; tanda: Tanda } {
-  const { id, elemento, fecha, resultado } = respuesta;
+  arreglo?: Arreglo,
+): Cambios {
+  const { id, elemento, fecha } = respuesta;
+  const { estrellas, vale, reescrito } = arreglo ?? {};
+  const dedo = reescrito !== undefined && reescrito.resultado !== 'mal';
+  const resultado = vale ? 'bien' : dedo ? reescrito.resultado : respuesta.resultado;
   const mal = resultado === 'mal';
+  const elegido = dedo ? 'dedo' : arreglo?.motivo;
   // Solo cuenta la primera vez que sale en la tanda.
   const repetida = tanda.cola.slice(0, tanda.posicion).includes(elemento);
-  const nuevo = mal ? fallar(elemento, previo, fecha, motivo) : acertar(elemento, previo, fecha, 'escribir');
+
+  function estadoNuevo(): Estado | undefined {
+    if (repetida) return estrellas === undefined ? previo : ponerAMano(elemento, previo, estrellas);
+    if (mal) return fallar(elemento, previo, fecha, arreglo?.motivo ?? motivo, estrellas);
+    const subida = acertar(elemento, previo, fecha, 'escribir');
+    return estrellas === undefined || estrellas === subida.estrellas ? subida : ponerAMano(elemento, subida, estrellas);
+  }
+  const nuevo = estadoNuevo();
   const marca: Marca = {
     id: idMarca(id, elemento), fecha, respuesta: id, elemento,
     ...(motivo && { propuesto: motivo }),
-    ...(repetida ? {} : { ...(previo && { antes: previo }), despues: nuevo }),
+    ...(elegido && { motivo: elegido }),
+    ...(repetida ? {} : { ...(previo && { antes: previo }), ...(nuevo && { despues: nuevo }) }),
   };
+  const conMarca = mal || (dedo && !vale);
   const posicion = tanda.posicion + 1;
   return {
-    respuesta: { ...respuesta, tanda: tanda.id },
-    estados: repetida ? [] : [nuevo],
-    marcas: mal ? [marca] : [],
+    respuesta: { ...respuesta, resultado, tanda: tanda.id, ...(reescrito && { reescrito: reescrito.texto }) },
+    estados: nuevo && (arreglo || !repetida) ? [nuevo] : [],
+    marcas: conMarca ? [marca] : [],
     tanda: {
       ...tanda,
       posicion,
       falladas: mal && !tanda.falladas.includes(elemento) ? [...tanda.falladas, elemento] : tanda.falladas,
       ...(posicion >= tanda.cola.length && { fin: fecha }),
     },
+    ...(vale && { vale: { id, fecha, elemento, escrito: respuesta.escrito } }),
+    // Lo que se guardó antes y ya no toca.
+    ...(arreglo && { quitar: { ...(!conMarca && { marcas: [marca.id] }), ...(!vale && { vale: id }) } }),
   };
 }
