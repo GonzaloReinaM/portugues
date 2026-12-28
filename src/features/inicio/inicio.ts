@@ -5,7 +5,9 @@ import { LEER, listar, paraHoy, type Texto } from '../../core/textos';
 import type { Estado, Material, Palabra, Tanda } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
+import { barra } from '../../ui/barra';
 import { boton, el } from '../../ui/el';
+import { dibujar } from '../../ui/icono';
 import { resumen } from '../../ui/material';
 
 interface Entorno {
@@ -33,11 +35,11 @@ interface Entorno {
 
 const DIBUJOS = { memorizar: '🧠', frases: '✍️', textos: '📖', chats: '💬', normas: '🔁', gramatica: '🧩', expresiones: '✈️', escuchar: '👂' };
 
-/** Algo por lo que seguir, con lo que es debajo. */
-const tarjeta = (titulo: string, detalle: string, alTocar: () => void, encima = ''): HTMLElement =>
+/** Algo por lo que seguir: qué es, cómo se llama y su detalle. La primera es la que más se ve. */
+const tarjeta = (encima: string, titulo: string, detalle: string, alTocar: () => void): HTMLElement =>
   el('button', { type: 'button', className: 'tarjeta', onclick: alTocar },
-    ...(encima ? [el('span', { className: 'encima', textContent: encima })] : []),
-    el('span', { className: 'fuerte', textContent: titulo }), el('span', { className: 'gris', textContent: detalle }));
+    el('span', { className: 'dentro' }, el('span', { className: 'encima', textContent: encima }), el('span', { className: 'fuerte', textContent: titulo }), ...(detalle ? [el('span', { className: 'gris', textContent: detalle })] : [])),
+    dibujar('flecha'));
 
 export async function pantallaInicio({ palabras, queHay, flojasDe, almacen, nota, practicar, retomarla, textos, lecturas, leer, normas, expresiones, escuchar, elegir, libro, ajustes }: Entorno): Promise<HTMLElement> {
   const ahora = new Date().toISOString();
@@ -58,25 +60,29 @@ export async function pantallaInicio({ palabras, queHay, flojasDe, almacen, nota
     el('b', { textContent: String(cuenta[color]) }),
     el('span', { className: `color ${color}`, textContent: t(`color.${color}`) })));
 
-  const vistas = el('progress', { max: palabras.length, value: palabras.length - cuenta.gris, ariaLabel: t('inicio.vistas') });
+  const buscar = boton(t('inicio.buscar'), () => { libro(); }, 'lupa');
+  buscar.prepend(dibujar('lupa'));
 
   return el('section', { className: 'inicio' },
     el('header', { className: 'cabecera' },
       el('h1', { className: 'oculto', textContent: t('tab.inicio') }),
-      el('div', { className: 'entre' }, boton(t('inicio.buscar'), () => { libro(); }, 'lupa'), nota)),
-    ...(aMedias && quedan ? [tarjeta(t('inicio.donde-ibas'), [suyo?.titulo, queFalta].filter(Boolean).join(' · '), () => { retomarla(aMedias); })] : []),
-    ...(lectura && lectura.texto.id !== (quedan && aMedias?.material) ? [tarjeta(lectura.texto.titulo, resumen(lectura), () => { leer(lectura.texto); }, t('inicio.leer'))] : []),
-    el('div', { className: 'modos' }, ...(['textos', 'chats', 'escuchar', 'expresiones', 'frases', 'memorizar', 'normas', 'gramatica'] as const).map((m) =>
-      el('button', { type: 'button', className: 'modo', onclick: abrir[m] },
-        el('span', { className: 'dibujo', ariaHidden: 'true', textContent: DIBUJOS[m] }), el('span', { textContent: t(`modo.${m}`) })))),
-    boton(t('elegir.titulo'), elegir, 'linea'),
-    vistas, el('div', { className: 'contadores' }, ...contadores),
+      el('div', { className: 'entre' }, buscar, nota)),
+    ...(aMedias && quedan ? [tarjeta(t('inicio.donde-ibas'), suyo?.titulo ?? queFalta, suyo ? queFalta : '', () => { retomarla(aMedias); })] : []),
+    ...(lectura && lectura.texto.id !== (quedan && aMedias?.material) ? [tarjeta(t('inicio.leer'), lectura.texto.titulo, resumen(lectura), () => { leer(lectura.texto); })] : []),
+    el('div', { className: 'hoja' },
+      el('div', { className: 'entre' }, el('h2', { textContent: t('inicio.practicar') }), boton(t('elegir.titulo'), elegir, 'linea')),
+      el('div', { className: 'modos' }, ...(['textos', 'chats', 'escuchar', 'expresiones', 'frases', 'memorizar', 'normas', 'gramatica'] as const).map((m) =>
+        el('button', { type: 'button', className: 'modo', onclick: abrir[m] },
+          el('span', { className: 'dibujo', ariaHidden: 'true', textContent: DIBUJOS[m] }), el('span', { textContent: t(`modo.${m}`) }))))),
+    el('div', { className: 'hoja' },
+      el('div', { className: 'entre' }, el('h2', { textContent: t('inicio.palabras') }), el('span', { className: 'gris', textContent: t('inicio.vistas', { n: palabras.length - cuenta.gris, total: palabras.length }) })),
+      barra(COLORES.map((clase) => ({ clase, cuantas: cuenta[clase] }))), el('div', { className: 'contadores' }, ...contadores),
+      ...(estados.length ? [el('div', { className: 'arreglos' },
+        ...(flojas ? [boton(t('inicio.flojas'), () => { practicar('flojas', 'flojas'); })] : []),
+        ...(cuenta.gris ? [boton(t('inicio.nuevas'), () => { practicar('escribir', 'nuevas'); })] : []))] : [])),
     ...(estados.length ? [] : [el('p', { textContent: t('inicio.primera') }), boton(t('inicio.recuperar'), ajustes, 'linea')]),
     ...(tocaCopia(estados, copia, ahora) ? [boton(t('inicio.copia'), ajustes, 'linea')] : []),
     el('div', { className: 'pie' },
-      el('div', { className: 'arreglos' },
-        ...(flojas ? [boton(t('inicio.flojas'), () => { practicar('flojas', 'flojas'); })] : []),
-        ...(estados.length && cuenta.gris ? [boton(t('inicio.nuevas'), () => { practicar('escribir', 'nuevas'); })] : [])),
       boton(t(estados.length ? 'inicio.seguir' : 'inicio.empezar'), () => { practicar('flojas', 'seguir'); }, 'uno')),
   );
 }

@@ -35,9 +35,9 @@ test('con el móvil en oscuro sigue en claro, también si se había elegido oscu
     const e = getComputedStyle(document.documentElement);
     return { fondo: e.backgroundColor, esquema: e.colorScheme };
   });
-  expect(fondo).toBe('rgb(255, 255, 255)');
+  expect(fondo).toBe('rgb(241, 244, 250)');
   expect(esquema).toMatch(/only/);
-  await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', '#ffffff');
+  await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', '#f1f4fa');
 });
 
 test('la letra es la misma sin red', async ({ page, context }) => {

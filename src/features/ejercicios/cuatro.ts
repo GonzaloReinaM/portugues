@@ -24,8 +24,7 @@ export function cuatro({ pregunta: { palabra }, palabras, delPortugues, quedan, 
   return [
     cabecera(quedan,
       el('h1', { lang: delPortugues ? 'pt-BR' : 'es', textContent: delPortugues ? palabra.pt : traduccion(palabra) }),
-      el('p', { textContent: delPortugues ? '' : palabra.pista })),
-    ...(delPortugues ? [altavoz(palabra.pt)] : []),
+      ...(delPortugues ? [altavoz(palabra.pt)] : []), el('p', { textContent: delPortugues ? '' : palabra.pista })),
     ...elegirUna({
       opciones: opciones(palabra, palabras), texto: (p) => (delPortugues ? traduccion(p) : p.pt), lengua: delPortugues ? 'es' : 'pt-BR',
       esBuena: (p) => p.id === palabra.id, alElegir: guardar, seguir, alFallar,

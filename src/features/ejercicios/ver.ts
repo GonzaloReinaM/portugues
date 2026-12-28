@@ -21,10 +21,8 @@ export function ver(p: Pregunta, diccionario: Diccionario, quedan: string, cabec
   /** Un tiempo de un verbo, y no la palabra. */
   const esTiempo = p.elemento !== f.id;
   return [
-    cabecera(quedan, el('p', { textContent: t(esTiempo ? 'ejercicio.verbo' : 'ejercicio.nueva') }), el('h1', { className: 'grande', lang: 'pt-BR', textContent: f.pt })),
-    el('p', { className: 'traduccion', textContent: traduccion(f) }),
-    el('p', { className: 'gris', textContent: f.pista }),
-    altavoz(f.pt),
+    cabecera(quedan, el('p', { textContent: t(esTiempo ? 'ejercicio.verbo' : 'ejercicio.nueva') }), el('h1', { className: 'grande', lang: 'pt-BR', textContent: f.pt }), altavoz(f.pt),
+      el('p', { className: 'traduccion', textContent: traduccion(f) }), el('p', { className: 'gris', textContent: f.pista })),
     ...(esTiempo ? f.tiempos.map(tablaVerbo) : f.ejemplos.slice(0, 1).map(fichas.ejemplo)),
     pie(),
   ];

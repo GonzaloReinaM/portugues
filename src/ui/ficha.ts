@@ -37,9 +37,8 @@ export function crearFichas(diccionario: Diccionario, vivo: Vivo, alFallar: (e: 
     const ahora = practicar(p.id);
     panel.abrir(
       f.pt,
-      el('h1', { className: 'grande', lang: 'pt-BR', textContent: f.pt }),
-      altavoz(f.pt),
-      el('p', {}, traduccion(f), el('span', { className: 'gris', textContent: t('ficha.punto', { n: f.punto }) })),
+      el('div', { className: 'titular' }, el('h1', { className: 'grande', lang: 'pt-BR', textContent: f.pt }), altavoz(f.pt)),
+      el('p', { className: 'traduccion' }, traduccion(f), el('span', { className: 'gris', textContent: t('ficha.punto', { n: f.punto }) })),
       ...(f.pista ? [el('p', { className: 'gris', textContent: f.pista })] : []),
       ...(f.seDice ? [el('p', { textContent: t('ficha.dice', { como: f.seDice }) })] : []),
       suyo,

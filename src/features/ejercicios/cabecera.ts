@@ -2,11 +2,12 @@ import { t } from '../../i18n/t';
 import { el } from '../../ui/el';
 import { botonIcono } from '../../ui/icono';
 
-/** Banda de arriba de un ejercicio: Salir, cuántas quedan, la nota y lo que se pregunta o se enseña. */
-export function crearCabecera(nota: HTMLElement, salir: () => void) {
+/** Lo de arriba de un ejercicio: Salir, cuántas quedan, la nota y, en una tarjeta, lo que se pregunta o se enseña. `avance` va de 0 a 1. */
+export function crearCabecera(nota: HTMLElement, salir: () => void, avance?: () => number) {
   return (centro: string, ...hijos: Node[]): HTMLElement => el('header', { className: 'cabecera' },
-    el('div', { className: 'entre' }, botonIcono('cerrar', t('ejercicio.salir'), salir), el('span', { textContent: centro }), nota),
-    ...hijos);
+    el('div', { className: 'entre' }, botonIcono('cerrar', t('ejercicio.salir'), salir), el('div', { className: 'avance' }, el('span', { textContent: centro }),
+      ...(centro && avance ? [el('progress', { max: 1, value: avance(), ariaHidden: 'true' })] : [])), nota),
+    ...(hijos.length ? [el('div', { className: 'enunciado' }, ...hijos)] : []));
 }
 export type Cabecera = ReturnType<typeof crearCabecera>;
 

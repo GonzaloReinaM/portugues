@@ -24,6 +24,7 @@ import { t } from '../i18n/t';
 import { abrirAlmacen, NoGuardado } from '../storage/db';
 import '../ui/estilos.css';
 import { callar } from '../ui/altavoz';
+import { dibujar } from '../ui/icono';
 import { boton, el } from '../ui/el';
 import { crearFichas } from '../ui/ficha';
 import { pantallaEmergencia } from './emergencia';
@@ -215,6 +216,7 @@ async function arrancar(): Promise<void> {
 
   for (const p of ['inicio', 'libro', 'ajustes'] as const) {
     const b = boton(t(`tab.${p}`), () => { ir({ pantalla: p }); });
+    b.prepend(dibujar(p));
     b.dataset['pantalla'] = p;
     nav.append(b);
   }

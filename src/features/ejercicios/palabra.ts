@@ -118,7 +118,8 @@ export function preguntarPalabra(pregunta: Pregunta, con: Con): [HTMLElement, HT
       })
       .finally(alAcabar);
   }
-  const conPausa = (): void => { pausar([ok, noSe], () => { if (contestada && !campo.isConnected) ok.focus(); }); };
+  // Lo que sale al corregir cae donde estaban los botones, y un doble toque lo pulsaría.
+  const conPausa = (): void => { pausar([ok, noSe, ...salida.querySelectorAll('button')], () => { if (contestada && !campo.isConnected) ok.focus(); }); };
 
   function contestar(enBlanco: boolean): void {
     if (ok.disabled) return;

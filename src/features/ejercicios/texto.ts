@@ -42,7 +42,7 @@ export async function pantallaTexto(entorno: Entorno): Promise<HTMLElement> {
   const esChat = texto.tipo === 'chat';
   const pasos = pasosDe(texto, fase);
   const caja = el('section', { className: esChat ? 'ejercicio chat' : 'ejercicio' });
-  const cabecera = crearCabecera(entorno.nota, entorno.salir);
+  const cabecera = crearCabecera(entorno.nota, entorno.salir, fase === LEER ? undefined : () => tanda.posicion / tanda.cola.length);
   const [tandas, { valen }] = await Promise.all([almacen.tandas(), almacen.progreso()]);
   const { id, fecha } = almacen.origen(__VERSION__);
   const dejada = aMedias(tandas, texto.id, fase);
@@ -128,7 +128,7 @@ export async function pantallaTexto(entorno: Entorno): Promise<HTMLElement> {
       pasar(leidas, leido).catch((e: unknown) => { seguir.disabled = false; alFallar(e); });
     }, 'uno');
     pausar([seguir]);
-    return [...(esChat ? [] : [el('p', { className: 'gris', textContent: t('leer.toca') }), ...lectura(leidas, fichas, tocar)]), el('div', { className: 'pie' }, seguir)];
+    return [...(esChat ? [] : [el('p', { className: 'gris', textContent: t('leer.toca') }), lectura(leidas, fichas, tocar)]), el('div', { className: 'pie' }, seguir)];
   }
 
   async function pasar(leidas: Frase[], leido: Leido): Promise<void> {

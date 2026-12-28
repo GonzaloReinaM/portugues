@@ -46,7 +46,7 @@ interface Entorno extends Pick<Pedido, 'de' | 'filtro'> {
 export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> {
   const { modo, preguntas, palabras, diccionario, detectar, almacen, fichas, alFallar } = entorno;
   const caja = el('section', { className: 'ejercicio' });
-  const cabecera = crearCabecera(entorno.nota, entorno.salir);
+  const cabecera = crearCabecera(entorno.nota, entorno.salir, () => tanda.posicion / tanda.cola.length);
   /** De una retomada no se sabe cómo se eligió. */
   const queSeguir: Que = typeof entorno.que === 'string' ? entorno.que : 'seguir';
   /** Solo avanza cuando la respuesta ya está guardada. */

@@ -39,11 +39,11 @@ test('las estrellas se distinguen sin color y lo dicen', async ({ page }) => {
   await page.goto(LAMINA);
   const formas = await page.locator('button.puntos:enabled').evaluateAll((l) => l.map((e) => ({
     dice: e.ariaLabel?.split('.')[0],
-    forma: `${String(e.querySelectorAll('.llena').length)} ${getComputedStyle(e.querySelector('i') ?? e).borderTopStyle}`,
+    forma: `${String(e.querySelectorAll('.llena').length)} ${e.querySelector('i')?.offsetWidth}`,
   })));
   expect(formas).toEqual([
-    { dice: 'Sin ver', forma: '0 dotted' }, { dice: 'Ni idea', forma: '0 solid' },
-    { dice: 'Me suena', forma: '1 solid' }, { dice: 'Casi', forma: '2 solid' }, { dice: 'Me la sé', forma: '3 solid' },
+    { dice: 'Sin ver', forma: '0 6' }, { dice: 'Ni idea', forma: '0 12' },
+    { dice: 'Me suena', forma: '1 12' }, { dice: 'Casi', forma: '2 12' }, { dice: 'Me la sé', forma: '3 12' },
   ]);
   await expect(page.getByRole('img', { name: 'Casi' })).toBeVisible();
 });

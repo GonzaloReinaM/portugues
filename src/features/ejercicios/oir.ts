@@ -18,13 +18,15 @@ interface Entorno {
 /** Frases hechas, de oído o por situación. La fallada vuelve al final. No toca las estrellas ni guarda nada. */
 export function pantallaOir({ todas, oir, nota, salir, alFallar }: Entorno): HTMLElement {
   const caja = el('section', { className: 'ejercicio' });
-  const cabecera = crearCabecera(nota, salir);
   const salidas = new Set<string>();
   let cola: Dicha[] = [];
+  let total = 0;
+  const cabecera = crearCabecera(nota, salir, () => 1 - cola.length / total);
 
   function empezar(): void {
     if (todas.every((d) => salidas.has(d.id))) salidas.clear();
     cola = siguientes(todas, salidas);
+    total = cola.length;
     pintar();
   }
 
@@ -42,8 +44,8 @@ export function pantallaOir({ todas, oir, nota, salir, alFallar }: Entorno): HTM
     const escrito = el('p', { className: 'leyendo', lang: 'pt-BR', textContent: d.pt, hidden: true });
     const ver = boton(t('oir.ver'), () => { escrito.hidden = false; ver.hidden = true; }, 'linea');
     caja.replaceChildren(
-      cabecera(t(cola.length === 1 ? 'ejercicio.queda' : 'ejercicio.quedan', { n: cola.length }), el('h1', { textContent: oir ? t('oir.que') : d.es })),
-      ...(oir ? [el('div', { className: 'entre' }, altavoz(d.pt, { nombre: t('oir.otra'), yaMismo: true }), ver), escrito] : []),
+      cabecera(t(cola.length === 1 ? 'ejercicio.queda' : 'ejercicio.quedan', { n: cola.length }), el('h1', { textContent: oir ? t('oir.que') : d.es }),
+        ...(oir ? [altavoz(d.pt, { nombre: t('oir.otra'), yaMismo: true }), ver, escrito] : [])),
       ...elegirUna({
         opciones: cuatroDichas(d, todas), texto: (x) => (oir ? x.es : x.pt), lengua: oir ? 'es' : 'pt-BR', esBuena: (x) => x.id === d.id,
         alElegir: (x) => {
