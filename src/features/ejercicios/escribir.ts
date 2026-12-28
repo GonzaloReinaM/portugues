@@ -9,6 +9,7 @@ import { boton, el } from '../../ui/el';
 import type { Fichas } from '../../ui/ficha';
 import { filaTeclas } from '../../ui/teclas';
 import { crearCabecera, pausar } from './cabecera';
+import { correccion } from './correccion';
 import { verPalabra } from './ver';
 
 interface Entorno {
@@ -25,7 +26,7 @@ interface Entorno {
 
 export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
   const { palabras, diccionario, detectar, almacen, fichas, alFallar } = entorno;
-  const caja = el('section');
+  const caja = el('section', { className: 'ejercicio' });
   const cabecera = crearCabecera(entorno.nota, entorno.salir);
 
   async function empezar(): Promise<void> {
@@ -58,25 +59,27 @@ export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
     const salida = el('div', { role: 'status' });
     const noSe = boton(t('ejercicio.nose'), () => { contestar(true); });
     const ok = el('button', { type: 'submit', className: 'uno', textContent: t('ejercicio.comprobar') });
-    const formulario = el('form', {}, campo, teclas, salida, el('div', { className: 'acciones' }, noSe, ok));
+    // El campo sigue activo al comprobar, y así en un acierto el teclado no se cierra.
+    ok.onmousedown = (e) => { e.preventDefault(); };
+    const acciones = el('div', { className: 'acciones' }, noSe, ok);
+    const formulario = el('form', { className: 'pregunta' }, campo, teclas, salida, acciones);
     let visto = false;
 
     async function guardar(enBlanco: boolean): Promise<void> {
       const escrito = enBlanco ? '' : campo.value;
-      const { resultado, forma } = detectar(escrito, palabra);
+      const deteccion = detectar(escrito, palabra);
+      const { resultado } = deteccion;
       await almacen.guardar({ respuesta: {
         ...almacen.origen(__VERSION__),
         ejercicio: 'escribir', elemento: palabra.id, es: traduccion(palabra), escrito, buena: palabra.pt, resultado,
       } });
-      campo.value = escrito;
-      campo.readOnly = true;
+      // En un acierto el campo se queda, sin verse, para que siga el teclado. En un fallo se quita y se cierra.
+      if (resultado === 'mal') campo.remove();
+      else campo.classList.add('fantasma');
       teclas.hidden = true;
       noSe.hidden = true;
-      salida.replaceChildren(
-        ...(enBlanco ? [] : [el('p', { textContent: t(`ejercicio.${resultado}`) })]),
-        el('p', {}, t('ejercicio.buena'), fichas.texto(palabra.pt)),
-        ...(forma ? [el('p', {}, t('ejercicio.tambien'), fichas.texto(forma))] : []),
-      );
+      acciones.classList.add('pie');
+      salida.replaceChildren(...correccion(deteccion, diccionario.abrir(palabra), fichas));
       ok.textContent = t('ejercicio.siguiente');
       visto = true;
     }
@@ -87,7 +90,7 @@ export async function pantallaEscribir(entorno: Entorno): Promise<HTMLElement> {
       noSe.disabled = true;
       guardar(enBlanco)
         .catch((e: unknown) => { salida.replaceChildren(el('p', { textContent: t('error.guardar', { detalle: detalleDe(e) }) })); })
-        .finally(() => { pausar([ok, noSe]); });
+        .finally(() => { pausar([ok, noSe], () => { if (visto && !campo.isConnected) ok.focus(); }); });
     }
 
     formulario.onsubmit = (e) => {

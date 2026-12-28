@@ -1,1 +1,1 @@
-{ "ignore": ["e2e/versiones/**"], "entry": ["e2e/piezas/lamina.ts"] }
+{ "ignore": ["e2e/versiones/**"], "entry": ["e2e/piezas/*.ts"] }

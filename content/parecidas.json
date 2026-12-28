@@ -3,7 +3,8 @@
     [{ "pt": "e", "es": "y" }, { "pt": "é", "es": "es" }],
     [{ "pt": "esta", "es": "esta" }, { "pt": "está", "es": "está" }],
     [{ "pt": "avó", "es": "abuela" }, { "pt": "avô", "es": "abuelo" }],
+    [{ "pt": "nos", "es": "nos / en los" }, { "pt": "nós", "es": "nosotros" }],
     [{ "pt": "pode", "es": "puede" }, { "pt": "pôde", "es": "pudo" }]
   ],
-  "equivalentes": { "você": ["tu", "cê"] }
+  "equivalentes": { "você": ["tu", "cê"], "para": ["pra"] }
 }

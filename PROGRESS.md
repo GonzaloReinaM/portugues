@@ -1,6 +1,6 @@
 # Por dónde vamos
 
-Hecho hasta el paso 17 de 71. Construidos el 18, colores, letra y modo oscuro, el 19, las piezas comunes, el 20, la pantalla de la pregunta, el 21, ver la palabra antes, y el 22, detectar qué ha fallado. Sigue el 23, la pantalla de corrección.
+Hecho hasta el paso 17 de 71. Construidos el 18, colores, letra y modo oscuro, el 19, las piezas comunes, el 20, la pantalla de la pregunta, el 21, ver la palabra antes, el 22, detectar qué ha fallado, y el 23, la pantalla de corrección. Sigue el 24, guardar la respuesta con sus estrellas.
 Del 12 está hecho el altavoz, que funciona en el móvil. Faltan las otras seis respuestas del usuario.
 El botón «Probar el altavoz» de Ajustes es provisional.
 

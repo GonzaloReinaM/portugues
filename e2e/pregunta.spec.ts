@@ -150,7 +150,8 @@ test('No la sé cuenta como fallo, sin lo escrito, y enseña la buena', async ({
   await abrir(page);
   await campo(page).fill('ol');
   await boton(page, 'No la sé').click();
-  await expect(page.getByText('Buena oi')).toBeVisible();
+  await expect(page.getByText('Era esta')).toBeVisible();
+  await expect(boton(page, 'oi')).toBeVisible();
   await expect(boton(page, 'No la sé')).toBeHidden();
   expect(await respuestas(page)).toMatchObject([{ escrito: '', resultado: 'mal', buena: 'oi' }]);
 });

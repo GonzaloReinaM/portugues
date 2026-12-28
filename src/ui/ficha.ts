@@ -1,7 +1,7 @@
 // Panel con la ficha de una palabra, y texto en el que cada palabra conocida se toca.
 import type { Diccionario } from '../core/diccionario';
 import { traduccion } from '../core/texto';
-import type { Ejemplo, Palabra, Verbo } from '../core/tipos';
+import type { Ejemplo, Norma, Palabra, Verbo } from '../core/tipos';
 import { t } from '../i18n/t';
 import { boton, el } from './el';
 import { crearPanel } from './panel';
@@ -24,8 +24,7 @@ export function crearFichas(diccionario: Diccionario) {
       el('h1', { className: 'grande', lang: 'pt-BR', textContent: f.pt }),
       el('p', {}, traduccion(f), el('span', { className: 'gris', textContent: t('ficha.punto', { n: f.punto }) })),
       ...f.formaDe.map((otra) => boton(t('ficha.forma', { pt: otra.pt, es: traduccion(otra) }), () => { abrir(otra); })),
-      ...f.normas.map((n) => caja(
-        el('p', { className: 'fuerte', textContent: n.regla }), el('p', { className: 'gris', textContent: n.explicacion }))),
+      ...f.normas.map(norma),
       ...f.tiempos.map((v) => caja(tablaVerbo(v))),
       ...f.ejemplos.map(ejemplo),
     );
@@ -39,10 +38,13 @@ export function crearFichas(diccionario: Diccionario) {
     return el('span', { className: 'frase', lang: 'pt-BR' }, ...trozos);
   }
 
+  const norma = (n: Norma): HTMLElement => caja(
+    el('p', { className: 'fuerte', textContent: n.regla }), el('p', { className: 'gris', textContent: n.explicacion }));
+
   /** Una frase con su traducción. */
   const ejemplo = (e: Ejemplo): HTMLElement => caja(el('p', {}, texto(e.pt)), el('p', { className: 'gris', textContent: e.es }));
 
-  return { abrir, texto, ejemplo, cerrar: panel.cerrar };
+  return { abrir, texto, norma, ejemplo, cerrar: panel.cerrar };
 }
 
 export type Fichas = ReturnType<typeof crearFichas>;

@@ -90,3 +90,27 @@ export async function sustituir(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Sustituir' }).click();
   await expect(page.getByText('Copia recuperada')).toBeVisible();
 }
+
+/** Textos con menos de 4,5 de contraste con su fondo. */
+export const pocoContraste = (page: Page) => page.evaluate(() => {
+  const partes = (c: string) => (c.match(/[\d.]+/g) ?? []).map(Number);
+  const luz = (c: string) => partes(c).slice(0, 3).map((v) => v / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+    .reduce((suma, v, i) => suma + v * ([0.2126, 0.7152, 0.0722][i] ?? 0), 0);
+  const detras = (e: Element | null): string => {
+    if (!e) return 'rgb(255, 255, 255)';
+    const color = getComputedStyle(e).backgroundColor;
+    return partes(color)[3] === 0 ? detras(e.parentElement) : color;
+  };
+  const mirar = (texto: string, color: string, e: Element) => {
+    const [a, b] = [luz(color), luz(detras(e))];
+    const razon = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    return razon < 4.5 ? [`${texto}: ${razon.toFixed(1)}`] : [];
+  };
+  const conTexto = [...document.querySelectorAll('body *')].filter((e) => e.checkVisibility() && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim()));
+  return [
+    ...conTexto.flatMap((e) => mirar(e.textContent, getComputedStyle(e).color, e)),
+    ...[...document.querySelectorAll('button.icono')].flatMap((e) => mirar(e.ariaLabel ?? '', getComputedStyle(e).color, e)),
+    ...[...document.querySelectorAll('input')].flatMap((e) => mirar(e.placeholder, getComputedStyle(e, '::placeholder').color, e)),
+  ];
+});

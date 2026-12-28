@@ -28,7 +28,7 @@ describe('los casos de la ficha', () => {
     expect(ver('coração', escribe).forma).toBeUndefined();
   });
   it.each([
-    ['segunda-feira', 'segunda feira', undefined], ['ônibus', 'o ônibus', undefined], ['oi', 'olá', 'olá'], ['você', 'tu', 'tu'], ['você', 'cê', 'cê'],
+    ['segunda-feira', 'segunda feira', undefined], ['ônibus', 'o ônibus', undefined], ['oi', 'olá', 'olá'], ['você', 'tu', 'tu'], ['você', 'cê', 'cê'], ['para', 'pra', 'pra'],
     ['direito', 'direita', 'direita'], ['obrigado', 'obrigada', 'obrigada'],
   ])('D2, %s con «%s» es acierto', (pide, escribe, forma) => {
     const d = ver(pide, escribe);
@@ -39,7 +39,7 @@ describe('los casos de la ficha', () => {
   it('D4, la tilde se marca', () => {
     expect(ver('café', 'cafe')).toMatchObject({ que: 'tilde', resultado: 'tildes', suyo: { texto: 'cafe', marcas: [3] }, buena: { texto: 'café', marcas: [3] } });
   });
-  it.each([['avô', 'avó', 'abuela'], ['está', 'esta', 'esta']])('D3, %s con %s es otra palabra', (pide, escribe, es) => {
+  it.each([['avô', 'avó', 'abuela'], ['nós', 'nos', 'nos / en los'], ['nos', 'nós', 'nosotros'], ['está', 'esta', 'esta']])('D3, %s con %s es otra palabra', (pide, escribe, es) => {
     expect(ver(pide, escribe)).toMatchObject({ que: 'pareja', resultado: 'mal', motivo: 'otra', otra: { pt: escribe, es } });
   });
   it.each([['copo', 'corpo', 'cuerpo'], ['sogro', 'sogra', 'suegra']])('D5, %s con %s dice qué es', (pide, escribe, es) => {
