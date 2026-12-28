@@ -89,6 +89,61 @@ test('conjugar enseña antes las formas, y cambia las estrellas de ese tiempo y 
   expect(estados).toEqual(['w0003-presente']);
 });
 
+test('practico una norma: se ve y luego se oculta, y dice si falla la norma o la palabra', async ({ page }) => {
+  await page.goto('./');
+  await boton(page, /Normas/).click();
+  expect(await pocoContraste(page)).toEqual([]);
+  await page.locator('.caja', { hasText: '-ción → -ção' }).getByRole('button', { name: 'La norma' }).click();
+  await expect(page.locator('.cabecera')).toContainText('-ción → -ção');
+  await contestar(page, 'xxção');
+  await expect(page.getByText('La norma está bien, la palabra no')).toBeVisible();
+  // Es práctica: no hay estrellas ni motivo que elegir.
+  await expect(page.locator('.puntos')).toHaveCount(0);
+  await expect(page.getByRole('combobox')).toHaveCount(0);
+  await siguiente(page);
+  await contestar(page, 'xxción');
+  await expect(page.getByText('Aquí se aplica la norma')).toBeVisible();
+  for (let i = 0; i < 4; i += 1) { await siguiente(page); await expect(campo(page)).toHaveValue(''); await boton(page, 'No la sé').click(); }
+  await expect(page.locator('.cabecera')).not.toContainText('→');
+  const lineas = (await bajarCopia(page)).split('\n').filter(Boolean).map((l) => JSON.parse(l) as Record<string, unknown>);
+  expect(lineas.filter((l) => l['ejercicio'] === 'normas' && 'escrito' in l).slice(0, 2)).toMatchObject([{ norma: 'bien', resultado: 'mal' }, { norma: 'mal', resultado: 'mal' }]);
+  expect(lineas.filter((l) => 'estrellas' in l)).toEqual([]);
+});
+
+test('con las normas mezcladas no se dice cuál es', async ({ page }) => {
+  await page.goto('./');
+  await boton(page, /Normas/).click();
+  await boton(page, 'Las normas mezcladas').click();
+  await expect(campo(page)).toBeVisible();
+  await expect(page.locator('.cabecera')).not.toContainText('→');
+});
+
+test('una irregular se avisa, y vale cualquiera de sus dos traducciones', async ({ page }) => {
+  await conProgreso(page, [], {
+    tandas: [{ id: 't', ejercicio: 'normas', material: 'todo', cola: ['n05-chico', 'n03-lección'], posicion: 0, aciertos: {}, falladas: [], inicio: '2027-01-01T10:00:00.000Z' }],
+  });
+  await boton(page, /Seguir donde ibas/).click();
+  await contestar(page, 'menino');
+  await expect(page.getByText('Bien', { exact: true })).toBeVisible();
+  await siguiente(page);
+  await contestar(page, 'leção');
+  await expect(page.getByText('Esta se salta la norma')).toBeVisible();
+  await siguiente(page);
+  await page.locator('.fila .abre').click();
+  await expect(page.getByRole('dialog')).toContainText('Se la saltan');
+});
+
+test('las expresiones del punto 1 están en el Libro, con a quién se le dicen', async ({ page }) => {
+  await page.goto('./');
+  await boton(page, 'Libro').click();
+  await boton(page, 'Puntos').click();
+  await page.locator('summary', { hasText: 'Expresiones' }).click();
+  const una = page.locator('details[open] .caja');
+  await expect(una).toHaveCount(curso.expresiones.length);
+  await expect(una.first()).toContainText('Con todos');
+  expect(await pocoContraste(page)).toEqual([]);
+});
+
 /** Contesta lo que haya en Memorizar. En el test se toca la buena, o la primera mala, y si no, se escribe. */
 async function memorizar(page: Page, falla = false): Promise<void> {
   const h1 = await page.locator('h1').textContent();

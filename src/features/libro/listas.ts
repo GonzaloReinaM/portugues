@@ -1,5 +1,7 @@
 import { traduccion } from '../../core/texto';
-import type { Estado, Palabra, Verbo } from '../../core/tipos';
+import type { Estado, Expresion, Palabra, Verbo } from '../../core/tipos';
+import { t } from '../../i18n/t';
+import { altavoz } from '../../ui/altavoz';
 import { el } from '../../ui/el';
 import { estrellasDe } from '../../ui/estrellas';
 import type { Fichas } from '../../ui/ficha';
@@ -23,4 +25,15 @@ export function plegado(titulo: string, dentro: () => Node[]): HTMLElement {
 
 export function paginaVerbo(v: Verbo, estrellas: HTMLElement): HTMLElement {
   return el('article', {}, el('div', { className: 'entre' }, el('h2', { textContent: `${v.verbo} = ${traduccion(v)}` }), estrellas), tablaVerbo(v));
+}
+
+/** Cada expresión con a quién se le dice, el riesgo y un diálogo. Lo que no tenga dato no sale. */
+export function listaExpresiones(expresiones: Expresion[], texto: (frase: string) => HTMLElement): HTMLElement[] {
+  const gris = (que: string): Node[] => (que ? [el('p', { className: 'gris', textContent: que })] : []);
+  return expresiones.map((e) => el('div', { className: 'caja' },
+    el('div', { className: 'entre' }, el('p', { className: 'fuerte', lang: 'pt-BR', textContent: e.pt }), altavoz(e.pt)),
+    el('p', { textContent: e.es }),
+    ...gris(t('libro.con', { quien: e.conQuien })),
+    ...gris(e.riesgo),
+    ...(e.dialogo ? [el('p', {}, texto(e.dialogo)), ...gris(e.dialogoEs)] : [])));
 }

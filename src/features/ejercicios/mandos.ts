@@ -9,7 +9,7 @@ const MOTIVOS = ['no-la-sabia', 'no-me-salio', 'otra', 'mal-escrita'] as const s
 /** Lo que se puede cambiar de una respuesta ya corregida. Solo sale lo que tiene sentido en cada caso. */
 export function mandos(
   vista: Deteccion, motivo: MotivoDeFallo | undefined, arreglo: Arreglo,
-  cambiar: (a: Arreglo) => void, reescribir: () => void,
+  cambiar: (a: Arreglo) => void, reescribir: () => void, conMotivo: boolean,
 ): Node[] {
   const { reescrito } = arreglo;
   if (vista.resultado !== 'mal') {
@@ -27,7 +27,7 @@ export function mandos(
     const nuevo = MOTIVOS.find((m) => m === lista.value);
     if (nuevo) cambiar({ ...(reescrito && { reescrito }), motivo: nuevo });
   };
-  return [lista, el('div', { className: 'arreglos' },
+  return [...(conMotivo ? [lista] : []), el('div', { className: 'arreglos' },
     ...(vista.que === 'vacio' ? [] : [boton(reescrito ? t('arreglo.vale-esa', { texto: reescrito.texto }) : t('arreglo.vale'), () => { cambiar({ ...(reescrito && { reescrito }), vale: true }); })]),
     ...(vista.que === 'mal-escrita' && !reescrito ? [boton(t('arreglo.dedo'), reescribir)] : []))];
 }

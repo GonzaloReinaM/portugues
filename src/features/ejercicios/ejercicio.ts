@@ -1,11 +1,12 @@
 import { cambiosDe, empezarTanda, type Arreglo } from '../../core/contestar';
-import { recordando, type Detector } from '../../core/detectar';
+import { recordando, type Deteccion, type Detector } from '../../core/detectar';
 import type { Diccionario } from '../../core/diccionario';
 import { siguienteNivel, type Estrellas } from '../../core/estrellas';
-import type { Que } from '../../core/elegir';
+import { contar, type Que } from '../../core/elegir';
 import { MEMORIZAR } from '../../core/ajustes';
-import { ordenar, pasoDe, retomar } from '../../core/orden';
-import { laMasAntigua, tocan, type Modo, type Pregunta } from '../../core/preguntas';
+import { resultadoDeNorma } from '../../core/normas';
+import { pasoDe, retomar } from '../../core/orden';
+import type { Modo, Pregunta } from '../../core/preguntas';
 import { detalleDe, traduccion } from '../../core/texto';
 import type { Estado, MotivoDeFallo, Palabra, Respuesta, Tanda, Vale } from '../../core/tipos';
 import { t } from '../../i18n/t';
@@ -17,8 +18,10 @@ import { filaTeclas } from '../../ui/teclas';
 import { crearCabecera, pausar } from './cabecera';
 import { correccion } from './correccion';
 import { cuatro } from './cuatro';
+import { enunciado } from './enunciado';
 import { finDeTanda, sinNada } from './fin';
 import { mandos } from './mandos';
+import { nuevaTanda } from './tandas';
 import { ver as ensenarAntes } from './ver';
 
 interface Entorno {
@@ -36,6 +39,8 @@ interface Entorno {
   salir: () => void;
   /** Qué palabras se piden o, si se dejó a medias, la tanda que se retoma. */
   que: Que | Tanda;
+  /** En las normas, cuáles. */
+  grupo?: string | undefined;
   alFallar: (e: unknown) => void;
 }
 
@@ -66,28 +71,18 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
     return progreso;
   }
 
-  /** De cada palabra o estructura que toca, la pregunta que hace más que no sale. */
-  async function lasQueTocan(elementos: string[]): Promise<Pregunta[]> {
-    const suyas = elementos.map(async (id) => laMasAntigua(preguntas.filter((p) => p.elemento === id), await almacen.respuestasDe(id)));
-    return (await Promise.all(suyas)).filter((p) => p !== undefined);
-  }
-
-  /** Una tanda nueva con las que tocan o, al repasar, con las que se digan. Lo fallado se repasa siempre escribiendo. */
+  /** Una tanda nueva con las que tocan o, al repasar, con las que se digan. */
   async function empezar(que: Que, cuales?: Pregunta[]): Promise<void> {
     const progreso = await leer();
-    const { id, fecha } = almacen.origen(__VERSION__);
-    const elegidas = cuales ?? await lasQueTocan(tocan(modo, que, preguntas, progreso, fecha));
-    if (!elegidas.length) {
-      const hayFlojas = que !== 'flojas' && tocan('escribir', 'flojas', preguntas, progreso, fecha).length > 0;
-      caja.replaceChildren(...sinNada(t(`nada.${modo === 'escribir' ? que : modo}`), cabecera, entorno.salir, hayFlojas ? () => { empezar('flojas').catch(alFallar); } : undefined));
+    const pedido = { modo, preguntas, almacen, que, grupo: tanda.material ?? entorno.grupo, progreso, vistas };
+    const nueva = await nuevaTanda(pedido, cuales);
+    if (!nueva) {
+      const { rojo, amarillo } = contar(palabras, progreso.estados, new Date().toISOString());
+      const flojas = modo === 'escribir' && que !== 'flojas' && rojo + amarillo > 0;
+      caja.replaceChildren(...sinNada(t(`nada.${modo === 'escribir' ? que : modo}`), cabecera, entorno.salir, flojas ? () => { empezar('flojas').catch(alFallar); } : undefined));
       return;
     }
-    const memorizando = modo === 'memorizar' && !cuales;
-    tanda = empezarTanda(id, modo === 'memorizar' && cuales ? 'escribir' : modo, ordenar(elegidas, vistas).map((p) => p.id), fecha,
-      memorizando ? 'rondas' : cuales && 'repaso');
-    // Las que ya se conocen algo se saltan el test.
-    const conocidas = memorizando ? progreso.estados.filter((e) => e.estrellas > 0 && tanda.cola.includes(e.id)) : [];
-    tanda.aciertos = Object.fromEntries(conocidas.map((e) => [e.id, MEMORIZAR.test]));
+    tanda = nueva;
     await almacen.abrirTanda(tanda);
     pintar();
   }
@@ -157,8 +152,12 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
   }
 
   function preguntar(pregunta: Pregunta, quedan: string): void {
-    const { palabra, elemento, hueco } = pregunta;
-    const corregir = (texto: string) => recordando(detectar, valen, texto, palabra, pregunta.hueco ? pregunta.id : palabra.id);
+    const { palabra, elemento, deNorma, otras = [] } = pregunta;
+    const corregir = (texto: string): Deteccion => {
+      const d = recordando(detectar, valen, texto, palabra, pregunta.id);
+      const forma = d.resultado === 'mal' ? otras.find((pt) => detectar(texto, { ...palabra, pt }).resultado !== 'mal') : undefined;
+      return forma ? { ...detectar(texto, { ...palabra, pt: forma }), forma } : d;
+    };
     const campo = el('input', {
       type: 'text', lang: 'pt-BR', autocomplete: 'off', spellcheck: false,
       ariaLabel: t('ejercicio.empezar'), placeholder: t('ejercicio.empezar'),
@@ -208,7 +207,7 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
       lasSuyas.onmousedown = (e) => { e.preventDefault(); };
       salida.replaceChildren(
         ...correccion(vista, pregunta, diccionario, fichas, lasSuyas),
-        ...mandos(vista, c.motivo, arreglo, cambiar, reescribir));
+        ...mandos(vista, c.motivo, arreglo, cambiar, reescribir, !deNorma));
       ok.textContent = t('ejercicio.siguiente');
     }
 
@@ -247,7 +246,8 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
       esperar((async () => {
         const escrito = enBlanco ? '' : campo.value;
         const { resultado, motivo } = corregir(escrito);
-        await guardar({ respuesta: respuestaDe(pregunta, escrito, resultado), motivo, previo: await almacen.estado(elemento), tanda });
+        const norma = deNorma && resultadoDeNorma(escrito, resultado !== 'mal', deNorma);
+        await guardar({ respuesta: { ...respuestaDe(pregunta, escrito, resultado), ...(norma && { norma }) }, motivo, previo: await almacen.estado(elemento), tanda });
       })(), conPausa);
     }
 
@@ -276,9 +276,7 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
     };
 
     caja.replaceChildren(
-      hueco
-        ? cabecera(quedan, el('p', { textContent: traduccion(palabra) }), el('h1', { lang: 'pt-BR', textContent: hueco.join(t('ejercicio.hueco')) }))
-        : cabecera(quedan, el('h1', { textContent: traduccion(palabra) }), el('p', { textContent: palabra.pista })),
+      cabecera(quedan, ...enunciado(pregunta, tanda)),
       formulario,
     );
     pausar([ok, noSe]);

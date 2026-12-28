@@ -40,7 +40,7 @@ describe('los casos de la ficha', () => {
     expect(ver('café', 'cafe')).toMatchObject({ que: 'tilde', resultado: 'tildes', suyo: { texto: 'cafe', marcas: [3] }, buena: { texto: 'café', marcas: [3] } });
   });
   it.each([['avô', 'avó', 'abuela'], ['nós', 'nos', 'nos / en los'], ['nos', 'nós', 'nosotros'],
-    ['você', 'vocês', 'vosotros'], ['ele', 'eles', 'ellos'], ['o', 'os', 'los'], ['está', 'esta', 'esta']])('D3, %s con %s es otra palabra', (pide, escribe, es) => {
+    ['você', 'vocês', 'vosotros'], ['ele', 'eles', 'ellos'], ['o', 'os', 'los'], ['o', 'as', 'las'], ['o', 'a', 'la'], ['ela', 'elas', 'ellas'], ['dele', 'deles', 'de ellos'], ['dela', 'delas', 'de ellas'], ['está', 'esta', 'esta']])('D3, %s con %s es otra palabra', (pide, escribe, es) => {
     expect(ver(pide, escribe)).toMatchObject({ que: 'pareja', resultado: 'mal', motivo: 'otra', otra: { pt: escribe, es } });
   });
   it.each([['copo', 'corpo', 'cuerpo'], ['sogro', 'sogra', 'suegra']])('D5, %s con %s dice qué es', (pide, escribe, es) => {

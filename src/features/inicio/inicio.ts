@@ -12,13 +12,14 @@ interface Entorno {
   almacen: Almacen;
   nota: HTMLElement;
   practicar: (modo: Modo, que: Que | Tanda) => void;
+  normas: () => void;
   libro: (color?: Color) => void;
   ajustes: () => void;
 }
 
-const DIBUJOS = { memorizar: '🧠', frases: '💬', gramatica: '🧩' };
+const DIBUJOS = { memorizar: '🧠', frases: '💬', normas: '🔁', gramatica: '🧩' };
 
-export async function pantallaInicio({ palabras, preguntas, almacen, nota, practicar, libro, ajustes }: Entorno): Promise<HTMLElement> {
+export async function pantallaInicio({ palabras, preguntas, almacen, nota, practicar, normas, libro, ajustes }: Entorno): Promise<HTMLElement> {
   const ahora = new Date().toISOString();
   const [estados, abierta, copia] = await Promise.all([almacen.estados(), almacen.tandaAbierta(), almacen.ultimaCopia()]);
   const cuenta = contar(palabras, estados, ahora);
@@ -36,8 +37,8 @@ export async function pantallaInicio({ palabras, preguntas, almacen, nota, pract
       el('h1', { className: 'oculto', textContent: t('tab.inicio') }),
       el('div', { className: 'entre' }, boton(t('inicio.buscar'), () => { libro(); }, 'lupa'), nota)),
     el('div', { className: 'contadores' }, ...contadores),
-    el('div', { className: 'modos' }, ...(['memorizar', 'frases', 'gramatica'] as const).map((m) =>
-      el('button', { type: 'button', className: 'modo', onclick: () => { practicar(m, 'seguir'); } },
+    el('div', { className: 'modos' }, ...(['memorizar', 'frases', 'normas', 'gramatica'] as const).map((m) =>
+      el('button', { type: 'button', className: 'modo', onclick: () => { if (m === 'normas') normas(); else practicar(m, 'seguir'); } },
         el('span', { className: 'dibujo', ariaHidden: 'true', textContent: DIBUJOS[m] }), el('span', { textContent: t(`modo.${m}`) })))),
     ...(aMedias && quedan ? [el('button', { type: 'button', className: 'seguir', onclick: () => { practicar(modo, aMedias); } },
       el('span', { className: 'fuerte', textContent: t('inicio.donde-ibas') }),

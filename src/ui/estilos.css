@@ -143,8 +143,8 @@ button.contador { margin: 0; padding: 4px 0; min-height: 60px; border: 0; backgr
 .rojo::before { background: var(--rojo); }
 .amarillo::before { background: var(--amarillo); }
 .verde::before { background: var(--verde); }
-button.modo { margin: 0; padding: 10px 4px; border: 0; background: var(--suave); font-size: 14px; }
-.modos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: var(--hueco); }
+button.modo { margin: 0; padding: 10px 2px; border: 0; background: var(--suave); font-size: 13px; }
+.modos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: var(--hueco); }
 .modo span { display: block; line-height: 1.25; }
 .modo .dibujo { font-size: 28px; line-height: 1.4; }
 .opciones button { min-height: 56px; }

@@ -6,8 +6,8 @@ import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
 import type { Fichas } from '../../ui/ficha';
 import { estrellasDe } from '../../ui/estrellas';
-import { paginaGramatica } from '../../ui/gramatica';
-import { listaFichas, paginaVerbo, plegado } from './listas';
+import { paginaGramatica, paginaNorma } from '../../ui/gramatica';
+import { listaExpresiones, listaFichas, paginaVerbo, plegado } from './listas';
 
 const VISTAS = ['vocabulario', 'verbos', 'gramatica', 'puntos'] as const;
 type Vista = (typeof VISTAS)[number];
@@ -67,6 +67,9 @@ export async function pantallaLibro({ contenido, diccionario, fichas, almacen, n
       ...contenido.gramatica.filter((g) => g.punto === n).map(pagina),
       ...[contenido.verbos.filter((v) => v.punto === n)].filter((l) => l.length)
         .map((l) => plegado(t('libro.verbos'), () => l.map(verbo))),
+      ...contenido.normas.filter((x) => x.punto === n).map((x) => plegado(x.regla, () => [paginaNorma(x)])),
+      ...[contenido.expresiones.filter((e) => e.punto === n)].filter((l) => l.length)
+        .map((l) => plegado(t('libro.expresiones'), () => listaExpresiones(l, fichas.texto))),
       plegado(t('libro.vocabulario'), () => [lista(porNombre.filter((p) => p.punto === n))]),
     ]),
   };

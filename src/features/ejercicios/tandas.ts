@@ -1,0 +1,43 @@
+import { MEMORIZAR, POR_TANDA } from '../../core/ajustes';
+import { empezarTanda } from '../../core/contestar';
+import type { Progreso, Que } from '../../core/elegir';
+import { ordenar } from '../../core/orden';
+import { laMasAntigua, tocan, tocanDeNormas, type Modo, type Pregunta } from '../../core/preguntas';
+import type { Tanda } from '../../core/tipos';
+import type { Almacen } from '../../storage/db';
+
+interface Pedido {
+  modo: Modo;
+  preguntas: Pregunta[];
+  almacen: Almacen;
+  que: Que;
+  /** En las normas, cuáles. */
+  grupo: string | undefined;
+  progreso: Progreso;
+  vistas: ReadonlySet<string>;
+}
+
+/** De cada palabra o estructura que toca, la pregunta que hace más que no sale. */
+async function lasQueTocan({ modo, preguntas, almacen, que, grupo, progreso }: Pedido, fecha: string): Promise<Pregunta[]> {
+  if (modo === 'normas') {
+    const con = await Promise.all(preguntas.map(async (pregunta) => ({ pregunta, ultima: (await almacen.respuestasDe(pregunta.elemento)).at(-1) })));
+    return tocanDeNormas(con, grupo ?? '').slice(0, POR_TANDA);
+  }
+  const suyas = tocan(modo, que, preguntas, progreso, fecha)
+    .map(async (id) => laMasAntigua(preguntas.filter((p) => p.elemento === id), await almacen.respuestasDe(id)));
+  return (await Promise.all(suyas)).filter((p) => p !== undefined);
+}
+
+/** Una tanda nueva con las que tocan o, al repasar, con las que se digan. Sin ninguna, nada. Lo fallado se repasa siempre escribiendo. */
+export async function nuevaTanda(pedido: Pedido, cuales?: Pregunta[]): Promise<Tanda | undefined> {
+  const { modo, almacen, progreso, vistas, grupo } = pedido;
+  const { id, fecha } = almacen.origen(__VERSION__);
+  const elegidas = cuales ?? await lasQueTocan(pedido, fecha);
+  if (!elegidas.length) return undefined;
+  const cola = ordenar(elegidas, vistas).map((p) => p.id);
+  if (modo !== 'memorizar') return { ...empezarTanda(id, modo, cola, fecha, cuales && 'repaso'), ...(grupo && { material: grupo }) };
+  if (cuales) return empezarTanda(id, 'escribir', cola, fecha, 'repaso');
+  // Las que ya se conocen algo se saltan el test.
+  const conocidas = progreso.estados.filter((e) => e.estrellas > 0 && cola.includes(e.id));
+  return { ...empezarTanda(id, modo, cola, fecha, 'rondas'), aciertos: Object.fromEntries(conocidas.map((e) => [e.id, MEMORIZAR.test])) };
+}

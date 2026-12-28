@@ -1,4 +1,4 @@
-import type { Estructura, Verbo } from '../core/tipos';
+import type { Estructura, Norma, Verbo } from '../core/tipos';
 import { t } from '../i18n/t';
 import { el } from './el';
 
@@ -22,4 +22,13 @@ export function tablaVerbo(v: Verbo): HTMLElement {
   return el('ul', {}, ...formas.map(([quien, forma]) =>
     el('li', {}, el('span', { className: 'gris', textContent: t(quien) }), el('span', { lang: 'pt-BR', textContent: forma })),
   ));
+}
+
+/** Una norma con sus ejemplos y las palabras que se la saltan. */
+export function paginaNorma(n: Norma): HTMLElement {
+  const lista = (titulo: string, pares: Norma['ejemplos']): Node[] => (pares.length ? [
+    el('h2', { textContent: titulo }),
+    el('ul', {}, ...pares.map((p) => el('li', {}, el('span', { className: 'gris', textContent: p.es }), el('span', { lang: 'pt-BR', textContent: p.pt })))),
+  ] : []);
+  return el('article', {}, el('p', { textContent: n.explicacion }), ...lista(t('normas.siguen'), n.ejemplos), ...lista(t('normas.irregulares'), n.irregulares));
 }

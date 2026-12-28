@@ -542,6 +542,48 @@ g05,Las preposiciones
 g06,Las contracciones
 g07,Decir que no
 g08,Me, te, mí, conmigo
+e001,Oi, tudo bem?
+e002,Tudo, e você?
+e003,E aí?
+e004,Bom dia / boa tarde / boa noite
+e005,Muito prazer
+e006,o senhor / a senhora
+e007,seu + nombre / dona + nombre
+e008,amor
+e009,cara
+e010,moço / moça
+e011,né?
+e012,tá?
+e013,viu?
+e014,então...
+e015,sei lá
+e016,Nossa!
+e017,Meu Deus!
+e018,Que legal!
+e019,Sério?
+e020,É mesmo?
+e021,Pois é
+e022,Imagina!
+e023,Com certeza
+e024,Tá bom
+e025,Beleza
+e026,Valeu
+e027,Bora!
+e028,Pode ser
+e029,Com licença
+e030,Tchau, gente
+e031,Até mais
+e032,Se cuida
+e033,Tô com saudade
+e034,Te amo
+e035,Que delícia!
+e036,Tá uma delícia
+e037,Tô satisfeito
+e038,vc
+e039,blz
+e040,obg
+e041,bjs
+e042,kkkk
 h001,Eu
 h002,você
 h003,a senhora

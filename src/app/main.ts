@@ -1,6 +1,7 @@
 import { registerSW } from 'virtual:pwa-register';
 import { pantallaAjustes } from '../features/ajustes/ajustes';
 import { pantallaEjercicio } from '../features/ejercicios/ejercicio';
+import { pantallaNormas } from '../features/ejercicios/normas';
 import { pantallaInicio } from '../features/inicio/inicio';
 import { pantallaLibro } from '../features/libro/libro';
 import { crearDetector } from '../core/detectar';
@@ -22,7 +23,7 @@ import { crearNota } from './nota';
 // El JSON lo escribe scripts/contenido.mjs, que ya lo ha comprobado.
 const datos = generado as Contenido;
 
-type Pantalla = 'inicio' | 'libro' | 'ejercicios' | 'ajustes';
+type Pantalla = 'inicio' | 'libro' | 'normas' | 'ejercicios' | 'ajustes';
 
 /** Una pantalla con lo que se le pide. */
 interface Sitio {
@@ -31,6 +32,7 @@ interface Sitio {
   buscando?: boolean;
   modo?: Modo;
   que?: Que | Tanda;
+  grupo?: string;
 }
 
 const aviso = el('p', { className: 'aviso', role: 'status' });
@@ -63,15 +65,17 @@ async function arrancar(): Promise<void> {
       inicio: () => pantallaInicio({
         palabras, preguntas, almacen, nota: nota.icono,
         practicar: (cual, que) => { ir({ pantalla: 'ejercicios', modo: cual, que }); },
+        normas: () => { ir({ pantalla: 'normas' }); },
         libro: (color) => { ir({ pantalla: 'libro', ...(color ? { color } : { buscando: true }) }); },
         ajustes: () => { ir({ pantalla: 'ajustes' }); },
       }),
       libro: () => pantallaLibro({
         contenido: datos, diccionario, fichas, almacen, nota: nota.icono, alFallar, color: sitio.color, buscando: sitio.buscando ?? false,
       }),
+      normas: () => pantallaNormas(preguntas.normas, nota.icono, (grupo) => { ir({ pantalla: 'ejercicios', modo: 'normas', grupo }); }),
       ejercicios: () => pantallaEjercicio({
         modo, preguntas: preguntas[modo], palabras, diccionario, detectar, almacen, fichas, nota: nota.icono, delante: (id) => { nota.delante(id); }, alFallar,
-        que: sitio.que ?? 'seguir', salir: () => { ir({ pantalla: 'inicio' }); },
+        que: sitio.que ?? 'seguir', grupo: sitio.grupo, salir: () => { ir({ pantalla: 'inicio' }); },
       }),
       ajustes: () => pantallaAjustes(almacen, nota.icono, alFallar),
     };

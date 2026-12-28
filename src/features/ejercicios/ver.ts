@@ -16,6 +16,7 @@ export function ver(p: Pregunta, diccionario: Diccionario, quedan: string, cabec
   if ('titulo' in p.de) {
     return [cabecera(quedan, el('h1', { textContent: p.de.titulo })), paginaGramatica(p.de, fichas.texto), pie('pie')];
   }
+  if ('regla' in p.de) return [cabecera(quedan), fichas.norma(p.de), pie()];
   const f = diccionario.abrir(p.de);
   return [
     cabecera(quedan, el('p', { textContent: t(p.hueco ? 'ejercicio.verbo' : 'ejercicio.nueva') }), el('h1', { className: 'grande', lang: 'pt-BR', textContent: f.pt })),

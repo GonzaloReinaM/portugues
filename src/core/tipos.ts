@@ -82,6 +82,20 @@ interface Hueco extends Par {
   respuesta: string;
 }
 
+/** Algo que se dice entero, con a quién se le puede decir. */
+export interface Expresion extends Par {
+  id: string;
+  punto: number;
+  conQuien: string;
+  riesgo: string;
+  respuesta: string;
+  dialogo: string;
+  dialogoEs: string;
+  hablada: string;
+  seDice: string;
+  revision: Revision;
+}
+
 export interface Contenido {
   palabras: Palabra[];
   normas: Norma[];
@@ -89,9 +103,10 @@ export interface Contenido {
   verbos: Verbo[];
   gramatica: Estructura[];
   huecos: Hueco[];
+  expresiones: Expresion[];
   /** Palabras distintas que solo cambian en una tilde. Es una lista cerrada. */
   parejas: Par[][];
-  /** Plurales que significan otra cosa (*vocês* no es *você*), así que no valen por su singular. Lista cerrada. */
+  /** Formas que significan otra cosa (*vocês* no es *você*), así que no valen por la primera. Lista cerrada. */
   plurales: Par[][];
   /** Lo que vale igual que una palabra sin ser una de sus formas. */
   equivalentes: Record<string, string[]>;

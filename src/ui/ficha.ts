@@ -6,7 +6,7 @@ import { t } from '../i18n/t';
 import { altavoz } from './altavoz';
 import { boton, el } from './el';
 import { estrellasDe } from './estrellas';
-import { paginaGramatica, tablaVerbo } from './gramatica';
+import { paginaGramatica, paginaNorma, tablaVerbo } from './gramatica';
 import { crearPanel } from './panel';
 
 /** De dónde sale lo que el usuario lleva hecho con cada palabra. */
@@ -20,7 +20,11 @@ export function crearFichas(diccionario: Diccionario, vivo: Vivo, alFallar: (e: 
   const panel = crearPanel();
   const caja = (...hijos: Node[]) => el('div', { className: 'caja' }, ...hijos);
 
-  function abrir(p: Palabra | Estructura): void {
+  function abrir(p: Palabra | Estructura | Norma): void {
+    if ('regla' in p) {
+      panel.abrir(p.regla, el('h1', { textContent: p.regla }), paginaNorma(p));
+      return;
+    }
     const suyo = el('div', { className: 'suyas' });
     pintarSuyo(p.id, suyo).catch(alFallar);
     if ('titulo' in p) {

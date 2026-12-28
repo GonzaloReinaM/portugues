@@ -2,7 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import { crearDetector } from '../core/detectar';
 import { crearDiccionario } from '../core/diccionario';
-import { crearPreguntas, enLista, laMasAntigua, opciones, partir, tocan } from '../core/preguntas';
+import { enGrupo, resultadoDeNorma } from '../core/normas';
+import { crearPreguntas, enLista, laMasAntigua, opciones, partir, tocan, tocanDeNormas } from '../core/preguntas';
 import type { Contenido, Estado, Respuesta } from '../core/tipos';
 import generado from '../generado/contenido.json';
 
@@ -91,4 +92,48 @@ it('el test de 4 lleva la buena una vez y ninguna otra que también valga', () =
     expect(cuatro.filter((x) => x.es.some((es) => p.es.includes(es))).map((x) => x.id)).toEqual([p.id]);
     for (const otra of cuatro) if (otra !== p) expect(detectar(otra.pt, p).resultado, `${otra.pt} por ${p.pt}`).toBe('mal');
   }
+});
+
+describe('las normas', () => {
+  const { normas } = preguntas;
+  const de = (es: string) => {
+    const p = normas.find((x) => x.palabra.es[0] === es);
+    if (!p?.deNorma) throw new Error(`falta ${es}`);
+    return p.deNorma;
+  };
+  const grupo = (cual: string) => normas.filter((p) => p.deNorma && enGrupo(p.deNorma, cual));
+
+  it('cada norma lleva cinco o más que la siguen y siete o más que no, sin id repetidos, y todas se pueden contestar', () => {
+    for (const n of ['n01', 'n02', 'n03', 'n04', 'n05']) {
+      expect(grupo(n).length, n).toBeGreaterThanOrEqual(5);
+      expect(grupo(`${n}-irregulares`).length, n).toBeGreaterThanOrEqual(7);
+    }
+    expect(new Set(normas.map((p) => p.id)).size).toBe(normas.length);
+    for (const { palabra, otras = [], deNorma } of normas) {
+      for (const pt of [palabra.pt, ...otras]) expect(detectar(pt, { ...palabra, pt }).que, pt).toBe('buena');
+      // La norma se reconoce en todas las que la siguen.
+      if (deNorma && !deNorma.irregular) expect(resultadoDeNorma(palabra.pt, false, deNorma), palabra.pt).toBe('bien');
+    }
+  });
+  it('mezcladas no lleva irregulares, y todo sí', () => {
+    expect(grupo('mezcladas').some((p) => p.deNorma?.irregular)).toBe(false);
+    expect(grupo('todo')).toHaveLength(normas.length);
+  });
+  it.each([
+    ['atención', 'atenção', true, 'bien'], ['atención', 'atinção', false, 'bien'], ['atención', 'atinçao', false, 'bien'],
+    ['atención', 'atención', false, 'mal'], ['atención', 'atencao', false, 'mal'], ['atención', '', false, 'mal'],
+    ['puerta', 'porda', false, 'bien'], ['puerta', 'puerda', false, 'mal'], ['puerta', 'puerto', false, 'mal'],
+    ['lección', 'leção', false, 'mal'], ['lección', 'lizón', false, undefined], ['lección', 'lição', true, 'bien'],
+    ['yo siento', 'eu sento', false, 'mal'], ['yo siento', 'eu sintu', false, undefined],
+  ])('%s con «%s»', (es, escribe, acertada, norma) => {
+    expect(resultadoDeNorma(escribe, acertada, de(es))).toBe(norma);
+  });
+  it('salen primero las falladas y después las que hace más que no salen', () => {
+    const r = (resultado: string, fecha: string) => ({ resultado, fecha }) as Respuesta;
+    const ultimas = [r('bien', '2027-01-03'), r('bien', '2027-01-01'), r('mal', '2027-01-04')];
+    const n01 = grupo('n01');
+    const orden = tocanDeNormas(normas.map((pregunta) => ({ pregunta, ultima: ultimas[n01.indexOf(pregunta)] })), 'n01').map((p) => n01.indexOf(p));
+    expect(orden).toHaveLength(n01.length);
+    expect([orden[0], ...orden.slice(-2)]).toEqual([2, 1, 0]);
+  });
 });

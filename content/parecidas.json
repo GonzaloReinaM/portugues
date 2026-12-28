@@ -9,7 +9,10 @@
   "plurales": [
     [{ "pt": "você", "es": "tú" }, { "pt": "vocês", "es": "vosotros" }],
     [{ "pt": "ele", "es": "él" }, { "pt": "eles", "es": "ellos" }],
-    [{ "pt": "o", "es": "el" }, { "pt": "os", "es": "los" }]
+    [{ "pt": "ela", "es": "ella" }, { "pt": "elas", "es": "ellas" }],
+    [{ "pt": "dele", "es": "de él" }, { "pt": "deles", "es": "de ellos" }],
+    [{ "pt": "dela", "es": "de ella" }, { "pt": "delas", "es": "de ellas" }],
+    [{ "pt": "o", "es": "el" }, { "pt": "os", "es": "los" }, { "pt": "a", "es": "la" }, { "pt": "as", "es": "las" }]
   ],
   "equivalentes": { "você": ["tu", "cê"], "para": ["pra"] }
 }

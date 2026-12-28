@@ -44,9 +44,9 @@ export function avanzar(tanda: Tanda, elemento: string, mal: boolean, fecha: str
   };
 }
 
-/** Solo cuenta la primera vez que sale en la tanda, y nunca al repasar ni en las rondas de Memorizar. */
+/** Solo cuenta la primera vez que sale en la tanda, y nunca al repasar, en las normas ni en las rondas de Memorizar. */
 export function esPractica(tanda: Tanda, elemento: string): boolean {
-  if (tanda.fase === 'repaso') return true;
+  if (tanda.fase === 'repaso' || tanda.ejercicio === 'normas') return true;
   if (tanda.ejercicio === 'memorizar') return tanda.fase !== 'final';
   return tanda.cola.slice(0, tanda.posicion).includes(tanda.cola[tanda.posicion] ?? elemento);
 }

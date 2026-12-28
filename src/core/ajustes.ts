@@ -21,3 +21,6 @@ export const VUELVE = { tras: 4, veces: 2 };
 
 /** Memorizar: aciertos que son de test, con cuántos se sabe, y preguntas que van en medio. */
 export const MEMORIZAR = { test: 2, sabida: 5, enMedio: 3 };
+
+/** Preguntas de una tanda con la norma a la vista, antes de ocultarla. */
+export const NORMA_A_LA_VISTA = 5;

@@ -16,6 +16,7 @@ const TABLAS = {
   normas: (n) => ({ ...n, ejemplos: conPares(n.ejemplos), irregulares: conPares(n.irregulares), punto: Number(n.punto) }),
   gramatica: (g) => g,
   huecos: (h) => h,
+  expresiones: ({ con_quien: conQuien, dialogo_es: dialogoEs, se_dice: seDice, ...e }) => ({ ...e, conQuien, dialogoEs, seDice, punto: Number(e.punto) }),
 };
 
 export function paraLaApp(tablas) {

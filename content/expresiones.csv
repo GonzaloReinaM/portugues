@@ -1,0 +1,43 @@
+id,pt,es,punto,con_quien,riesgo,respuesta,dialogo,dialogo_es,hablada,se_dice,revision,estado
+e001,"Oi, tudo bem?","Hola, ¿qué tal?",1,todos,,"Tudo, e você?","Oi, tudo bem? - Tudo, e você?","Hola, ¿qué tal? - Bien, ¿y tú?",,"oi, túdu bẽi?",sin revisar,activa
+e002,"Tudo, e você?","Bien, ¿y tú?",1,todos,Con los suegros: e o senhor? / e a senhora?,Tudo bem também.,"Tudo, e a senhora? - Tudo bem também.","Bien, ¿y usted? - Bien también.",,"túdu, i vosé?",sin revisar,activa
+e003,E aí?,¿Qué pasa? / ¿Qué tal?,1,"pareja, amigos",AVISO suegros: no como saludo a ellos.,E aí! / Tudo bem.,"E aí, amor? - Tudo bem, e você?","¿Qué tal, cariño? - Bien, ¿y tú?",,i aí?,sin revisar,activa
+e004,Bom dia / boa tarde / boa noite,Buenos días / buenas tardes / buenas noches,1,todos,Boa noite sirve al llegar y al irse.,El mismo saludo.,"Boa noite, dona Ana! - Boa noite! Tudo bem?","¡Buenas noches, doña Ana! - ¡Buenas noches! ¿Qué tal?",,bõ yía / boa tájyi / boa nóichi,sin revisar,activa
+e005,Muito prazer,Mucho gusto,1,"suegros, gente nueva",Pieza fija (muito se estudia en el punto 2).,O prazer é meu.,"Muito prazer, seu João. - O prazer é meu.","Mucho gusto, don João. - El gusto es mío.",,mũĩtu prasér,sin revisar,activa
+e006,o senhor / a senhora,usted,1,"suegros, mayores",Úsalo con los padres hasta que te digan «pode me chamar de você».,Pode me chamar de você.,"A senhora é daqui? - Sou, sim.",¿Usted es de aquí? - Sí.,,u señór / a señóra,sin revisar,activa
+e007,seu + nombre / dona + nombre,don / doña + nombre,1,suegros,AVISO suegros: pregunta antes a tu pareja cómo prefieren.,(contestan con normalidad),"Dona Ana, a senhora está bem? - Estou, sim.","Doña Ana, ¿está usted bien? - Sí.",,,sin revisar,activa
+e008,amor,cariño,1,pareja,"Delante de los padres, con medida.","Oi, amor.","Tudo bem, amor? - Tudo, e você?","¿Todo bien, cariño? - Sí, ¿y tú?",,,sin revisar,activa
+e009,cara,tío / un tío,1,amigos,AVISO suegros: no los llames cara.,"E aí, cara!",Quem é o cara? - É um amigo meu.,¿Quién es el tío? - Es un amigo mío.,,,sin revisar,activa
+e010,moço / moça,"perdona, oiga (a camarero o dependiente)",1,"calle, bares",A una persona mayor: senhor / senhora.,Pois não?,"Moço, o banheiro é aqui? - É, sim.","Perdona, ¿el baño es aquí? - Sí.",,mósu / mósa,sin revisar,activa
+e011,né?,¿no? / ¿verdad?,1,todos,,É. / Pois é.,"A comida está boa, né? - Está ótima!","La comida está buena, ¿no? - ¡Buenísima!",né,,sin revisar,activa
+e012,tá?,¿vale?,1,todos,,Tá bom.,"Amanhã eu passo aí, tá? - Tá bom.","Mañana paso, ¿vale? - Vale.",tá,,sin revisar,activa
+e013,viu?,¿eh? / ¿vale?,1,"pareja, amigos, calle",AVISO suegros: suena a insistir si el tono es seco.,Tá. / Pode deixar.,"Eu estou aqui, viu? - Tá bom.","Estoy aquí, ¿eh? - Vale.",,,dudosa,activa
+e014,então...,pues... / entonces...,1,todos,,(sigue la charla),"Então, a gente vai? - Vamos!","Entonces, ¿vamos? - ¡Vamos!",,ẽtáũ,sin revisar,activa
+e015,sei lá,yo qué sé,1,"pareja, amigos",AVISO suegros: seco si preguntan algo serio.,Tá bom.,O mercado está aberto hoje? - Sei lá.,¿El mercado abre hoy? - Yo qué sé.,,,sin revisar,activa
+e016,Nossa!,¡Hala! / ¡Vaya!,1,todos,,Pois é!,"Nossa, a sua casa é linda! - Obrigada!","¡Hala, qué casa tan bonita tienes! - ¡Gracias!",,nósa,sin revisar,activa
+e017,Meu Deus!,¡Dios mío!,1,todos,,Pois é!,"Meu Deus, que calor! - Pois é!","¡Dios mío, qué calor! - ¡Ya ves!",,,sin revisar,activa
+e018,Que legal!,¡Qué bien! / ¡Qué guay!,1,todos,,Né?,Eu moro na praia. - Que legal!,Vivo en la playa. - ¡Qué guay!,,qui legáu,sin revisar,activa
+e019,Sério?,¿En serio?,1,todos,,Sério!,Eu não como carne. - Sério?,No como carne. - ¿En serio?,,sériu?,sin revisar,activa
+e020,É mesmo?,"¿Ah, sí?",1,todos,,"É, sim.",Ela é da praia. - É mesmo?,"Ella es de la costa. - ¿Ah, sí?",,é mesmu?,sin revisar,activa
+e021,Pois é,Ya ves / Así es,1,todos,,É...,"Que calor, né? - Pois é!","Qué calor, ¿no? - ¡Ya ves!",,,sin revisar,activa
+e022,Imagina!,¡Qué va! / No hay de qué,1,todos,Respuesta a gracias o perdón.,(nada más),Obrigado pelo café. - Imagina!,Gracias por el café. - ¡No hay de qué!,,imazhína,sin revisar,activa
+e023,Com certeza,Claro que sí / Seguro,1,todos,,Que bom!,A gente vai à praia amanhã? - Com certeza!,¿Vamos a la playa mañana? - ¡Claro!,,cõ sejtésa,sin revisar,activa
+e024,Tá bom,Vale / De acuerdo,1,todos,,(cierra),A gente janta em casa. - Tá bom.,Cenamos en casa. - Vale.,tá bom,tá bõ,sin revisar,activa
+e025,Beleza,Vale / Todo bien,1,"amigos, pareja, calle",AVISO suegros: no de entrada.,Beleza!,"E aí, beleza? - Beleza, e você?","¿Qué, todo bien? - Bien, ¿y tú?",,belésa,sin revisar,activa
+e026,Valeu,Gracias / Venga,1,"amigos, camarero",AVISO suegros: mejor obrigado.,Valeu! / De nada.,A conta está aqui. - Valeu!,Aquí está la cuenta. - ¡Gracias!,,,sin revisar,activa
+e027,Bora!,"¡Venga, vamos!",1,"pareja, amigos",AVISO suegros: mejor vamos.,Bora!,Bora para a praia? - Bora!,¿Vamos a la playa? - ¡Venga!,bora pra praia,,sin revisar,activa
+e028,Pode ser,"Vale, me sirve",1,todos,,Então tá.,Um suco para você? - Pode ser.,¿Un zumo para ti? - Vale.,,póyi ser,sin revisar,activa
+e029,Com licença,Con permiso,1,todos,"Al entrar en casa ajena, pasar o levantarte de la mesa.",Claro! / Pode entrar.,Com licença. - Claro!,Con permiso. - ¡Claro!,,cõ lisẽsa,sin revisar,activa
+e030,"Tchau, gente",Adiós a todos,1,todos,,Tchau!,"Tchau, gente! - Tchau, até amanhã!","¡Adiós a todos! - ¡Adiós, hasta mañana!",,"cháu, zhẽchi",sin revisar,activa
+e031,Até mais,Hasta luego,1,todos,,Até!,"Até mais, dona Ana! - Até!","¡Hasta luego, doña Ana! - ¡Hasta luego!",,,sin revisar,activa
+e032,Se cuida,Cuídate,1,"pareja, amigos","AVISO suegros: a ellos, se cuide / fica com Deus. Pieza fija.",Você também.,"Tchau, amor, se cuida. - Você também.","Adiós, cariño, cuídate. - Tú también.",,si cúida,sin revisar,activa
+e033,Tô com saudade,Te echo de menos,1,"pareja, familia",Pieza fija (estar com se estudia en el punto 2).,Eu também.,"Amor, tô com saudade. - Eu também.","Cariño, te echo de menos. - Yo también.",tô com saudade,to cõ saudáyi,sin revisar,activa
+e034,Te amo,Te quiero,1,pareja,Solo pareja.,Também te amo.,Te amo. - Também te amo.,Te quiero. - Yo también te quiero.,,chi ãmu,sin revisar,activa
+e035,Que delícia!,¡Qué rico!,1,"todos, sobre todo en la mesa",,Que bom!,Que delícia! - Que bom!,¡Qué rico! - ¡Qué bien!,,qui delísia,sin revisar,activa
+e036,Tá uma delícia,Está riquísimo,1,suegros,,Que bom! Obrigada.,A comida está uma delícia. - Que bom!,La comida está riquísima. - ¡Qué bien!,tá uma delícia,tá uma delísia,sin revisar,activa
+e037,Tô satisfeito,Estoy lleno,1,suegros,Acompáñalo de obrigado y un elogio.,Só mais um pouquinho!,"Mais arroz? - Não, obrigado, tô satisfeito.","¿Más arroz? - No, gracias, estoy lleno.",tô satisfeito,to sachisféitu,sin revisar,activa
+e038,vc,tú (escrito),1,"pareja, amigos",AVISO suegros: escribe completo.,(responde por escrito),Vc está em casa? - Estou.,¿Estás en casa? - Sí.,você,vosé,sin revisar,activa
+e039,blz,vale (escrito),1,"amigos, pareja",AVISO suegros: no.,blz,Amanhã na praia? - blz,¿Mañana en la playa? - vale,beleza,belésa,sin revisar,activa
+e040,obg,gracias (escrito),1,informales,AVISO suegros: escribe obrigado.,de nada,O endereço é aqui. - obg!,La dirección es esta. - ¡gracias!,obrigado,obrigádu,sin revisar,activa
+e041,bjs,besos (cierre de mensaje),1,"pareja, conocidos",Con suegros mejor beijo o um abraço escrito entero.,bjs,"Até amanhã, bjs! - bjs!","Hasta mañana, besos. - ¡Besos!",beijos,béizhus,sin revisar,activa
+e042,kkkk,jajaja,1,informales,AVISO suegros: con medida.,kkkk,Eu falo português. - kkkk,Hablo portugués. - jajaja,,cacacacá,sin revisar,activa

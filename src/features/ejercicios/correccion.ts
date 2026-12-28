@@ -1,5 +1,6 @@
 import type { Deteccion } from '../../core/detectar';
 import type { Diccionario } from '../../core/diccionario';
+import { resultadoDeNorma } from '../../core/normas';
 import { enLista, type Pregunta } from '../../core/preguntas';
 import { t } from '../../i18n/t';
 import { altavoz } from '../../ui/altavoz';
@@ -11,8 +12,14 @@ function marcado(texto: string, marcas: number[], clase: string): (Node | string
   return Array.from(texto, (letra, i) => (marcas.includes(i) ? el('span', { className: clase, textContent: letra }) : letra));
 }
 
-/** En un hueco, la frase entera. En una palabra fallada, su norma y una frase. */
-function debajo(p: Pregunta, diccionario: Diccionario, fichas: Fichas, acierto: boolean): Node[] {
+/** En una norma, si se ha aplicado. En un hueco, la frase entera. En una palabra fallada, su norma y una frase. */
+function debajo(d: Deteccion, p: Pregunta, diccionario: Diccionario, fichas: Fichas): Node[] {
+  const acierto = d.resultado !== 'mal';
+  if (p.deNorma) {
+    const { norma, irregular } = p.deNorma;
+    const como = resultadoDeNorma(d.suyo.texto, acierto, p.deNorma);
+    return acierto ? [] : [el('p', { textContent: t(irregular ? 'normas.irregular' : como === 'bien' ? 'normas.bien' : 'normas.mal') }), fichas.norma(norma)];
+  }
   if (p.hueco) {
     const frase = enLista(p);
     return [fichas.ejemplo(frase), altavoz(frase.pt)];
@@ -34,8 +41,8 @@ export function correccion(d: Deteccion, p: Pregunta, diccionario: Diccionario, 
     el('div', { className: 'palabra-y-puntos' },
       el('button', { type: 'button', className: 'pedida grande', lang: 'pt-BR', onclick: () => { fichas.abrir(p.de); } },
         ...marcado(pt, esLaPedida ? d.buena.marcas : [], 'buena')),
-      ...(p.hueco ? [] : [altavoz(pt)]), estrellas),
+      ...(p.hueco ? [] : [altavoz(pt)]), ...(p.deNorma ? [] : [estrellas])),
     ...(d.forma ? [el('p', {}, t('ejercicio.tambien'), el('span', { lang: 'pt-BR' }, ...marcado(d.forma, d.buena.marcas, 'buena')))] : []),
-    ...debajo(p, diccionario, fichas, acierto),
+    ...debajo(d, p, diccionario, fichas),
   ];
 }

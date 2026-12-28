@@ -10,6 +10,7 @@ export const COLUMNAS = {
   ejemplos: ['id', 'palabra', 'pt', 'es', 'hablada', 'estado'],
   verbos: ['id', 'palabra', 'verbo', 'es', 'tiempo', 'eu', 'voce', 'voces', 'nos', 'irregular', 'punto', 'fuente', 'revision', 'nota', 'estado'],
   normas: ['id', 'regla', 'explicacion', 'ejemplos', 'irregulares', 'punto', 'fuente', 'revision', 'nota', 'estado'],
+  expresiones: ['id', 'pt', 'es', 'punto', 'con_quien', 'riesgo', 'respuesta', 'dialogo', 'dialogo_es', 'hablada', 'se_dice', 'revision', 'estado'],
   huecos: ['id', 'elemento', 'pt', 'respuesta', 'es', 'estado'],
 };
 const OBLIGATORIAS = {
@@ -18,19 +19,20 @@ const OBLIGATORIAS = {
   ejemplos: ['palabra', 'pt', 'es'],
   verbos: ['palabra', 'verbo', 'es', 'tiempo', 'eu', 'voce', 'nos', 'voces', 'punto'],
   gramatica: ['titulo', 'linea', 'cabecera', 'filas', 'punto'],
+  expresiones: ['pt', 'es', 'punto', 'con_quien', 'revision'],
   huecos: ['elemento', 'pt', 'respuesta', 'es'],
 };
 export const TABLAS = Object.keys(OBLIGATORIAS);
 
 const sinMarcas = (s) => s.normalize('NFD').replace(/\p{M}/gu, '');
 
-/** Las parejas que solo cambian en una tilde, los plurales que son otra palabra, y lo que vale igual que una palabra. */
+/** Las parejas que solo cambian en una tilde, las formas que son otra palabra, y lo que vale igual que una palabra. */
 export function validarParecidas({ parejas, plurales, equivalentes }, palabras) {
   const errores = [];
   for (const [a, b] of parejas) {
     if (!a?.es || !b?.es || a.pt === b.pt || sinMarcas(a.pt) !== sinMarcas(b.pt)) errores.push(`parecidas.json: "${a?.pt}" y "${b?.pt}" no son una pareja`);
   }
-  for (const [una, varias] of plurales) {
+  for (const [una, varias] of plurales.flatMap(([primera, ...resto]) => resto.map((r) => [primera, r]))) {
     const formas = palabras.find((p) => p.pt === una?.pt)?.formas.split('|') ?? [];
     if (!una?.es || !varias?.es || una.pt === varias.pt || !formas.includes(varias.pt)) errores.push(`parecidas.json: "${varias?.pt}" no es una forma de "${una?.pt}"`);
   }

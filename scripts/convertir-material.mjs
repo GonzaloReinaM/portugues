@@ -16,6 +16,11 @@ export const MATERIAL = {
   valoracion: ['pt', 'es', 'pista', 'genero', 'parecido', 'norma', 'contexto', 'hablada', 'falso_amigo', 'fuente', 'duda'],
   añadidas: ['pt', 'es', 'tipo', 'genero', 'parecido', 'norma', 'contexto', 'fuente'],
   'por-norma': ['pt', 'es', 'norma', 'punto', 'puesto_uso', 'fuente'],
+  'huecos-normas': ['id', 'norma', 'es', 'respuesta_pt'],
+  expresiones: [
+    'id', 'expresion', 'traduccion', 'punto', 'registro', 'con_quien', 'riesgo', 'region', 'respuesta_habitual', 'replica_pt', 'replica_es',
+    'forma_hablada', 'se_dice', 'ya_esta_en', 'fuente', 'estado',
+  ],
   'huecos-gramatica': ['id', 'estructura', 'frase_pt_con_hueco', 'respuesta', 'es'],
   'huecos-verbos': ['id', 'verbo', 'frase_pt_con_hueco', 'respuesta', 'es'],
 };
@@ -73,6 +78,23 @@ function convertirHuecos(tablas, verbos) {
     ...tablas['huecos-gramatica'].map((h) => hueco(h.estructura, h)),
     ...tablas['huecos-verbos'].map((h) => hueco(deVerbo(h.verbo), h)),
   ];
+}
+
+/** La fuente y la región se quedan en el material: no hacen falta en la app y pueden nombrar sitios. */
+const convertirExpresiones = ({ expresiones }) => expresiones.map((e) => ({
+  id: e.id, pt: e.expresion, es: e.traduccion, punto: e.punto, con_quien: e.con_quien, riesgo: e.riesgo, respuesta: e.respuesta_habitual,
+  dialogo: e.replica_pt, dialogo_es: e.replica_es, hablada: e.forma_hablada, se_dice: e.se_dice, revision: partirRevision(e.estado, e.id).revision, estado: 'activa',
+}));
+
+/** Las palabras para practicar una norma se suman a sus ejemplos, sin repetir. */
+function conPractica(normas, practica) {
+  const nombres = new Set(normas.map((n) => n.regla));
+  const suelta = practica.find((p) => !nombres.has(nombresDeNorma(p.norma)[0]));
+  if (suelta) throw new Error(`${suelta.id}: no hay página de la norma "${suelta.norma}"`);
+  return normas.map((n) => ({
+    ...n,
+    ejemplos: [...new Set([...n.ejemplos.split('|'), ...practica.filter((p) => nombresDeNorma(p.norma)[0] === n.regla).map((p) => `${p.es}=${p.respuesta_pt}`)])].join('|'),
+  }));
 }
 
 /** Al revés, para comprobar que con lo convertido se puede escribir otra vez el material. */
@@ -140,5 +162,5 @@ export function convertirMaterial(tablas, paginas) {
     })),
   };
   comprobarVuelta(tablas, convertido);
-  return { ...convertido, huecos: convertirHuecos(tablas, convertido.verbos), gramatica: tablas.estructuras.map((e) => convertirEstructura(e, paginas)) };
+  return { ...convertido, normas: conPractica(convertido.normas, tablas['huecos-normas']), huecos: convertirHuecos(tablas, convertido.verbos), expresiones: convertirExpresiones(tablas), gramatica: tablas.estructuras.map((e) => convertirEstructura(e, paginas)) };
 }

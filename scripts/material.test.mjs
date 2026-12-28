@@ -45,6 +45,8 @@ const material = () => ({
   valoracion: [fila('valoracion', { pt: 'conta', norma: 'ue->o, -ón/-o->-ão' })],
   añadidas: [fila('añadidas', { pt: 'ser' })],
   'por-norma': [fila('por-norma', { pt: 'dente', norma: 'ie->e' })],
+  'huecos-normas': [fila('huecos-normas', { id: 'nh1', norma: 'ue->o', es: 'muerte', respuesta_pt: 'morte' }), fila('huecos-normas', { id: 'nh2', norma: 'ue->o', es: 'nuevo', respuesta_pt: 'novo' })],
+  expresiones: [fila('expresiones', { id: 'e1', expresion: 'Oi!', traduccion: '¡Hola!', punto: '1', con_quien: 'todos', region: 'una ciudad', fuente: 'una web', estado: 'dudosa' }), fila('expresiones', { id: 'e2', expresion: 'Falou', traduccion: 'Chao', punto: '10', con_quien: 'amigos', estado: 'sin revisar' })],
   'huecos-gramatica': [fila('huecos-gramatica', { id: 'h1', estructura: 'g01', frase_pt_con_hueco: '___ moro aqui.', respuesta: 'Eu', es: 'Vivo aquí.' })],
   'huecos-verbos': [fila('huecos-verbos', { id: 'hv1', verbo: 'ser', frase_pt_con_hueco: 'Eu ___ novo aqui', respuesta: 'sou', es: 'Soy nuevo aquí' })],
 });
@@ -69,7 +71,7 @@ describe('convertir el material', () => {
     }]);
     expect(normas).toEqual([{
       id: 'n01', regla: 'ue → o', explicacion: 'El ue suele ser o', punto: 1, revision: 'sin revisar',
-      ejemplos: [{ es: 'puerta', pt: 'porta' }, { es: 'nuevo', pt: 'novo' }], irregulares: [{ es: 'pues', pt: 'pois' }],
+      ejemplos: [{ es: 'puerta', pt: 'porta' }, { es: 'nuevo', pt: 'novo' }, { es: 'muerte', pt: 'morte' }], irregulares: [{ es: 'pues', pt: 'pois' }],
     }]);
     expect(gramatica).toEqual([{
       id: 'g01', titulo: 'Pronombres', linea: 'Para decir quién.', punto: 1, revision: 'sin revisar',
@@ -83,6 +85,7 @@ describe('convertir el material', () => {
   });
   it.each([
     ['una columna desconocida', (m) => { m.palabras.forEach((p) => { p.nueva = ''; }); }, 'palabras.csv: sobra "nueva"'],
+    ['una práctica de una norma sin página', (m) => { m['huecos-normas'][0].norma = 'ie->e'; }, 'no hay página de la norma'],
     ['una columna que falta', (m) => { m.verbos.forEach((v) => { delete v.nos; }); }, 'verbos.csv: falta "nos"'],
     ['una norma sin nombre conocido', (m) => { m.valoracion[0].norma = 'zz->a'; }, 'zz->a'],
     ['una palabra con norma que no dice cuál', (m) => { m.valoracion[0].norma = ''; }, 'no dice cuál'],
@@ -102,7 +105,7 @@ describe('convertir el material', () => {
 
 describe('elegir lo que va en la app', () => {
   const nada = { palabrasHastaPunto: 0, palabras: [], normas: [], gramatica: [] };
-  const vacio = { palabras: [], ejemplos: [], verbos: [], normas: [], gramatica: [], huecos: [] };
+  const vacio = { palabras: [], ejemplos: [], verbos: [], normas: [], gramatica: [], huecos: [], expresiones: [] };
   it('hasta un punto, a mano o porque ya se publicó', () => {
     const van = (s, registro = new Map()) => seleccionar(convertir(), vacio, { ...nada, ...s }, registro).palabras.map((p) => p.id);
     expect(van({})).toEqual([]);
@@ -129,8 +132,14 @@ describe('elegir lo que va en la app', () => {
 });
 
 describe('validar y escribir', () => {
-  const elegido = () => seleccionar(convertir(), { palabras: [], ejemplos: [], verbos: [], normas: [], gramatica: [], huecos: [] },
+  const elegido = () => seleccionar(convertir(), { palabras: [], ejemplos: [], verbos: [], normas: [], gramatica: [], huecos: [], expresiones: [] },
     { palabrasHastaPunto: 9, palabras: [], normas: ['n01'], gramatica: ['g01'] }, new Map());
+  it('una expresión no lleva a la app ni su fuente ni su región', () => {
+    const [e, ...otras] = paraLaApp(elegido()).expresiones;
+    expect(otras).toEqual([]);
+    expect(e).toMatchObject({ id: 'e1', pt: 'Oi!', es: '¡Hola!', punto: 1, conQuien: 'todos', revision: 'dudosa' });
+    expect(JSON.stringify(convertir().expresiones)).not.toMatch(/ciudad|web/);
+  });
   it('lo convertido pasa el validador también después de escribirlo', () => {
     const { gramatica, ...tablas } = elegido();
     const leidas = Object.fromEntries(Object.entries(COLUMNAS).map(([n, c]) => [n, leerCsv(escribirCsv(c, tablas[n]))]));

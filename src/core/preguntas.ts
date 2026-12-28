@@ -1,10 +1,11 @@
 // Lo que se puede preguntar en cada ejercicio, sacado del contenido.
 import { elegir, type Progreso, type Que } from './elegir';
+import { enGrupo, type DeNorma } from './normas';
 import type { EnTanda } from './orden';
 import { traduccion } from './texto';
-import type { Contenido, Estructura, Palabra, Respuesta, Tanda } from './tipos';
+import type { Contenido, Estructura, Norma, Palabra, Respuesta, Tanda } from './tipos';
 
-export type Modo = 'escribir' | 'memorizar' | 'frases' | 'gramatica';
+export type Modo = 'escribir' | 'memorizar' | 'frases' | 'gramatica' | 'normas';
 
 export interface Pregunta extends EnTanda {
   /** Lo que se compara con lo escrito. En un hueco, solo lo que falta. */
@@ -12,7 +13,11 @@ export interface Pregunta extends EnTanda {
   /** La frase con su hueco, partida por él. */
   hueco?: string[];
   /** De dónde sale, para enseñarlo entero: su palabra, su verbo o su página de gramática. */
-  de: Palabra | Estructura;
+  de: Palabra | Estructura | Norma;
+  /** Otras que valen igual. */
+  otras?: string[];
+  /** Al practicar una norma, cuál. */
+  deNorma?: DeNorma;
   punto: number;
   orden: number;
 }
@@ -29,6 +34,21 @@ export function partir(frase: string, formas: readonly string[]): { trozos: stri
 const dePalabra = (p: Palabra): Pregunta => ({
   id: p.id, elemento: p.id, ensenar: p.parecido === 'distinta', palabra: p, de: p, punto: p.punto, orden: p.orden,
 });
+
+/** Una palabra que no es del curso, o una forma suelta, con lo justo para corregirla. */
+const suelta = (p: Pick<Palabra, 'id' | 'pt' | 'es' | 'tipo' | 'punto' | 'orden' | 'revision'>): Palabra =>
+  ({ ...p, pista: '', genero: '', formas: [], seDice: '', parecido: '', norma: [], bloques: [] });
+
+/** Los ejemplos y las irregulares de una norma. No tienen estrellas: es práctica. */
+function deNormas(normas: readonly Norma[]): Pregunta[] {
+  return normas.flatMap((norma, orden) => [false, true].flatMap((irregular) =>
+    (irregular ? norma.irregulares : norma.ejemplos).map(({ es, pt }) => {
+      const id = `${norma.id}-${es}`;
+      const [buena = pt, ...otras] = pt.split(' / ');
+      const { punto, revision } = norma;
+      return { id, elemento: id, ensenar: false, de: norma, deNorma: { norma, irregular }, otras, punto, orden, palabra: suelta({ id, pt: buena, es: [es], tipo: '', punto, orden, revision }) };
+    })));
+}
 
 export function crearPreguntas(c: Contenido): Record<Modo, Pregunta[]> {
   const palabras = c.palabras.map(dePalabra);
@@ -55,13 +75,10 @@ export function crearPreguntas(c: Contenido): Record<Modo, Pregunta[]> {
     const esVerbo = 'pt' in de;
     return [{
       id: h.id, elemento: h.elemento, ensenar: true, hueco: h.pt.split('___'), de, punto, orden,
-      palabra: {
-        id: de.id, pt: h.respuesta, es: [h.es], pista: '', tipo: esVerbo ? 'verbo' : '', genero: '', formas: [], seDice: '',
-        parecido: '', norma: [], punto, orden, bloques: [], revision,
-      },
+      palabra: suelta({ id: de.id, pt: h.respuesta, es: [h.es], tipo: esVerbo ? 'verbo' : '', punto, orden, revision }),
     }];
   });
-  return { escribir: palabras, memorizar: palabras, frases, gramatica };
+  return { escribir: palabras, memorizar: palabras, frases, gramatica, normas: deNormas(c.normas) };
 }
 
 /** Cada palabra o estructura una vez, para elegir entre ellas. */
@@ -69,7 +86,7 @@ const elementos = (preguntas: readonly Pregunta[]) =>
   [...new Map(preguntas.map((p) => [p.elemento, p])).values()].map((p) => ({ id: p.elemento, punto: p.punto, orden: p.orden, es: p.palabra.es }));
 
 /** Qué palabras o estructuras tocan en un ejercicio. Los huecos de palabras solo llevan las que ya se han visto. */
-export function tocan(modo: Modo, que: Que, preguntas: readonly Pregunta[], progreso: Progreso, ahora: string): string[] {
+export function tocan(modo: Exclude<Modo, 'normas'>, que: Que, preguntas: readonly Pregunta[], progreso: Progreso, ahora: string): string[] {
   const de = (q: Que): string[] => elegir(q, elementos(preguntas), progreso, ahora).map((p) => p.id);
   if (modo === 'frases') return de('flojas');
   if (modo === 'escribir') return de(que);
@@ -91,7 +108,18 @@ export function laMasAntigua(preguntas: readonly Pregunta[], respuestas: readonl
 
 /** El ejercicio de una tanda guardada, si aún existe. */
 export const modoDe = ({ ejercicio }: Tanda): Modo | undefined =>
-  (['escribir', 'memorizar', 'frases', 'gramatica'] as const).find((m) => m === ejercicio);
+  (['escribir', 'memorizar', 'frases', 'gramatica', 'normas'] as const).find((m) => m === ejercicio);
+
+/** Las de un grupo de normas: primero las falladas la última vez, después las que hace más que no salen, y las demás al azar. */
+export function tocanDeNormas(
+  todas: readonly { pregunta: Pregunta; ultima: Respuesta | undefined }[], grupo: string, azar: () => number = Math.random,
+): Pregunta[] {
+  return todas
+    .filter(({ pregunta: { deNorma } }) => deNorma && enGrupo(deNorma, grupo))
+    .map(({ pregunta, ultima }) => ({ pregunta, lugar: ultima?.resultado === 'mal' ? '' : ultima?.fecha ?? '0', n: azar() }))
+    .sort((a, b) => a.lugar.localeCompare(b.lugar) || a.n - b.n)
+    .map(({ pregunta }) => pregunta);
+}
 
 /** Cuatro para elegir: la buena y tres del mismo tipo que no valgan también. */
 export function opciones(buena: Palabra, palabras: readonly Palabra[], azar: () => number = Math.random): Palabra[] {

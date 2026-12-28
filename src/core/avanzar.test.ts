@@ -66,6 +66,11 @@ describe('memorizar', () => {
   });
 });
 
+it('practicar normas no toca las estrellas, aunque sea la primera vez', () => {
+  expect(esPractica(empezarTanda('t', 'normas', ['a'], F), 'a')).toBe(true);
+  expect(esPractica(empezarTanda('t', 'escribir', ['a'], F), 'a')).toBe(false);
+});
+
 it('un hueco cuenta como acierto dentro de una frase y lleva a verde a los siete días', () => {
   const tanda = empezarTanda('t', 'frases', ['w1-f1'], F);
   const r: Respuesta = {
