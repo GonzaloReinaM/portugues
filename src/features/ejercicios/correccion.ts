@@ -23,7 +23,7 @@ function debajo(d: Deteccion, p: Pregunta, diccionario: Diccionario, fichas: Fic
   }
   if (p.hueco) {
     const frase = enLista(p);
-    return [fichas.ejemplo(frase), altavoz(frase.pt)];
+    return [...(p.porque ? [el('p', { className: 'porque', textContent: p.porque })] : []), fichas.ejemplo(frase), altavoz(frase.pt)];
   }
   const f = diccionario.abrir(p.palabra);
   return acierto ? [] : [...f.normas.map(fichas.norma), ...f.ejemplos.slice(0, 1).map(fichas.ejemplo)];

@@ -25,7 +25,7 @@ await almacen.guardar({ estados: vistas });
 const diccionario = crearDiccionario(datos);
 const nada = (): void => undefined;
 const alFallar = (e: unknown): void => { document.body.prepend(el('p', { textContent: String(e) })); };
-const fichas = crearFichas(diccionario, almacen, alFallar, () => undefined);
+const fichas = crearFichas(diccionario, [], almacen, alFallar, () => undefined);
 const nota = el('span');
 const preguntas = crearPreguntas({ ...datos, palabras }).escribir;
 const pantalla = opciones.has('fin')

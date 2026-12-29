@@ -93,7 +93,7 @@ async function arrancar(): Promise<void> {
   let actual: Pantalla | undefined;
   /** Lo que se pide a mano, una palabra o una página de gramática. */
   const practicarSolo = (id: string): void => { ir({ pantalla: 'ejercicios', modo: 'flojas', que: 'flojas', de: [id] }); };
-  const fichas = crearFichas(diccionario, almacen, alFallar, (id) => (actual === 'ejercicios' || actual === 'texto' ? undefined : () => { practicarSolo(id); }));
+  const fichas = crearFichas(diccionario, datos.gramatica, almacen, alFallar, (id) => (actual === 'ejercicios' || actual === 'texto' ? undefined : () => { practicarSolo(id); }));
   let turno = 0;
   /** Lo último que se eligió, mientras la app siga abierta. */
   let eleccion: Eleccion = { modo: 'escribir', puntos: [], niveles: [] };

@@ -1949,5 +1949,115 @@
   "revision": "sin revisar",
   "nota": "",
   "estado": "activa"
+ },
+ {
+  "id": "g23",
+  "titulo": "De o do, em o no: cuándo se pega el artículo",
+  "linea": "Do es de + o, y no es em + o. Dicen lo mismo que de y em. Lo único que cambia es si el nombre de detrás lleva artículo. En español pasa igual: vengo de casa, vengo del mercado.",
+  "punto": 1,
+  "tablas": [
+   {
+    "cabecera": [
+     "Pregúntate",
+     "Va",
+     "Ejemplo"
+    ],
+    "filas": [
+     [
+      "¿de qué, en general?",
+      "de",
+      "suco de laranja"
+     ],
+     [
+      "¿de quién, o de qué cosa concreta?",
+      "do, da",
+      "o carro do João"
+     ],
+     [
+      "¿en tu casa?",
+      "em",
+      "estou em casa"
+     ],
+     [
+      "¿en un sitio concreto?",
+      "no, na",
+      "estou no trabalho"
+     ]
+    ]
+   },
+   {
+    "cabecera": [
+     "Sin artículo: de, em",
+     "Con artículo: do, da, no, na"
+    ],
+    "filas": [
+     [
+      "em casa (la tuya)",
+      "na casa da Ana"
+     ],
+     [
+      "em Madri, de São Paulo",
+      "no Rio, do Rio"
+     ],
+     [
+      "em Portugal",
+      "no Brasil, da Espanha"
+     ],
+     [
+      "de carro, de ônibus",
+      "no carro do meu pai"
+     ],
+     [
+      "em janeiro",
+      "no domingo, na segunda"
+     ],
+     [
+      "de manhã, de noite",
+      "às oito da manhã"
+     ],
+     [
+      "de você, em mim",
+      "da minha mãe"
+     ]
+    ]
+   }
+  ],
+  "ejemplos": [
+   {
+    "pt": "Eu estou em casa, na casa nova.",
+    "es": "Estoy en casa, en la casa nueva."
+   },
+   {
+    "pt": "Eu gosto de música, e gosto da música dela.",
+    "es": "Me gusta la música, y me gusta su música."
+   },
+   {
+    "pt": "Ela é do Rio e mora em Madri.",
+    "es": "Ella es de Río y vive en Madrid."
+   }
+  ],
+  "errores": [
+   {
+    "mal": "Estou no casa.",
+    "bien": "Estou em casa.",
+    "nota": "Casa es femenino, y la tuya va sin artículo."
+   },
+   {
+    "mal": "Vou no carro.",
+    "bien": "Vou de carro.",
+    "nota": "Para decir en qué vas, de y sin artículo."
+   },
+   {
+    "mal": "Sou de Brasil.",
+    "bien": "Sou do Brasil.",
+    "nota": "Brasil lleva artículo: o Brasil."
+   }
+  ],
+  "seOye": "De suena «yi» y do, «du». Em suena «ẽi» y no, «nu».",
+  "notas": [],
+  "fuente": "https://mundoeducacao.uol.com.br/gramatica/preposicao.htm ; de memoria",
+  "revision": "sin revisar",
+  "nota": "",
+  "estado": "activa"
  }
 ]

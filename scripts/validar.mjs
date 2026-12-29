@@ -12,7 +12,8 @@ export const COLUMNAS = {
   conjugaciones: ['id', 'palabra', 'verbo', 'futuro', 'condicional', 'subjuntivo', 'subjuntivo_pasado', 'subjuntivo_futuro', 'gerundio', 'participio', 'revision', 'estado'],
   normas: ['id', 'regla', 'explicacion', 'ejemplos', 'irregulares', 'punto', 'fuente', 'revision', 'nota', 'estado'],
   expresiones: ['id', 'pt', 'es', 'punto', 'tema', 'con_quien', 'riesgo', 'respuesta', 'dialogo', 'dialogo_es', 'hablada', 'se_dice', 'revision', 'estado'],
-  huecos: ['id', 'elemento', 'pt', 'respuesta', 'es', 'estado'],
+  huecos: ['id', 'elemento', 'pt', 'respuesta', 'es', 'tambien', 'porque', 'estado'],
+  usos: ['id', 'formas', 'titulo', 'porque', 'pt', 'es', 'estructura', 'revision', 'estado'],
   textos: ['id', 'tipo', 'titulo', 'punto', 'nivel', 'tema', 'glosas', 'revision', 'estado'],
   dichos: ['id', 'texto', 'quien', 'pt', 'es', 'estado'],
 };
@@ -26,6 +27,7 @@ const OBLIGATORIAS = {
   gramatica: ['titulo', 'linea', 'tablas', 'punto'],
   expresiones: ['pt', 'es', 'punto', 'con_quien', 'revision'],
   huecos: ['elemento', 'pt', 'respuesta', 'es'],
+  usos: ['formas', 'titulo', 'porque', 'pt', 'es'],
   textos: ['tipo', 'titulo', 'punto', 'nivel', 'tema', 'revision'],
   dichos: ['texto', 'pt', 'es'],
 };
@@ -89,6 +91,9 @@ export function validar(tablas) {
     if (!conEstrellas.has(h.elemento)) errores.push(`${h.id}: no hay verbo ni gramática ${h.elemento}`);
     if (h.pt.split('___').length !== 2) errores.push(`${h.id}: tiene que haber un hueco, y solo uno`);
   }
+  const paginas = new Set(activas('gramatica').map((g) => g.id));
+  for (const u of activas('usos')) if (u.estructura && !paginas.has(u.estructura)) errores.push(`${u.id}: la página ${u.estructura} no existe`);
+  for (const h of activas('huecos')) if (paginas.has(h.elemento) && !h.porque) errores.push(`${h.id}: falta por qué va eso`);
   for (const x of activas('textos')) {
     const suyas = activas('dichos').filter((f) => f.texto === x.id);
     if (!['1', '2', '3'].includes(x.nivel)) errores.push(`${x.id}: el nivel "${x.nivel}" no existe`);

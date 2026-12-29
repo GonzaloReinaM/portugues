@@ -2,6 +2,7 @@ import { cambiosDe, empezarTanda, type Cambios } from '../../core/contestar';
 import type { Detector } from '../../core/detectar';
 import type { Diccionario } from '../../core/diccionario';
 import { contar, type Que } from '../../core/elegir';
+import { losQueFaltan } from '../../core/flojas';
 import { MEMORIZAR } from '../../core/ajustes';
 import { pasoDe, retomar } from '../../core/orden';
 import type { Modo, Pregunta } from '../../core/preguntas';
@@ -59,6 +60,8 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
     escrito: borrador.tanda === id && borrador.donde === posicion ? borrador.escrito : '',
     apuntar: ({ escrito }: { escrito: string }) => { borrador.apuntar({ escrito, donde: posicion, tanda: id }); },
   });
+  /** Los huecos que ya han salido desde que se ha entrado. */
+  const hechos = new Set<string>();
   /** Las que ya no hace falta enseñar: tienen estrellas o se acaban de enseñar. */
   let vistas = new Set<string>();
 
@@ -70,10 +73,10 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
   }
 
   /** Una tanda nueva con las que tocan o, al repasar, con las que se digan. */
-  async function empezar(que: Que, cuales?: Pregunta[]): Promise<void> {
+  async function empezar(que: Que, cuales?: Pregunta[], repaso = true): Promise<void> {
     const progreso = await leer();
     const pedido = { modo, preguntas, almacen, que, grupo: tanda.material ?? entorno.grupo, de: tanda.id ? undefined : entorno.de, filtro: entorno.filtro, progreso, vistas };
-    const nueva = await nuevaTanda(pedido, cuales);
+    const nueva = await nuevaTanda(pedido, cuales, repaso);
     if (!nueva) {
       const { rojo, amarillo } = contar(palabras, progreso.estados, new Date().toISOString());
       const mezcla = modo === 'escribir' || modo === 'flojas';
@@ -155,11 +158,14 @@ export async function pantallaEjercicio(entorno: Entorno): Promise<HTMLElement> 
     // Una que ya no esté en el curso se salta. Lo fallado en un test se repasa escribiendo.
     const falladas = preguntas.filter((p) => !p.test && tanda.falladas.some((x) => x === p.id || x === `${p.id}-test`));
     const lista = await Promise.all(falladas.map(async (pregunta) => ({ pregunta, estado: await almacen.estado(pregunta.elemento) })));
+    for (const id of tanda.cola) hechos.add(id);
+    const faltan = modo === 'flojas' ? losQueFaltan(preguntas, tanda.cola, hechos) : [];
+    const conLasDemas = { texto: t('fin.pagina', { n: faltan.length }), hacer: () => { empezar(queSeguir, faltan, false).catch(alFallar); } };
     caja.replaceChildren(...finDeTanda(lista, {
       cabecera, almacen, alFallar, volver: entorno.salir,
       ficha: (p) => { fichas.abrir(p.de); },
       repasar: () => { empezar(queSeguir, falladas).catch(alFallar); },
-      tras: modo === 'memorizar' && tanda.fase === 'final' ? { texto: t('fin.frases'), hacer: () => { entorno.enFrases([...new Set(tanda.cola)]); } } : undefined,
+      tras: modo === 'memorizar' && tanda.fase === 'final' ? { texto: t('fin.frases'), hacer: () => { entorno.enFrases([...new Set(tanda.cola)]); } } : faltan.length ? conLasDemas : undefined,
       otra: () => { empezar(queSeguir).catch(alFallar); },
     }));
   }

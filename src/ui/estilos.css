@@ -149,6 +149,7 @@ button.icono { flex: none; display: grid; place-items: center; width: var(--toqu
 .caja { margin-top: var(--hueco); padding: 14px 16px; border-radius: var(--radio-hoja); background: var(--papel); }
 :is(details, .panel, .pregunta) .caja { border-radius: var(--radio); background: var(--suave); }
 .caja p { margin: 0; }
+.porque { padding: 10px 14px; border-radius: var(--radio); background: var(--tinte); }
 .fuerte { font-weight: 700; }
 .frase { line-height: 2; }
 .entera { font-size: 23px; line-height: 1.35; font-weight: 700; margin: 4px 0; }

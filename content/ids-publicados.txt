@@ -3223,6 +3223,7 @@ g19,Hablé y he hablado: eu falei
 g20,Fui, hice, tuve: pasados irregulares
 g21,Hablaba, comía: eu falava, eu comia
 g22,Había hablado: eu tinha falado
+g23,De o do, em o no: cuándo se pega el artículo
 e001,Oi, tudo bem?
 e002,Tudo, e você?
 e003,E aí?
@@ -3601,6 +3602,772 @@ hv134,sabia
 hv135,queria
 hv136,trabalhavam
 hv137,fazia
+h114,eu
+h115,Eu
+h116,Você
+h117,Você
+h118,você
+h119,Ele
+h120,Ele
+h121,Ele
+h122,Ela
+h123,Ela
+h124,Ela
+h125,Eles
+h126,Eles
+h127,Elas
+h128,Elas
+h129,Nós
+h130,A gente
+h131,a gente
+h132,vocês
+h133,vocês
+h134,o senhor
+h135,a senhora
+h136,os senhores
+h137,as senhoras
+h138,fala
+h139,quer
+h140,mora
+h141,é
+h142,está
+h143,moram
+h144,falam
+h145,são
+h146,estão
+h147,falo
+h148,moro
+h149,é
+h150,está
+h151,tem
+h152,fala
+h153,quer
+h154,faz
+h155,trabalha
+h156,gosta
+h157,pode
+h158,sabe
+h159,vai
+h160,toma
+h161,A gente
+h162,A gente
+h163,a gente
+h164,a gente
+h165,somos
+h166,estamos
+h167,vamos
+h168,moramos
+h169,Nós
+h170,a gente
+h171,a gente
+h172,com
+h173,da
+h174,da
+h175,a gente
+h176,para
+h177,pessoas
+h178,pessoas
+h179,mundo
+h180,está
+h181,O
+h182,O
+h183,o
+h184,O
+h185,A
+h186,a
+h187,A
+h188,a
+h189,Os
+h190,Os
+h191,Os
+h192,As
+h193,As
+h194,As
+h195,um
+h196,um
+h197,um
+h198,uma
+h199,uma
+h200,uma
+h201,uns
+h202,umas
+h203,uns
+h204,o
+h205,A
+h206,a
+h207,A
+h208,O
+h209,O
+h210,A
+h211,a
+h212,o
+h213,O
+h214,A
+h215,O
+h216,meu
+h217,minha
+h218,meu
+h219,minha
+h220,minha
+h221,seu
+h222,sua
+h223,sua
+h224,seu
+h225,dele
+h226,dele
+h227,dele
+h228,dele
+h229,dela
+h230,dela
+h231,dela
+h232,dela
+h233,deles
+h234,deles
+h235,delas
+h236,nosso
+h237,nossa
+h238,meus
+h239,minhas
+h240,seus
+h241,suas
+h242,nossos
+h243,de
+h244,vocês
+h245,da
+h246,do
+h247,O
+h248,A
+h249,os
+h250,dela
+h251,de
+h252,de
+h253,de
+h254,de
+h255,de
+h256,de
+h257,de
+h258,em
+h259,em
+h260,em
+h261,em
+h262,para
+h263,para
+h264,para
+h265,para
+h266,para
+h267,com
+h268,com
+h269,com
+h270,sem
+h271,sem
+h272,por
+h273,por
+h274,por
+h275,até
+h276,até
+h277,desde
+h278,entre
+h279,sobre
+h280,a
+h281,a
+h282,para
+h283,para
+h284,na
+h285,na
+h286,na
+h287,na
+h288,no
+h289,no
+h290,no
+h291,no
+h292,nos
+h293,nas
+h294,do
+h295,do
+h296,do
+h297,da
+h298,da
+h299,da
+h300,dos
+h301,das
+h302,ao
+h303,ao
+h304,à
+h305,à
+h306,às
+h307,às
+h308,pela
+h309,pelo
+h310,pelo
+h311,pro
+h312,pra
+h313,num
+h314,numa
+h315,nesse
+h316,dessa
+h317,dela
+h318,dele
+h319,não
+h320,não
+h321,não
+h322,não
+h323,não
+h324,não
+h325,não
+h326,não
+h327,Não
+h328,nada
+h329,nada
+h330,nada
+h331,não
+h332,Ninguém
+h333,ninguém
+h334,ninguém
+h335,Ninguém
+h336,nenhum
+h337,nenhum
+h338,nenhuma
+h339,nenhuma
+h340,nunca
+h341,nunca
+h342,também
+h343,não
+h344,ainda
+h345,Ainda
+h346,não
+h347,mais
+h348,nem
+h349,me
+h350,me
+h351,me
+h352,me
+h353,te
+h354,te
+h355,te
+h356,te
+h357,te
+h358,te
+h359,me
+h360,me
+h361,nos
+h362,a gente
+h363,mim
+h364,mim
+h365,mim
+h366,eu
+h367,comigo
+h368,comigo
+h369,comigo
+h370,você
+h371,você
+h372,você
+h373,você
+h374,ele
+h375,ela
+h376,a gente
+h377,a gente
+h378,eles
+h379,vocês
+h380,vocês
+h381,o senhor
+h382,Gosto
+h383,Falo
+h384,Estou
+h385,Tenho
+h386,Sou
+h387,Moro
+h388,Posso
+h389,Tem
+h390,É
+h391,Está
+h392,Fica
+h393,Vou
+h394,Quero
+h395,Vou
+h396,quero
+h397,O que
+h398,O que
+h399,horas
+h400,Quem
+h401,Quem
+h402,quem
+h403,Onde
+h404,Onde
+h405,onde
+h406,Quando
+h407,Quando
+h408,Como
+h409,Como
+h410,Quanto
+h411,Quantos
+h412,Quantas
+h413,Qual
+h414,Qual
+h415,Por que
+h416,porque
+h417,Esse
+h418,Essa
+h419,Esse
+h420,esses
+h421,Essas
+h422,esse
+h423,aqui
+h424,aí
+h425,aquela
+h426,Aquele
+h427,Aquelas
+h428,Aqueles
+h429,isso
+h430,Isso
+h431,isso
+h432,aquilo
+h433,isso
+h434,nessa
+h435,nesse
+h436,naquela
+h437,naquele
+h438,nisso
+h439,dessa
+h440,desse
+h441,disso
+h442,disso
+h443,daquele
+h444,daquele
+h445,Este
+h446,Esta
+h447,e
+h448,e
+h449,ou
+h450,ou
+h451,mas
+h452,mas
+h453,mas
+h454,mais
+h455,mais
+h456,porque
+h457,porque
+h458,Então
+h459,Então
+h460,por isso
+h461,por isso
+h462,Quando
+h463,quando
+h464,depois
+h465,de
+h466,do
+h467,de
+h468,antes
+h469,do
+h470,também
+h471,também
+h472,só
+h473,que
+h474,se
+h475,Se
+h476,enquanto
+h477,gosto
+h478,gosta
+h479,gosta
+h480,gostam
+h481,gostam
+h482,gosta
+h483,gosta
+h484,de
+h485,de
+h486,de
+h487,de
+h488,de
+h489,acordar
+h490,de
+h491,de
+h492,da
+h493,do
+h494,do
+h495,dos
+h496,do
+h497,dessa
+h498,desse
+h499,disso
+h500,dela
+h501,dele
+h502,Gosto
+h503,de
+h504,de
+h505,de
+h506,de
+h507,gosta
+h508,acho
+h509,acha
+h510,acha
+h511,acha
+h512,acham
+h513,acham
+h514,acha
+h515,acho
+h516,que
+h517,que
+h518,que
+h519,ela
+h520,que
+h521,sim
+h522,não
+h523,que
+h524,que
+h525,disso
+h526,da
+h527,acham
+h528,acho
+h529,achou
+h530,acho
+h531,caro
+h532,acha
+h533,que
+h534,que
+h535,mim
+h536,é
+h537,deve
+h538,que
+h539,Tem
+h540,tem
+h541,Tem
+h542,tem
+h543,tem
+h544,tem
+h545,tem
+h546,tem
+h547,tem
+h548,tem
+h549,Tem
+h550,Tenho
+h551,tem
+h552,tenho
+h553,tenho
+h554,tem
+h555,tem
+h556,tem
+h557,tem
+h558,temos
+h559,têm
+h560,têm
+h561,têm
+h562,que
+h563,tem
+h564,que
+h565,têm
+h566,tenho
+h567,tem
+h568,tem
+h569,tinha
+h570,com
+h571,com
+h572,com
+h573,com
+h574,com
+h575,fome
+h576,sede
+h577,sono
+h578,pressa
+h579,estou
+h580,está
+h581,está
+h582,estão
+h583,estamos
+h584,estava
+h585,muita
+h586,muito
+h587,muita
+h588,muito
+h589,muito
+h590,de
+h591,com
+h592,vontade
+h593,de
+h594,com
+h595,com
+h596,de
+h597,saudade
+h598,Estou
+h599,está
+h600,muito
+h601,muito
+h602,muito
+h603,muito
+h604,muito
+h605,muito
+h606,muito
+h607,muito
+h608,muito
+h609,muito
+h610,muito
+h611,muito
+h612,muito
+h613,muito
+h614,muito
+h615,muitos
+h616,muito
+h617,muitos
+h618,muito
+h619,muita
+h620,muita
+h621,muitas
+h622,muitas
+h623,muitas
+h624,muito
+h625,muito
+h626,pouco
+h627,pouca
+h628,poucos
+h629,pouco
+h630,demais
+h631,vou
+h632,vai
+h633,vai
+h634,vai
+h635,vão
+h636,vão
+h637,vai
+h638,vai
+h639,vai
+h640,vão
+h641,falar
+h642,comer
+h643,fazer
+h644,sair
+h645,ver
+h646,dormir
+h647,vir
+h648,pedir
+h649,Vou
+h650,Vai
+h651,Vamos
+h652,não
+h653,vai
+h654,não
+h655,para
+h656,à
+h657,te
+h658,me
+h659,Vamos
+h660,Vamos
+h661,trabalhando
+h662,falando
+h663,estudando
+h664,tomando
+h665,tomando
+h666,procurando
+h667,andando
+h668,brincando
+h669,fazendo
+h670,vendo
+h671,lendo
+h672,chovendo
+h673,bebendo
+h674,entendendo
+h675,dormindo
+h676,saindo
+h677,abrindo
+h678,ouvindo
+h679,estou
+h680,está
+h681,está
+h682,estão
+h683,estão
+h684,estamos
+h685,tô
+h686,tá
+h687,não
+h688,indo
+h689,estava
+h690,dormindo
+h691,falei
+h692,comprei
+h693,tomei
+h694,trabalhei
+h695,gostei
+h696,fiquei
+h697,cheguei
+h698,comecei
+h699,paguei
+h700,comi
+h701,entendi
+h702,abri
+h703,dormi
+h704,perdi
+h705,chegou
+h706,gostou
+h707,ligou
+h708,nadou
+h709,jantou
+h710,dormiu
+h711,abriu
+h712,choveu
+h713,saiu
+h714,bebeu
+h715,perdeu
+h716,chegaram
+h717,gostaram
+h718,comeram
+h719,saíram
+h720,falamos
+h721,já
+h722,fui
+h723,foi
+h724,foram
+h725,foi
+h726,foi
+h727,foram
+h728,fiz
+h729,fez
+h730,fizeram
+h731,tive
+h732,teve
+h733,tiveram
+h734,estive
+h735,esteve
+h736,disse
+h737,disse
+h738,disseram
+h739,pôde
+h740,quis
+h741,quis
+h742,soube
+h743,trouxe
+h744,trouxe
+h745,vi
+h746,viu
+h747,viram
+h748,vim
+h749,veio
+h750,dei
+h751,deram
+h752,pôs
+h753,em
+h754,de
+h755,em
+h756,na
+h757,na
+h758,em
+h759,de
+h760,no
+h761,no
+h762,da
+h763,em
+h764,do
+h765,de
+h766,de
+h767,no
+h768,de
+h769,de
+h770,de
+h771,do
+h772,da
+h773,do
+h774,do
+h775,de
+h776,em
+h777,de
+h778,em
+h779,no
+h780,na
+h781,de
+h782,da
+h783,de
+h784,um
+h785,de
+h786,de
+h787,da
+h788,de
+h789,do
+h790,disso
+h791,no
+h792,na
+h793,na
+u001,No es em + o
+u002,Na es em + a
+u003,Nos puede ser em + os o a nosotros
+u004,Nas es em + as
+u005,Do es de + o
+u006,Da es de + a
+u007,Dos y das son de + os y de + as
+u008,Ao es a + o
+u009,À es a + a
+u010,Pelo y pela son por + o y por + a
+u011,Num y numa son em + um y em + uma
+u012,Pra es para, como se habla
+u013,Pro es para + o, como se habla
+u014,Em + esse se pega
+u015,De + esse se pega
+u016,De + ele, detrás del nombre
+u017,De quién es o de dónde viene
+u018,De qué es algo, en general
+u019,En qué vas
+u020,Hay verbos que lo piden
+u021,Dónde está algo
+u022,Cuándo
+u023,Al hablar, a dónde vas
+u024,A dónde vas
+u025,Para quién o para qué
+u026,Para o por
+u027,La causa, por dónde o cada cuánto
+u028,Con, y lo que en español se tiene
+u029,El y los
+u030,La y las, o la preposición a
+u031,Un y una
+u032,Une dos partes de la frase
+u033,Tener que y para preguntar
+u034,Va delante del verbo
+u035,Detrás de una preposición
+u036,Tú y vosotros
+u037,Nosotros, al hablar
+u038,Casi nunca se quita
+u039,También sirve para cosas y detrás del verbo
+u040,Se entiende como tu
+u041,Manda la cosa, no quién habla
+u042,Lo que algo es
+u043,Cómo está ahora
+u044,Quedarse, ponerse y estar un sitio
+u045,Saber o conhecer
+u046,Poder o conseguir
+u047,Levar o trazer
+u048,Ir o vir
+u049,Tener y también hay
+u050,Manda la persona y lleva de
+u051,Necesitar o tener que, siempre con de
+u052,Creer, parecer y encontrar
+u053,Dar, y poder hacerse
+u054,Coger casi todo
+u055,Beber, desayunar y ducharse
+u056,Dejar algo y dejar hacer
+u057,Hacer, y el tiempo que hace de algo
+u058,Pasar, y también ponerse o planchar
+u059,Salir, también de un sitio
+u060,Ya, y alguna vez
+u061,Todavía
+u062,Más
+u063,Pero
+u064,Todo, solo
+u065,Todo, con un nombre detrás
+u066,Muy y mucho
+u067,También y tampoco
+u068,Delante del verbo, y a veces dos veces
+u069,Bem o bom
+u070,Hasta, e incluso
+u071,Aqui, aí, ali o lá
+u072,Si, y el se de los verbos
+u073,Cuando
+u074,Este y ese
+u075,Eso y esto, sin decir qué cosa
+u076,Para contestar va junto
+u077,Entonces, y para arrancar a hablar
+u078,Solo
+u079,Llevan de
+u080,Llamar, con para
+u081,Llamar a alguien, y llamarse
+u082,Falar o dizer
+u083,Olhar o ver
+u084,Volver, y volver a hacer
+u085,Esperar y tener esperanza
+u086,Llevan de
 t01,La fiesta de mi abuela
 t02,El señor del autobús
 c01,La fiesta en casa de la suegra

@@ -48,15 +48,15 @@ async function lasFlojas({ preguntas, almacen, progreso, que, de }: Pedido, ahor
   return elegirFlojas(lo, (p) => ultimaDe(p, respuestas.get(p.elemento) ?? [])?.fecha ?? '');
 }
 
-/** Una tanda nueva con las que tocan o, al repasar, con las que se digan. Sin ninguna, nada. Lo fallado se repasa siempre escribiendo. */
-export async function nuevaTanda(pedido: Pedido, cuales?: Pregunta[]): Promise<Tanda | undefined> {
+/** Una tanda nueva con las que tocan o con las que se digan. Sin ninguna, nada. Lo fallado se repasa siempre escribiendo, y no cuenta para las estrellas. */
+export async function nuevaTanda(pedido: Pedido, cuales?: Pregunta[], repaso = true): Promise<Tanda | undefined> {
   const { modo, almacen, progreso, vistas, grupo } = pedido;
   const { id, fecha } = almacen.origen(__VERSION__);
   const elegidas = cuales ?? await (modo === 'flojas' ? lasFlojas(pedido, fecha) : lasQueTocan(modo, pedido, fecha));
   if (!elegidas.length) return undefined;
   const cola = ordenar(elegidas, vistas).map((p) => p.id);
   // Se guarda como escribir, y por el material se sabe que va mezclada.
-  if (modo === 'flojas') return { ...empezarTanda(id, 'escribir', cola, fecha, cuales && 'repaso'), material: modo };
+  if (modo === 'flojas') return { ...empezarTanda(id, 'escribir', cola, fecha, cuales && repaso ? 'repaso' : undefined), material: modo };
   if (modo !== 'memorizar') return { ...empezarTanda(id, modo, cola, fecha, cuales && 'repaso'), ...(grupo && { material: grupo }) };
   if (cuales) return empezarTanda(id, 'escribir', cola, fecha, 'repaso');
   // Las que ya se conocen algo se saltan el test.

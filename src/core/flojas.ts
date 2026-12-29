@@ -1,5 +1,6 @@
 // Practicar lo flojo y seguir practicando: a cada palabra, el ejercicio que piden sus estrellas, con lo que ya hay en el curso.
 import { elegir, FLOJAS, nivelDe, type Nivel, type Progreso, type Que } from './elegir';
+import { HUECOS_DE_PAGINA } from './ajustes';
 import { esMia } from './mias';
 import { elementos, seEntiende, type Pregunta } from './preguntas';
 import type { Texto } from './textos';
@@ -23,6 +24,26 @@ export function crearFlojas({ escribir: delCurso, frases, gramatica }: Record<'e
     ...gramatica.map((p): Pregunta => ({ ...p, ejercicio: 'gramatica' })),
     ...deTextos,
   ];
+}
+
+/** Las de una página de gramática, no las de un tiempo de un verbo. */
+const esPagina = (p: Pregunta): boolean => 'titulo' in p.de;
+
+/** Una de cada porqué antes de repetirlo, para que no salgan seguidas las que se contestan igual. */
+function variadas(preguntas: readonly Pregunta[]): Pregunta[] {
+  const vez = new Map<string, number>();
+  const con = preguntas.map((p) => {
+    const n = vez.get(p.porque ?? '') ?? 0;
+    vez.set(p.porque ?? '', n + 1);
+    return { p, n };
+  });
+  return con.toSorted((a, b) => a.n - b.n).map(({ p }) => p);
+}
+
+/** Los demás huecos de la página que se acaba de practicar, si era una sola: los que no están en `hechos`. */
+export function losQueFaltan(preguntas: readonly Pregunta[], cola: readonly string[], hechos: ReadonlySet<string>): Pregunta[] {
+  const [una, ...otras] = [...new Set(preguntas.filter((p) => cola.includes(p.id)).map((p) => (p.hueco && esPagina(p) ? p.elemento : '')))];
+  return una && !otras.length ? variadas(preguntas.filter((p) => p.elemento === una && !hechos.has(p.id))) : [];
 }
 
 const lleva = (p: Pregunta, id: string): boolean => p.entera?.palabras.some((x) => x.id === id) ?? false;
@@ -65,7 +86,7 @@ export function elegirFlojas(lo: Lo, ultima: (p: Pregunta) => string): Pregunta[
     const huecos = ordenadas(suyas.filter((p) => p.hueco));
     const escribir = suyas.filter((p) => !p.hueco && !p.test);
     // Una estructura solo tiene huecos.
-    if (!escribir.length) return huecos.map((p) => [p]);
+    if (!escribir.length) return [...variadas(huecos.filter((p) => !ultima(p))), ...huecos.filter(ultima)].map((p) => [p]);
     const enteras = ordenadas(preguntas.filter((p) => lleva(p, id) && seEntiende(p, vistas)
       && p.entera?.palabras.every((x) => vistas.has(x.id) || x.punto <= tope)));
     const van = { nueva: [escribir, huecos], 0: [que === 'flojas' || de ? suyas.filter((p) => p.test) : [], escribir], 1: [escribir, huecos], 2: [enteras, huecos], 3: [enteras] }[nivel(id)]
@@ -79,8 +100,10 @@ export function elegirFlojas(lo: Lo, ultima: (p: Pregunta) => string): Pregunta[
   for (const id of cualesFlojas(lo)) {
     const [una, ...otras] = tipos(id).flatMap(([p]) => (p ? [p] : []));
     if (!una) continue;
+    // De una página pedida a mano, unos cuantos.
+    if (de && una.hueco && esPagina(una)) primeras.push(una, ...otras.slice(0, HUECOS_DE_PAGINA - 1));
     // Pedida a mano sale de varias formas. Con cero, el test y al final se escribe. Al seguir, solo se escribe.
-    if (de ?? (que === 'flojas' && nivel(id) === 0)) {
+    else if (de ?? (que === 'flojas' && nivel(id) === 0)) {
       primeras.push(una);
       despues.push(...otras.slice(0, 2));
     } else if (!van(id)) primeras.push([una, ...otras].reduce((a, b) => (ultima(b) < ultima(a) ? b : a)));

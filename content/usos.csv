@@ -1,0 +1,87 @@
+id,formas,titulo,porque,pt,es,estructura,revision,estado
+u001,no,No es em + o,"Quiere decir en el. El em dice dónde o cuándo, y la o es el artículo del nombre de detrás.",Eu estou no trabalho.,Estoy en el trabajo.,g23,sin revisar,activa
+u002,na,Na es em + a,"Quiere decir en la. El em dice dónde o cuándo, y la a es el artículo del nombre de detrás.",A chave está na mesa.,La llave está en la mesa.,g23,sin revisar,activa
+u003,nos,Nos puede ser em + os o a nosotros,Delante de un nombre es en los. Delante de un verbo es a nosotros.,Ela mora nos Estados Unidos.,Vive en Estados Unidos.,g06,sin revisar,activa
+u004,nas,Nas es em + as,Quiere decir en las.,O nome está nas portas.,El nombre está en las puertas.,g06,sin revisar,activa
+u005,do,Do es de + o,"Quiere decir del. El de dice de quién o de dónde, y la o es el artículo del nombre de detrás.",É o carro do meu pai.,Es el coche de mi padre.,g23,sin revisar,activa
+u006,da,Da es de + a,"Quiere decir de la. El de dice de quién o de dónde, y la a es el artículo del nombre de detrás.",Eu sou da Espanha.,Soy de España.,g23,sin revisar,activa
+u007,dos|das,Dos y das son de + os y de + as,Quieren decir de los y de las.,A casa dos meus pais é ali.,La casa de mis padres es allí.,g06,sin revisar,activa
+u008,ao|aos,Ao es a + o,Quiere decir al. Sale con ir y con las horas. Al hablar se oye más no o pro: vou no mercado.,A gente vai ao cinema.,Vamos al cine.,g06,sin revisar,activa
+u009,à|às,À es a + a,"Quiere decir a la. La tilde hacia atrás dice que hay dos aes juntas. Con las horas, às: a las.",O jantar é às nove.,La cena es a las nueve.,g06,sin revisar,activa
+u010,pelo|pela|pelos|pelas,Pelo y pela son por + o y por + a,Quieren decir por el y por la.,A gente passa pela praça.,Pasamos por la plaza.,g06,sin revisar,activa
+u011,num|numa,Num y numa son em + um y em + uma,Quieren decir en un y en una. Em um y em uma también valen.,Eles moram numa casa grande.,Viven en una casa grande.,g06,sin revisar,activa
+u012,pra,"Pra es para, como se habla","También es para + a: pra praia, a la playa. Al escribir algo serio va entero.",Eu vou pra casa.,Me voy a casa.,g06,sin revisar,activa
+u013,pro,"Pro es para + o, como se habla",Quiere decir al o para el.,Vou pro trabalho.,Voy al trabajo.,g06,sin revisar,activa
+u014,nesse|nessa|nesses|nessas|nisso,Em + esse se pega,"Nesse es en ese o en este, y nisso, en eso.",A gente come nesse bar.,Comemos en ese bar.,g10,sin revisar,activa
+u015,desse|dessa|desses|dessas|disso,De + esse se pega,"Desse es de ese o de este, y disso, de eso.",Eu gosto dessa música.,Me gusta esa canción.,g10,sin revisar,activa
+u016,dele|dela|deles|delas,"De + ele, detrás del nombre","Es su, de él o de ella. Se usa en vez de seu y sua, que se entienden como tu. Primero la cosa y después el dueño.",A namorada dele é simpática.,"Su novia, la de él, es maja.",g04,sin revisar,activa
+u017,de|do|da|dos|das,De quién es o de dónde viene,"Igual que en español. Si detrás va un nombre con artículo, se pega.",O irmão da Ana é do Rio.,El hermano de Ana es de Río.,g23,sin revisar,activa
+u018,de,"De qué es algo, en general","Sin artículo, porque no es una cosa concreta.","Um copo de água, por favor.","Un vaso de agua, por favor.",g23,sin revisar,activa
+u019,de,En qué vas,En español pones en y aquí va de y sin artículo. Solo a pé es distinto.,A gente vai de carro.,Vamos en coche.,g05,sin revisar,activa
+u020,de|do|da|dos|das,Hay verbos que lo piden,"Gostar de, precisar de, lembrar de, esquecer de, depois de, antes de. En español no siempre sale, y aquí no se quita.",Eu gosto da praia.,Me gusta la playa.,g12,sin revisar,activa
+u021,em|no|na|nos|nas|num|numa,Dónde está algo,"Igual que en. Si el nombre de detrás lleva artículo, se pega. Casa, la tuya, no lo lleva: em casa.","Ela está em casa, no quarto.","Está en casa, en el cuarto.",g23,sin revisar,activa
+u022,em|no|na,Cuándo,"Con meses, em. Con días de la semana, no y na: donde en español solo pones el o los.",No domingo a gente vai à praia.,El domingo vamos a la playa.,g23,sin revisar,activa
+u023,no|na,"Al hablar, a dónde vas",Con ir se oye mucho no y na en vez de ao y à. En un examen va con a.,Vou no mercado.,Voy al súper.,g05,sin revisar,activa
+u024,para|pra|pro,A dónde vas,"Donde en español va a, con ir se dice para. Es ir y quedarse un rato.",Eu vou para casa.,Me voy a casa.,g05,sin revisar,activa
+u025,para|pra|pro,Para quién o para qué,"Igual que en español. Con yo es para mim, y con un verbo detrás, para eu ver.",Esse presente é para você.,Este regalo es para ti.,g05,sin revisar,activa
+u026,para|por,Para o por,"Para mira hacia delante: el destino o el fin. Por mira hacia atrás: la causa, por dónde pasas o cada cuánto.","Eu faço isso por você, para você descansar.","Hago esto por ti, para que descanses.",g05,sin revisar,activa
+u027,por|pelo|pela|pelos|pelas,"La causa, por dónde o cada cuánto","Obrigado por, dar las gracias por algo. Tres veces al día es três vezes por dia.",Obrigado pelo jantar.,Gracias por la cena.,g05,sin revisar,activa
+u028,com,"Con, y lo que en español se tiene","Hambre, sueño, frío o prisa se dicen con estar com.",Eu estou com fome.,Tengo hambre.,g15,sin revisar,activa
+u029,o|os,El y los,"Va con lo que es masculino en portugués, que a veces cambia: o leite, la leche. Delante de un nombre de persona también se pone.",O João quer o leite.,João quiere la leche.,g03,sin revisar,activa
+u030,a|as,"La y las, o la preposición a","Delante de algo femenino es la. En a pé y com a gente también sale. En Brasil no se pone delante de una persona como en español: vejo a Ana, veo a Ana, ahí a es la.",A Ana está na casa da mãe.,Ana está en casa de su madre.,g03,sin revisar,activa
+u031,um|uma,Un y una,Um lleva m al final. También es el número uno.,Eu quero um café e uma água.,Quiero un café y un agua.,g03,sin revisar,activa
+u032,que,Une dos partes de la frase,Igual que en español. Detrás de achar no lleva de: acho que sim.,Eu acho que ela vem.,Creo que viene.,g13,sin revisar,activa
+u033,que,Tener que y para preguntar,"Ter que es tener que. Para preguntar qué, solo, se dice o que. Con un nombre detrás, que.",O que você tem que fazer?,¿Qué tienes que hacer?,g09,sin revisar,activa
+u034,me|te,Va delante del verbo,"En Brasil siempre delante, también al empezar: me liga. Con dos verbos, en medio: vou te ligar.",Eu te ligo amanhã.,Te llamo mañana.,g08,sin revisar,activa
+u035,mim|comigo,Detrás de una preposición,"Para mim, de mim, sem mim. Con com es comigo. Si detrás hay un verbo, va eu: para eu ver.",Você vai comigo?,¿Vienes conmigo?,g08,sin revisar,activa
+u036,você|vocês,Tú y vosotros,"El verbo va como con él y con ellos: você fala, vocês falam. Para decir te, se usa te o você detrás.",Você mora aqui?,¿Vives aquí?,g01,sin revisar,activa
+u037,a gente,"Nosotros, al hablar","Es lo que más se dice. El verbo va en singular, como con ela.",A gente vai para casa.,Nos vamos a casa.,g02,sin revisar,activa
+u038,eu,Casi nunca se quita,"Muchas formas del verbo son iguales, así que se dice más que en español. No suena a insistir.",Eu moro aqui.,Vivo aquí.,g01,sin revisar,activa
+u039,ele|ela|eles|elas,También sirve para cosas y detrás del verbo,"Al hablar, lo vi se dice vi ele. En un texto escrito cambia.",Eu vi ela ontem.,La vi ayer.,g08,sin revisar,activa
+u040,seu|sua|seus|suas,Se entiende como tu,"Para su, de él o de ella, se dice dele o dela detrás. Manda la cosa: seu pai, sua mãe.",A sua namorada é simpática.,Tu novia es maja.,g04,sin revisar,activa
+u041,meu|minha|meus|minhas,"Manda la cosa, no quién habla","Minha con algo femenino, aunque hable un hombre. Se puede poner artículo delante: a minha mãe.",A minha mãe está aqui.,Mi madre está aquí.,g04,sin revisar,activa
+u042,ser,Lo que algo es,"De dónde eres, qué eres, cómo es algo y dónde está un sitio que no se mueve: a praia é ali.",O banheiro é ali.,El baño está allí.,,sin revisar,activa
+u043,estar,Cómo está ahora,"Dónde está alguien, cómo se siente y lo que está haciendo.",Ela está cansada.,Está cansada.,g18,sin revisar,activa
+u044,ficar,"Quedarse, ponerse y estar un sitio",Ficar em casa es quedarse. Ficar triste es ponerse triste. Onde fica es dónde está un sitio.,Onde fica a praia?,¿Dónde está la playa?,,sin revisar,activa
+u045,saber|conhecer,Saber o conhecer,Saber es un dato o saber hacer algo. Conhecer es a una persona o un sitio.,"Eu sei onde é, mas não conheço.","Sé dónde es, pero no lo conozco.",,sin revisar,activa
+u046,poder|conseguir,Poder o conseguir,"Poder es tener permiso o posibilidad. Conseguir es ser capaz, llegar a hacerlo. Para no puedo, no soy capaz, va não consigo.",Eu não consigo abrir a porta.,No puedo abrir la puerta.,,sin revisar,activa
+u047,levar|trazer,Levar o trazer,Levar es de aquí a allí. Trazer es de allí a aquí.,Eu levo o vinho e você traz o pão.,Yo llevo el vino y tú traes el pan.,,sin revisar,activa
+u048,ir|vir,Ir o vir,"Ir es hacia otro sitio y vir, hacia donde estás tú. Voy, cuando te llaman, es já vou.",Você vem? Já vou!,¿Vienes? ¡Ya voy!,g17,sin revisar,activa
+u049,ter,Tener y también hay,Tem es tiene y hay. Hay varias cosas también es tem. Ter que es tener que.,Tem pão em casa?,¿Hay pan en casa?,g14,sin revisar,activa
+u050,gostar,Manda la persona y lleva de,Es al revés que en español: eu gosto de algo. Detrás del de va lo que gusta.,Eu gosto de você.,Me gustas.,g12,sin revisar,activa
+u051,precisar,"Necesitar o tener que, siempre con de","Con un nombre, necesitar: preciso de água. Con un verbo, tener que: preciso sair, y ahí el de se suele quitar.",Eu preciso de ajuda.,Necesito ayuda.,,sin revisar,activa
+u052,achar,"Creer, parecer y encontrar","Con que, creer: acho que sim. Sin que y con una cosa, encontrar: achei a chave.",Eu acho que é aqui.,Creo que es aquí.,g13,sin revisar,activa
+u053,dar,"Dar, y poder hacerse",Dá para es se puede. Não dá es no puede ser.,Dá para ir a pé?,¿Se puede ir andando?,,sin revisar,activa
+u054,pegar,Coger casi todo,"El autobús, un taxi, algo de la mesa o a alguien en su casa. Coger no se usa: allí suena mal.",Eu vou pegar o ônibus.,Voy a coger el autobús.,,sin revisar,activa
+u055,tomar,"Beber, desayunar y ducharse","Tomar café es también desayunar. Tomar banho es ducharse. Tomar sol, tomar el sol.",A gente toma café às oito.,Desayunamos a las ocho.,,sin revisar,activa
+u056,deixar,Dejar algo y dejar hacer,"Deixar algo en un sitio, y deixar alguém fazer, permitir. Deixa eu ver es déjame ver.",Deixa eu ver.,Déjame ver.,,sin revisar,activa
+u057,fazer,"Hacer, y el tiempo que hace de algo",Faz dois anos es hace dos años. Con edad va ter.,Faz dois anos que moro aqui.,Hace dos años que vivo aquí.,,sin revisar,activa
+u058,passar,"Pasar, y también ponerse o planchar","Passar por un sitio, passar o dia, passar mal, encontrarse mal.",Ela passou mal ontem.,Ayer se encontró mal.,,sin revisar,activa
+u059,sair,"Salir, también de un sitio",Lleva de: sair de casa. Salir con alguien es sair com.,Eu saio de casa às oito.,Salgo de casa a las ocho.,,sin revisar,activa
+u060,já,"Ya, y alguna vez","Con el pasado, já es ya. En una pregunta es alguna vez: você já foi? Ya no es não mais.",Você já foi ao Brasil?,¿Has ido alguna vez a Brasil?,g19,sin revisar,activa
+u061,ainda,Todavía,Ainda não es todavía no. Suele ir delante del verbo.,Eu ainda não sei.,Todavía no lo sé.,g07,sin revisar,activa
+u062,mais,Más,"Con i. Sin i, mas es pero. Não… mais es ya no.",Eu não moro mais aqui.,Ya no vivo aquí.,g11,sin revisar,activa
+u063,mas,Pero,"Sin i. Con i, mais es más, aunque suenen casi igual.","Eu quero, mas não posso.","Quiero, pero no puedo.",g11,sin revisar,activa
+u064,tudo,"Todo, solo",Tudo va solo y no cambia: todas las cosas. Con un nombre detrás es todo o toda.,Está tudo bem.,Todo va bien.,,sin revisar,activa
+u065,todo|toda|todos|todas,"Todo, con un nombre detrás","Todo dia es cada día, y o dia todo, el día entero. Solo, sin nombre, es tudo.",Eu trabalho todo dia.,Trabajo todos los días.,,sin revisar,activa
+u066,muito|muita|muitos|muitas,Muy y mucho,"Muy no cambia: muito bonita. Mucho delante de un nombre sí: muita água, muitos amigos.",Ela tem muitos amigos.,Tiene muchos amigos.,g16,sin revisar,activa
+u067,também,También y tampoco,Tampoco es também não.,Eu também não sei.,Yo tampoco lo sé.,g07,sin revisar,activa
+u068,não,"Delante del verbo, y a veces dos veces","Al contestar, no suele salir dos veces: não, não quero. No, sin tilde, es en el.","Não, eu não quero.","No, no quiero.",g07,sin revisar,activa
+u069,bem|bom|boa,Bem o bom,Bem dice cómo se hace algo: falar bem. Bom y boa dicen cómo es algo: um café bom.,A comida é boa e ela cozinha bem.,La comida es buena y cocina bien.,,sin revisar,activa
+u070,até,"Hasta, e incluso","Hasta un sitio o una hora, y para despedirse. También es incluso: até eu sei.",Até amanhã!,¡Hasta mañana!,g05,sin revisar,activa
+u071,aqui|aí|ali|lá,"Aqui, aí, ali o lá","Aqui es donde estoy yo. Aí, donde estás tú. Ali, allí y se ve. Lá, más lejos o no se ve.",Você está aí? Eu estou aqui.,¿Estás ahí? Yo estoy aquí.,,sin revisar,activa
+u072,se,"Si, y el se de los verbos","Si, para una condición: se você quiser. Afirmar es sim. Delante de un verbo es se.","Se você quiser, a gente vai.","Si quieres, vamos.",g11,sin revisar,activa
+u073,quando,Cuando,"Para algo que pasa siempre, el verbo normal. Para algo que aún no ha pasado, otra forma: quando eu chegar.","Quando eu chegar, eu te ligo.","Cuando llegue, te llamo.",g11,sin revisar,activa
+u074,esse|essa|esses|essas,Este y ese,"Al hablar vale para los dos. Para distinguir, esse aqui y esse aí. Con em y de se pega.",Esse aqui é o meu.,Este de aquí es el mío.,g10,sin revisar,activa
+u075,isso,"Eso y esto, sin decir qué cosa",No cambia. También sirve para decir exacto: isso!,O que é isso?,¿Qué es eso?,g10,sin revisar,activa
+u076,porque,Para contestar va junto,"Porque da el motivo. Para preguntar va separado, por que.",Eu não vou porque estou cansado.,No voy porque estoy cansado.,g09,sin revisar,activa
+u077,então,"Entonces, y para arrancar a hablar",Al empezar es como bueno o pues.,"Então, vamos?","Bueno, ¿vamos?",g11,sin revisar,activa
+u078,só,Solo,Va delante de lo que limita. Só que es lo que pasa es que.,Eu só quero água.,Solo quiero agua.,g11,sin revisar,activa
+u079,depois|antes,Llevan de,"Delante de un verbo o de un nombre: depois de comer, antes do jantar.",Eu ligo depois do jantar.,Llamo después de la cena.,g11,sin revisar,activa
+u080,ligar,"Llamar, con para",Ligar para alguém. También es encender: ligar a luz.,Eu vou ligar para a minha mãe.,Voy a llamar a mi madre.,,sin revisar,activa
+u081,chamar,"Llamar a alguien, y llamarse",Para llamar por teléfono va ligar. Me llamo es eu me chamo o meu nome é.,Como você se chama?,¿Cómo te llamas?,,sin revisar,activa
+u082,falar|dizer,Falar o dizer,"Falar es hablar, y al hablar también decir: ela falou que vem. Dizer es decir.",Ela falou que vem amanhã.,Ha dicho que viene mañana.,,sin revisar,activa
+u083,olhar|ver,Olhar o ver,Olhar es mirar y ver es ver. Olha! es ¡mira!,"Olha, eu vi a sua mãe!","¡Mira, he visto a tu madre!",,sin revisar,activa
+u084,voltar,"Volver, y volver a hacer",Voltar para casa es volver a casa. Voltar a fazer es volver a hacerlo.,Eu volto para casa às seis.,Vuelvo a casa a las seis.,,sin revisar,activa
+u085,esperar,Esperar y tener esperanza,"Sin a delante de la persona: espero você, te espero.",Eu te espero aqui.,Te espero aquí.,,sin revisar,activa
+u086,lembrar|esquecer,Llevan de,"Acordarse de es lembrar de, y olvidarse de, esquecer de.",Você lembra de mim?,¿Te acuerdas de mí?,,sin revisar,activa

@@ -1,251 +1,931 @@
-id,elemento,pt,respuesta,es,estado
-h001,g01,___ moro na Espanha.,Eu,Yo vivo en España.,activa
-h002,g01,"Amor, ___ está em casa?",você,"Cariño, ¿estás en casa?",activa
-h003,g01,"Dona Ana, ___ está bem?",a senhora,"Doña Ana, ¿está usted bien?",activa
-h004,g01,"Seu João, ___ é daqui?",o senhor,"Don João, ¿es usted de aquí?",activa
-h005,g01,___ falam espanhol?,Vocês,¿Habláis español?,activa
-h006,g02,A gente ___ aqui. (morar),mora,Vivimos aquí.,activa
-h007,g02,A gente ___ em casa. (estar),está,Estamos en casa.,activa
-h008,g02,___ come arroz e feijão.,A gente,Comemos arroz con alubias.,activa
-h009,g02,O irmão dele mora com ___ gente.,a,Su hermano (de él) vive con nosotros.,activa
-h010,g02,A gente ___ à praia. (ir),vai,Vamos a la playa.,activa
-h011,g03,___ pai dela é simpático.,O,El padre de ella es majo.,activa
-h012,g03,___ porta está aberta.,A,La puerta está abierta.,activa
-h013,g03,Eu tenho ___ pergunta.,uma,Tengo una pregunta.,activa
-h014,g03,___ leite está aqui.,O,La leche está aquí.,activa
-h015,g03,___ pais dela moram aqui.,Os,Los padres de ella viven aquí.,activa
-h016,g04,Eu moro com a ___ mãe. (mi),minha,Vivo con mi madre.,activa
-h017,g04,O ___ pai está no trabalho? (tu),seu,¿Tu padre está en el trabajo?,activa
-h018,g04,A casa ___ é grande. (de ella),dela,Su casa (de ella) es grande.,activa
-h019,g04,O irmão ___ mora aqui. (de él),dele,Su hermano (de él) vive aquí.,activa
-h020,g04,A ___ casa é aqui. (nuestra),nossa,Nuestra casa está aquí.,activa
-h021,g05,Eu sou ___ Espanha. (de + a),da,Soy de España.,activa
-h022,g05,Hoje a gente come ___ casa.,em,Hoy comemos en casa.,activa
-h023,g05,"Um café ___ açúcar, por favor.",sem,"Un café sin azúcar, por favor.",activa
-h024,g05,Eu moro ___ os meus pais.,com,Vivo con mis padres.,activa
-h025,g05,___ amanhã!,Até,¡Hasta mañana!,activa
-h026,g06,A chave está ___ porta. (em + a),na,La llave está en la puerta.,activa
-h027,g06,É o carro ___ meu pai. (de + o),do,Es el coche de mi padre.,activa
-h028,g06,Eu vou ___ mercado. (a + o),ao,Voy al súper.,activa
-h029,g06,A gente passa ___ praça. (por + a),pela,Pasamos por la plaza.,activa
-h030,g06,Ela está ___ trabalho. (em + o),no,Ella está en el trabajo.,activa
-h031,g07,Eu ___ sou daqui.,não,Yo no soy de aquí.,activa
-h032,g07,Não entendo ___.,nada,No entiendo nada.,activa
-h033,g07,___ entende o meu sotaque.,Ninguém,Nadie entiende mi acento.,activa
-h034,g07,Eu também ___.,não,Yo tampoco.,activa
-h035,g07,Não tenho ___ problema.,nenhum,No tengo ningún problema.,activa
-h036,g08,Eu ___ amo. (a ti),te,Te quiero.,activa
-h037,g08,Você ___ ajuda? (a mí),me,¿Me ayudas?,activa
-h038,g08,É um presente para ___. (yo),mim,Es un regalo para mí.,activa
-h039,g08,Você vai ___? (con + yo),comigo,¿Vienes conmigo?,activa
-h040,g08,"Eu ajudo ___. (usted, mujer)",a senhora,La ayudo a usted.,activa
-hv_ser_1,w0003-presente,Eu ___ novo aqui na cidade,sou,Soy nuevo aquí en la ciudad,activa
-hv_ser_2,w0003-presente,Ela ___ a minha namorada,é,Ella es mi novia,activa
-hv_ser_3,w0003-presente,Vocês ___ os pais dela?,são,¿Sois los padres de ella?,activa
-hv_ser_4,w0003-presente,— De onde ___ a sua família? — É da Espanha.,é,— ¿De dónde es tu familia? — Es de España.,activa
-hv_ser_5,w0003-presente,Os seus pais ___ muito simpáticos,são,Tus padres son muy simpáticos,activa
-hv_estar_1,w0007-presente,Eu ___ aqui com os seus pais,estou,Estoy aquí con tus padres,activa
-hv_estar_2,w0007-presente,A sua mãe ___ na cozinha,está,Tu madre está en la cocina,activa
-hv_estar_3,w0007-presente,"— E os seus pais, como ___? — Estão bem.",estão,"— ¿Y tus padres, cómo están? — Están bien.",activa
-hv_estar_4,w0007-presente,A gente ___ na casa dela,está,Estamos en casa de ella,activa
-hv_estar_5,w0003-presente,A padaria ___ do outro lado da rua (ser),é,La panadería está al otro lado de la calle,activa
-hv_ter_1,w0016-presente,Eu não ___ nenhum problema com ele,tenho,No tengo ningún problema con él,activa
-hv_ter_2,w0016-presente,Hoje eu não ___ tempo,tenho,Hoy no tengo tiempo,activa
-hv_ter_3,w0016-presente,"— A senhora ___ alguma pergunta? — Não, nenhuma.",tem,"— ¿Usted tiene alguna pregunta? — No, ninguna.",activa
-hv_ter_4,w0016-presente,Os meus pais ___ uma casa na praia,têm,Mis padres tienen una casa en la playa,activa
-hv_ter_5,w0016-presente,Aqui a gente ___ mais liberdade,tem,Aquí tenemos más libertad,activa
-hv_ir_1,w0008-presente,Eu ___ para casa,vou,Me voy a casa,activa
-hv_ir_2,w0008-presente,"— ___ para casa, amor? — Bora!",Vamos,"— ¿Nos vamos a casa, cariño? — ¡Venga!",activa
-hv_ir_3,w0008-presente,— O senhor ___ com a gente? — Vou.,vai,— ¿Usted viene con nosotros? — Voy.,activa
-hv_ir_4,w0008-presente,A gente ___ à praia amanhã,vai,Mañana vamos a la playa,activa
-hv_ir_5,w0008-presente,Os seus pais ___ com a gente?,vão,¿Tus padres vienen con nosotros?,activa
-hv_falar_1,w0021-presente,"Eu ___ pouco, mas entendo bastante",falo,"Hablo poco, pero entiendo bastante",activa
-hv_falar_2,w0021-presente,Ele ___ com o meu pai,fala,Él habla con mi padre,activa
-hv_falar_3,w0021-presente,— Os seus pais ___ espanhol? — Um pouco.,falam,— ¿Tus padres hablan español? — Un poco.,activa
-hv_falar_4,w0021-presente,A gente ___ todo dia,fala,Hablamos todos los días,activa
-hv_comer_1,w0023-presente,Eu nunca ___ carne de noite,como,Nunca como carne por la noche,activa
-hv_comer_2,w0023-presente,— Onde vocês ___ nos fins de semana? — Na casa dela.,comem,— ¿Dónde coméis los fines de semana? — En casa de ella.,activa
-hv_comer_3,w0023-presente,Hoje a gente ___ em casa,come,Hoy comemos en casa,activa
-hv_comer_4,w0069-presente,Eu ___ um pouco de português (entender),entendo,Entiendo un poco de portugués,activa
-hv_comer_5,w0086-presente,"— Você ___ um bom lugar para comer? — Conheço, sim.",conhece,— ¿Conoces un buen sitio para comer? — Sí.,activa
-hv_abrir_1,w0026-presente,Você ___ a porta para mim?,abre,¿Me abres la puerta?,activa
-hv_abrir_2,w0026-presente,Eu ___ a porta para a senhora,abro,Le abro la puerta a usted,activa
-hv_abrir_3,w0026-presente,Os meus pais ___ a porta,abrem,Mis padres abren la puerta,activa
-hv_abrir_4,w0026-presente,A gente ___ a porta cedo,abre,Abrimos la puerta temprano,activa
-hv_abrir_5,w0026-presente,Vocês ___ amanhã?,abrem,¿Abrís mañana?,activa
-h041,g09,"Você quer água? ___, sim.",Quero,¿Quieres agua? Sí.,activa
-h042,g09,"Você sabe onde é a padaria? ___, sim.",Sei,¿Sabes dónde está la panadería? Sí.,activa
-h043,g09,"Vocês moram aqui? ___, sim. (contestas con «nosotros»: nós)",Moramos,¿Vivís aquí? Sí.,activa
-h044,g09,"___ você não vai hoje? (por qué, dos palabras)",Por que,¿Por qué no vas hoy?,activa
-h045,g09,"Vocês vão com a gente? ___, sim. (contestas con «nosotros»: nós)",Vamos,¿Venís con nosotros? Sí.,activa
-h046,g10,___ casa é do seu pai? (esa),Essa,¿Esa casa es de tu padre?,activa
-h047,g10,___ prédio lá é o hospital. (aquel),Aquele,Aquel edificio de allí es el hospital.,activa
-h048,g10,A gente come ___ bar? (em + esse),nesse,¿Comemos en ese bar?,activa
-h049,g10,Eu gosto ___ música. (de + essa),dessa,Me gusta esa canción.,activa
-h050,g10,"O que é ___? (eso, al hablar)",isso,¿Qué es eso?,activa
-h051,g11,"Eu quero ir, ___ não posso. (pero, una palabra)",mas,"Quiero ir, pero no puedo.",activa
-h052,g11,"Não vou sair ___ está chovendo. (porque, una palabra)",porque,No voy a salir porque está lloviendo.,activa
-h053,g11,"___, vamos para casa? (entonces)",Então,"Entonces, ¿nos vamos a casa?",activa
-h054,g11,"Estou com sono, ___ vou dormir. (por eso, dos palabras)",por isso,"Tengo sueño, por eso me voy a dormir.",activa
-h055,g11,Você quer café ___ água? (o),ou,¿Quieres café o agua?,activa
-h056,g12,Eu gosto ___ falar com você.,de,Me gusta hablar contigo.,activa
-h057,g12,A gente ___ de praia. (gostar),gosta,Nos gusta la playa.,activa
-h058,g12,Eu gosto muito ___ seu irmão. (de + o),do,Me cae muy bien tu hermano.,activa
-h059,g12,Os meus pais ___ de você. (gostar),gostam,A mis padres les caes bien.,activa
-h060,g12,Eu não gosto ___. (de + isso),disso,No me gusta eso.,activa
-h061,g13,Eu ___ que ela está em casa. (achar),acho,Creo que ella está en casa.,activa
-h062,g13,É longe? Acho ___ sim.,que,¿Está lejos? Creo que sí.,activa
-h063,g13,O que você ___? (achar),acha,¿Qué te parece?,activa
-h064,g13,Ele vem hoje? Acho que ___. (no),não,¿Viene hoy? Creo que no.,activa
-h065,g13,Os seus pais ___ que é longe. (achar),acham,Tus padres creen que está lejos.,activa
-h066,g14,"___ muita gente na praia. (hay, al hablar)",Tem,Hay mucha gente en la playa.,activa
-h067,g14,"Não ___ pão em casa. (hay, al hablar)",tem,No hay pan en casa.,activa
-h068,g14,Os meus pais ___ um carro. (ter),têm,Mis padres tienen un coche.,activa
-h069,g14,A senhora ___ filhos? (ter),tem,¿Tiene usted hijos?,activa
-h070,g14,"Aqui ___ muitos bancos. (hay, al hablar)",tem,Aquí hay muchos bancos.,activa
-h071,g15,Eu estou ___ fome.,com,Tengo hambre.,activa
-h072,g15,A criança ___ com sono. (estar),está,El niño tiene sueño.,activa
-h073,g15,Estou com ___ pressa. (mucha),muita,Tengo mucha prisa.,activa
-h074,g15,Estou com ___ calor. (mucho),muito,Tengo mucho calor.,activa
-h075,g15,Vocês ___ com frio? (estar),estão,¿Tenéis frío?,activa
-h076,g16,Ela é ___ bonita. (muy),muito,Ella es muy guapa.,activa
-h077,g16,Hoje tem ___ gente aqui. (mucha),muita,Hoy hay mucha gente aquí.,activa
-h078,g16,Ele tem ___ amigos. (muchos),muitos,Él tiene muchos amigos.,activa
-h079,g16,___ vezes eu como em casa. (muchas),Muitas,Muchas veces como en casa.,activa
-h080,g16,Vocês falam ___. (mucho),muito,Habláis mucho.,activa
-h081,g17,Eu ___ fazer o jantar. (ir),vou,Voy a hacer la cena.,activa
-h082,g17,A gente ___ sair hoje. (ir),vai,Vamos a salir hoy.,activa
-h083,g17,Os seus pais ___ comer aqui? (ir),vão,¿Tus padres van a comer aquí?,activa
-h084,g17,Amanhã eu vou ___ muito. (trabajar),trabalhar,Mañana voy a trabajar mucho.,activa
-h085,g17,"Você vai ligar para ela? ___, sim.",Vou,¿Vas a llamarla? Sí.,activa
-h086,g18,Ela está ___ com a mãe. (falar),falando,Está hablando con su madre.,activa
-h087,g18,A gente está ___. (comer),comendo,Estamos comiendo.,activa
-h088,g18,O meu filho está ___. (dormir),dormindo,Mi hijo está durmiendo.,activa
-h089,g18,Os meus pais ___ vendo um filme. (estar),estão,Mis padres están viendo una peli.,activa
-h090,g18,Eu ___ lendo na cama. (estar),estou,Estoy leyendo en la cama.,activa
-hv036,w0155-presente,"— Quer um café? — ___, sim, obrigado.",Quero,"— ¿Quieres un café? — Sí, gracias.",activa
-hv037,w0155-presente,Os meus pais ___ ver você,querem,Mis padres quieren verte,activa
-hv038,w0155-presente,A gente ___ ir à praia,quer,Queremos ir a la playa,activa
-hv039,w0151-presente,Eu não ___ ir amanhã,posso,Mañana no puedo ir,activa
-hv040,w0151-presente,Vocês ___ esperar um pouco?,podem,¿Podéis esperar un poco?,activa
-hv041,w0154-presente,Eu não ___ o nome dele,sei,No sé su nombre (de él),activa
-hv042,w0154-presente,A sua mãe ___ cozinhar muito bem,sabe,Tu madre sabe cocinar muy bien,activa
-hv043,w0154-presente,Vocês ___ onde é o banco?,sabem,¿Sabéis dónde está el banco?,activa
-hv044,w0154-presente,A gente não ___ falar português,sabe,No sabemos hablar portugués,activa
-hv045,w0154-presente,Os meus pais não ___ onde eu estou,sabem,Mis padres no saben dónde estoy,activa
-hv046,w0153-presente,Hoje eu ___ o jantar,faço,Hoy hago yo la cena,activa
-hv047,w0153-presente,O que você ___ no fim de semana?,faz,¿Qué haces el fin de semana?,activa
-hv048,w0165-presente,Eu sempre ___ pão de queijo,trago,Siempre traigo pan de queso,activa
-hv049,w0156-presente,Como se ___ isso em português?,diz,¿Cómo se dice eso en portugués?,activa
-hv050,w0156-presente,Os meus pais sempre ___ isso,dizem,Mis padres siempre dicen eso,activa
-hv051,w0158-presente,Eu não ___ o ônibus,vejo,No veo el autobús,activa
-hv052,w0158-presente,Vocês ___ o mar daqui?,veem,¿Veis el mar desde aquí?,activa
-hv053,w0163-presente,A sua irmã ___ com a gente?,vem,¿Tu hermana viene con nosotros?,activa
-hv054,w0163-presente,Os seus pais ___ amanhã?,vêm,¿Tus padres vienen mañana?,activa
-hv055,w0163-presente,Eu sempre ___ aqui,venho,Siempre vengo aquí,activa
-hv056,w0162-presente,Amanhã eu ___ uma passada aí,dou,Mañana me paso por ahí,activa
-hv057,w0162-presente,Daqui ___ para ir a pé,dá,Desde aquí se puede ir andando,activa
-hv058,w0162-presente,Os meus sogros ___ muitos conselhos,dão,Mis suegros dan muchos consejos,activa
-hv059,w0166-presente,Eu ___ a mensagem depois,leio,Leo el mensaje luego,activa
-hv060,w0166-presente,O meu pai ___ muito,lê,Mi padre lee mucho,activa
-hv061,w0167-presente,Eu ___ a mesa para o jantar,ponho,Yo pongo la mesa para la cena,activa
-hv062,w0167-presente,O meu tio ___ queijo em tudo,põe,Mi tío le pone queso a todo,activa
-hv063,w0167-presente,Vocês ___ água na mesa?,põem,¿Ponéis agua en la mesa?,activa
-hv064,w0167-presente,A gente ___ a mesa,põe,Ponemos la mesa,activa
-hv065,w0167-presente,Eu não ___ alho na comida,ponho,No le pongo ajo a la comida,activa
-hv066,w0092-presente,Eu sempre ___ peixe frito,peço,Siempre pido pescado frito,activa
-hv067,w0092-presente,Ele ___ um copo de água,pede,Él pide un vaso de agua,activa
-hv068,w0061-presente,Eu não ___ abrir a porta,consigo,No consigo abrir la puerta,activa
-hv069,w0061-presente,Vocês ___ ouvir a música?,conseguem,¿Conseguís oír la música?,activa
-hv070,w0212-presente,Eu sempre ___ o ônibus,perco,Siempre pierdo el autobús,activa
-hv071,w0104-presente,Eu ___ de casa cedo,saio,Salgo de casa temprano,activa
-hv072,w0104-presente,A que horas você ___ do trabalho?,sai,¿A qué hora sales del trabajo?,activa
-hv073,w0104-presente,Os meus irmãos ___ no fim de semana,saem,Mis hermanos salen el fin de semana,activa
-hv074,w0177-presente,A criança ___ muito,cai,El niño se cae mucho,activa
-hv075,w0177-presente,"Quando chove, eu sempre ___ aqui",caio,"Cuando llueve, siempre me caigo aquí",activa
-hv076,w0123-presente,Eu ___ depois do almoço,durmo,Duermo después de comer,activa
-hv077,w0123-presente,As crianças ___ cedo,dormem,Los niños se duermen temprano,activa
-hv078,w0124-presente,"Eu ___ muito, amor",sinto,"Lo siento mucho, cariño",activa
-hv079,w0126-presente,Eu não ___ bem,ouço,No oigo bien,activa
-hv080,w0126-presente,A gente ___ música no carro,ouve,Escuchamos música en el coche,activa
-hv081,w0164-presente,Eu ___ muito de você,gosto,Me gustas mucho,activa
-hv082,w0159-presente,O que você ___ da praia?,acha,¿Qué te parece la playa?,activa
-hv083,w0181-presente,Vocês ___ café?,bebem,¿Bebéis café?,activa
-hv084,w0208-presente,Eu não ___ o nome dela,lembro,No me acuerdo de su nombre (de ella),activa
-hv085,w0132-presente,Os seus pais sempre ___ de você,perguntam,Tus padres siempre preguntan por ti,activa
-hv_falar_5,w0763-presente,Eu ___ com os meus pais (morar),moro,Vivo con mis padres,activa
-h091,g19,Hoje eu ___ com a minha mãe. (falar),falei,Hoy he hablado con mi madre.,activa
-h092,g19,Ela já ___. (comer),comeu,Ya ha comido.,activa
-h093,g19,Vocês ___ a janela? (abrir),abriram,¿Habéis abierto la ventana?,activa
-h094,g19,Ontem eu ___ em casa. (jantar),jantei,Ayer cené en casa.,activa
-h095,g19,Os meus pais ___ um carro. (comprar),compraram,Mis padres se han comprado un coche.,activa
-h096,g19,A gente ___ tudo. (comer),comeu,Nos lo hemos comido todo.,activa
-h097,g20,Ontem a gente ___ para a praia. (ir),foi,Ayer fuimos a la playa.,activa
-h098,g20,O que você ___ ontem? (fazer),fez,¿Qué hiciste ayer?,activa
-h099,g20,Eu não ___ sair. (poder),pude,No pude salir.,activa
-h100,g20,Eles ___ de avião. (vir),vieram,Vinieron en avión.,activa
-h101,g20,Eu ___ que você está aqui. (saber),soube,Me he enterado de que estás aquí.,activa
-h102,g20,Ela me ___ um presente. (dar),deu,Me dio un regalo.,activa
-h103,g21,"Quando eu ___ criança, eu tinha um cachorro. (ser)",era,"Cuando era pequeño, tenía un perro.",activa
-h104,g21,A gente ___ muito naquela época. (falar),falava,Hablábamos mucho en aquella época.,activa
-h105,g21,Eles sempre ___ aqui. (comer),comiam,Siempre comían aquí.,activa
-h106,g21,Eu ___ dormindo quando você ligou. (estar),estava,Estaba durmiendo cuando llamaste.,activa
-h107,g21,"Eu ___ um café, por favor. (querer)",queria,"Quería un café, por favor.",activa
-h108,g21,Os meus avós ___ uma casa na praia. (ter),tinham,Mis abuelos tenían una casa en la playa.,activa
-h109,g22,"Quando eu cheguei, ela já ___ saído.",tinha,"Cuando llegué, ya había salido.",activa
-h110,g22,Eu nunca tinha ___ isso. (ver),visto,Nunca había visto eso.,activa
-h111,g22,Eles já ___ comido.,tinham,Ya habían comido.,activa
-h112,g22,Ela já tinha ___ tudo. (fazer),feito,Ya lo había hecho todo.,activa
-h113,g22,Eu já tinha ___ com ele. (falar),falado,Ya había hablado con él.,activa
-hv086,w0003-pasado,O jantar ___ muito bom,foi,La cena ha estado muy bien,activa
-hv087,w0003-pasado,Vocês ___ muito legais comigo,foram,Fuisteis muy majos conmigo,activa
-hv088,w0008-pasado,Ontem eu ___ no mercado,fui,Ayer fui al mercado,activa
-hv089,w0008-pasado,Os meus amigos já ___ embora,foram,Mis amigos ya se han ido,activa
-hv090,w0007-pasado,Eu ___ no Brasil em julho,estive,Estuve en Brasil en julio,activa
-hv091,w0007-pasado,Ela ___ aqui ontem,esteve,Estuvo aquí ayer,activa
-hv092,w0016-pasado,Eu ___ um problema com a mala,tive,Tuve un problema con la maleta,activa
-hv093,w0016-pasado,A gente não ___ tempo,teve,No tuvimos tiempo,activa
-hv094,w0153-pasado,Eu ___ o café,fiz,He hecho el café,activa
-hv095,w0153-pasado,Ela ___ um bolo para mim,fez,Me hizo una tarta,activa
-hv096,w0153-pasado,O que vocês ___ ontem?,fizeram,¿Qué hicisteis ayer?,activa
-hv097,w0156-pasado,O que ele ___?,disse,¿Qué ha dicho?,activa
-hv098,w0156-pasado,Eles não me ___ nada,disseram,No me dijeron nada,activa
-hv099,w0151-pasado,Ela não ___ vir,pôde,No pudo venir,activa
-hv100,w0155-pasado,Ele não ___ comer,quis,No quiso comer,activa
-hv101,w0154-pasado,"Quando eu ___, eu chorei",soube,"Cuando me enteré, lloré",activa
-hv102,w0165-pasado,Eu ___ um presente para você,trouxe,Te he traído un regalo,activa
-hv103,w0165-pasado,Vocês ___ a água?,trouxeram,¿Habéis traído el agua?,activa
-hv104,w0167-pasado,Eu ___ a chave na mesa,pus,Puse la llave en la mesa,activa
-hv105,w0158-pasado,Você ___ o meu celular?,viu,¿Has visto mi móvil?,activa
-hv106,w0158-pasado,Eu ___ a sua mãe na rua,vi,Vi a tu madre en la calle,activa
-hv107,w0163-pasado,Eu ___ de ônibus,vim,He venido en autobús,activa
-hv108,w0163-pasado,Ela não ___ hoje,veio,Hoy no ha venido,activa
-hv109,w0162-pasado,Eu ___ o dinheiro para ele,dei,Le di el dinero,activa
-hv110,w0162-pasado,Os meus sogros me ___ um livro,deram,Mis suegros me regalaron un libro,activa
-hv111,w0101-pasado,Eu ___ ontem,cheguei,Llegué ayer,activa
-hv112,w0101-pasado,O avião já ___,chegou,El avión ya ha llegado,activa
-hv113,w0164-pasado,Eu ___ muito da comida,gostei,Me ha gustado mucho la comida,activa
-hv114,w0056-pasado,Eu ___ em casa no domingo,fiquei,El domingo me quedé en casa,activa
-hv115,w0149-pasado,Você ___ pão?,comprou,¿Has comprado pan?,activa
-hv116,w0212-pasado,Eu ___ o voo,perdi,He perdido el vuelo,activa
-hv117,w0454-pasado,Eu ___ a chave no hotel,esqueci,Me he olvidado la llave en el hotel,activa
-hv118,w0069-pasado,"Desculpa, eu não ___",entendi,"Perdona, no he entendido",activa
-hv119,w0104-pasado,Ela já ___ do trabalho,saiu,Ya ha salido del trabajo,activa
-hv120,w0123-pasado,Vocês ___ bem?,dormiram,¿Habéis dormido bien?,activa
-hv121,w0125-pasado,Eu já ___ a conta,paguei,Ya he pagado la cuenta,activa
-hv122,w0076-pasado,Eu não ___ o hotel,encontrei,No he encontrado el hotel,activa
-hv123,w0316-pasado,O filme já ___,começou,La película ya ha empezado,activa
-hv124,w0785-pasado,Ontem ___ muito,choveu,Ayer llovió mucho,activa
-hv125,w0086-pasado,Eu ___ a Ana na praia,conheci,Conocí a Ana en la playa,activa
-hv126,w0003-imperfecto,A minha avó ___ muito bonita,era,Mi abuela era muy guapa,activa
-hv127,w0007-imperfecto,Eu ___ com fome,estava,Tenía hambre,activa
-hv128,w0016-imperfecto,A gente ___ um gato,tinha,Teníamos un gato,activa
-hv129,w0008-imperfecto,Eu sempre ___ a pé,ia,Siempre iba a pie,activa
-hv130,w0163-imperfecto,Eles ___ aqui todo domingo,vinham,Venían aquí todos los domingos,activa
-hv131,w0021-imperfecto,Ele ___ muito rápido,falava,Hablaba muy rápido,activa
-hv132,w0763-imperfecto,Eu ___ com os meus pais,morava,Vivía con mis padres,activa
-hv133,w0164-imperfecto,Ela ___ de dançar,gostava,Le gustaba bailar,activa
-hv134,w0154-imperfecto,Eu não ___,sabia,No lo sabía,activa
-hv135,w0155-imperfecto,O que você ___ me dizer?,queria,¿Qué querías decirme?,activa
-hv136,w0138-imperfecto,Os meus avós ___ muito,trabalhavam,Mis abuelos trabajaban mucho,activa
-hv137,w0153-imperfecto,O que você ___ antes?,fazia,¿Qué hacías antes?,activa
+id,elemento,pt,respuesta,es,tambien,porque,estado
+h001,g01,___ moro na Espanha.,Eu,Yo vivo en España.,,"Eu es yo. En portugués se dice casi siempre, porque muchas formas del verbo son iguales y sin eu no se sabría quién.",activa
+h002,g01,"Amor, ___ está em casa?",você,"Cariño, ¿estás en casa?",,"Você es tú. Aunque sea tú, el verbo va como con él: você fala, você está.",activa
+h003,g01,"Dona Ana, ___ está bem?",a senhora,"Doña Ana, ¿está usted bien?",,A una mujer mayor o a quien tratas de usted se le dice a senhora. El verbo va como con ella.,activa
+h004,g01,"Seu João, ___ é daqui?",o senhor,"Don João, ¿es usted de aquí?",,A un hombre a quien tratas de usted se le dice o senhor. El verbo va como con él.,activa
+h005,g01,___ falam espanhol?,Vocês,¿Habláis español?,,Vocês es vosotros y también ustedes. El verbo va como con ellos: vocês falam.,activa
+h006,g02,A gente ___ aqui. (morar),mora,Vivimos aquí.,,"A gente quiere decir nosotros, pero el verbo va en singular, como con ela: a gente vai, nunca «a gente vamos».",activa
+h007,g02,A gente ___ em casa. (estar),está,Estamos en casa.,tá,"A gente quiere decir nosotros, pero el verbo va en singular, como con ela: a gente vai, nunca «a gente vamos».",activa
+h008,g02,___ come arroz e feijão.,A gente,Comemos arroz con alubias.,,"Nosotros, al hablar, es a gente. El a no se quita: gente sola es otra cosa, para llamar a varios.",activa
+h009,g02,O irmão dele mora com ___ gente.,a,Su hermano (de él) vive con nosotros.,,"Nosotros, al hablar, es a gente. El a no se quita: gente sola es otra cosa, para llamar a varios.",activa
+h010,g02,A gente ___ à praia. (ir),vai,Vamos a la playa.,,"A gente quiere decir nosotros, pero el verbo va en singular, como con ela: a gente vai, nunca «a gente vamos».",activa
+h011,g03,___ pai dela é simpático.,O,El padre de ella es majo.,,O es el. Va con palabras masculinas en portugués.,activa
+h012,g03,___ porta está aberta.,A,La puerta está abierta.,,A es la. Va con palabras femeninas en portugués.,activa
+h013,g03,Eu tenho ___ pergunta.,uma,Tengo una pregunta.,,Uma es una.,activa
+h014,g03,___ leite está aqui.,O,La leche está aquí.,,"Leite es masculino en portugués, al revés que en español: o leite, la leche.",activa
+h015,g03,___ pais dela moram aqui.,Os,Los padres de ella viven aquí.,,"Os es los. Detrás, el nombre también va en plural.",activa
+h016,g04,Eu moro com a ___ mãe. (mi),minha,Vivo con mi madre.,,"Mi es meu con algo masculino y minha con algo femenino. Manda la cosa, no quién habla.",activa
+h017,g04,O ___ pai está no trabalho? (tu),seu,¿Tu padre está en el trabajo?,teu,"Seu y sua son tu, de você. Manda la cosa: seu pai, sua mãe.",activa
+h018,g04,A casa ___ é grande. (de ella),dela,Su casa (de ella) es grande.,,"Su, de ella, es dela y va detrás: a namorada dela, la novia de ella. Si dices «a sua namorada», se entiende «tu novia».",activa
+h019,g04,O irmão ___ mora aqui. (de él),dele,Su hermano (de él) vive aquí.,,"Su, de él, es dele y va detrás: o carro dele, el coche de él. Si dices «o seu carro», se entiende «tu coche».",activa
+h020,g04,A ___ casa é aqui. (nuestra),nossa,Nuestra casa está aquí.,,Nuestro es nosso con algo masculino y nossa con algo femenino.,activa
+h021,g05,Eu sou ___ Espanha. (de + a),da,Soy de España.,,"De dice de dónde es, de quién es o de qué está hecho algo.",activa
+h022,g05,Hoje a gente come ___ casa.,em,Hoy comemos en casa.,,"Em dice dónde está algo o cuándo pasa. En casa, la tuya, es em casa, sin artículo.",activa
+h023,g05,"Um café ___ açúcar, por favor.",sem,"Un café sin azúcar, por favor.",,Sem es sin.,activa
+h024,g05,Eu moro ___ os meus pais.,com,Vivo con mis padres.,,"Com es con. Cuidado con comigo, conmigo, que va junto.",activa
+h025,g05,___ amanhã!,Até,¡Hasta mañana!,,"Até es hasta: até amanhã, até às dez. También sirve para despedirse.",activa
+h026,g06,A chave está ___ porta. (em + a),na,La llave está en la puerta.,,"Na es em + a. Em dice dónde está algo, y a es el artículo del nombre que viene detrás.",activa
+h027,g06,É o carro ___ meu pai. (de + o),do,Es el coche de mi padre.,,"Do es de + o. De dice de quién es o de dónde, y o es el artículo del nombre que viene detrás.",activa
+h028,g06,Eu vou ___ mercado. (a + o),ao,Voy al súper.,,Ao es a + o. Con ir dice a dónde vas. Al hablar oirás también no: vou no mercado.,activa
+h029,g06,A gente passa ___ praça. (por + a),pela,Pasamos por la plaza.,,Pelo es por + o y pela es por + a. Dicen por dónde pasas o por qué motivo.,activa
+h030,g06,Ela está ___ trabalho. (em + o),no,Ella está en el trabajo.,,"No es em + o. Em dice dónde está algo, y o es el artículo del nombre que viene detrás.",activa
+h031,g07,Eu ___ sou daqui.,não,Yo no soy de aquí.,,"Não va siempre delante del verbo. No, sin tilde de nariz, es otra palabra: en el.",activa
+h032,g07,Não entendo ___.,nada,No entiendo nada.,,"Nada va detrás del verbo, y entonces hace falta não delante, igual que en español.",activa
+h033,g07,___ entende o meu sotaque.,Ninguém,Nadie entiende mi acento.,,"Ninguém es nadie. Si va delante del verbo, sobra não. Si va detrás, hace falta.",activa
+h034,g07,Eu também ___.,não,Yo tampoco.,,"Tampoco no existe en portugués. Se dice também não: yo tampoco, eu também não.",activa
+h035,g07,Não tenho ___ problema.,nenhum,No tengo ningún problema.,,"Ningún es nenhum, y ninguna, nenhuma. Lleva não delante del verbo.",activa
+h036,g08,Eu ___ amo. (a ti),te,Te quiero.,,"Te es a ti, y va delante del verbo. Se usa aunque a la persona la trates de você: eu te ligo.",activa
+h037,g08,Você ___ ajuda? (a mí),me,¿Me ayudas?,,"Me es a mí, y en Brasil va delante del verbo: ela me ama. Detrás, «ama-me», suena a Portugal.",activa
+h038,g08,É um presente para ___. (yo),mim,Es un regalo para mí.,,"Detrás de para, de, sem o sobre va mim, y no eu ni me: para mim, sem mim.",activa
+h039,g08,Você vai ___? (con + yo),comigo,¿Vienes conmigo?,,Conmigo es comigo. Com mim no existe.,activa
+h040,g08,"Eu ajudo ___. (usted, mujer)",a senhora,La ayudo a usted.,,A quien tratas de usted se le pone detrás del verbo: ajudo a senhora. No uses te.,activa
+hv_ser_1,w0003-presente,Eu ___ novo aqui na cidade,sou,Soy nuevo aquí en la ciudad,,,activa
+hv_ser_2,w0003-presente,Ela ___ a minha namorada,é,Ella es mi novia,,,activa
+hv_ser_3,w0003-presente,Vocês ___ os pais dela?,são,¿Sois los padres de ella?,,,activa
+hv_ser_4,w0003-presente,— De onde ___ a sua família? — É da Espanha.,é,— ¿De dónde es tu familia? — Es de España.,,,activa
+hv_ser_5,w0003-presente,Os seus pais ___ muito simpáticos,são,Tus padres son muy simpáticos,,,activa
+hv_estar_1,w0007-presente,Eu ___ aqui com os seus pais,estou,Estoy aquí con tus padres,,,activa
+hv_estar_2,w0007-presente,A sua mãe ___ na cozinha,está,Tu madre está en la cocina,,,activa
+hv_estar_3,w0007-presente,"— E os seus pais, como ___? — Estão bem.",estão,"— ¿Y tus padres, cómo están? — Están bien.",,,activa
+hv_estar_4,w0007-presente,A gente ___ na casa dela,está,Estamos en casa de ella,,,activa
+hv_estar_5,w0003-presente,A padaria ___ do outro lado da rua (ser),é,La panadería está al otro lado de la calle,,,activa
+hv_ter_1,w0016-presente,Eu não ___ nenhum problema com ele,tenho,No tengo ningún problema con él,,,activa
+hv_ter_2,w0016-presente,Hoje eu não ___ tempo,tenho,Hoy no tengo tiempo,,,activa
+hv_ter_3,w0016-presente,"— A senhora ___ alguma pergunta? — Não, nenhuma.",tem,"— ¿Usted tiene alguna pregunta? — No, ninguna.",,,activa
+hv_ter_4,w0016-presente,Os meus pais ___ uma casa na praia,têm,Mis padres tienen una casa en la playa,,,activa
+hv_ter_5,w0016-presente,Aqui a gente ___ mais liberdade,tem,Aquí tenemos más libertad,,,activa
+hv_ir_1,w0008-presente,Eu ___ para casa,vou,Me voy a casa,,,activa
+hv_ir_2,w0008-presente,"— ___ para casa, amor? — Bora!",Vamos,"— ¿Nos vamos a casa, cariño? — ¡Venga!",,,activa
+hv_ir_3,w0008-presente,— O senhor ___ com a gente? — Vou.,vai,— ¿Usted viene con nosotros? — Voy.,,,activa
+hv_ir_4,w0008-presente,A gente ___ à praia amanhã,vai,Mañana vamos a la playa,,,activa
+hv_ir_5,w0008-presente,Os seus pais ___ com a gente?,vão,¿Tus padres vienen con nosotros?,,,activa
+hv_falar_1,w0021-presente,"Eu ___ pouco, mas entendo bastante",falo,"Hablo poco, pero entiendo bastante",,,activa
+hv_falar_2,w0021-presente,Ele ___ com o meu pai,fala,Él habla con mi padre,,,activa
+hv_falar_3,w0021-presente,— Os seus pais ___ espanhol? — Um pouco.,falam,— ¿Tus padres hablan español? — Un poco.,,,activa
+hv_falar_4,w0021-presente,A gente ___ todo dia,fala,Hablamos todos los días,,,activa
+hv_comer_1,w0023-presente,Eu nunca ___ carne de noite,como,Nunca como carne por la noche,,,activa
+hv_comer_2,w0023-presente,— Onde vocês ___ nos fins de semana? — Na casa dela.,comem,— ¿Dónde coméis los fines de semana? — En casa de ella.,,,activa
+hv_comer_3,w0023-presente,Hoje a gente ___ em casa,come,Hoy comemos en casa,,,activa
+hv_comer_4,w0069-presente,Eu ___ um pouco de português (entender),entendo,Entiendo un poco de portugués,,,activa
+hv_comer_5,w0086-presente,"— Você ___ um bom lugar para comer? — Conheço, sim.",conhece,— ¿Conoces un buen sitio para comer? — Sí.,,,activa
+hv_abrir_1,w0026-presente,Você ___ a porta para mim?,abre,¿Me abres la puerta?,,,activa
+hv_abrir_2,w0026-presente,Eu ___ a porta para a senhora,abro,Le abro la puerta a usted,,,activa
+hv_abrir_3,w0026-presente,Os meus pais ___ a porta,abrem,Mis padres abren la puerta,,,activa
+hv_abrir_4,w0026-presente,A gente ___ a porta cedo,abre,Abrimos la puerta temprano,,,activa
+hv_abrir_5,w0026-presente,Vocês ___ amanhã?,abrem,¿Abrís mañana?,,,activa
+h041,g09,"Você quer água? ___, sim.",Quero,¿Quieres agua? Sí.,,"Te preguntan con você y contestas por ti, así que el verbo va con eu: gosta, gosto.",activa
+h042,g09,"Você sabe onde é a padaria? ___, sim.",Sei,¿Sabes dónde está la panadería? Sí.,,"Te preguntan con você y contestas por ti, así que el verbo va con eu: gosta, gosto.",activa
+h043,g09,"Vocês moram aqui? ___, sim. (contestas con «nosotros»: nós)",Moramos,¿Vivís aquí? Sí.,,"Para decir que sí se repite el verbo de la pregunta, puesto en quien contesta. Sim solo suena seco.",activa
+h044,g09,"___ você não vai hoje? (por qué, dos palabras)",Por que,¿Por qué no vas hoy?,,"Al preguntar, por que va separado. Al contestar, porque va junto.",activa
+h045,g09,"Vocês vão com a gente? ___, sim. (contestas con «nosotros»: nós)",Vamos,¿Venís con nosotros? Sí.,,"Para decir que sí se repite el verbo de la pregunta, puesto en quien contesta. Sim solo suena seco.",activa
+h046,g10,___ casa é do seu pai? (esa),Essa,¿Esa casa es de tu padre?,,"Al hablar, esse vale para este y para ese. Concuerda: esse carro, essa casa, esses, essas.",activa
+h047,g10,___ prédio lá é o hospital. (aquel),Aquele,Aquel edificio de allí es el hospital.,,"Aquele es aquel: algo lejos de los dos. Concuerda: aquela, aqueles, aquelas.",activa
+h048,g10,A gente come ___ bar? (em + esse),nesse,¿Comemos en ese bar?,,"Em + esse es nesse, y em + aquele es naquele. Se pegan siempre, porque em dice dónde.",activa
+h049,g10,Eu gosto ___ música. (de + essa),dessa,Me gusta esa canción.,,"De + esse es desse, de + isso es disso y de + aquele es daquele. Se pegan siempre.",activa
+h050,g10,"O que é ___? (eso, al hablar)",isso,¿Qué es eso?,,"Isso es eso o esto, sin decir el nombre de la cosa. No cambia nunca.",activa
+h051,g11,"Eu quero ir, ___ não posso. (pero, una palabra)",mas,"Quiero ir, pero no puedo.",,"Mas es pero. Con i, mais, es más, aunque al hablar suenen casi igual.",activa
+h052,g11,"Não vou sair ___ está chovendo. (porque, una palabra)",porque,No voy a salir porque está lloviendo.,,"Porque, junto, da el motivo. Separado, por que, es para preguntar.",activa
+h053,g11,"___, vamos para casa? (entonces)",Então,"Entonces, ¿nos vamos a casa?",,"Então es entonces, y sirve también para arrancar a hablar: então, vamos?",activa
+h054,g11,"Estou com sono, ___ vou dormir. (por eso, dos palabras)",por isso,"Tengo sueño, por eso me voy a dormir.",,"Por isso es por eso. Lo de antes es el motivo y lo de después, lo que pasa.",activa
+h055,g11,Você quer café ___ água? (o),ou,¿Quieres café o agua?,,"Ou es o. No cambia nunca, tampoco delante de otra o.",activa
+h056,g12,Eu gosto ___ falar com você.,de,Me gusta hablar contigo.,,"Gostar pide siempre de delante de lo que gusta. Es como «gustar de», y no se puede quitar.",activa
+h057,g12,A gente ___ de praia. (gostar),gosta,Nos gusta la playa.,,"En portugués quien manda es la persona: eu gosto, ela gosta. Es al revés que en español, donde manda la cosa.",activa
+h058,g12,Eu gosto muito ___ seu irmão. (de + o),do,Me cae muy bien tu hermano.,,"De + el artículo se pega: gosto do café, gosto da praia. Es algo concreto, con su artículo.",activa
+h059,g12,Os meus pais ___ de você. (gostar),gostam,A mis padres les caes bien.,,"En portugués quien manda es la persona: eu gosto, ela gosta. Es al revés que en español, donde manda la cosa.",activa
+h060,g12,Eu não gosto ___. (de + isso),disso,No me gusta eso.,,"De + esse se pega: gosto desse, gosto dessa. De + isso es disso.",activa
+h061,g13,Eu ___ que ela está em casa. (achar),acho,Creo que ella está en casa.,,"Achar va con quien opina: eu acho, você acha, eles acham.",activa
+h062,g13,É longe? Acho ___ sim.,que,¿Está lejos? Creo que sí.,,"Detrás de achar va que, sin de: acho que é bom. Nunca «acho de que».",activa
+h063,g13,O que você ___? (achar),acha,¿Qué te parece?,,"Achar va con quien opina: eu acho, você acha, eles acham.",activa
+h064,g13,Ele vem hoje? Acho que ___. (no),não,¿Viene hoy? Creo que no.,,"Creo que sí es acho que sim, y creo que no, acho que não.",activa
+h065,g13,Os seus pais ___ que é longe. (achar),acham,Tus padres creen que está lejos.,,"Achar va con quien opina: eu acho, você acha, eles acham.",activa
+h066,g14,"___ muita gente na praia. (hay, al hablar)",Tem,Hay mucha gente en la playa.,há,"Tem es hay, y no cambia aunque sean varias cosas: tem muitas pessoas.",activa
+h067,g14,"Não ___ pão em casa. (hay, al hablar)",tem,No hay pan en casa.,há,Para decir que no hay algo: não tem. Sin nada más.,activa
+h068,g14,Os meus pais ___ um carro. (ter),têm,Mis padres tienen un coche.,,"Têm, con sombrerito, es el plural: eles têm. Suena igual que tem.",activa
+h069,g14,A senhora ___ filhos? (ter),tem,¿Tiene usted hijos?,,"Ter es tener. Va con la persona: eu tenho, ela tem, eles têm.",activa
+h070,g14,"Aqui ___ muitos bancos. (hay, al hablar)",tem,Aquí hay muchos bancos.,há,"Tem es hay, y no cambia aunque sean varias cosas: tem muitas pessoas.",activa
+h071,g15,Eu estou ___ fome.,com,Tengo hambre.,,"Lo que en español se tiene, en portugués se está con ello: estou com fome. El com no se quita.",activa
+h072,g15,A criança ___ com sono. (estar),está,El niño tiene sueño.,tá,"El verbo es estar y va con la persona: eu estou, ela está, eles estão.",activa
+h073,g15,Estou com ___ pressa. (mucha),muita,Tengo mucha prisa.,,"Fome, sede, pressa, vontade y raiva son femeninas: muita. Sono, frio, calor y medo, masculinas: muito.",activa
+h074,g15,Estou com ___ calor. (mucho),muito,Tengo mucho calor.,,"Fome, sede, pressa, vontade y raiva son femeninas: muita. Sono, frio, calor y medo, masculinas: muito.",activa
+h075,g15,Vocês ___ com frio? (estar),estão,¿Tenéis frío?,tão,"El verbo es estar y va con la persona: eu estou, ela está, eles estão.",activa
+h076,g16,Ela é ___ bonita. (muy),muito,Ella es muy guapa.,,"Delante de una cualidad, muito es muy y no cambia nunca: muito bonita, muito caros.",activa
+h077,g16,Hoje tem ___ gente aqui. (mucha),muita,Hoy hay mucha gente aquí.,,"Delante de un nombre femenino es muita, y en plural, muitas.",activa
+h078,g16,Ele tem ___ amigos. (muchos),muitos,Él tiene muchos amigos.,,"Delante de un nombre masculino es muito, y en plural, muitos.",activa
+h079,g16,___ vezes eu como em casa. (muchas),Muitas,Muchas veces como en casa.,,"Delante de un nombre femenino es muita, y en plural, muitas.",activa
+h080,g16,Vocês falam ___. (mucho),muito,Habláis mucho.,,"Detrás de un verbo, muito es mucho y no cambia: falam muito.",activa
+h081,g17,Eu ___ fazer o jantar. (ir),vou,Voy a hacer la cena.,,"Para lo que vas a hacer: ir en presente y el otro verbo sin cambiar. Eu vou, ela vai, eles vão.",activa
+h082,g17,A gente ___ sair hoje. (ir),vai,Vamos a salir hoy.,,"Para lo que vas a hacer: ir en presente y el otro verbo sin cambiar. Eu vou, ela vai, eles vão.",activa
+h083,g17,Os seus pais ___ comer aqui? (ir),vão,¿Tus padres van a comer aquí?,,"Para lo que vas a hacer: ir en presente y el otro verbo sin cambiar. Eu vou, ela vai, eles vão.",activa
+h084,g17,Amanhã eu vou ___ muito. (trabajar),trabalhar,Mañana voy a trabajar mucho.,,"El segundo verbo va sin cambiar, tal como sale en el diccionario.",activa
+h085,g17,"Você vai ligar para ela? ___, sim.",Vou,¿Vas a llamarla? Sí.,,Se contesta solo con el primer verbo: Vai sair? Vou.,activa
+h086,g18,Ela está ___ com a mãe. (falar),falando,Está hablando con su madre.,,"Los verbos en -ar cambian la r por ndo: falar, falando.",activa
+h087,g18,A gente está ___. (comer),comendo,Estamos comiendo.,,"Los verbos en -er cambian la r por ndo: comer, comendo. Sin el «ie» del español.",activa
+h088,g18,O meu filho está ___. (dormir),dormindo,Mi hijo está durmiendo.,,"Los verbos en -ir cambian la r por ndo: dormir, dormindo. Tampoco cambian la vocal de dentro.",activa
+h089,g18,Os meus pais ___ vendo um filme. (estar),estão,Mis padres están viendo una peli.,tão,Lo que cambia con la persona es estar. La parte en -ndo no cambia nunca.,activa
+h090,g18,Eu ___ lendo na cama. (estar),estou,Estoy leyendo en la cama.,tô,Lo que cambia con la persona es estar. La parte en -ndo no cambia nunca.,activa
+hv036,w0155-presente,"— Quer um café? — ___, sim, obrigado.",Quero,"— ¿Quieres un café? — Sí, gracias.",,,activa
+hv037,w0155-presente,Os meus pais ___ ver você,querem,Mis padres quieren verte,,,activa
+hv038,w0155-presente,A gente ___ ir à praia,quer,Queremos ir a la playa,,,activa
+hv039,w0151-presente,Eu não ___ ir amanhã,posso,Mañana no puedo ir,,,activa
+hv040,w0151-presente,Vocês ___ esperar um pouco?,podem,¿Podéis esperar un poco?,,,activa
+hv041,w0154-presente,Eu não ___ o nome dele,sei,No sé su nombre (de él),,,activa
+hv042,w0154-presente,A sua mãe ___ cozinhar muito bem,sabe,Tu madre sabe cocinar muy bien,,,activa
+hv043,w0154-presente,Vocês ___ onde é o banco?,sabem,¿Sabéis dónde está el banco?,,,activa
+hv044,w0154-presente,A gente não ___ falar português,sabe,No sabemos hablar portugués,,,activa
+hv045,w0154-presente,Os meus pais não ___ onde eu estou,sabem,Mis padres no saben dónde estoy,,,activa
+hv046,w0153-presente,Hoje eu ___ o jantar,faço,Hoy hago yo la cena,,,activa
+hv047,w0153-presente,O que você ___ no fim de semana?,faz,¿Qué haces el fin de semana?,,,activa
+hv048,w0165-presente,Eu sempre ___ pão de queijo,trago,Siempre traigo pan de queso,,,activa
+hv049,w0156-presente,Como se ___ isso em português?,diz,¿Cómo se dice eso en portugués?,,,activa
+hv050,w0156-presente,Os meus pais sempre ___ isso,dizem,Mis padres siempre dicen eso,,,activa
+hv051,w0158-presente,Eu não ___ o ônibus,vejo,No veo el autobús,,,activa
+hv052,w0158-presente,Vocês ___ o mar daqui?,veem,¿Veis el mar desde aquí?,,,activa
+hv053,w0163-presente,A sua irmã ___ com a gente?,vem,¿Tu hermana viene con nosotros?,,,activa
+hv054,w0163-presente,Os seus pais ___ amanhã?,vêm,¿Tus padres vienen mañana?,,,activa
+hv055,w0163-presente,Eu sempre ___ aqui,venho,Siempre vengo aquí,,,activa
+hv056,w0162-presente,Amanhã eu ___ uma passada aí,dou,Mañana me paso por ahí,,,activa
+hv057,w0162-presente,Daqui ___ para ir a pé,dá,Desde aquí se puede ir andando,,,activa
+hv058,w0162-presente,Os meus sogros ___ muitos conselhos,dão,Mis suegros dan muchos consejos,,,activa
+hv059,w0166-presente,Eu ___ a mensagem depois,leio,Leo el mensaje luego,,,activa
+hv060,w0166-presente,O meu pai ___ muito,lê,Mi padre lee mucho,,,activa
+hv061,w0167-presente,Eu ___ a mesa para o jantar,ponho,Yo pongo la mesa para la cena,,,activa
+hv062,w0167-presente,O meu tio ___ queijo em tudo,põe,Mi tío le pone queso a todo,,,activa
+hv063,w0167-presente,Vocês ___ água na mesa?,põem,¿Ponéis agua en la mesa?,,,activa
+hv064,w0167-presente,A gente ___ a mesa,põe,Ponemos la mesa,,,activa
+hv065,w0167-presente,Eu não ___ alho na comida,ponho,No le pongo ajo a la comida,,,activa
+hv066,w0092-presente,Eu sempre ___ peixe frito,peço,Siempre pido pescado frito,,,activa
+hv067,w0092-presente,Ele ___ um copo de água,pede,Él pide un vaso de agua,,,activa
+hv068,w0061-presente,Eu não ___ abrir a porta,consigo,No consigo abrir la puerta,,,activa
+hv069,w0061-presente,Vocês ___ ouvir a música?,conseguem,¿Conseguís oír la música?,,,activa
+hv070,w0212-presente,Eu sempre ___ o ônibus,perco,Siempre pierdo el autobús,,,activa
+hv071,w0104-presente,Eu ___ de casa cedo,saio,Salgo de casa temprano,,,activa
+hv072,w0104-presente,A que horas você ___ do trabalho?,sai,¿A qué hora sales del trabajo?,,,activa
+hv073,w0104-presente,Os meus irmãos ___ no fim de semana,saem,Mis hermanos salen el fin de semana,,,activa
+hv074,w0177-presente,A criança ___ muito,cai,El niño se cae mucho,,,activa
+hv075,w0177-presente,"Quando chove, eu sempre ___ aqui",caio,"Cuando llueve, siempre me caigo aquí",,,activa
+hv076,w0123-presente,Eu ___ depois do almoço,durmo,Duermo después de comer,,,activa
+hv077,w0123-presente,As crianças ___ cedo,dormem,Los niños se duermen temprano,,,activa
+hv078,w0124-presente,"Eu ___ muito, amor",sinto,"Lo siento mucho, cariño",,,activa
+hv079,w0126-presente,Eu não ___ bem,ouço,No oigo bien,,,activa
+hv080,w0126-presente,A gente ___ música no carro,ouve,Escuchamos música en el coche,,,activa
+hv081,w0164-presente,Eu ___ muito de você,gosto,Me gustas mucho,,,activa
+hv082,w0159-presente,O que você ___ da praia?,acha,¿Qué te parece la playa?,,,activa
+hv083,w0181-presente,Vocês ___ café?,bebem,¿Bebéis café?,,,activa
+hv084,w0208-presente,Eu não ___ o nome dela,lembro,No me acuerdo de su nombre (de ella),,,activa
+hv085,w0132-presente,Os seus pais sempre ___ de você,perguntam,Tus padres siempre preguntan por ti,,,activa
+hv_falar_5,w0763-presente,Eu ___ com os meus pais (morar),moro,Vivo con mis padres,,,activa
+h091,g19,Hoje eu ___ com a minha mãe. (falar),falei,Hoy he hablado con mi madre.,,"Con eu, los verbos en -ar acaban en -ei: falei, comprei.",activa
+h092,g19,Ela já ___. (comer),comeu,Ya ha comido.,,"Con você, ele, ela y a gente, los verbos en -er acaban en -eu y los en -ir, en -iu: comeu, abriu.",activa
+h093,g19,Vocês ___ a janela? (abrir),abriram,¿Habéis abierto la ventana?,,"Con vocês, eles y elas, la forma acaba en -ram: falaram, comeram, abriram.",activa
+h094,g19,Ontem eu ___ em casa. (jantar),jantei,Ayer cené en casa.,,"Con eu, los verbos en -ar acaban en -ei: falei, comprei.",activa
+h095,g19,Os meus pais ___ um carro. (comprar),compraram,Mis padres se han comprado un coche.,,"Con vocês, eles y elas, la forma acaba en -ram: falaram, comeram, abriram.",activa
+h096,g19,A gente ___ tudo. (comer),comeu,Nos lo hemos comido todo.,,"Con você, ele, ela y a gente, los verbos en -er acaban en -eu y los en -ir, en -iu: comeu, abriu.",activa
+h097,g20,Ontem a gente ___ para a praia. (ir),foi,Ayer fuimos a la playa.,,"Foi es de ser y de ir a la vez: fue. Con eu es fui y con eles, foram. Se sabe por la frase.",activa
+h098,g20,O que você ___ ontem? (fazer),fez,¿Qué hiciste ayer?,,"Fazer en pasado: eu fiz, ele fez, eles fizeram. Sin o al final.",activa
+h099,g20,Eu não ___ sair. (poder),pude,No pude salir.,,"Poder en pasado: eu pude, ele pôde, con sombrerito, eles puderam.",activa
+h100,g20,Eles ___ de avião. (vir),vieram,Vinieron en avión.,,"Vir en pasado: eu vim, ele veio, eles vieram. No lo mezcles con ver.",activa
+h101,g20,Eu ___ que você está aqui. (saber),soube,Me he enterado de que estás aquí.,,"Saber en pasado, soube, suele ser enterarse.",activa
+h102,g20,Ela me ___ um presente. (dar),deu,Me dio un regalo.,,"Dar en pasado: eu dei, ele deu, eles deram.",activa
+h103,g21,"Quando eu ___ criança, eu tinha um cachorro. (ser)",era,"Cuando era pequeño, tenía un perro.",,"Este pasado dice cómo eran las cosas o lo que se hacía siempre. Hablaba, no hablé.",activa
+h104,g21,A gente ___ muito naquela época. (falar),falava,Hablábamos mucho en aquella época.,,"Este pasado dice cómo eran las cosas o lo que se hacía siempre. Hablaba, no hablé.",activa
+h105,g21,Eles sempre ___ aqui. (comer),comiam,Siempre comían aquí.,,"Este pasado dice cómo eran las cosas o lo que se hacía siempre. Hablaba, no hablé.",activa
+h106,g21,Eu ___ dormindo quando você ligou. (estar),estava,Estaba durmiendo cuando llamaste.,,Con estava y -ndo se dice lo que estaba pasando cuando ocurrió otra cosa.,activa
+h107,g21,"Eu ___ um café, por favor. (querer)",queria,"Quería un café, por favor.",,"Queria es quería, y sirve para pedir con educación.",activa
+h108,g21,Os meus avós ___ uma casa na praia. (ter),tinham,Mis abuelos tenían una casa en la playa.,,"Este pasado dice cómo eran las cosas o lo que se hacía siempre. Hablaba, no hablé.",activa
+h109,g22,"Quando eu cheguei, ela já ___ saído.",tinha,"Cuando llegué, ya había salido.",,Había hecho algo es tinha y el verbo en -ado o -ido. Tinha cambia con la persona: eles tinham.,activa
+h110,g22,Eu nunca tinha ___ isso. (ver),visto,Nunca había visto eso.,,"Detrás de tinha va el participio, que no cambia: falado, comido. Algunos van por su cuenta: feito, visto, dito.",activa
+h111,g22,Eles já ___ comido.,tinham,Ya habían comido.,,Había hecho algo es tinha y el verbo en -ado o -ido. Tinha cambia con la persona: eles tinham.,activa
+h112,g22,Ela já tinha ___ tudo. (fazer),feito,Ya lo había hecho todo.,,"Detrás de tinha va el participio, que no cambia: falado, comido. Algunos van por su cuenta: feito, visto, dito.",activa
+h113,g22,Eu já tinha ___ com ele. (falar),falado,Ya había hablado con él.,,"Detrás de tinha va el participio, que no cambia: falado, comido. Algunos van por su cuenta: feito, visto, dito.",activa
+hv086,w0003-pasado,O jantar ___ muito bom,foi,La cena ha estado muy bien,,,activa
+hv087,w0003-pasado,Vocês ___ muito legais comigo,foram,Fuisteis muy majos conmigo,,,activa
+hv088,w0008-pasado,Ontem eu ___ no mercado,fui,Ayer fui al mercado,,,activa
+hv089,w0008-pasado,Os meus amigos já ___ embora,foram,Mis amigos ya se han ido,,,activa
+hv090,w0007-pasado,Eu ___ no Brasil em julho,estive,Estuve en Brasil en julio,,,activa
+hv091,w0007-pasado,Ela ___ aqui ontem,esteve,Estuvo aquí ayer,,,activa
+hv092,w0016-pasado,Eu ___ um problema com a mala,tive,Tuve un problema con la maleta,,,activa
+hv093,w0016-pasado,A gente não ___ tempo,teve,No tuvimos tiempo,,,activa
+hv094,w0153-pasado,Eu ___ o café,fiz,He hecho el café,,,activa
+hv095,w0153-pasado,Ela ___ um bolo para mim,fez,Me hizo una tarta,,,activa
+hv096,w0153-pasado,O que vocês ___ ontem?,fizeram,¿Qué hicisteis ayer?,,,activa
+hv097,w0156-pasado,O que ele ___?,disse,¿Qué ha dicho?,,,activa
+hv098,w0156-pasado,Eles não me ___ nada,disseram,No me dijeron nada,,,activa
+hv099,w0151-pasado,Ela não ___ vir,pôde,No pudo venir,,,activa
+hv100,w0155-pasado,Ele não ___ comer,quis,No quiso comer,,,activa
+hv101,w0154-pasado,"Quando eu ___, eu chorei",soube,"Cuando me enteré, lloré",,,activa
+hv102,w0165-pasado,Eu ___ um presente para você,trouxe,Te he traído un regalo,,,activa
+hv103,w0165-pasado,Vocês ___ a água?,trouxeram,¿Habéis traído el agua?,,,activa
+hv104,w0167-pasado,Eu ___ a chave na mesa,pus,Puse la llave en la mesa,,,activa
+hv105,w0158-pasado,Você ___ o meu celular?,viu,¿Has visto mi móvil?,,,activa
+hv106,w0158-pasado,Eu ___ a sua mãe na rua,vi,Vi a tu madre en la calle,,,activa
+hv107,w0163-pasado,Eu ___ de ônibus,vim,He venido en autobús,,,activa
+hv108,w0163-pasado,Ela não ___ hoje,veio,Hoy no ha venido,,,activa
+hv109,w0162-pasado,Eu ___ o dinheiro para ele,dei,Le di el dinero,,,activa
+hv110,w0162-pasado,Os meus sogros me ___ um livro,deram,Mis suegros me regalaron un libro,,,activa
+hv111,w0101-pasado,Eu ___ ontem,cheguei,Llegué ayer,,,activa
+hv112,w0101-pasado,O avião já ___,chegou,El avión ya ha llegado,,,activa
+hv113,w0164-pasado,Eu ___ muito da comida,gostei,Me ha gustado mucho la comida,,,activa
+hv114,w0056-pasado,Eu ___ em casa no domingo,fiquei,El domingo me quedé en casa,,,activa
+hv115,w0149-pasado,Você ___ pão?,comprou,¿Has comprado pan?,,,activa
+hv116,w0212-pasado,Eu ___ o voo,perdi,He perdido el vuelo,,,activa
+hv117,w0454-pasado,Eu ___ a chave no hotel,esqueci,Me he olvidado la llave en el hotel,,,activa
+hv118,w0069-pasado,"Desculpa, eu não ___",entendi,"Perdona, no he entendido",,,activa
+hv119,w0104-pasado,Ela já ___ do trabalho,saiu,Ya ha salido del trabajo,,,activa
+hv120,w0123-pasado,Vocês ___ bem?,dormiram,¿Habéis dormido bien?,,,activa
+hv121,w0125-pasado,Eu já ___ a conta,paguei,Ya he pagado la cuenta,,,activa
+hv122,w0076-pasado,Eu não ___ o hotel,encontrei,No he encontrado el hotel,,,activa
+hv123,w0316-pasado,O filme já ___,começou,La película ya ha empezado,,,activa
+hv124,w0785-pasado,Ontem ___ muito,choveu,Ayer llovió mucho,,,activa
+hv125,w0086-pasado,Eu ___ a Ana na praia,conheci,Conocí a Ana en la playa,,,activa
+hv126,w0003-imperfecto,A minha avó ___ muito bonita,era,Mi abuela era muy guapa,,,activa
+hv127,w0007-imperfecto,Eu ___ com fome,estava,Tenía hambre,,,activa
+hv128,w0016-imperfecto,A gente ___ um gato,tinha,Teníamos un gato,,,activa
+hv129,w0008-imperfecto,Eu sempre ___ a pé,ia,Siempre iba a pie,,,activa
+hv130,w0163-imperfecto,Eles ___ aqui todo domingo,vinham,Venían aquí todos los domingos,,,activa
+hv131,w0021-imperfecto,Ele ___ muito rápido,falava,Hablaba muy rápido,,,activa
+hv132,w0763-imperfecto,Eu ___ com os meus pais,morava,Vivía con mis padres,,,activa
+hv133,w0164-imperfecto,Ela ___ de dançar,gostava,Le gustaba bailar,,,activa
+hv134,w0154-imperfecto,Eu não ___,sabia,No lo sabía,,,activa
+hv135,w0155-imperfecto,O que você ___ me dizer?,queria,¿Qué querías decirme?,,,activa
+hv136,w0138-imperfecto,Os meus avós ___ muito,trabalhavam,Mis abuelos trabajaban mucho,,,activa
+hv137,w0153-imperfecto,O que você ___ antes?,fazia,¿Qué hacías antes?,,,activa
+h114,g01,"Oi, ___ sou o namorado da Ana.",eu,"Hola, soy el novio de Ana.",,"Eu es yo. En portugués se dice casi siempre, porque muchas formas del verbo son iguales y sin eu no se sabría quién.",activa
+h115,g01,"___ não falo muito bem, desculpa.",Eu,"No hablo muy bien, perdona.",,"Eu es yo. En portugués se dice casi siempre, porque muchas formas del verbo son iguales y sin eu no se sabría quién.",activa
+h116,g01,___ é da Espanha? (tú),Você,¿Eres de España?,,"Você es tú. Aunque sea tú, el verbo va como con él: você fala, você está.",activa
+h117,g01,___ gosta de café? (tú),Você,¿Te gusta el café?,,"Você es tú. Aunque sea tú, el verbo va como con él: você fala, você está.",activa
+h118,g01,"Amiga, ___ quer água?",você,"Amiga, ¿quieres agua?",,"Você es tú. Aunque sea tú, el verbo va como con él: você fala, você está.",activa
+h119,g01,___ é o meu irmão. (él),Ele,Él es mi hermano.,,Ele es él. Sirve también para cosas que son masculinas en portugués.,activa
+h120,g01,O meu pai está aqui. ___ é muito simpático.,Ele,Mi padre está aquí. Es muy majo.,,Ele es él. Sirve también para cosas que son masculinas en portugués.,activa
+h121,g01,Onde está o carro? ___ está na rua.,Ele,¿Dónde está el coche? Está en la calle.,,Ele es él. Sirve también para cosas que son masculinas en portugués.,activa
+h122,g01,___ é a minha irmã. (ella),Ela,Ella es mi hermana.,,Ela es ella. Sirve también para cosas que son femeninas en portugués.,activa
+h123,g01,A Ana não está. ___ está no trabalho.,Ela,Ana no está. Está en el trabajo.,,Ela es ella. Sirve también para cosas que son femeninas en portugués.,activa
+h124,g01,Onde está a chave? ___ está na porta.,Ela,¿Dónde está la llave? Está en la puerta.,,Ela es ella. Sirve también para cosas que son femeninas en portugués.,activa
+h125,g01,Os meus pais são daqui. ___ moram perto.,Eles,Mis padres son de aquí. Viven cerca.,,"Eles es ellos, y también un grupo de hombres y mujeres.",activa
+h126,g01,A Ana e o João? ___ estão na praia.,Eles,¿Ana y João? Están en la playa.,,"Eles es ellos, y también un grupo de hombres y mujeres.",activa
+h127,g01,As minhas irmãs não estão. ___ trabalham hoje.,Elas,Mis hermanas no están. Trabajan hoy.,,"Elas es ellas: solo si todas son mujeres, o cosas femeninas.",activa
+h128,g01,A Ana e a mãe dela? ___ estão em casa.,Elas,¿Ana y su madre? Están en casa.,,"Elas es ellas: solo si todas son mujeres, o cosas femeninas.",activa
+h129,g01,___ moramos na Espanha. (nosotros),Nós,Vivimos en España.,,"Con el verbo acabado en -mos va nós. Es nosotros, un poco más formal que a gente.",activa
+h130,g01,"___ mora na Espanha. (nosotros, al hablar)",A gente,Vivimos en España.,,"A gente es nosotros, y es lo que más se dice al hablar. El verbo va en singular, como con ela.",activa
+h131,g01,"Amor, ___ vai sair hoje? (nosotros, al hablar)",a gente,"Cariño, ¿salimos hoy?",,"A gente es nosotros, y es lo que más se dice al hablar. El verbo va en singular, como con ela.",activa
+h132,g01,"Gente, ___ querem café? (vosotros)",vocês,"Chicos, ¿queréis café?",,Vocês es vosotros y también ustedes. El verbo va como con ellos: vocês falam.,activa
+h133,g01,"Pai, mãe, ___ estão bem? (vosotros)",vocês,"Papá, mamá, ¿estáis bien?",,Vocês es vosotros y también ustedes. El verbo va como con ellos: vocês falam.,activa
+h134,g01,"Seu Carlos, ___ quer um café?",o senhor,"Don Carlos, ¿quiere usted un café?",,A un hombre a quien tratas de usted se le dice o senhor. El verbo va como con él.,activa
+h135,g01,"Dona Maria, ___ mora aqui?",a senhora,"Doña María, ¿vive usted aquí?",,A una mujer mayor o a quien tratas de usted se le dice a senhora. El verbo va como con ella.,activa
+h136,g01,"Seu João, dona Ana, ___ querem água? (ustedes, con respeto)",os senhores,"Don João, doña Ana, ¿quieren agua?",,"Para tratar de usted a varios: os senhores si hay algún hombre, as senhoras si son todas mujeres.",activa
+h137,g01,"Dona Ana, dona Maria, ___ são daqui? (ustedes, con respeto)",as senhoras,"Doña Ana, doña María, ¿son de aquí?",,"Para tratar de usted a varios: os senhores si hay algún hombre, as senhoras si son todas mujeres.",activa
+h138,g01,Você ___ português? (falar),fala,¿Hablas portugués?,,"Con você, ele, ela, o senhor y a gente el verbo tiene la misma forma. La de tú, acabada en -s, no se usa.",activa
+h139,g01,A senhora ___ um café? (querer),quer,¿Quiere usted un café?,,"Con você, ele, ela, o senhor y a gente el verbo tiene la misma forma. La de tú, acabada en -s, no se usa.",activa
+h140,g01,Ele ___ aqui. (morar),mora,Él vive aquí.,,"Con você, ele, ela, o senhor y a gente el verbo tiene la misma forma. La de tú, acabada en -s, no se usa.",activa
+h141,g01,O senhor ___ da Espanha? (ser),é,¿Es usted de España?,,"Con você, ele, ela, o senhor y a gente el verbo tiene la misma forma. La de tú, acabada en -s, no se usa.",activa
+h142,g01,Você ___ no trabalho? (estar),está,¿Estás en el trabajo?,tá,"Con você, ele, ela, o senhor y a gente el verbo tiene la misma forma. La de tú, acabada en -s, no se usa.",activa
+h143,g01,Vocês ___ aqui? (morar),moram,¿Vivís aquí?,,"Con vocês, eles, elas y os senhores el verbo va en plural, la misma forma para todos.",activa
+h144,g01,Elas ___ muito. (falar),falam,Ellas hablan mucho.,,"Con vocês, eles, elas y os senhores el verbo va en plural, la misma forma para todos.",activa
+h145,g01,Eles ___ da Espanha. (ser),são,Ellos son de España.,,"Con vocês, eles, elas y os senhores el verbo va en plural, la misma forma para todos.",activa
+h146,g01,Vocês ___ em casa? (estar),estão,¿Estáis en casa?,tão,"Con vocês, eles, elas y os senhores el verbo va en plural, la misma forma para todos.",activa
+h147,g01,Eu ___ um pouco de português. (falar),falo,Hablo un poco de portugués.,,"Con eu, el verbo suele acabar en -o en presente: falo, moro, como.",activa
+h148,g01,Eu ___ perto da praia. (morar),moro,Vivo cerca de la playa.,,"Con eu, el verbo suele acabar en -o en presente: falo, moro, como.",activa
+h149,g02,A gente ___ da Espanha. (ser),é,Somos de España.,,"A gente quiere decir nosotros, pero el verbo va en singular, como con ela: a gente vai, nunca «a gente vamos».",activa
+h150,g02,A gente ___ com fome. (estar),está,Tenemos hambre.,tá,"A gente quiere decir nosotros, pero el verbo va en singular, como con ela: a gente vai, nunca «a gente vamos».",activa
+h151,g02,A gente ___ um carro. (ter),tem,Tenemos un coche.,,"A gente quiere decir nosotros, pero el verbo va en singular, como con ela: a gente vai, nunca «a gente vamos».",activa
+h152,g02,A gente ___ português em casa. (falar),fala,Hablamos portugués en casa.,,"A gente quiere decir nosotros, pero el verbo va en singular, como con ela: a gente vai, nunca «a gente vamos».",activa
+h153,g02,"A gente ___ água, por favor. (querer)",quer,"Queremos agua, por favor.",,"A gente quiere decir nosotros, pero el verbo va en singular, como con ela: a gente vai, nunca «a gente vamos».",activa
+h154,g02,O que a gente ___ hoje? (fazer),faz,¿Qué hacemos hoy?,,"A gente quiere decir nosotros, pero el verbo va en singular, como con ela: a gente vai, nunca «a gente vamos».",activa
+h155,g02,A gente ___ muito. (trabalhar),trabalha,Trabajamos mucho.,,"A gente quiere decir nosotros, pero el verbo va en singular, como con ela: a gente vai, nunca «a gente vamos».",activa
+h156,g02,A gente ___ de praia. (gostar),gosta,Nos gusta la playa.,,"A gente quiere decir nosotros, pero el verbo va en singular, como con ela: a gente vai, nunca «a gente vamos».",activa
+h157,g02,A gente não ___ ir. (poder),pode,No podemos ir.,,"A gente quiere decir nosotros, pero el verbo va en singular, como con ela: a gente vai, nunca «a gente vamos».",activa
+h158,g02,A gente não ___ onde é. (saber),sabe,No sabemos dónde es.,,"A gente quiere decir nosotros, pero el verbo va en singular, como con ela: a gente vai, nunca «a gente vamos».",activa
+h159,g02,A gente ___ sair agora. (ir),vai,Vamos a salir ahora.,,"A gente quiere decir nosotros, pero el verbo va en singular, como con ela: a gente vai, nunca «a gente vamos».",activa
+h160,g02,A gente ___ café todo dia. (tomar),toma,Tomamos café todos los días.,,"A gente quiere decir nosotros, pero el verbo va en singular, como con ela: a gente vai, nunca «a gente vamos».",activa
+h161,g02,___ mora perto da praia. (nosotros),A gente,Vivimos cerca de la playa.,,"Nosotros, al hablar, es a gente. El a no se quita: gente sola es otra cosa, para llamar a varios.",activa
+h162,g02,___ é daqui. (nosotros),A gente,Somos de aquí.,,"Nosotros, al hablar, es a gente. El a no se quita: gente sola es otra cosa, para llamar a varios.",activa
+h163,g02,"Amor, ___ vai para casa? (nosotros)",a gente,"Cariño, ¿nos vamos a casa?",,"Nosotros, al hablar, es a gente. El a no se quita: gente sola es otra cosa, para llamar a varios.",activa
+h164,g02,Você quer que ___ espere? (nosotros),a gente,¿Quieres que esperemos?,,"Nosotros, al hablar, es a gente. El a no se quita: gente sola es otra cosa, para llamar a varios.",activa
+h165,g02,Nós ___ da Espanha. (ser),somos,Somos de España.,,"Con nós, el verbo acaba en -mos. Dice lo mismo que a gente, un poco más formal.",activa
+h166,g02,Nós ___ em casa. (estar),estamos,Estamos en casa.,,"Con nós, el verbo acaba en -mos. Dice lo mismo que a gente, un poco más formal.",activa
+h167,g02,Nós ___ à praia. (ir),vamos,Vamos a la playa.,,"Con nós, el verbo acaba en -mos. Dice lo mismo que a gente, un poco más formal.",activa
+h168,g02,Nós ___ aqui. (morar),moramos,Vivimos aquí.,,"Con nós, el verbo acaba en -mos. Dice lo mismo que a gente, un poco más formal.",activa
+h169,g02,___ estamos bem. (nosotros),Nós,Estamos bien.,,"Con nós, el verbo acaba en -mos. Dice lo mismo que a gente, un poco más formal.",activa
+h170,g02,"Você vai com ___? (nosotros, al hablar)",a gente,¿Vienes con nosotros?,,Con nosotros es com a gente. Se junta sin cambiar nada: com + a gente.,activa
+h171,g02,"A minha mãe mora com ___. (nosotros, al hablar)",a gente,Mi madre vive con nosotros.,,Con nosotros es com a gente. Se junta sin cambiar nada: com + a gente.,activa
+h172,g02,Vem comer ___ a gente!,com,¡Ven a comer con nosotros!,,Con nosotros es com a gente. Se junta sin cambiar nada: com + a gente.,activa
+h173,g02,A casa ___ gente é pequena. (de + a),da,Nuestra casa es pequeña.,,De + a gente es da gente. A casa da gente es nuestra casa.,activa
+h174,g02,O carro ___ gente está na rua. (de + a),da,Nuestro coche está en la calle.,,De + a gente es da gente. A casa da gente es nuestra casa.,activa
+h175,g02,"É um presente para ___. (nosotros, al hablar)",a gente,Es un regalo para nosotros.,,Para nosotros es para a gente. Al hablar suena pra gente.,activa
+h176,g02,Ela fez o jantar ___ a gente.,para,Hizo la cena para nosotros.,pra,Para nosotros es para a gente. Al hablar suena pra gente.,activa
+h177,g02,As ___ daqui são simpáticas. (la gente),pessoas,La gente de aquí es maja.,,"La gente, cuando no te incluye, es as pessoas o todo mundo. A gente se entendería como nosotros.",activa
+h178,g02,Tem muitas ___ na praia. (gente),pessoas,Hay mucha gente en la playa.,,"La gente, cuando no te incluye, es as pessoas o todo mundo. A gente se entendería como nosotros.",activa
+h179,g02,Todo ___ gosta dela.,mundo,A todo el mundo le cae bien.,,"Todo mundo es todo el mundo, sin artículo, y el verbo va en singular.",activa
+h180,g02,Todo mundo ___ aqui. (estar),está,Todo el mundo está aquí.,tá,"Todo mundo es todo el mundo, sin artículo, y el verbo va en singular.",activa
+h181,g03,___ carro está na rua. (el),O,El coche está en la calle.,,O es el. Va con palabras masculinas en portugués.,activa
+h182,g03,___ banheiro é ali. (el),O,El baño es allí.,,O es el. Va con palabras masculinas en portugués.,activa
+h183,g03,Onde está ___ pão? (el),o,¿Dónde está el pan?,,O es el. Va con palabras masculinas en portugués.,activa
+h184,g03,___ café está quente. (el),O,El café está caliente.,,O es el. Va con palabras masculinas en portugués.,activa
+h185,g03,___ casa é bonita. (la),A,La casa es bonita.,,A es la. Va con palabras femeninas en portugués.,activa
+h186,g03,"Abre ___ janela, por favor. (la)",a,"Abre la ventana, por favor.",,A es la. Va con palabras femeninas en portugués.,activa
+h187,g03,___ comida está boa. (la),A,La comida está buena.,,A es la. Va con palabras femeninas en portugués.,activa
+h188,g03,Onde está ___ chave? (la),a,¿Dónde está la llave?,,A es la. Va con palabras femeninas en portugués.,activa
+h189,g03,___ amigos dela são simpáticos. (los),Os,Los amigos de ella son majos.,,"Os es los. Detrás, el nombre también va en plural.",activa
+h190,g03,___ filhos dele estão aqui. (los),Os,Los hijos de él están aquí.,,"Os es los. Detrás, el nombre también va en plural.",activa
+h191,g03,___ carros estão na rua. (los),Os,Los coches están en la calle.,,"Os es los. Detrás, el nombre también va en plural.",activa
+h192,g03,___ portas estão abertas. (las),As,Las puertas están abiertas.,,"As es las. Detrás, el nombre también va en plural.",activa
+h193,g03,___ meninas estão na praia. (las),As,Las niñas están en la playa.,,"As es las. Detrás, el nombre también va en plural.",activa
+h194,g03,___ noites aqui são frias. (las),As,Las noches aquí son frías.,,"As es las. Detrás, el nombre también va en plural.",activa
+h195,g03,"Eu quero ___ café, por favor. (un)",um,"Quiero un café, por favor.",,"Um es un, con m al final.",activa
+h196,g03,Ela tem ___ irmão. (un),um,Tiene un hermano.,,"Um es un, con m al final.",activa
+h197,g03,Tem ___ banco aqui perto? (un),um,¿Hay un banco por aquí cerca?,,"Um es un, con m al final.",activa
+h198,g03,"Eu quero ___ água, por favor. (una)",uma,"Quiero un agua, por favor.",,Uma es una.,activa
+h199,g03,Ele tem ___ filha. (una),uma,Tiene una hija.,,Uma es una.,activa
+h200,g03,A gente mora em ___ casa pequena. (una),uma,Vivimos en una casa pequeña.,,Uma es una.,activa
+h201,g03,Eu tenho ___ amigos aqui. (unos),uns,Tengo unos amigos aquí.,,Unos y unas son uns y umas.,activa
+h202,g03,Ela tem ___ amigas na Espanha. (unas),umas,Tiene unas amigas en España.,,Unos y unas son uns y umas.,activa
+h203,g03,Vou ficar ___ dias aqui. (unos),uns,Me voy a quedar unos días aquí.,,Unos y unas son uns y umas.,activa
+h204,g03,Você quer ___ leite? (el),o,¿Quieres la leche?,,"Leite es masculino en portugués, al revés que en español: o leite, la leche.",activa
+h205,g03,___ viagem é longa.,A,El viaje es largo.,,"Las palabras acabadas en -agem son femeninas, al revés que en español: a viagem, a mensagem.",activa
+h206,g03,Eu vi ___ mensagem.,a,He visto el mensaje.,,"Las palabras acabadas en -agem son femeninas, al revés que en español: a viagem, a mensagem.",activa
+h207,g03,___ ponte é muito grande.,A,El puente es muy grande.,,Esta palabra cambia de género respecto al español. Apréndela con su artículo.,activa
+h208,g03,___ sal está na mesa.,O,La sal está en la mesa.,,Esta palabra cambia de género respecto al español. Apréndela con su artículo.,activa
+h209,g03,___ João mora aqui.,O,João vive aquí.,,"Delante del nombre de una persona, al hablar se suele poner el artículo: o João, a Ana.",activa
+h210,g03,___ Ana está no trabalho.,A,Ana está en el trabajo.,,"Delante del nombre de una persona, al hablar se suele poner el artículo: o João, a Ana.",activa
+h211,g03,Essa é ___ minha mãe.,a,Esta es mi madre.,,"Delante de meu, minha, seu y sua se puede poner el artículo. Con él suena más de hablar.",activa
+h212,g03,Esse é ___ meu pai.,o,Este es mi padre.,,"Delante de meu, minha, seu y sua se puede poner el artículo. Con él suena más de hablar.",activa
+h213,g03,Eu gosto muito do Brasil. ___ Brasil é grande.,O,Me gusta mucho Brasil. Brasil es grande.,,"Muchos países llevan artículo: o Brasil, a Espanha. Portugal no lo lleva.",activa
+h214,g03,___ Espanha é bonita.,A,España es bonita.,,"Muchos países llevan artículo: o Brasil, a Espanha. Portugal no lo lleva.",activa
+h215,g03,___ nariz dele é grande.,O,Su nariz es grande.,,Esta palabra cambia de género respecto al español. Apréndela con su artículo.,activa
+h216,g04,Esse é o ___ carro. (mi),meu,Este es mi coche.,,"Mi es meu con algo masculino y minha con algo femenino. Manda la cosa, no quién habla.",activa
+h217,g04,A ___ irmã mora na Espanha. (mi),minha,Mi hermana vive en España.,,"Mi es meu con algo masculino y minha con algo femenino. Manda la cosa, no quién habla.",activa
+h218,g04,O ___ nome é Carlos. (mi),meu,Mi nombre es Carlos.,,"Mi es meu con algo masculino y minha con algo femenino. Manda la cosa, no quién habla.",activa
+h219,g04,Onde está a ___ chave? (mi),minha,¿Dónde está mi llave?,,"Mi es meu con algo masculino y minha con algo femenino. Manda la cosa, no quién habla.",activa
+h220,g04,A ___ namorada é brasileira. (mi),minha,Mi novia es brasileña.,,"Mi es meu con algo masculino y minha con algo femenino. Manda la cosa, no quién habla.",activa
+h221,g04,Qual é o ___ nome? (tu),seu,¿Cuál es tu nombre?,teu,"Seu y sua son tu, de você. Manda la cosa: seu pai, sua mãe.",activa
+h222,g04,A ___ casa é grande? (tu),sua,¿Tu casa es grande?,tua,"Seu y sua son tu, de você. Manda la cosa: seu pai, sua mãe.",activa
+h223,g04,A ___ mãe é muito simpática. (tu),sua,Tu madre es muy maja.,tua,"Seu y sua son tu, de você. Manda la cosa: seu pai, sua mãe.",activa
+h224,g04,O ___ café está na mesa. (tu),seu,Tu café está en la mesa.,teu,"Seu y sua son tu, de você. Manda la cosa: seu pai, sua mãe.",activa
+h225,g04,Essa é a namorada ___. (de él),dele,"Esta es su novia, la de él.",,"Su, de él, es dele y va detrás: o carro dele, el coche de él. Si dices «o seu carro», se entiende «tu coche».",activa
+h226,g04,A mãe ___ é simpática. (de él),dele,"Su madre, la de él, es maja.",,"Su, de él, es dele y va detrás: o carro dele, el coche de él. Si dices «o seu carro», se entiende «tu coche».",activa
+h227,g04,O carro ___ está na rua. (de él),dele,"Su coche, el de él, está en la calle.",,"Su, de él, es dele y va detrás: o carro dele, el coche de él. Si dices «o seu carro», se entiende «tu coche».",activa
+h228,g04,Qual é o nome ___? (de él),dele,¿Cómo se llama él?,,"Su, de él, es dele y va detrás: o carro dele, el coche de él. Si dices «o seu carro», se entiende «tu coche».",activa
+h229,g04,Esse é o namorado ___. (de ella),dela,"Este es su novio, el de ella.",,"Su, de ella, es dela y va detrás: a namorada dela, la novia de ella. Si dices «a sua namorada», se entiende «tu novia».",activa
+h230,g04,O pai ___ mora aqui. (de ella),dela,"Su padre, el de ella, vive aquí.",,"Su, de ella, es dela y va detrás: a namorada dela, la novia de ella. Si dices «a sua namorada», se entiende «tu novia».",activa
+h231,g04,Eu gosto da casa ___. (de ella),dela,"Me gusta su casa, la de ella.",,"Su, de ella, es dela y va detrás: a namorada dela, la novia de ella. Si dices «a sua namorada», se entiende «tu novia».",activa
+h232,g04,O nome ___ é Ana. (de ella),dela,Se llama Ana.,,"Su, de ella, es dela y va detrás: a namorada dela, la novia de ella. Si dices «a sua namorada», se entiende «tu novia».",activa
+h233,g04,A casa ___ é pequena. (de ellos),deles,"Su casa, la de ellos, es pequeña.",,"Su, de ellos, es deles y va detrás. Delas, si todas son mujeres.",activa
+h234,g04,O filho ___ está aqui. (de ellos),deles,"Su hijo, el de ellos, está aquí.",,"Su, de ellos, es deles y va detrás. Delas, si todas son mujeres.",activa
+h235,g04,A mãe ___ está bem. (de ellas),delas,"Su madre, la de ellas, está bien.",,"Su, de ellos, es deles y va detrás. Delas, si todas son mujeres.",activa
+h236,g04,O ___ filho está em casa. (nuestro),nosso,Nuestro hijo está en casa.,,Nuestro es nosso con algo masculino y nossa con algo femenino.,activa
+h237,g04,Essa é a ___ rua. (nuestra),nossa,Esta es nuestra calle.,,Nuestro es nosso con algo masculino y nossa con algo femenino.,activa
+h238,g04,Os ___ pais estão aqui. (mis),meus,Mis padres están aquí.,,"Si la cosa va en plural, el posesivo también: meus pais, minhas irmãs.",activa
+h239,g04,As ___ irmãs moram perto. (mis),minhas,Mis hermanas viven cerca.,,"Si la cosa va en plural, el posesivo también: meus pais, minhas irmãs.",activa
+h240,g04,Os ___ amigos são simpáticos. (tus),seus,Tus amigos son majos.,teus,"Si la cosa va en plural, el posesivo también: meus pais, minhas irmãs.",activa
+h241,g04,As ___ filhas estão bem? (tus),suas,¿Tus hijas están bien?,tuas,"Si la cosa va en plural, el posesivo también: meus pais, minhas irmãs.",activa
+h242,g04,Os ___ amigos estão na praia. (nuestros),nossos,Nuestros amigos están en la playa.,,"Si la cosa va en plural, el posesivo también: meus pais, minhas irmãs.",activa
+h243,g04,A casa ___ vocês é linda.,de,Vuestra casa es preciosa.,,"Vuestro se dice de vocês, detrás: a casa de vocês. Vosso no se usa en Brasil.",activa
+h244,g04,O carro de ___ está na rua. (vuestro),vocês,Vuestro coche está en la calle.,,"Vuestro se dice de vocês, detrás: a casa de vocês. Vosso no se usa en Brasil.",activa
+h245,g04,Essa é a casa ___ senhora? (de + a),da,"¿Esta es su casa, señora?",,"Su, de usted, se dice con do senhor o da senhora detrás. Así no se confunde con tu.",activa
+h246,g04,O filho ___ senhor é simpático. (de + o),do,"Su hijo, señor, es majo.",,"Su, de usted, se dice con do senhor o da senhora detrás. Así no se confunde con tu.",activa
+h247,g04,___ irmão dela está no trabalho. (el),O,"Su hermano, el de ella, está en el trabajo.",,"Con dele y dela el artículo sí hace falta delante: o pai dele. Lo que cambia es la cosa, no el dueño.",activa
+h248,g04,___ irmã dele é bonita. (la),A,"Su hermana, la de él, es guapa.",,"Con dele y dela el artículo sí hace falta delante: o pai dele. Lo que cambia es la cosa, no el dueño.",activa
+h249,g04,Eu moro com ___ pais dela. (los),os,Vivo con los padres de ella.,,"Con dele y dela el artículo sí hace falta delante: o pai dele. Lo que cambia es la cosa, no el dueño.",activa
+h250,g04,Eu vou com a mãe ___. (de ella),dela,"Voy con su madre, la de ella.",,"Su, de ella, es dela y va detrás: a namorada dela, la novia de ella. Si dices «a sua namorada», se entiende «tu novia».",activa
+h251,g05,Esse carro é ___ você?,de,¿Este coche es tuyo?,,"De dice de dónde es, de quién es o de qué está hecho algo.",activa
+h252,g05,Eu quero um suco ___ laranja.,de,Quiero un zumo de naranja.,,"De dice de dónde es, de quién es o de qué está hecho algo.",activa
+h253,g05,"Um copo ___ água, por favor.",de,"Un vaso de agua, por favor.",,"De dice de dónde es, de quién es o de qué está hecho algo.",activa
+h254,g05,Eu sou ___ Madri.,de,Soy de Madrid.,,"De dice de dónde es, de quién es o de qué está hecho algo.",activa
+h255,g05,A gente vai ___ carro.,de,Vamos en coche.,,"De dice en qué vas: de carro, de ônibus, de avião. Sin artículo. Solo a pé es distinto.",activa
+h256,g05,Eu vou ___ ônibus para o trabalho.,de,Voy en autobús al trabajo.,,"De dice en qué vas: de carro, de ônibus, de avião. Sin artículo. Solo a pé es distinto.",activa
+h257,g05,Ela vem ___ avião.,de,Viene en avión.,,"De dice en qué vas: de carro, de ônibus, de avião. Sin artículo. Solo a pé es distinto.",activa
+h258,g05,Eu moro ___ Madri.,em,Vivo en Madrid.,,"Em dice dónde está algo o cuándo pasa. En casa, la tuya, es em casa, sin artículo.",activa
+h259,g05,Você está ___ casa?,em,¿Estás en casa?,,"Em dice dónde está algo o cuándo pasa. En casa, la tuya, es em casa, sin artículo.",activa
+h260,g05,O aniversário dela é ___ janeiro.,em,Su cumpleaños es en enero.,,"Con meses y años va em: em janeiro, em 2025.",activa
+h261,g05,A gente vai ao Brasil ___ julho.,em,Vamos a Brasil en julio.,,"Con meses y años va em: em janeiro, em 2025.",activa
+h262,g05,Eu vou ___ casa agora.,para,Me voy a casa ahora.,pra,"Para dice a dónde vas, para quién es algo o para qué sirve. Al hablar es pra. Donde en español va «a» con ir, en Brasil suele ir para.",activa
+h263,g05,Esse presente é ___ você.,para,Este regalo es para ti.,pra,"Para dice a dónde vas, para quién es algo o para qué sirve. Al hablar es pra. Donde en español va «a» con ir, en Brasil suele ir para.",activa
+h264,g05,Eu vou ___ Madri amanhã.,para,Voy a Madrid mañana.,a|pra,"Para dice a dónde vas, para quién es algo o para qué sirve. Al hablar es pra. Donde en español va «a» con ir, en Brasil suele ir para.",activa
+h265,g05,Isso serve ___ abrir a porta.,para,Esto sirve para abrir la puerta.,pra,"Delante de un verbo, para dice con qué fin: para comer.",activa
+h266,g05,Eu preciso de dinheiro ___ comprar pão.,para,Necesito dinero para comprar pan.,pra,"Delante de un verbo, para dice con qué fin: para comer.",activa
+h267,g05,Eu quero um café ___ leite.,com,Quiero un café con leche.,,"Com es con. Cuidado con comigo, conmigo, que va junto.",activa
+h268,g05,Você quer ir ___ ela?,com,¿Quieres ir con ella?,,"Com es con. Cuidado con comigo, conmigo, que va junto.",activa
+h269,g05,Eu falo ___ a minha mãe todo dia.,com,Hablo con mi madre todos los días.,,"Com es con. Cuidado con comigo, conmigo, que va junto.",activa
+h270,g05,Eu não saio ___ você. (sin),sem,No salgo sin ti.,,Sem es sin.,activa
+h271,g05,"Um suco ___ gelo, por favor. (sin)",sem,"Un zumo sin hielo, por favor.",,Sem es sin.,activa
+h272,g05,Obrigado ___ tudo.,por,Gracias por todo.,,"Por dice por dónde pasas, por qué causa o cada cuánto.",activa
+h273,g05,Eu passo ___ aqui todo dia.,por,Paso por aquí todos los días.,,"Por dice por dónde pasas, por qué causa o cada cuánto.",activa
+h274,g05,Eu trabalho cinco dias ___ semana.,por,Trabajo cinco días a la semana.,,"Por dice por dónde pasas, por qué causa o cada cuánto.",activa
+h275,g05,Eu fico aqui ___ domingo. (hasta),até,Me quedo aquí hasta el domingo.,,"Até es hasta: até amanhã, até às dez. También sirve para despedirse.",activa
+h276,g05,"Tchau, ___ logo!",até,"¡Adiós, hasta luego!",,"Até es hasta: até amanhã, até às dez. También sirve para despedirse.",activa
+h277,g05,Eu moro aqui ___ janeiro. (desde),desde,Vivo aquí desde enero.,,"Desde es desde, para decir cuándo empezó algo.",activa
+h278,g05,A padaria é ___ o banco e o mercado.,entre,La panadería está entre el banco y el súper.,,"Entre es entre, igual que en español.",activa
+h279,g05,A gente fala ___ o trabalho. (sobre),sobre,Hablamos sobre el trabajo.,,Sobre es sobre un tema. Para encima de algo se dice em cima de.,activa
+h280,g05,A gente vai ___ pé.,a,Vamos a pie.,,"A pie es a pé, con a. Todo lo demás en que vas lleva de.",activa
+h281,g05,Eu vejo ___ Ana amanhã. (la),a,Veo a Ana mañana.,,"En Brasil no se pone «a» delante de una persona: eu vejo a Ana, veo a Ana. Ahí a es el artículo.",activa
+h282,g05,Vou ligar ___ a minha mãe.,para,Voy a llamar a mi madre.,pra,Ligar es llamar por teléfono y pide para: ligar para alguém.,activa
+h283,g05,Você liga ___ mim?,para,¿Me llamas?,pra,Ligar es llamar por teléfono y pide para: ligar para alguém.,activa
+h284,g06,O leite está ___ mesa. (em + a),na,La leche está en la mesa.,,"Na es em + a. Em dice dónde está algo, y a es el artículo del nombre que viene detrás.",activa
+h285,g06,As crianças estão ___ rua. (em + a),na,Los niños están en la calle.,,"Na es em + a. Em dice dónde está algo, y a es el artículo del nombre que viene detrás.",activa
+h286,g06,Ela mora ___ Espanha. (em + a),na,Vive en España.,,"Na es em + a. Em dice dónde está algo, y a es el artículo del nombre que viene detrás.",activa
+h287,g06,A gente está ___ praia. (em + a),na,Estamos en la playa.,,"Na es em + a. Em dice dónde está algo, y a es el artículo del nombre que viene detrás.",activa
+h288,g06,O meu pai está ___ carro. (em + o),no,Mi padre está en el coche.,,"No es em + o. Em dice dónde está algo, y o es el artículo del nombre que viene detrás.",activa
+h289,g06,Eu moro ___ Brasil. (em + o),no,Vivo en Brasil.,,"No es em + o. Em dice dónde está algo, y o es el artículo del nombre que viene detrás.",activa
+h290,g06,Ele está ___ banheiro. (em + o),no,Está en el baño.,,"No es em + o. Em dice dónde está algo, y o es el artículo del nombre que viene detrás.",activa
+h291,g06,O apartamento é ___ segundo andar. (em + o),no,El piso está en la segunda planta.,,"No es em + o. Em dice dónde está algo, y o es el artículo del nombre que viene detrás.",activa
+h292,g06,Ela mora ___ Estados Unidos. (em + os),nos,Vive en Estados Unidos.,,Nos y nas son em + os y em + as.,activa
+h293,g06,O nome está ___ portas. (em + as),nas,El nombre está en las puertas.,,Nos y nas son em + os y em + as.,activa
+h294,g06,A chave é ___ carro. (de + o),do,La llave es del coche.,,"Do es de + o. De dice de quién es o de dónde, y o es el artículo del nombre que viene detrás.",activa
+h295,g06,Eu sou amigo ___ João. (de + o),do,Soy amigo de João.,,"Do es de + o. De dice de quién es o de dónde, y o es el artículo del nombre que viene detrás.",activa
+h296,g06,A porta ___ banheiro está aberta. (de + o),do,La puerta del baño está abierta.,,"Do es de + o. De dice de quién es o de dónde, y o es el artículo del nombre que viene detrás.",activa
+h297,g06,O nome ___ rua é esse. (de + a),da,El nombre de la calle es este.,,"Da es de + a. De dice de quién es o de dónde, y a es el artículo del nombre que viene detrás.",activa
+h298,g06,Esse é o irmão ___ Ana. (de + a),da,Este es el hermano de Ana.,,"Da es de + a. De dice de quién es o de dónde, y a es el artículo del nombre que viene detrás.",activa
+h299,g06,A comida ___ minha mãe é boa. (de + a),da,La comida de mi madre es buena.,,"Da es de + a. De dice de quién es o de dónde, y a es el artículo del nombre que viene detrás.",activa
+h300,g06,A casa ___ meus pais é ali. (de + os),dos,La casa de mis padres es allí.,,Dos y das son de + os y de + as.,activa
+h301,g06,O quarto ___ meninas é grande. (de + as),das,El cuarto de las niñas es grande.,,Dos y das son de + os y de + as.,activa
+h302,g06,Hoje a gente vai ___ cinema. (a + o),ao,Hoy vamos al cine.,,Ao es a + o. Con ir dice a dónde vas. Al hablar oirás también no: vou no mercado.,activa
+h303,g06,Eu preciso ir ___ banco. (a + o),ao,Tengo que ir al banco.,,Ao es a + o. Con ir dice a dónde vas. Al hablar oirás también no: vou no mercado.,activa
+h304,g06,Amanhã a gente vai ___ praia. (a + a),à,Mañana vamos a la playa.,,"À es a + a, con la tilde hacia atrás. Suena igual que a. Solo sale delante de algo femenino.",activa
+h305,g06,Ela vai ___ padaria. (a + a),à,Va a la panadería.,,"À es a + a, con la tilde hacia atrás. Suena igual que a. Solo sale delante de algo femenino.",activa
+h306,g06,O jantar é ___ nove horas. (a + as),às,La cena es a las nueve.,,"Con las horas va às, a + as: às duas. Con la una es à uma, y con mediodía, ao meio-dia.",activa
+h307,g06,Eu saio ___ duas. (a + as),às,Salgo a las dos.,,"Con las horas va às, a + as: às duas. Con la una es à uma, y con mediodía, ao meio-dia.",activa
+h308,g06,Eu entro pela porta e saio ___ janela. (por + a),pela,Entro por la puerta y salgo por la ventana.,,Pelo es por + o y pela es por + a. Dicen por dónde pasas o por qué motivo.,activa
+h309,g06,A gente passa ___ centro. (por + o),pelo,Pasamos por el centro.,,Pelo es por + o y pela es por + a. Dicen por dónde pasas o por qué motivo.,activa
+h310,g06,Obrigado ___ jantar. (por + o),pelo,Gracias por la cena.,,Pelo es por + o y pela es por + a. Dicen por dónde pasas o por qué motivo.,activa
+h311,g06,"Vou ___ trabalho. (para + o, al hablar)",pro,Voy al trabajo.,,"Pro es para + o y pra es para o para + a. Es como se habla, y se escribe así en los mensajes.",activa
+h312,g06,"A gente vai ___ praia. (para + a, al hablar)",pra,Vamos a la playa.,,"Pro es para + o y pra es para o para + a. Es como se habla, y se escribe así en los mensajes.",activa
+h313,g06,"A gente mora ___ apartamento pequeno. (em + um, junto)",num,Vivimos en un piso pequeño.,,Num y numa son em + um y em + uma. Se puede elegir: em um también vale.,activa
+h314,g06,"Ela mora ___ casa grande. (em + uma, junto)",numa,Vive en una casa grande.,,Num y numa son em + um y em + uma. Se puede elegir: em um también vale.,activa
+h315,g06,A gente come ___ restaurante. (em + esse),nesse,Comemos en ese restaurante.,,"Con esse también se pega: em + esse es nesse, de + esse es desse.",activa
+h316,g06,A chave ___ porta é essa. (de + essa),dessa,La llave de esa puerta es esta.,,"Con esse también se pega: em + esse es nesse, de + esse es desse.",activa
+h317,g06,Eu gosto ___. (de + ela),dela,Ella me gusta.,,"De + ele es dele, y de + ela es dela. Siempre juntas.",activa
+h318,g06,O carro é ___. (de + ele),dele,El coche es de él.,,"De + ele es dele, y de + ela es dela. Siempre juntas.",activa
+h319,g07,Eu ___ falo português muito bem.,não,No hablo portugués muy bien.,,"Não va siempre delante del verbo. No, sin tilde de nariz, es otra palabra: en el.",activa
+h320,g07,Ela ___ está em casa.,não,No está en casa.,,"Não va siempre delante del verbo. No, sin tilde de nariz, es otra palabra: en el.",activa
+h321,g07,A gente ___ come carne. (no),não,No comemos carne.,,"Não va siempre delante del verbo. No, sin tilde de nariz, es otra palabra: en el.",activa
+h322,g07,Eu ___ sei onde é. (no),não,No sé dónde es.,,"Não va siempre delante del verbo. No, sin tilde de nariz, es otra palabra: en el.",activa
+h323,g07,"Desculpa, eu ___ entendo.",não,"Perdona, no entiendo.",,"Não va siempre delante del verbo. No, sin tilde de nariz, es otra palabra: en el.",activa
+h324,g07,"Eu ___ quero café, obrigado. (no)",não,"No quiero café, gracias.",,"Não va siempre delante del verbo. No, sin tilde de nariz, es otra palabra: en el.",activa
+h325,g07,"Você é daqui? Não, ___ sou.",não,"¿Eres de aquí? No, no soy.",,"Al contestar, no suele salir dos veces: uno para decir que no y otro con el verbo repetido.",activa
+h326,g07,"Você quer água? Não, ___ quero.",não,"¿Quieres agua? No, no quiero.",,"Al contestar, no suele salir dos veces: uno para decir que no y otro con el verbo repetido.",activa
+h327,g07,"Tem pão? ___, não tem.",Não,"¿Hay pan? No, no hay.",,"Al contestar, no suele salir dos veces: uno para decir que no y otro con el verbo repetido.",activa
+h328,g07,Eu não quero ___. (nada),nada,No quiero nada.,,"Nada va detrás del verbo, y entonces hace falta não delante, igual que en español.",activa
+h329,g07,Eu não sei ___. (nada),nada,No sé nada.,,"Nada va detrás del verbo, y entonces hace falta não delante, igual que en español.",activa
+h330,g07,Ela não come ___. (nada),nada,No come nada.,,"Nada va detrás del verbo, y entonces hace falta não delante, igual que en español.",activa
+h331,g07,Eu ___ tenho nada.,não,No tengo nada.,,"Nada va detrás del verbo, y entonces hace falta não delante, igual que en español.",activa
+h332,g07,___ sabe onde ele está. (nadie),Ninguém,Nadie sabe dónde está.,,"Ninguém es nadie. Si va delante del verbo, sobra não. Si va detrás, hace falta.",activa
+h333,g07,Eu não conheço ___ aqui. (nadie),ninguém,No conozco a nadie aquí.,,"Ninguém es nadie. Si va delante del verbo, sobra não. Si va detrás, hace falta.",activa
+h334,g07,Não tem ___ em casa. (nadie),ninguém,No hay nadie en casa.,,"Ninguém es nadie. Si va delante del verbo, sobra não. Si va detrás, hace falta.",activa
+h335,g07,___ mora aqui. (nadie),Ninguém,Nadie vive aquí.,,"Ninguém es nadie. Si va delante del verbo, sobra não. Si va detrás, hace falta.",activa
+h336,g07,Não tenho ___ irmão. (ningún),nenhum,No tengo ningún hermano.,,"Ningún es nenhum, y ninguna, nenhuma. Lleva não delante del verbo.",activa
+h337,g07,Não tem ___ banco aqui. (ningún),nenhum,No hay ningún banco aquí.,,"Ningún es nenhum, y ninguna, nenhuma. Lleva não delante del verbo.",activa
+h338,g07,Não tenho ___ pergunta. (ninguna),nenhuma,No tengo ninguna pregunta.,,"Ningún es nenhum, y ninguna, nenhuma. Lleva não delante del verbo.",activa
+h339,g07,Ela não tem ___ irmã. (ninguna),nenhuma,No tiene ninguna hermana.,,"Ningún es nenhum, y ninguna, nenhuma. Lleva não delante del verbo.",activa
+h340,g07,Eu ___ como carne. (nunca),nunca,Nunca como carne.,,Nunca va delante del verbo y sin não.,activa
+h341,g07,Ele ___ está em casa. (nunca),nunca,Nunca está en casa.,,Nunca va delante del verbo y sin não.,activa
+h342,g07,Ela ___ não quer. (tampoco),também,Ella tampoco quiere.,,"Tampoco no existe en portugués. Se dice também não: yo tampoco, eu também não.",activa
+h343,g07,A gente também ___ sabe. (tampoco),não,Nosotros tampoco sabemos.,,"Tampoco no existe en portugués. Se dice também não: yo tampoco, eu também não.",activa
+h344,g07,Eu ___ não falo bem. (todavía),ainda,Todavía no hablo bien.,,Todavía no es ainda não. Ya no es não… mais.,activa
+h345,g07,Ela já está aqui? ___ não. (todavía),Ainda,¿Ya está aquí? Todavía no.,,Todavía no es ainda não. Ya no es não… mais.,activa
+h346,g07,Eu ___ moro mais aqui.,não,Ya no vivo aquí.,,Ya no se dice não… mais: el não delante del verbo y el mais detrás.,activa
+h347,g07,Ele não trabalha ___ com a gente. (ya no),mais,Ya no trabaja con nosotros.,,Ya no se dice não… mais: el não delante del verbo y el mais detrás.,activa
+h348,g07,Eu não quero café ___ água. (ni),nem,No quiero café ni agua.,,Ni es nem. También sirve para ni siquiera.,activa
+h349,g08,Ela ___ ama. (a mí),me,Ella me quiere.,,"Me es a mí, y en Brasil va delante del verbo: ela me ama. Detrás, «ama-me», suena a Portugal.",activa
+h350,g08,Você ___ entende? (a mí),me,¿Me entiendes?,,"Me es a mí, y en Brasil va delante del verbo: ela me ama. Detrás, «ama-me», suena a Portugal.",activa
+h351,g08,A minha mãe ___ ajuda muito. (a mí),me,Mi madre me ayuda mucho.,,"Me es a mí, y en Brasil va delante del verbo: ela me ama. Detrás, «ama-me», suena a Portugal.",activa
+h352,g08,Ele nunca ___ liga. (a mí),me,Nunca me llama.,,"Me es a mí, y en Brasil va delante del verbo: ela me ama. Detrás, «ama-me», suena a Portugal.",activa
+h353,g08,Eu ___ ligo amanhã. (a ti),te,Te llamo mañana.,,"Te es a ti, y va delante del verbo. Se usa aunque a la persona la trates de você: eu te ligo.",activa
+h354,g08,Eu ___ entendo. (a ti),te,Te entiendo.,,"Te es a ti, y va delante del verbo. Se usa aunque a la persona la trates de você: eu te ligo.",activa
+h355,g08,Eu ___ espero aqui. (a ti),te,Te espero aquí.,,"Te es a ti, y va delante del verbo. Se usa aunque a la persona la trates de você: eu te ligo.",activa
+h356,g08,A gente ___ ajuda. (a ti),te,Te ayudamos.,,"Te es a ti, y va delante del verbo. Se usa aunque a la persona la trates de você: eu te ligo.",activa
+h357,g08,Eu vou ___ ligar hoje. (a ti),te,Te voy a llamar hoy.,,"Con dos verbos, el pronombre va pegado al segundo: vou te ligar, quero te ver.",activa
+h358,g08,Eu quero ___ ver. (a ti),te,Quiero verte.,,"Con dos verbos, el pronombre va pegado al segundo: vou te ligar, quero te ver.",activa
+h359,g08,Você pode ___ ajudar? (a mí),me,¿Puedes ayudarme?,,"Con dos verbos, el pronombre va pegado al segundo: vou te ligar, quero te ver.",activa
+h360,g08,Ela vai ___ esperar. (a mí),me,Me va a esperar.,,"Con dos verbos, el pronombre va pegado al segundo: vou te ligar, quero te ver.",activa
+h361,g08,"Os meus pais ___ ajudam. (a nosotros, una palabra)",nos,Mis padres nos ayudan.,,"Nos es a nosotros. Al hablar se dice más a gente, detrás del verbo: ela ajuda a gente.",activa
+h362,g08,"Eles sempre ajudam ___. (a nosotros, al hablar)",a gente,Siempre nos ayudan.,,"Nos es a nosotros. Al hablar se dice más a gente, detrás del verbo: ela ajuda a gente.",activa
+h363,g08,"Um café para ___, por favor. (yo)",mim,"Un café para mí, por favor.",,"Detrás de para, de, sem o sobre va mim, y no eu ni me: para mim, sem mim.",activa
+h364,g08,Ela não sai sem ___. (yo),mim,No sale sin mí.,,"Detrás de para, de, sem o sobre va mim, y no eu ni me: para mim, sem mim.",activa
+h365,g08,Você gosta de ___? (yo),mim,¿Te gusto?,,"Detrás de para, de, sem o sobre va mim, y no eu ni me: para mim, sem mim.",activa
+h366,g08,Isso é para ___ ver? (yo),eu,¿Es para que lo vea yo?,,"Si detrás viene un verbo, va eu: para eu ver. Si no viene nada, mim: para mim.",activa
+h367,g08,Quer comer ___? (con + yo),comigo,¿Quieres comer conmigo?,,Conmigo es comigo. Com mim no existe.,activa
+h368,g08,Ela mora ___. (con + yo),comigo,Vive conmigo.,,Conmigo es comigo. Com mim no existe.,activa
+h369,g08,Fala ___! (con + yo),comigo,¡Habla conmigo!,,Conmigo es comigo. Com mim no existe.,activa
+h370,g08,Esse presente é para ___. (tú),você,Este regalo es para ti.,,"Detrás de una preposición va você, sin cambiar: para você, com você.",activa
+h371,g08,Eu quero ir com ___. (tú),você,Quiero ir contigo.,,"Detrás de una preposición va você, sin cambiar: para você, com você.",activa
+h372,g08,Eu penso muito em ___. (tú),você,Pienso mucho en ti.,,"Detrás de una preposición va você, sin cambiar: para você, com você.",activa
+h373,g08,Eu gosto de ___. (tú),você,Me gustas.,,"Detrás de una preposición va você, sin cambiar: para você, com você.",activa
+h374,g08,Eu falo com ___ todo dia. (él),ele,Hablo con él todos los días.,,"Detrás de para y de com, ele y ela no cambian: para ele, com ela.",activa
+h375,g08,Esse café é para ___. (ella),ela,Este café es para ella.,,"Detrás de para y de com, ele y ela no cambian: para ele, com ela.",activa
+h376,g08,"Você quer ir com ___? (nosotros, al hablar)",a gente,¿Quieres venir con nosotros?,,"Con nosotros es com a gente, y para nosotros, para a gente.",activa
+h377,g08,"Ela fez um bolo para ___. (nosotros, al hablar)",a gente,Ha hecho una tarta para nosotros.,,"Con nosotros es com a gente, y para nosotros, para a gente.",activa
+h378,g08,Eu vou com ___. (ellos),eles,Voy con ellos.,,"Con ellos es com eles, y para ellos, para eles. No cambian.",activa
+h379,g08,Eu amo ___. (a vosotros),vocês,Os quiero.,,"A vosotros se dice vocês, detrás del verbo: amo vocês. Os y vos no se usan.",activa
+h380,g08,Eu espero ___ aqui. (a vosotros),vocês,Os espero aquí.,,"A vosotros se dice vocês, detrás del verbo: amo vocês. Os y vos no se usan.",activa
+h381,g08,"Eu ligo para ___, seu João.",o senhor,"Le llamo, don João.",,A quien tratas de usted se le pone detrás del verbo: ajudo a senhora. No uses te.,activa
+h382,g09,"Você gosta de praia? ___, sim.",Gosto,¿Te gusta la playa? Sí.,,"Te preguntan con você y contestas por ti, así que el verbo va con eu: gosta, gosto.",activa
+h383,g09,"Você fala espanhol? ___, sim.",Falo,¿Hablas español? Sí.,,"Te preguntan con você y contestas por ti, así que el verbo va con eu: gosta, gosto.",activa
+h384,g09,"Você está bem? ___, sim.",Estou,¿Estás bien? Sí.,tô,"Te preguntan con você y contestas por ti, así que el verbo va con eu: gosta, gosto.",activa
+h385,g09,"Você tem irmãos? ___, sim.",Tenho,¿Tienes hermanos? Sí.,,"Te preguntan con você y contestas por ti, así que el verbo va con eu: gosta, gosto.",activa
+h386,g09,"Você é da Espanha? ___, sim.",Sou,¿Eres de España? Sí.,,"Te preguntan con você y contestas por ti, así que el verbo va con eu: gosta, gosto.",activa
+h387,g09,"Você mora aqui? ___, sim.",Moro,¿Vives aquí? Sí.,,"Te preguntan con você y contestas por ti, así que el verbo va con eu: gosta, gosto.",activa
+h388,g09,"Você pode me ajudar? ___, sim.",Posso,¿Puedes ayudarme? Sí.,,"Te preguntan con você y contestas por ti, así que el verbo va con eu: gosta, gosto.",activa
+h389,g09,"Tem café? ___, sim.",Tem,¿Hay café? Sí.,,"Con esta pregunta el verbo no cambia, porque quien contesta habla de otra persona o de una cosa.",activa
+h390,g09,"Ela é brasileira? ___, sim.",É,¿Es brasileña? Sí.,,"Con esta pregunta el verbo no cambia, porque quien contesta habla de otra persona o de una cosa.",activa
+h391,g09,"O seu pai está em casa? ___, sim.",Está,¿Tu padre está en casa? Sí.,tá,"Con esta pregunta el verbo no cambia, porque quien contesta habla de otra persona o de una cosa.",activa
+h392,g09,"Fica longe? ___, sim.",Fica,¿Está lejos? Sí.,,"Con esta pregunta el verbo no cambia, porque quien contesta habla de otra persona o de una cosa.",activa
+h393,g09,"Você vai sair hoje? ___, sim.",Vou,¿Vas a salir hoy? Sí.,,"Con dos verbos se repite solo el primero: vai sair, vou.",activa
+h394,g09,"Você quer comer? ___, sim.",Quero,¿Quieres comer? Sí.,,"Con dos verbos se repite solo el primero: vai sair, vou.",activa
+h395,g09,"Você vem amanhã? ___, sim. (voy)",Vou,¿Vienes mañana? Sí.,,A você vem se contesta vou. Venho es para quien ya está viniendo.,activa
+h396,g09,"Você quer café? Não, não ___.",quero,¿Quieres café? No.,,"Para decir que sí se repite el verbo de la pregunta, puesto en quien contesta. Sim solo suena seco.",activa
+h397,g09,___ você quer comer? (qué),O que,¿Qué quieres comer?,,"Qué, al preguntar, es o que. Con un nombre detrás es solo que: que horas, que dia.",activa
+h398,g09,___ você faz? (qué),O que,¿Qué haces?,,"Qué, al preguntar, es o que. Con un nombre detrás es solo que: que horas, que dia.",activa
+h399,g09,Que ___ são?,horas,¿Qué hora es?,,"Qué, al preguntar, es o que. Con un nombre detrás es solo que: que horas, que dia.",activa
+h400,g09,___ é ela? (quién),Quem,¿Quién es ella?,,Quem es quién. Vale igual para uno y para varios.,activa
+h401,g09,___ vai com a gente? (quién),Quem,¿Quién viene con nosotros?,,Quem es quién. Vale igual para uno y para varios.,activa
+h402,g09,Com ___ você mora? (quién),quem,¿Con quién vives?,,Quem es quién. Vale igual para uno y para varios.,activa
+h403,g09,___ fica o banheiro? (dónde),Onde,¿Dónde está el baño?,,"Onde es dónde. Va con ser o ficar para sitios: onde é, onde fica.",activa
+h404,g09,___ você mora? (dónde),Onde,¿Dónde vives?,,"Onde es dónde. Va con ser o ficar para sitios: onde é, onde fica.",activa
+h405,g09,De ___ você é? (dónde),onde,¿De dónde eres?,,"Onde es dónde. Va con ser o ficar para sitios: onde é, onde fica.",activa
+h406,g09,___ você vai? (cuándo),Quando,¿Cuándo vas?,,Quando es cuándo.,activa
+h407,g09,___ é o seu aniversário? (cuándo),Quando,¿Cuándo es tu cumpleaños?,,Quando es cuándo.,activa
+h408,g09,"___ vai você? (qué tal, una palabra)",Como,¿Qué tal estás?,,Como es cómo. Como vai es qué tal.,activa
+h409,g09,___ se fala isso em português? (cómo),Como,¿Cómo se dice esto en portugués?,,Como es cómo. Como vai es qué tal.,activa
+h410,g09,___ custa? (cuánto),Quanto,¿Cuánto cuesta?,,"Quanto es cuánto y concuerda: quantos dias, quantas pessoas.",activa
+h411,g09,___ dias você vai ficar? (cuántos),Quantos,¿Cuántos días te vas a quedar?,,"Quanto es cuánto y concuerda: quantos dias, quantas pessoas.",activa
+h412,g09,___ pessoas vão? (cuántas),Quantas,¿Cuántas personas van?,,"Quanto es cuánto y concuerda: quantos dias, quantas pessoas.",activa
+h413,g09,___ é o seu nome? (cuál),Qual,¿Cómo te llamas?,,"Qual es cuál. En portugués se pregunta qual é o seu nome, y no «qué».",activa
+h414,g09,___ é a sua casa? (cuál),Qual,¿Cuál es tu casa?,,"Qual es cuál. En portugués se pregunta qual é o seu nome, y no «qué».",activa
+h415,g09,___ você está triste? (por qué),Por que,¿Por qué estás triste?,,"Al preguntar, por que va separado. Al contestar, porque va junto.",activa
+h416,g09,Não vou ___ estou cansado. (porque),porque,No voy porque estoy cansado.,,"Al preguntar, por que va separado. Al contestar, porque va junto.",activa
+h417,g10,"___ carro é seu? (este, al hablar)",Esse,¿Este coche es tuyo?,este,"Al hablar, esse vale para este y para ese. Concuerda: esse carro, essa casa, esses, essas.",activa
+h418,g10,"___ é a minha irmã. (esta, al hablar)",Essa,Esta es mi hermana.,esta,"Al hablar, esse vale para este y para ese. Concuerda: esse carro, essa casa, esses, essas.",activa
+h419,g10,"___ é o meu namorado. (este, al hablar)",Esse,Este es mi novio.,este,"Al hablar, esse vale para este y para ese. Concuerda: esse carro, essa casa, esses, essas.",activa
+h420,g10,Quem são ___ meninos? (esos),esses,¿Quiénes son esos niños?,,"Al hablar, esse vale para este y para ese. Concuerda: esse carro, essa casa, esses, essas.",activa
+h421,g10,___ chaves são suas? (esas),Essas,¿Esas llaves son tuyas?,,"Al hablar, esse vale para este y para ese. Concuerda: esse carro, essa casa, esses, essas.",activa
+h422,g10,"Eu quero ___ aqui. (este pan, al hablar)",esse,Quiero este de aquí.,este,"Para distinguir este de ese se añade aqui o aí: esse aqui, esse aí.",activa
+h423,g10,Esse ___ é o meu. (este de aquí),aqui,Este de aquí es el mío.,,"Para distinguir este de ese se añade aqui o aí: esse aqui, esse aí.",activa
+h424,g10,Esse ___ é o seu. (ese de ahí),aí,Ese de ahí es el tuyo.,,"Para distinguir este de ese se añade aqui o aí: esse aqui, esse aí.",activa
+h425,g10,Quem é ___ mulher ali? (aquella),aquela,¿Quién es aquella mujer?,,"Aquele es aquel: algo lejos de los dos. Concuerda: aquela, aqueles, aquelas.",activa
+h426,g10,___ homem é o pai dela. (aquel),Aquele,Aquel hombre es su padre.,,"Aquele es aquel: algo lejos de los dos. Concuerda: aquela, aqueles, aquelas.",activa
+h427,g10,___ casas são bonitas. (aquellas),Aquelas,Aquellas casas son bonitas.,,"Aquele es aquel: algo lejos de los dos. Concuerda: aquela, aqueles, aquelas.",activa
+h428,g10,___ meninos são irmãos. (aquellos),Aqueles,Aquellos niños son hermanos.,,"Aquele es aquel: algo lejos de los dos. Concuerda: aquela, aqueles, aquelas.",activa
+h429,g10,"Quanto custa ___? (esto, al hablar)",isso,¿Cuánto cuesta esto?,isto,"Isso es eso o esto, sin decir el nombre de la cosa. No cambia nunca.",activa
+h430,g10,"___ é muito bom! (esto, al hablar)",Isso,¡Esto está muy bueno!,isto,"Isso es eso o esto, sin decir el nombre de la cosa. No cambia nunca.",activa
+h431,g10,Por ___ eu não vou. (eso),isso,Por eso no voy.,,"Isso es eso o esto, sin decir el nombre de la cosa. No cambia nunca.",activa
+h432,g10,O que é ___ ali? (aquello),aquilo,¿Qué es aquello?,,"Aquilo es aquello, sin decir el nombre de la cosa.",activa
+h433,g10,Eu não entendo ___. (eso),isso,No entiendo eso.,,"Isso es eso o esto, sin decir el nombre de la cosa. No cambia nunca.",activa
+h434,g10,Eu moro ___ rua. (em + essa),nessa,Vivo en esta calle.,,"Em + esse es nesse, y em + aquele es naquele. Se pegan siempre, porque em dice dónde.",activa
+h435,g10,Ela trabalha ___ prédio. (em + esse),nesse,Trabaja en ese edificio.,,"Em + esse es nesse, y em + aquele es naquele. Se pegan siempre, porque em dice dónde.",activa
+h436,g10,A chave está ___ mesa ali. (em + aquela),naquela,La llave está en aquella mesa.,,"Em + esse es nesse, y em + aquele es naquele. Se pegan siempre, porque em dice dónde.",activa
+h437,g10,A gente come ___ restaurante ali. (em + aquele),naquele,Comemos en aquel restaurante.,,"Em + esse es nesse, y em + aquele es naquele. Se pegan siempre, porque em dice dónde.",activa
+h438,g10,Eu penso ___ todo dia. (em + isso),nisso,Pienso en eso todos los días.,,"Em + esse es nesse, y em + aquele es naquele. Se pegan siempre, porque em dice dónde.",activa
+h439,g10,Eu gosto ___ rua. (de + essa),dessa,Me gusta esta calle.,,"De + esse es desse, de + isso es disso y de + aquele es daquele. Se pegan siempre.",activa
+h440,g10,Eu preciso ___ carro. (de + esse),desse,Necesito ese coche.,,"De + esse es desse, de + isso es disso y de + aquele es daquele. Se pegan siempre.",activa
+h441,g10,Eu gosto ___. (de + isso),disso,Eso me gusta.,,"De + esse es desse, de + isso es disso y de + aquele es daquele. Se pegan siempre.",activa
+h442,g10,O que você sabe ___? (de + isso),disso,¿Qué sabes de eso?,,"De + esse es desse, de + isso es disso y de + aquele es daquele. Se pegan siempre.",activa
+h443,g10,Você lembra ___ dia? (de + aquele),daquele,¿Te acuerdas de aquel día?,,"De + esse es desse, de + isso es disso y de + aquele es daquele. Se pegan siempre.",activa
+h444,g10,Eu não gosto ___ bar. (de + aquele),daquele,No me gusta aquel bar.,,"De + esse es desse, de + isso es disso y de + aquele es daquele. Se pegan siempre.",activa
+h445,g10,"___ mês eu trabalho muito. (este, al escribir)",Este,Este mes trabajo mucho.,,"Este se usa sobre todo al escribir y con el tiempo de ahora: este mês, esta semana.",activa
+h446,g10,"___ semana a gente não vai. (esta, al escribir)",Esta,Esta semana no vamos.,,"Este se usa sobre todo al escribir y con el tiempo de ahora: este mês, esta semana.",activa
+h447,g11,Eu quero pão ___ queijo.,e,Quiero pan y queso.,,"E es y. Suena i. Con tilde, é, es otra cosa: es.",activa
+h448,g11,A Ana ___ o João estão aqui. (y),e,Ana y João están aquí.,,"E es y. Suena i. Con tilde, é, es otra cosa: es.",activa
+h449,g11,A gente vai hoje ___ amanhã? (o),ou,¿Vamos hoy o mañana?,,"Ou es o. No cambia nunca, tampoco delante de otra o.",activa
+h450,g11,Você quer carne ___ peixe? (o),ou,¿Quieres carne o pescado?,,"Ou es o. No cambia nunca, tampoco delante de otra o.",activa
+h451,g11,"Eu gosto de café, ___ hoje não quero. (pero, una palabra)",mas,"Me gusta el café, pero hoy no quiero.",,"Mas es pero. Con i, mais, es más, aunque al hablar suenen casi igual.",activa
+h452,g11,"É caro, ___ é bom. (pero, una palabra)",mas,"Es caro, pero es bueno.",,"Mas es pero. Con i, mais, es más, aunque al hablar suenen casi igual.",activa
+h453,g11,"Ela é pequena, ___ come muito. (pero, una palabra)",mas,"Es pequeña, pero come mucho.",,"Mas es pero. Con i, mais, es más, aunque al hablar suenen casi igual.",activa
+h454,g11,Eu quero ___ água. (más),mais,Quiero más agua.,,"Mais, con i, es más. Mas, sin i, es pero.",activa
+h455,g11,"Fala ___ devagar, por favor. (más)",mais,"Habla más despacio, por favor.",,"Mais, con i, es más. Mas, sin i, es pero.",activa
+h456,g11,Eu estou feliz ___ você está aqui. (porque),porque,Estoy feliz porque estás aquí.,,"Porque, junto, da el motivo. Separado, por que, es para preguntar.",activa
+h457,g11,Ela não vem ___ está doente. (porque),porque,No viene porque está enferma.,,"Porque, junto, da el motivo. Separado, por que, es para preguntar.",activa
+h458,g11,Você não quer sair? ___ a gente fica em casa. (entonces),Então,¿No quieres salir? Entonces nos quedamos en casa.,,"Então es entonces, y sirve también para arrancar a hablar: então, vamos?",activa
+h459,g11,"___, tudo bem? (bueno, para arrancar)",Então,"Bueno, ¿qué tal?",,"Então es entonces, y sirve también para arrancar a hablar: então, vamos?",activa
+h460,g11,"Está chovendo, ___ a gente não vai. (por eso)",por isso,"Está lloviendo, por eso no vamos.",,"Por isso es por eso. Lo de antes es el motivo y lo de después, lo que pasa.",activa
+h461,g11,"Eu trabalho muito, ___ estou cansado. (por eso)",por isso,"Trabajo mucho, por eso estoy cansado.",,"Por isso es por eso. Lo de antes es el motivo y lo de después, lo que pasa.",activa
+h462,g11,"___ eu chego em casa, eu tomo banho. (cuando)",Quando,"Cuando llego a casa, me ducho.",,Quando es cuando. Para lo que pasa siempre lleva el verbo normal: quando eu chego.,activa
+h463,g11,Eu fico feliz ___ você liga. (cuando),quando,Me pongo contento cuando llamas.,,Quando es cuando. Para lo que pasa siempre lleva el verbo normal: quando eu chego.,activa
+h464,g11,"Primeiro a gente come, ___ a gente sai. (después)",depois,"Primero comemos, después salimos.",,"Depois es después. Delante de un verbo o de un nombre lleva de: depois de comer, depois do jantar.",activa
+h465,g11,"Depois ___ comer, eu durmo.",de,"Después de comer, duermo.",,"Depois es después. Delante de un verbo o de un nombre lleva de: depois de comer, depois do jantar.",activa
+h466,g11,A gente se vê depois ___ trabalho. (de + o),do,Nos vemos después del trabajo.,,"Depois es después. Delante de un verbo o de un nombre lleva de: depois de comer, depois do jantar.",activa
+h467,g11,Eu tomo café antes ___ sair.,de,Tomo café antes de salir.,,"Antes lleva de delante de un verbo o de un nombre: antes de sair, antes do almoço.",activa
+h468,g11,Eu ligo ___ de sair de casa. (antes),antes,Llamo antes de salir de casa.,,"Antes lleva de delante de un verbo o de un nombre: antes de sair, antes do almoço.",activa
+h469,g11,Me liga antes ___ jantar. (de + o),do,Llámame antes de la cena.,,"Antes lleva de delante de un verbo o de un nombre: antes de sair, antes do almoço.",activa
+h470,g11,Eu ___ quero. (también),também,Yo también quiero.,,"También es também, y suele ir delante del verbo.",activa
+h471,g11,Ela ___ é da Espanha. (también),também,Ella también es de España.,,"También es também, y suele ir delante del verbo.",activa
+h472,g11,"Eu quero ir, ___ que não tenho dinheiro. (lo que pasa es que)",só,"Quiero ir, lo que pasa es que no tengo dinero.",,Só que se dice mucho al hablar en vez de mas: es lo que pasa es que.,activa
+h473,g11,"A casa é boa, só ___ é cara.",que,"La casa es buena, lo que pasa es que es cara.",,Só que se dice mucho al hablar en vez de mas: es lo que pasa es que.,activa
+h474,g11,Eu não sei ___ ela vem. (si),se,No sé si viene.,,"Se es si, para poner una condición o una duda. Sí, afirmando, es sim.",activa
+h475,g11,"___ você quiser, a gente vai. (si)",Se,"Si quieres, vamos.",,"Se es si, para poner una condición o una duda. Sí, afirmando, es sim.",activa
+h476,g11,Eu cozinho ___ você toma banho. (mientras),enquanto,Cocino mientras te duchas.,,Enquanto es mientras.,activa
+h477,g12,Eu ___ de você. (gostar),gosto,Me gustas.,,"En portugués quien manda es la persona: eu gosto, ela gosta. Es al revés que en español, donde manda la cosa.",activa
+h478,g12,Você ___ de peixe? (gostar),gosta,¿Te gusta el pescado?,,"En portugués quien manda es la persona: eu gosto, ela gosta. Es al revés que en español, donde manda la cosa.",activa
+h479,g12,Ela não ___ de carne. (gostar),gosta,No le gusta la carne.,,"En portugués quien manda es la persona: eu gosto, ela gosta. Es al revés que en español, donde manda la cosa.",activa
+h480,g12,Eles ___ de cozinhar. (gostar),gostam,Les gusta cocinar.,,"En portugués quien manda es la persona: eu gosto, ela gosta. Es al revés que en español, donde manda la cosa.",activa
+h481,g12,Vocês ___ daqui? (gostar),gostam,¿Os gusta esto?,,"En portugués quien manda es la persona: eu gosto, ela gosta. Es al revés que en español, donde manda la cosa.",activa
+h482,g12,A gente não ___ de frio. (gostar),gosta,No nos gusta el frío.,,"En portugués quien manda es la persona: eu gosto, ela gosta. Es al revés que en español, donde manda la cosa.",activa
+h483,g12,O meu pai ___ muito de futebol. (gostar),gosta,A mi padre le gusta mucho el fútbol.,,"En portugués quien manda es la persona: eu gosto, ela gosta. Es al revés que en español, donde manda la cosa.",activa
+h484,g12,Eu gosto ___ café.,de,Me gusta el café.,,"Hablando en general, sin artículo: gosto de café, gosto de praia.",activa
+h485,g12,Ela gosta ___ música.,de,Le gusta la música.,,"Hablando en general, sin artículo: gosto de café, gosto de praia.",activa
+h486,g12,Você gosta ___ praia? (en general),de,¿Te gusta la playa?,,"Hablando en general, sin artículo: gosto de café, gosto de praia.",activa
+h487,g12,As crianças gostam ___ chocolate.,de,A los niños les gusta el chocolate.,,"Hablando en general, sin artículo: gosto de café, gosto de praia.",activa
+h488,g12,Eu gosto ___ dormir.,de,Me gusta dormir.,,Delante de un verbo va de: gosto de dormir.,activa
+h489,g12,Eu gosto de ___ cedo. (despertarme),acordar,Me gusta despertarme temprano.,,Delante de un verbo va de: gosto de dormir.,activa
+h490,g12,Ela gosta ___ viajar.,de,Le gusta viajar.,,Delante de un verbo va de: gosto de dormir.,activa
+h491,g12,Vocês gostam ___ dançar?,de,¿Os gusta bailar?,,Delante de un verbo va de: gosto de dormir.,activa
+h492,g12,Eu gosto muito ___ comida da sua mãe. (de + a),da,Me gusta mucho la comida de tu madre.,,"De + el artículo se pega: gosto do café, gosto da praia. Es algo concreto, con su artículo.",activa
+h493,g12,Você gosta ___ meu carro? (de + o),do,¿Te gusta mi coche?,,"De + el artículo se pega: gosto do café, gosto da praia. Es algo concreto, con su artículo.",activa
+h494,g12,Eu gosto ___ Brasil. (de + o),do,Me gusta Brasil.,,"De + el artículo se pega: gosto do café, gosto da praia. Es algo concreto, con su artículo.",activa
+h495,g12,Eu gosto muito ___ seus pais. (de + os),dos,Tus padres me caen muy bien.,,"De + el artículo se pega: gosto do café, gosto da praia. Es algo concreto, con su artículo.",activa
+h496,g12,Ele não gosta ___ trabalho dele. (de + o),do,No le gusta su trabajo.,,"De + el artículo se pega: gosto do café, gosto da praia. Es algo concreto, con su artículo.",activa
+h497,g12,Eu gosto ___ praia. (de + essa),dessa,Me gusta esta playa.,,"De + esse se pega: gosto desse, gosto dessa. De + isso es disso.",activa
+h498,g12,Você gosta ___ vinho? (de + esse),desse,¿Te gusta este vino?,,"De + esse se pega: gosto desse, gosto dessa. De + isso es disso.",activa
+h499,g12,Ninguém gosta ___. (de + isso),disso,Eso no le gusta a nadie.,,"De + esse se pega: gosto desse, gosto dessa. De + isso es disso.",activa
+h500,g12,A minha mãe gosta ___. (de + ela),dela,A mi madre le cae bien ella.,,"De + ele es dele, y de + ela, dela. Gosto dela es ella me gusta o me cae bien.",activa
+h501,g12,Eu não gosto ___. (de + ele),dele,Él no me cae bien.,,"De + ele es dele, y de + ela, dela. Gosto dela es ella me gusta o me cae bien.",activa
+h502,g12,"Você gosta de café? ___, sim.",Gosto,¿Te gusta el café? Sí.,,"Si no dices qué te gusta, no se pone de: gosto, sim.",activa
+h503,g12,Eu preciso ___ você.,de,Te necesito.,,"Hay más verbos que piden de aunque en español no: precisar de, lembrar de, esquecer de.",activa
+h504,g12,Eu preciso ___ comprar pão.,de,Tengo que comprar pan.,,"Hay más verbos que piden de aunque en español no: precisar de, lembrar de, esquecer de.",activa
+h505,g12,Você lembra ___ mim?,de,¿Te acuerdas de mí?,,"Hay más verbos que piden de aunque en español no: precisar de, lembrar de, esquecer de.",activa
+h506,g12,Eu gosto ___ você também.,de,Tú también me gustas.,,"Gostar pide siempre de delante de lo que gusta. Es como «gustar de», y no se puede quitar.",activa
+h507,g12,Do que você ___? (gostar),gosta,¿Qué te gusta?,,"En portugués quien manda es la persona: eu gosto, ela gosta. Es al revés que en español, donde manda la cosa.",activa
+h508,g13,Eu ___ que sim. (achar),acho,Creo que sí.,,"Achar va con quien opina: eu acho, você acha, eles acham.",activa
+h509,g13,Ela ___ que é caro. (achar),acha,Cree que es caro.,,"Achar va con quien opina: eu acho, você acha, eles acham.",activa
+h510,g13,A gente ___ que ela vem. (achar),acha,Creemos que viene.,,"Achar va con quien opina: eu acho, você acha, eles acham.",activa
+h511,g13,Você ___ que vai chover? (achar),acha,¿Crees que va a llover?,,"Achar va con quien opina: eu acho, você acha, eles acham.",activa
+h512,g13,Eles ___ que eu sou brasileiro. (achar),acham,Creen que soy brasileño.,,"Achar va con quien opina: eu acho, você acha, eles acham.",activa
+h513,g13,Vocês ___ que é longe? (achar),acham,¿Creéis que está lejos?,,"Achar va con quien opina: eu acho, você acha, eles acham.",activa
+h514,g13,O meu pai ___ que não. (achar),acha,Mi padre cree que no.,,"Achar va con quien opina: eu acho, você acha, eles acham.",activa
+h515,g13,Eu não ___ isso. (achar),acho,Yo no creo eso.,,"Achar va con quien opina: eu acho, você acha, eles acham.",activa
+h516,g13,Eu acho ___ ela está cansada.,que,Creo que está cansada.,,"Detrás de achar va que, sin de: acho que é bom. Nunca «acho de que».",activa
+h517,g13,Você acha ___ eu falo bem?,que,¿Crees que hablo bien?,,"Detrás de achar va que, sin de: acho que é bom. Nunca «acho de que».",activa
+h518,g13,Eu acho ___ é ali.,que,Creo que es allí.,,"Detrás de achar va que, sin de: acho que é bom. Nunca «acho de que».",activa
+h519,g13,Eu acho que ___ gosta de você. (ella),ela,Creo que le gustas.,,"Detrás de achar va que, sin de: acho que é bom. Nunca «acho de que».",activa
+h520,g13,A gente acha ___ é melhor ficar.,que,Creemos que es mejor quedarse.,,"Detrás de achar va que, sin de: acho que é bom. Nunca «acho de que».",activa
+h521,g13,Ela está em casa? Acho que ___. (sí),sim,¿Está en casa? Creo que sí.,,"Creo que sí es acho que sim, y creo que no, acho que não.",activa
+h522,g13,Vai chover? Acho que ___. (no),não,¿Va a llover? Creo que no.,,"Creo que sí es acho que sim, y creo que no, acho que não.",activa
+h523,g13,Tem pão? Acho ___ não.,que,¿Hay pan? Creo que no.,,"Creo que sí es acho que sim, y creo que no, acho que não.",activa
+h524,g13,O ___ você acha?,que,¿Qué te parece?,,"Para pedir opinión se dice o que você acha. Y sobre algo, lleva de: o que você acha disso?",activa
+h525,g13,O que você acha ___? (de + isso),disso,¿Qué te parece eso?,,"Para pedir opinión se dice o que você acha. Y sobre algo, lleva de: o que você acha disso?",activa
+h526,g13,O que você acha ___ casa? (de + a),da,¿Qué te parece la casa?,,"Para pedir opinión se dice o que você acha. Y sobre algo, lleva de: o que você acha disso?",activa
+h527,g13,O que vocês ___ de sair hoje? (achar),acham,¿Qué os parece si salimos hoy?,,"Para pedir opinión se dice o que você acha. Y sobre algo, lleva de: o que você acha disso?",activa
+h528,g13,Eu não ___ a minha chave. (achar),acho,No encuentro mi llave.,,"Achar también es encontrar, y entonces va sin que: acho a chave.",activa
+h529,g13,"Você ___ o carro? (achar, en pasado)",achou,¿Has encontrado el coche?,,"Achar también es encontrar, y entonces va sin que: acho a chave.",activa
+h530,g13,Eu ___ ela muito bonita. (achar),acho,Me parece muy guapa.,,Con una cualidad va sin que: acho bonito es me parece bonito.,activa
+h531,g13,Eu acho isso muito ___. (caro),caro,Me parece muy caro.,,Con una cualidad va sin que: acho bonito es me parece bonito.,activa
+h532,g13,Ela ___ o português difícil. (achar),acha,El portugués le parece difícil.,,Con una cualidad va sin que: acho bonito es me parece bonito.,activa
+h533,g13,Parece ___ vai chover.,que,Parece que va a llover.,,"Hay más formas de opinar, todas con que: parece que, tenho certeza que, para mim.",activa
+h534,g13,Eu tenho certeza ___ ela vem.,que,Estoy seguro de que viene.,,"Hay más formas de opinar, todas con que: parece que, tenho certeza que, para mim.",activa
+h535,g13,"Para ___, é muito caro. (yo)",mim,"Para mí, es muy caro.",,"Hay más formas de opinar, todas con que: parece que, tenho certeza que, para mim.",activa
+h536,g13,Eu acho que ele ___ da Espanha. (ser),é,Creo que es de España.,,"Detrás de achar va que, sin de: acho que é bom. Nunca «acho de que».",activa
+h537,g13,Eu acho que a gente ___ sair agora. (dever),deve,Creo que deberíamos salir ahora.,,"Detrás de achar va que, sin de: acho que é bom. Nunca «acho de que».",activa
+h538,g13,Você não acha ___ está frio?,que,¿No crees que hace frío?,,"Detrás de achar va que, sin de: acho que é bom. Nunca «acho de que».",activa
+h539,g14,___ um banco aqui perto? (hay),Tem,¿Hay un banco cerca?,há,"Tem es hay, y no cambia aunque sean varias cosas: tem muitas pessoas.",activa
+h540,g14,Na geladeira ___ leite. (hay),tem,En la nevera hay leche.,há,"Tem es hay, y no cambia aunque sean varias cosas: tem muitas pessoas.",activa
+h541,g14,___ alguém em casa? (hay),Tem,¿Hay alguien en casa?,há,"Tem es hay, y no cambia aunque sean varias cosas: tem muitas pessoas.",activa
+h542,g14,Aqui ___ muitas praias. (hay),tem,Aquí hay muchas playas.,há,"Tem es hay, y no cambia aunque sean varias cosas: tem muitas pessoas.",activa
+h543,g14,O que ___ para comer? (hay),tem,¿Qué hay para comer?,há,"Tem es hay, y no cambia aunque sean varias cosas: tem muitas pessoas.",activa
+h544,g14,Hoje ___ festa na casa da Ana. (hay),tem,Hoy hay fiesta en casa de Ana.,há,"Tem es hay, y no cambia aunque sean varias cosas: tem muitas pessoas.",activa
+h545,g14,Onde ___ um banheiro? (hay),tem,¿Dónde hay un baño?,há,"Tem es hay, y no cambia aunque sean varias cosas: tem muitas pessoas.",activa
+h546,g14,Não ___ problema. (hay),tem,No pasa nada.,há,Para decir que no hay algo: não tem. Sin nada más.,activa
+h547,g14,Não ___ água. (hay),tem,No hay agua.,há,Para decir que no hay algo: não tem. Sin nada más.,activa
+h548,g14,Não ___ ninguém na rua. (hay),tem,No hay nadie en la calle.,há,Para decir que no hay algo: não tem. Sin nada más.,activa
+h549,g14,"Tem pão? ___, sim.",Tem,¿Hay pan? Sí.,,Se contesta con el mismo verbo: Tem café? Tem.,activa
+h550,g14,"Você tem carro? ___, sim.",Tenho,¿Tienes coche? Sí.,,Se contesta con el mismo verbo: Tem café? Tem.,activa
+h551,g14,"Vocês têm filhos? Não, a gente não ___. (ter)",tem,¿Tenéis hijos? No.,,Se contesta con el mismo verbo: Tem café? Tem.,activa
+h552,g14,Eu ___ um irmão. (ter),tenho,Tengo un hermano.,,"Ter es tener. Va con la persona: eu tenho, ela tem, eles têm.",activa
+h553,g14,Eu não ___ dinheiro. (ter),tenho,No tengo dinero.,,"Ter es tener. Va con la persona: eu tenho, ela tem, eles têm.",activa
+h554,g14,Você ___ tempo? (ter),tem,¿Tienes tiempo?,,"Ter es tener. Va con la persona: eu tenho, ela tem, eles têm.",activa
+h555,g14,Ela ___ dois filhos. (ter),tem,Tiene dos hijos.,,"Ter es tener. Va con la persona: eu tenho, ela tem, eles têm.",activa
+h556,g14,A gente ___ uma casa pequena. (ter),tem,Tenemos una casa pequeña.,,"Ter es tener. Va con la persona: eu tenho, ela tem, eles têm.",activa
+h557,g14,O senhor ___ troco? (ter),tem,¿Tiene usted cambio?,,"Ter es tener. Va con la persona: eu tenho, ela tem, eles têm.",activa
+h558,g14,Nós ___ uma pergunta. (ter),temos,Tenemos una pregunta.,,"Ter es tener. Va con la persona: eu tenho, ela tem, eles têm.",activa
+h559,g14,Eles ___ uma filha. (ter),têm,Tienen una hija.,,"Têm, con sombrerito, es el plural: eles têm. Suena igual que tem.",activa
+h560,g14,Vocês ___ fome? (ter),têm,¿Tenéis hambre?,,"Têm, con sombrerito, es el plural: eles têm. Suena igual que tem.",activa
+h561,g14,As minhas irmãs ___ muitos amigos. (ter),têm,Mis hermanas tienen muchos amigos.,,"Têm, con sombrerito, es el plural: eles têm. Suena igual que tem.",activa
+h562,g14,Eu tenho ___ trabalhar.,que,Tengo que trabajar.,de,"Tener que es ter que: tenho que ir. También se dice ter de, más de escrito.",activa
+h563,g14,Você ___ que ver isso. (ter),tem,Tienes que ver esto.,,"Tener que es ter que: tenho que ir. También se dice ter de, más de escrito.",activa
+h564,g14,A gente tem ___ sair agora.,que,Tenemos que salir ahora.,de,"Tener que es ter que: tenho que ir. También se dice ter de, más de escrito.",activa
+h565,g14,Eles ___ que ir. (ter),têm,Se tienen que ir.,,"Tener que es ter que: tenho que ir. También se dice ter de, más de escrito.",activa
+h566,g14,Eu ___ vinte anos. (ter),tenho,Tengo veinte años.,,"La edad se dice con ter, como en español: tenho vinte anos.",activa
+h567,g14,Quantos anos você ___? (ter),tem,¿Cuántos años tienes?,,"La edad se dice con ter, como en español: tenho vinte anos.",activa
+h568,g14,O meu filho ___ dois anos. (ter),tem,Mi hijo tiene dos años.,,"La edad se dice con ter, como en español: tenho vinte anos.",activa
+h569,g14,Ontem ___ muita gente na praia. (había),tinha,Ayer había mucha gente en la playa.,,Había es tinha: tinha muita gente. Tampoco cambia.,activa
+h570,g15,Você está ___ sede?,com,¿Tienes sed?,,"Lo que en español se tiene, en portugués se está con ello: estou com fome. El com no se quita.",activa
+h571,g15,Ela está ___ frio.,com,Tiene frío.,,"Lo que en español se tiene, en portugués se está con ello: estou com fome. El com no se quita.",activa
+h572,g15,Eu estou ___ sono.,com,Tengo sueño.,,"Lo que en español se tiene, en portugués se está con ello: estou com fome. El com no se quita.",activa
+h573,g15,A gente está ___ pressa.,com,Tenemos prisa.,,"Lo que en español se tiene, en portugués se está con ello: estou com fome. El com no se quita.",activa
+h574,g15,Eles estão ___ calor.,com,Tienen calor.,,"Lo que en español se tiene, en portugués se está con ello: estou com fome. El com no se quita.",activa
+h575,g15,Eu estou com ___. (hambre),fome,Tengo hambre.,,"Lo que en español se tiene, en portugués se está con ello: estou com fome. El com no se quita.",activa
+h576,g15,Você está com ___? (sed),sede,¿Tienes sed?,,"Lo que en español se tiene, en portugués se está con ello: estou com fome. El com no se quita.",activa
+h577,g15,As crianças estão com ___. (sueño),sono,Los niños tienen sueño.,,"Lo que en español se tiene, en portugués se está con ello: estou com fome. El com no se quita.",activa
+h578,g15,"Desculpa, estou com ___. (prisa)",pressa,"Perdona, tengo prisa.",,"Lo que en español se tiene, en portugués se está con ello: estou com fome. El com no se quita.",activa
+h579,g15,Eu ___ com fome. (estar),estou,Tengo hambre.,tô,"El verbo es estar y va con la persona: eu estou, ela está, eles estão.",activa
+h580,g15,Você ___ com calor? (estar),está,¿Tienes calor?,tá,"El verbo es estar y va con la persona: eu estou, ela está, eles estão.",activa
+h581,g15,A gente ___ com sede. (estar),está,Tenemos sed.,tá,"El verbo es estar y va con la persona: eu estou, ela está, eles estão.",activa
+h582,g15,Os meus pais ___ com sono. (estar),estão,Mis padres tienen sueño.,tão,"El verbo es estar y va con la persona: eu estou, ela está, eles estão.",activa
+h583,g15,Nós ___ com fome. (estar),estamos,Tenemos hambre.,,"El verbo es estar y va con la persona: eu estou, ela está, eles estão.",activa
+h584,g15,"Eu ___ com muito sono ontem. (estar, en imperfecto)",estava,Ayer tenía mucho sueño.,,"El verbo es estar y va con la persona: eu estou, ela está, eles estão.",activa
+h585,g15,Estou com ___ fome. (mucha),muita,Tengo mucha hambre.,,"Fome, sede, pressa, vontade y raiva son femeninas: muita. Sono, frio, calor y medo, masculinas: muito.",activa
+h586,g15,Ela está com ___ sono. (mucho),muito,Tiene mucho sueño.,,"Fome, sede, pressa, vontade y raiva son femeninas: muita. Sono, frio, calor y medo, masculinas: muito.",activa
+h587,g15,Estou com ___ sede. (mucha),muita,Tengo mucha sed.,,"Fome, sede, pressa, vontade y raiva son femeninas: muita. Sono, frio, calor y medo, masculinas: muito.",activa
+h588,g15,A gente está com ___ frio. (mucho),muito,Tenemos mucho frío.,,"Fome, sede, pressa, vontade y raiva son femeninas: muita. Sono, frio, calor y medo, masculinas: muito.",activa
+h589,g15,Estou com ___ medo. (mucho),muito,Tengo mucho miedo.,,"Fome, sede, pressa, vontade y raiva son femeninas: muita. Sono, frio, calor y medo, masculinas: muito.",activa
+h590,g15,Estou com vontade ___ sair.,de,Tengo ganas de salir.,,"Tener ganas es estar com vontade de, y detrás un verbo: com vontade de sair.",activa
+h591,g15,Ela está ___ vontade de dormir.,com,Tiene ganas de dormir.,,"Tener ganas es estar com vontade de, y detrás un verbo: com vontade de sair.",activa
+h592,g15,Você está com ___ de comer? (ganas),vontade,¿Tienes ganas de comer?,,"Tener ganas es estar com vontade de, y detrás un verbo: com vontade de sair.",activa
+h593,g15,Estou com dor ___ cabeça.,de,Me duele la cabeza.,,Me duele se dice con estar com dor de: estou com dor de cabeça.,activa
+h594,g15,Ela está ___ dor de barriga.,com,Le duele la tripa.,,Me duele se dice con estar com dor de: estou com dor de cabeça.,activa
+h595,g15,Você está ___ medo?,com,¿Tienes miedo?,,Tener miedo es estar com medo de. También se dice ter medo.,activa
+h596,g15,Estou com saudade ___ você.,de,Te echo de menos.,,Echar de menos es estar com saudade de: estou com saudade de você.,activa
+h597,g15,Ela está com ___ da mãe. (echa de menos),saudade,Echa de menos a su madre.,,Echar de menos es estar com saudade de: estou com saudade de você.,activa
+h598,g15,"Você está com fome? ___, sim.",Estou,¿Tienes hambre? Sí.,tô,Se contesta solo con el verbo: Você está com fome? Estou.,activa
+h599,g15,Hoje ___ muito frio. (hace),está,Hoy hace mucho frío.,tá,"El tiempo que hace va sin com: está frio, está calor.",activa
+h600,g16,A comida está ___ boa. (muy),muito,La comida está muy buena.,,"Delante de una cualidad, muito es muy y no cambia nunca: muito bonita, muito caros.",activa
+h601,g16,Os seus pais são ___ simpáticos. (muy),muito,Tus padres son muy majos.,,"Delante de una cualidad, muito es muy y no cambia nunca: muito bonita, muito caros.",activa
+h602,g16,As casas aqui são ___ caras. (muy),muito,Las casas aquí son muy caras.,,"Delante de una cualidad, muito es muy y no cambia nunca: muito bonita, muito caros.",activa
+h603,g16,Eu estou ___ cansado. (muy),muito,Estoy muy cansado.,,"Delante de una cualidad, muito es muy y no cambia nunca: muito bonita, muito caros.",activa
+h604,g16,Ela está ___ feliz. (muy),muito,Está muy feliz.,,"Delante de una cualidad, muito es muy y no cambia nunca: muito bonita, muito caros.",activa
+h605,g16,A praia é ___ bonita. (muy),muito,La playa es muy bonita.,,"Delante de una cualidad, muito es muy y no cambia nunca: muito bonita, muito caros.",activa
+h606,g16,Você fala ___ bem. (muy),muito,Hablas muy bien.,,"Muy delante de bem, tarde, cedo o longe también es muito, sin cambiar.",activa
+h607,g16,É ___ longe daqui? (muy),muito,¿Está muy lejos de aquí?,,"Muy delante de bem, tarde, cedo o longe también es muito, sin cambiar.",activa
+h608,g16,Eu acordo ___ cedo. (muy),muito,Me despierto muy temprano.,,"Muy delante de bem, tarde, cedo o longe también es muito, sin cambiar.",activa
+h609,g16,Já é ___ tarde. (muy),muito,Ya es muy tarde.,,"Muy delante de bem, tarde, cedo o longe también es muito, sin cambiar.",activa
+h610,g16,Eu trabalho ___. (mucho),muito,Trabajo mucho.,,"Detrás de un verbo, muito es mucho y no cambia: falam muito.",activa
+h611,g16,Ela dorme ___. (mucho),muito,Duerme mucho.,,"Detrás de un verbo, muito es mucho y no cambia: falam muito.",activa
+h612,g16,Eu gosto ___ de você. (mucho),muito,Me gustas mucho.,,"Detrás de un verbo, muito es mucho y no cambia: falam muito.",activa
+h613,g16,Eu te amo ___. (mucho),muito,Te quiero mucho.,,"Detrás de un verbo, muito es mucho y no cambia: falam muito.",activa
+h614,g16,Eu tenho ___ trabalho. (mucho),muito,Tengo mucho trabajo.,,"Delante de un nombre masculino es muito, y en plural, muitos.",activa
+h615,g16,Tem ___ carros na rua. (muchos),muitos,Hay muchos coches en la calle.,,"Delante de un nombre masculino es muito, y en plural, muitos.",activa
+h616,g16,Eu tenho ___ dinheiro. (mucho),muito,Tengo mucho dinero.,,"Delante de un nombre masculino es muito, y en plural, muitos.",activa
+h617,g16,Ele tem ___ irmãos. (muchos),muitos,Tiene muchos hermanos.,,"Delante de un nombre masculino es muito, y en plural, muitos.",activa
+h618,g16,Faz ___ tempo. (mucho),muito,Hace mucho tiempo.,,"Delante de un nombre masculino es muito, y en plural, muitos.",activa
+h619,g16,Eu tomo ___ água. (mucha),muita,Bebo mucha agua.,,"Delante de un nombre femenino es muita, y en plural, muitas.",activa
+h620,g16,Tem ___ comida. (mucha),muita,Hay mucha comida.,,"Delante de un nombre femenino es muita, y en plural, muitas.",activa
+h621,g16,Eu tenho ___ amigas aqui. (muchas),muitas,Tengo muchas amigas aquí.,,"Delante de un nombre femenino es muita, y en plural, muitas.",activa
+h622,g16,Ela tem ___ coisas. (muchas),muitas,Tiene muchas cosas.,,"Delante de un nombre femenino es muita, y en plural, muitas.",activa
+h623,g16,Tem ___ pessoas na festa. (muchas),muitas,Hay mucha gente en la fiesta.,,"Delante de un nombre femenino es muita, y en plural, muitas.",activa
+h624,g16,Isso é ___ mais caro. (mucho),muito,Esto es mucho más caro.,,"Con mais, muito es mucho: muito mais, mucho más.",activa
+h625,g16,É ___ melhor assim. (mucho),muito,Es mucho mejor así.,,"Con mais, muito es mucho: muito mais, mucho más.",activa
+h626,g16,Eu tenho ___ tempo. (poco),pouco,Tengo poco tiempo.,,"Pouco va igual que muito: pouca água, poucos amigos. Un poco de es um pouco de.",activa
+h627,g16,Tem ___ água. (poca),pouca,Hay poca agua.,,"Pouco va igual que muito: pouca água, poucos amigos. Un poco de es um pouco de.",activa
+h628,g16,Ele tem ___ amigos. (pocos),poucos,Tiene pocos amigos.,,"Pouco va igual que muito: pouca água, poucos amigos. Un poco de es um pouco de.",activa
+h629,g16,Eu falo um ___ de português. (poco),pouco,Hablo un poco de portugués.,,"Pouco va igual que muito: pouca água, poucos amigos. Un poco de es um pouco de.",activa
+h630,g16,"Está quente ___! (demasiado, detrás)",demais,¡Hace demasiado calor!,,"Demais, detrás, es demasiado o una barbaridad: bom demais.",activa
+h631,g17,Eu ___ tomar um café. (ir),vou,Voy a tomar un café.,,"Para lo que vas a hacer: ir en presente y el otro verbo sin cambiar. Eu vou, ela vai, eles vão.",activa
+h632,g17,Você ___ trabalhar amanhã? (ir),vai,¿Vas a trabajar mañana?,,"Para lo que vas a hacer: ir en presente y el otro verbo sin cambiar. Eu vou, ela vai, eles vão.",activa
+h633,g17,Ela ___ chegar tarde. (ir),vai,Va a llegar tarde.,,"Para lo que vas a hacer: ir en presente y el otro verbo sin cambiar. Eu vou, ela vai, eles vão.",activa
+h634,g17,A gente ___ viajar em julho. (ir),vai,Vamos a viajar en julio.,,"Para lo que vas a hacer: ir en presente y el otro verbo sin cambiar. Eu vou, ela vai, eles vão.",activa
+h635,g17,Eles ___ comprar uma casa. (ir),vão,Van a comprar una casa.,,"Para lo que vas a hacer: ir en presente y el otro verbo sin cambiar. Eu vou, ela vai, eles vão.",activa
+h636,g17,Vocês ___ ficar aqui? (ir),vão,¿Os vais a quedar aquí?,,"Para lo que vas a hacer: ir en presente y el otro verbo sin cambiar. Eu vou, ela vai, eles vão.",activa
+h637,g17,Hoje ___ chover. (ir),vai,Hoy va a llover.,,"Para lo que vas a hacer: ir en presente y el otro verbo sin cambiar. Eu vou, ela vai, eles vão.",activa
+h638,g17,A senhora ___ querer café? (ir),vai,¿Va a querer café?,,"Para lo que vas a hacer: ir en presente y el otro verbo sin cambiar. Eu vou, ela vai, eles vão.",activa
+h639,g17,O que você ___ fazer hoje? (ir),vai,¿Qué vas a hacer hoy?,,"Para lo que vas a hacer: ir en presente y el otro verbo sin cambiar. Eu vou, ela vai, eles vão.",activa
+h640,g17,Os meus amigos ___ chegar às oito. (ir),vão,Mis amigos van a llegar a las ocho.,,"Para lo que vas a hacer: ir en presente y el otro verbo sin cambiar. Eu vou, ela vai, eles vão.",activa
+h641,g17,Eu vou ___ com ela. (hablar),falar,Voy a hablar con ella.,,"El segundo verbo va sin cambiar, tal como sale en el diccionario.",activa
+h642,g17,A gente vai ___ em casa. (comer),comer,Vamos a comer en casa.,,"El segundo verbo va sin cambiar, tal como sale en el diccionario.",activa
+h643,g17,Ela vai ___ o jantar. (hacer),fazer,Va a hacer la cena.,,"El segundo verbo va sin cambiar, tal como sale en el diccionario.",activa
+h644,g17,Eu vou ___ às sete. (salir),sair,Voy a salir a las siete.,,"El segundo verbo va sin cambiar, tal como sale en el diccionario.",activa
+h645,g17,Vocês vão ___ o filme? (ver),ver,¿Vais a ver la película?,,"El segundo verbo va sin cambiar, tal como sale en el diccionario.",activa
+h646,g17,Eu vou ___ agora. (dormir),dormir,Voy a dormir ahora.,,"El segundo verbo va sin cambiar, tal como sale en el diccionario.",activa
+h647,g17,Eles vão ___ de ônibus. (venir),vir,Van a venir en autobús.,,"El segundo verbo va sin cambiar, tal como sale en el diccionario.",activa
+h648,g17,Eu vou ___ água. (pedir),pedir,Voy a pedir agua.,,"El segundo verbo va sin cambiar, tal como sale en el diccionario.",activa
+h649,g17,"Você vai sair? ___, sim.",Vou,¿Vas a salir? Sí.,,Se contesta solo con el primer verbo: Vai sair? Vou.,activa
+h650,g17,"Vai chover? ___, sim.",Vai,¿Va a llover? Sí.,,Se contesta solo con el primer verbo: Vai sair? Vou.,activa
+h651,g17,"Vocês vão ficar? ___, sim. (contestas con «nosotros»: nós)",Vamos,¿Os vais a quedar? Sí.,,Se contesta solo con el primer verbo: Vai sair? Vou.,activa
+h652,g17,Eu ___ vou comer carne. (no),não,No voy a comer carne.,,Não va delante de ir: não vou sair.,activa
+h653,g17,Ela não ___ vir hoje. (ir),vai,No va a venir hoy.,,Não va delante de ir: não vou sair.,activa
+h654,g17,A gente ___ vai sair. (no),não,No vamos a salir.,,Não va delante de ir: não vou sair.,activa
+h655,g17,Eu vou ___ casa.,para,Me voy a casa.,pra,"Si detrás va un sitio y no un verbo, hace falta para o a: vou para casa.",activa
+h656,g17,A gente vai ___ praia. (a + a),à,Vamos a la playa.,,"Si detrás va un sitio y no un verbo, hace falta para o a: vou para casa.",activa
+h657,g17,Eu vou ___ ligar amanhã. (a ti),te,Te voy a llamar mañana.,,"El pronombre va en medio, pegado al segundo verbo: vou te ligar.",activa
+h658,g17,Ela vai ___ ajudar. (a mí),me,Me va a ayudar.,,"El pronombre va en medio, pegado al segundo verbo: vou te ligar.",activa
+h659,g17,"___ comer! (proponer, ir)",Vamos,¡Vamos a comer!,,Para proponer algo se dice vamos y el verbo: vamos comer! También a gente vai…?,activa
+h660,g17,"___ sair daqui! (proponer, ir)",Vamos,¡Vámonos de aquí!,,Para proponer algo se dice vamos y el verbo: vamos comer! También a gente vai…?,activa
+h661,g18,Eu estou ___. (trabalhar),trabalhando,Estoy trabajando.,,"Los verbos en -ar cambian la r por ndo: falar, falando.",activa
+h662,g18,Ela está ___ no telefone. (falar),falando,Está hablando por teléfono.,,"Los verbos en -ar cambian la r por ndo: falar, falando.",activa
+h663,g18,A gente está ___ português. (estudar),estudando,Estamos estudiando portugués.,,"Los verbos en -ar cambian la r por ndo: falar, falando.",activa
+h664,g18,Eles estão ___ café. (tomar),tomando,Están tomando café.,,"Los verbos en -ar cambian la r por ndo: falar, falando.",activa
+h665,g18,O meu pai está ___ banho. (tomar),tomando,Mi padre se está duchando.,,"Los verbos en -ar cambian la r por ndo: falar, falando.",activa
+h666,g18,Você está ___ o quê? (procurar),procurando,¿Qué estás buscando?,,"Los verbos en -ar cambian la r por ndo: falar, falando.",activa
+h667,g18,A Ana está ___ na praia. (andar),andando,Ana está andando por la playa.,,"Los verbos en -ar cambian la r por ndo: falar, falando.",activa
+h668,g18,As crianças estão ___. (brincar),brincando,Los niños están jugando.,,"Los verbos en -ar cambian la r por ndo: falar, falando.",activa
+h669,g18,O que você está ___? (fazer),fazendo,¿Qué estás haciendo?,,"Los verbos en -er cambian la r por ndo: comer, comendo. Sin el «ie» del español.",activa
+h670,g18,Eu estou ___ um filme. (ver),vendo,Estoy viendo una película.,,"Los verbos en -er cambian la r por ndo: comer, comendo. Sin el «ie» del español.",activa
+h671,g18,Ela está ___ um livro. (ler),lendo,Está leyendo un libro.,,"Los verbos en -er cambian la r por ndo: comer, comendo. Sin el «ie» del español.",activa
+h672,g18,Está ___ muito. (chover),chovendo,Está lloviendo mucho.,,"Los verbos en -er cambian la r por ndo: comer, comendo. Sin el «ie» del español.",activa
+h673,g18,A gente está ___ água. (beber),bebendo,Estamos bebiendo agua.,,"Los verbos en -er cambian la r por ndo: comer, comendo. Sin el «ie» del español.",activa
+h674,g18,Eu não estou ___ nada. (entender),entendendo,No estoy entendiendo nada.,,"Los verbos en -er cambian la r por ndo: comer, comendo. Sin el «ie» del español.",activa
+h675,g18,Você está ___? (dormir),dormindo,¿Estás durmiendo?,,"Los verbos en -ir cambian la r por ndo: dormir, dormindo. Tampoco cambian la vocal de dentro.",activa
+h676,g18,Eu estou ___ de casa agora. (sair),saindo,Estoy saliendo de casa ahora.,,"Los verbos en -ir cambian la r por ndo: dormir, dormindo. Tampoco cambian la vocal de dentro.",activa
+h677,g18,Ela está ___ a porta. (abrir),abrindo,Está abriendo la puerta.,,"Los verbos en -ir cambian la r por ndo: dormir, dormindo. Tampoco cambian la vocal de dentro.",activa
+h678,g18,Vocês estão ___ música? (ouvir),ouvindo,¿Estáis oyendo música?,,"Los verbos en -ir cambian la r por ndo: dormir, dormindo. Tampoco cambian la vocal de dentro.",activa
+h679,g18,Eu ___ comendo. (estar),estou,Estoy comiendo.,tô,Lo que cambia con la persona es estar. La parte en -ndo no cambia nunca.,activa
+h680,g18,Você ___ chorando? (estar),está,¿Estás llorando?,tá,Lo que cambia con la persona es estar. La parte en -ndo no cambia nunca.,activa
+h681,g18,A gente ___ esperando. (estar),está,Estamos esperando.,tá,Lo que cambia con la persona es estar. La parte en -ndo no cambia nunca.,activa
+h682,g18,Eles ___ dormindo. (estar),estão,Están durmiendo.,tão,Lo que cambia con la persona es estar. La parte en -ndo no cambia nunca.,activa
+h683,g18,Vocês ___ falando de quê? (estar),estão,¿De qué estáis hablando?,tão,Lo que cambia con la persona es estar. La parte en -ndo no cambia nunca.,activa
+h684,g18,Nós ___ jantando. (estar),estamos,Estamos cenando.,,Lo que cambia con la persona es estar. La parte en -ndo no cambia nunca.,activa
+h685,g18,"Eu ___ trabalhando. (estoy, al hablar)",tô,Estoy trabajando.,,"Al hablar, estou es tô, está es tá y estão es tão.",activa
+h686,g18,"Ela ___ dormindo. (está, al hablar)",tá,Está durmiendo.,,"Al hablar, estou es tô, está es tá y estão es tão.",activa
+h687,g18,Eu ___ estou trabalhando hoje. (no),não,Hoy no estoy trabajando.,,Não va delante de estar: não estou trabalhando.,activa
+h688,g18,Tô ___! (ir),indo,¡Ya voy!,,"Tô indo es ya voy, o estoy yendo.",activa
+h689,g18,"Eu ___ tomando banho. (estar, en imperfecto)",estava,Me estaba duchando.,,"Para lo que estaba pasando, estava y el mismo verbo en -ndo: eu estava dormindo.",activa
+h690,g18,Ela estava ___ quando eu liguei. (dormir),dormindo,Estaba durmiendo cuando llamé.,,"Para lo que estaba pasando, estava y el mismo verbo en -ndo: eu estava dormindo.",activa
+h691,g19,Eu ___ com ele ontem. (falar),falei,Ayer hablé con él.,,"Con eu, los verbos en -ar acaban en -ei: falei, comprei.",activa
+h692,g19,Eu ___ um carro. (comprar),comprei,Me he comprado un coche.,,En Brasil hay un solo pasado para lo que ya terminó. Vale por hablé y por he hablado.,activa
+h693,g19,Eu já ___ café. (tomar),tomei,Ya he tomado café.,,"Con eu, los verbos en -ar acaban en -ei: falei, comprei.",activa
+h694,g19,Eu ___ muito hoje. (trabalhar),trabalhei,Hoy he trabajado mucho.,,"Con eu, los verbos en -ar acaban en -ei: falei, comprei.",activa
+h695,g19,Eu ___ muito da comida. (gostar),gostei,La comida me ha gustado mucho.,,"Con eu, los verbos en -ar acaban en -ei: falei, comprei.",activa
+h696,g19,Eu ___ em casa ontem. (ficar),fiquei,Ayer me quedé en casa.,,"Para que suene igual delante de e, la escritura cambia: ficar, fiquei; chegar, cheguei; começar, comecei.",activa
+h697,g19,Eu ___ agora. (chegar),cheguei,Acabo de llegar.,,"Para que suene igual delante de e, la escritura cambia: ficar, fiquei; chegar, cheguei; começar, comecei.",activa
+h698,g19,Eu ___ a estudar em janeiro. (começar),comecei,Empecé a estudiar en enero.,,"Para que suene igual delante de e, la escritura cambia: ficar, fiquei; chegar, cheguei; começar, comecei.",activa
+h699,g19,Eu ___ a conta. (pagar),paguei,He pagado la cuenta.,,"Para que suene igual delante de e, la escritura cambia: ficar, fiquei; chegar, cheguei; começar, comecei.",activa
+h700,g19,Eu ___ pão com queijo. (comer),comi,He comido pan con queso.,,"Con eu, los verbos en -er y en -ir acaban en -i: comi, abri.",activa
+h701,g19,Eu ___ tudo. (entender),entendi,Lo he entendido todo.,,"Con eu, los verbos en -er y en -ir acaban en -i: comi, abri.",activa
+h702,g19,Eu ___ a janela. (abrir),abri,He abierto la ventana.,,"Con eu, los verbos en -er y en -ir acaban en -i: comi, abri.",activa
+h703,g19,Eu ___ mal hoje. (dormir),dormi,Hoy he dormido mal.,,"Con eu, los verbos en -er y en -ir acaban en -i: comi, abri.",activa
+h704,g19,Eu ___ o meu telefone. (perder),perdi,He perdido el teléfono.,,"Con eu, los verbos en -er y en -ir acaban en -i: comi, abri.",activa
+h705,g19,Ela ___ tarde. (chegar),chegou,Llegó tarde.,,"Con você, ele, ela y a gente, los verbos en -ar acaban en -ou: falou, chegou.",activa
+h706,g19,Você ___ do filme? (gostar),gostou,¿Te ha gustado la película?,,"Con você, ele, ela y a gente, los verbos en -ar acaban en -ou: falou, chegou.",activa
+h707,g19,O meu pai ___ para você. (ligar),ligou,Mi padre te ha llamado.,,"Con você, ele, ela y a gente, los verbos en -ar acaban en -ou: falou, chegou.",activa
+h708,g19,A gente ___ no mar. (nadar),nadou,Nadamos en el mar.,,"Con você, ele, ela y a gente, los verbos en -ar acaban en -ou: falou, chegou.",activa
+h709,g19,Ela já ___. (jantar),jantou,Ya ha cenado.,,"Con você, ele, ela y a gente, los verbos en -ar acaban en -ou: falou, chegou.",activa
+h710,g19,Você ___ bem? (dormir),dormiu,¿Has dormido bien?,,"Con você, ele, ela y a gente, los verbos en -er acaban en -eu y los en -ir, en -iu: comeu, abriu.",activa
+h711,g19,Ele ___ a porta. (abrir),abriu,Ha abierto la puerta.,,"Con você, ele, ela y a gente, los verbos en -er acaban en -eu y los en -ir, en -iu: comeu, abriu.",activa
+h712,g19,Ontem ___ muito. (chover),choveu,Ayer llovió mucho.,,"Con você, ele, ela y a gente, los verbos en -er acaban en -eu y los en -ir, en -iu: comeu, abriu.",activa
+h713,g19,Ela ___ de casa às oito. (sair),saiu,Salió de casa a las ocho.,,"Con você, ele, ela y a gente, los verbos en -er acaban en -eu y los en -ir, en -iu: comeu, abriu.",activa
+h714,g19,Você ___ água? (beber),bebeu,¿Has bebido agua?,,"Con você, ele, ela y a gente, los verbos en -er acaban en -eu y los en -ir, en -iu: comeu, abriu.",activa
+h715,g19,A gente ___ a chave. (perder),perdeu,Hemos perdido la llave.,,"Con você, ele, ela y a gente, los verbos en -er acaban en -eu y los en -ir, en -iu: comeu, abriu.",activa
+h716,g19,Eles ___ ontem. (chegar),chegaram,Llegaron ayer.,,"Con vocês, eles y elas, la forma acaba en -ram: falaram, comeram, abriram.",activa
+h717,g19,Vocês ___ da praia? (gostar),gostaram,¿Os ha gustado la playa?,,"Con vocês, eles y elas, la forma acaba en -ram: falaram, comeram, abriram.",activa
+h718,g19,Os meus amigos já ___. (comer),comeram,Mis amigos ya han comido.,,"Con vocês, eles y elas, la forma acaba en -ram: falaram, comeram, abriram.",activa
+h719,g19,Elas ___ tarde. (sair),saíram,Salieron tarde.,,"Con vocês, eles y elas, la forma acaba en -ram: falaram, comeram, abriram.",activa
+h720,g19,Nós ___ muito ontem. (falar),falamos,Ayer hablamos mucho.,,"Con nós acaba en -mos, y en -ar es igual que el presente. Se sabe por la frase.",activa
+h721,g19,Você ___ comeu? (ya),já,¿Ya has comido?,,Já es ya. Con el pasado dice que algo ya está hecho.,activa
+h722,g20,Eu ___ ao mercado hoje. (ir),fui,Hoy he ido al súper.,,"Foi es de ser y de ir a la vez: fue. Con eu es fui y con eles, foram. Se sabe por la frase.",activa
+h723,g20,Ela ___ para casa. (ir),foi,Se ha ido a casa.,,"Foi es de ser y de ir a la vez: fue. Con eu es fui y con eles, foram. Se sabe por la frase.",activa
+h724,g20,Eles ___ para a praia. (ir),foram,Se han ido a la playa.,,"Foi es de ser y de ir a la vez: fue. Con eu es fui y con eles, foram. Se sabe por la frase.",activa
+h725,g20,O jantar ___ muito bom. (ser),foi,La cena estuvo muy bien.,,"Foi es de ser y de ir a la vez: fue. Con eu es fui y con eles, foram. Se sabe por la frase.",activa
+h726,g20,Como ___ o seu dia? (ser),foi,¿Qué tal ha ido tu día?,,"Foi es de ser y de ir a la vez: fue. Con eu es fui y con eles, foram. Se sabe por la frase.",activa
+h727,g20,Vocês já ___ ao Brasil? (ir),foram,¿Ya habéis ido a Brasil?,,"Foi es de ser y de ir a la vez: fue. Con eu es fui y con eles, foram. Se sabe por la frase.",activa
+h728,g20,Eu ___ o jantar. (fazer),fiz,He hecho la cena.,,"Fazer en pasado: eu fiz, ele fez, eles fizeram. Sin o al final.",activa
+h729,g20,Ela ___ um bolo. (fazer),fez,Ha hecho una tarta.,,"Fazer en pasado: eu fiz, ele fez, eles fizeram. Sin o al final.",activa
+h730,g20,O que vocês ___ hoje? (fazer),fizeram,¿Qué habéis hecho hoy?,,"Fazer en pasado: eu fiz, ele fez, eles fizeram. Sin o al final.",activa
+h731,g20,Eu ___ que trabalhar. (ter),tive,Tuve que trabajar.,,"Ter en pasado: eu tive, ele teve, eles tiveram.",activa
+h732,g20,Ela ___ um filho em maio. (ter),teve,Tuvo un hijo en mayo.,,"Ter en pasado: eu tive, ele teve, eles tiveram.",activa
+h733,g20,Eles ___ um problema. (ter),tiveram,Tuvieron un problema.,,"Ter en pasado: eu tive, ele teve, eles tiveram.",activa
+h734,g20,Eu já ___ aqui. (estar),estive,Ya he estado aquí.,,"Estar en pasado: eu estive, ele esteve, eles estiveram. Dice una vez cerrada. Para cómo era algo va estava.",activa
+h735,g20,Ela ___ na Espanha em julho. (estar),esteve,Estuvo en España en julio.,,"Estar en pasado: eu estive, ele esteve, eles estiveram. Dice una vez cerrada. Para cómo era algo va estava.",activa
+h736,g20,O que ele ___? (dizer),disse,¿Qué ha dicho?,,"Dizer en pasado: disse para eu y para ele, y disseram para eles.",activa
+h737,g20,Eu já ___ que não. (dizer),disse,Ya he dicho que no.,,"Dizer en pasado: disse para eu y para ele, y disseram para eles.",activa
+h738,g20,Eles ___ que vêm. (dizer),disseram,Han dicho que vienen.,,"Dizer en pasado: disse para eu y para ele, y disseram para eles.",activa
+h739,g20,Ela não ___ vir. (poder),pôde,No pudo venir.,,"Poder en pasado: eu pude, ele pôde, con sombrerito, eles puderam.",activa
+h740,g20,Eu não ___ comer. (querer),quis,No quise comer.,,"Querer en pasado: quis para eu y para ele, y quiseram para eles.",activa
+h741,g20,Ele não ___ ir. (querer),quis,No quiso ir.,,"Querer en pasado: quis para eu y para ele, y quiseram para eles.",activa
+h742,g20,Quando você ___? (saber),soube,¿Cuándo te enteraste?,,"Saber en pasado, soube, suele ser enterarse.",activa
+h743,g20,Eu ___ vinho. (trazer),trouxe,He traído vino.,,"Trazer en pasado: trouxe para eu y para ele, y trouxeram para eles. La x suena s.",activa
+h744,g20,Ela ___ um presente para você. (trazer),trouxe,Te ha traído un regalo.,,"Trazer en pasado: trouxe para eu y para ele, y trouxeram para eles. La x suena s.",activa
+h745,g20,Eu ___ a sua mãe na rua. (ver),vi,He visto a tu madre en la calle.,,"Ver en pasado: eu vi, ele viu, eles viram.",activa
+h746,g20,Você ___ a minha chave? (ver),viu,¿Has visto mi llave?,,"Ver en pasado: eu vi, ele viu, eles viram.",activa
+h747,g20,Eles ___ o filme. (ver),viram,Vieron la película.,,"Ver en pasado: eu vi, ele viu, eles viram.",activa
+h748,g20,Eu ___ de ônibus. (vir),vim,He venido en autobús.,,"Vir en pasado: eu vim, ele veio, eles vieram. No lo mezcles con ver.",activa
+h749,g20,Ela não ___ hoje. (vir),veio,Hoy no ha venido.,,"Vir en pasado: eu vim, ele veio, eles vieram. No lo mezcles con ver.",activa
+h750,g20,Eu ___ um presente para ela. (dar),dei,Le he dado un regalo.,,"Dar en pasado: eu dei, ele deu, eles deram.",activa
+h751,g20,Eles me ___ a chave. (dar),deram,Me han dado la llave.,,"Dar en pasado: eu dei, ele deu, eles deram.",activa
+h752,g20,Onde você ___ o meu telefone? (pôr),pôs,¿Dónde has puesto mi teléfono?,,"Pôr en pasado: eu pus, ele pôs, eles puseram.",activa
+h753,g23,Eu estou ___ casa. (en),em,Estoy en casa.,,"Casa, cuando es la tuya, va sin artículo: em casa, de casa, para casa. Por eso no se pega nada.",activa
+h754,g23,Eu saio ___ casa às oito.,de,Salgo de casa a las ocho.,,"Casa, cuando es la tuya, va sin artículo: em casa, de casa, para casa. Por eso no se pega nada.",activa
+h755,g23,Hoje a gente janta ___ casa. (en),em,Hoy cenamos en casa.,,"Casa, cuando es la tuya, va sin artículo: em casa, de casa, para casa. Por eso no se pega nada.",activa
+h756,g23,A gente está ___ casa da Ana. (en),na,Estamos en casa de Ana.,,"Si dices de quién es la casa, ya lleva artículo: na casa da Ana, em + a.",activa
+h757,g23,O jantar é ___ casa dos meus pais. (en),na,La cena es en casa de mis padres.,,"Si dices de quién es la casa, ya lleva artículo: na casa da Ana, em + a.",activa
+h758,g23,Eu trabalho ___ Madri. (en),em,Trabajo en Madrid.,,"Casi todas las ciudades van sin artículo: em Madri, de Madri. El Rio sí lo lleva: no Rio, do Rio.",activa
+h759,g23,Ela é ___ São Paulo.,de,Es de São Paulo.,,"Casi todas las ciudades van sin artículo: em Madri, de Madri. El Rio sí lo lleva: no Rio, do Rio.",activa
+h760,g23,Ela mora ___ Rio. (en),no,Vive en Río.,,"Casi todas las ciudades van sin artículo: em Madri, de Madri. El Rio sí lo lleva: no Rio, do Rio.",activa
+h761,g23,A gente mora ___ Brasil. (en),no,Vivimos en Brasil.,,"El país lleva artículo, así que se pega: no Brasil, da Espanha. Portugal no lo lleva: em Portugal.",activa
+h762,g23,Eu sou ___ Espanha.,da,Soy de España.,,"El país lleva artículo, así que se pega: no Brasil, da Espanha. Portugal no lo lleva: em Portugal.",activa
+h763,g23,Ele mora ___ Portugal. (en),em,Vive en Portugal.,,"El país lleva artículo, así que se pega: no Brasil, da Espanha. Portugal no lo lleva: em Portugal.",activa
+h764,g23,A minha família é ___ Brasil.,do,Mi familia es de Brasil.,,"El país lleva artículo, así que se pega: no Brasil, da Espanha. Portugal no lo lleva: em Portugal.",activa
+h765,g23,Eu vou ___ carro. (en),de,Voy en coche.,,"En qué vas, en general, va con de y sin artículo: de carro, de ônibus.",activa
+h766,g23,Ela veio ___ ônibus. (en),de,Vino en autobús.,,"En qué vas, en general, va con de y sin artículo: de carro, de ônibus.",activa
+h767,g23,O telefone está ___ carro do meu pai. (en),no,El teléfono está en el coche de mi padre.,,"Si es un coche concreto, lleva artículo: no carro do meu pai, em + o.",activa
+h768,g23,Eu quero um bolo ___ chocolate.,de,Quiero una tarta de chocolate.,,"De qué es algo, en general, va sin artículo: suco de laranja, casa de praia.",activa
+h769,g23,Ela tem uma casa ___ praia. (de veraneo),de,Tiene una casa de playa.,,"De qué es algo, en general, va sin artículo: suco de laranja, casa de praia.",activa
+h770,g23,"Uma garrafa ___ água, por favor.",de,"Una botella de agua, por favor.",,"De qué es algo, en general, va sin artículo: suco de laranja, casa de praia.",activa
+h771,g23,O carro ___ João é novo.,do,El coche de João es nuevo.,de,"Si detrás va alguien o algo concreto, con su el o su la, de se pega: do João, da minha mãe, do mercado.",activa
+h772,g23,A amiga ___ minha irmã é simpática.,da,La amiga de mi hermana es maja.,de,"Si detrás va alguien o algo concreto, con su el o su la, de se pega: do João, da minha mãe, do mercado.",activa
+h773,g23,A porta ___ carro está aberta.,do,La puerta del coche está abierta.,,"Si detrás va alguien o algo concreto, con su el o su la, de se pega: do João, da minha mãe, do mercado.",activa
+h774,g23,Eu venho ___ mercado.,do,Vengo del súper.,,"Si detrás va alguien o algo concreto, con su el o su la, de se pega: do João, da minha mãe, do mercado.",activa
+h775,g23,Eu gosto ___ você.,de,Me gustas.,,"Você, vocês y mim no llevan artículo, así que de y em van sueltas: de você, em mim.",activa
+h776,g23,Eu penso ___ você todo dia. (en),em,Pienso en ti todos los días.,,"Você, vocês y mim no llevan artículo, así que de y em van sueltas: de você, em mim.",activa
+h777,g23,A casa ___ vocês é grande.,de,Vuestra casa es grande.,,"Você, vocês y mim no llevan artículo, así que de y em van sueltas: de você, em mim.",activa
+h778,g23,O aniversário dela é ___ maio. (en),em,Su cumpleaños es en mayo.,,"Los meses van sin artículo: em janeiro. Los días de la semana lo llevan: no domingo, na segunda.",activa
+h779,g23,"A gente vai à praia ___ domingo. (el, em + o)",no,El domingo vamos a la playa.,,"Los meses van sin artículo: em janeiro. Los días de la semana lo llevan: no domingo, na segunda.",activa
+h780,g23,"Eu trabalho ___ segunda. (el, em + a)",na,El lunes trabajo.,,"Los meses van sin artículo: em janeiro. Los días de la semana lo llevan: no domingo, na segunda.",activa
+h781,g23,Eu tomo café ___ manhã. (por),de,Tomo café por la mañana.,pela,"De manhã, de tarde y de noite van sin artículo. Con la hora sí: às oito da manhã.",activa
+h782,g23,São oito horas ___ manhã.,da,Son las ocho de la mañana.,,"De manhã, de tarde y de noite van sin artículo. Con la hora sí: às oito da manhã.",activa
+h783,g23,Eu não saio ___ noite. (por),de,No salgo por la noche.,à,"De manhã, de tarde y de noite van sin artículo. Con la hora sí: às oito da manhã.",activa
+h784,g23,A gente come em ___ bar. (un),um,Comemos en un bar.,,"Con um y uma hay artículo, pero otro: em um bar o num bar, de um amigo.",activa
+h785,g23,O carro é ___ um amigo.,de,El coche es de un amigo.,,"Con um y uma hay artículo, pero otro: em um bar o num bar, de um amigo.",activa
+h786,g23,Eu gosto ___ música. (en general),de,Me gusta la música.,,"Hablando en general, sin artículo: gosto de música. De algo concreto, con él: gosto da música dela.",activa
+h787,g23,Eu gosto ___ música dela.,da,Me gusta su música.,,"Hablando en general, sin artículo: gosto de música. De algo concreto, con él: gosto da música dela.",activa
+h788,g23,Eu gosto ___ café. (en general),de,Me gusta el café.,,"Hablando en general, sin artículo: gosto de música. De algo concreto, con él: gosto da música dela.",activa
+h789,g23,Eu gosto ___ café da sua mãe.,do,Me gusta el café de tu madre.,,"Hablando en general, sin artículo: gosto de música. De algo concreto, con él: gosto da música dela.",activa
+h790,g23,Eu não gosto ___. (de + isso),disso,Eso no me gusta.,,"Isso no lleva artículo, pero se pega igual: disso, nisso.",activa
+h791,g23,Ela está ___ trabalho. (en),no,Está en el trabajo.,,"Los sitios concretos llevan artículo: no trabalho, na escola, no banco. Em se pega con él.",activa
+h792,g23,As crianças estão ___ escola. (en),na,Los niños están en el colegio.,,"Los sitios concretos llevan artículo: no trabalho, na escola, no banco. Em se pega con él.",activa
+h793,g23,A chave está ___ mesa. (en),na,La llave está en la mesa.,,"Los sitios concretos llevan artículo: no trabalho, na escola, no banco. Em se pega con él.",activa

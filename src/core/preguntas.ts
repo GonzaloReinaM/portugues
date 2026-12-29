@@ -24,6 +24,8 @@ export interface Pregunta extends EnTanda {
   entera?: Entera;
   /** De dónde sale, para enseñarlo entero: su palabra, su verbo o su página de gramática. */
   de: Palabra | Estructura | Norma;
+  /** Por qué va eso y no otra cosa. */
+  porque?: string;
   /** Otras que valen igual. */
   otras?: string[];
   /** Al practicar una norma, cuál. */
@@ -132,7 +134,7 @@ export function crearPreguntas(c: Contenido): Record<Suelto, Pregunta[]> {
     const { revision } = de;
     const esVerbo = 'pt' in de;
     return [{
-      id: h.id, elemento: h.elemento, ensenar: true, hueco: h.pt.split('___'), de, punto, orden,
+      id: h.id, elemento: h.elemento, ensenar: true, hueco: h.pt.split('___'), de, punto, orden, otras: h.tambien, porque: h.porque,
       palabra: suelta({ id: de.id, pt: h.respuesta, es: [h.es], tipo: esVerbo ? 'verbo' : '', punto, orden, revision }),
     }];
   });

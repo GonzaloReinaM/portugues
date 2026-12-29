@@ -23,7 +23,8 @@ export const MATERIAL = {
     'id', 'expresion', 'traduccion', 'punto', 'tema', 'registro', 'con_quien', 'riesgo', 'region', 'respuesta_habitual', 'replica_pt', 'replica_es',
     'forma_hablada', 'se_dice', 'ya_esta_en', 'fuente', 'estado',
   ],
-  'huecos-gramatica': ['id', 'estructura', 'frase_pt_con_hueco', 'respuesta', 'es'],
+  'huecos-gramatica': ['id', 'estructura', 'frase_pt_con_hueco', 'respuesta', 'es', 'tambien', 'porque'],
+  usos: ['id', 'formas', 'titulo', 'porque', 'pt', 'es', 'estructura', 'fuente', 'estado'],
   'huecos-verbos': ['id', 'verbo', 'tiempo', 'frase_pt_con_hueco', 'respuesta', 'es'],
   segundas: ['id_palabra', 'pt', 'frase_pt', 'frase_es', 'fuente', 'estado'],
   textos: ['id', 'tipo', 'titulo', 'punto', 'nivel', 'tema', 'glosas', 'estado'],
@@ -84,9 +85,9 @@ function convertirHuecos(tablas, verbos) {
     if (!id) throw new Error(`huecos-verbos: no hay ${tiempo} de "${verbo}"`);
     return id;
   };
-  const hueco = (elemento, { id, frase_pt_con_hueco: pt, respuesta, es }) => {
+  const hueco = (elemento, { id, frase_pt_con_hueco: pt, respuesta, es, tambien = '', porque = '' }) => {
     if (pt.split('___').length !== 2 || !respuesta || !es) throw new Error(`${id}: el hueco está mal escrito`);
-    return { id, elemento, pt, respuesta, es, estado: 'activa' };
+    return { id, elemento, pt, respuesta, es, tambien, porque, estado: 'activa' };
   };
   return [
     ...tablas['huecos-gramatica'].map((h) => hueco(h.estructura, h)),
@@ -179,6 +180,7 @@ export function convertirMaterial(tablas, paginas) {
   comprobarVuelta(tablas, convertido);
   return { ...convertido, ejemplos: [...convertido.ejemplos, ...convertirSegundas(tablas, convertido.palabras)], normas: conPractica(convertido.normas, tablas['huecos-normas']), huecos: convertirHuecos(tablas, convertido.verbos), expresiones: convertirExpresiones(tablas),
     conjugaciones: tablas.conjugaciones.map(({ id_palabra: palabra, estado, fuente: _fuente, ...c }) => ({ ...c, id: `${idPalabra(palabra)}-tiempos`, palabra: idPalabra(palabra), revision: partirRevision(estado, c.verbo).revision, estado: 'activa' })),
+    usos: tablas.usos.map(({ estado, fuente: _fuente, ...u }) => ({ ...u, revision: partirRevision(estado, u.id).revision, estado: 'activa' })),
     textos: tablas.textos.map(({ estado, ...x }) => ({ ...x, revision: partirRevision(estado, x.id).revision, estado: 'activa' })),
     dichos: tablas['textos-frases'].map((f) => ({ ...f, estado: 'activa' })),
     gramatica: tablas.estructuras.map((e) => convertirEstructura(e, paginas)) };

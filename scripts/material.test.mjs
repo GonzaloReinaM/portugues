@@ -49,7 +49,8 @@ const material = () => ({
   'huecos-normas': [fila('huecos-normas', { id: 'nh1', norma: 'ue->o', es: 'muerte', respuesta_pt: 'morte' }), fila('huecos-normas', { id: 'nh2', norma: 'ue->o', es: 'nuevo', respuesta_pt: 'novo' })],
   expresiones: [fila('expresiones', { id: 'e1', expresion: 'Oi!', traduccion: '¡Hola!', punto: '1', con_quien: 'todos', region: 'una ciudad', fuente: 'una web', estado: 'dudosa' }), fila('expresiones', { id: 'e2', expresion: 'Falou', traduccion: 'Chao', punto: '10', con_quien: 'amigos', estado: 'sin revisar' })],
   segundas: [fila('segundas', { id_palabra: 'w1', pt: 'conta', frase_pt: 'Traz a conta', frase_es: 'Trae la cuenta', estado: 'sin revisar' })],
-  'huecos-gramatica': [fila('huecos-gramatica', { id: 'h1', estructura: 'g01', frase_pt_con_hueco: '___ moro aqui.', respuesta: 'Eu', es: 'Vivo aquí.' })],
+  'huecos-gramatica': [fila('huecos-gramatica', { id: 'h1', estructura: 'g01', frase_pt_con_hueco: '___ moro aqui.', respuesta: 'Eu', es: 'Vivo aquí.', tambien: 'Nós|A gente', porque: 'Eu es yo.' })],
+  usos: [fila('usos', { id: 'u1', formas: 'no|na', titulo: 'No es em + o', porque: 'Dice dónde.', pt: 'Está no bar.', es: 'Está en el bar.', estructura: 'g01', fuente: 'una web', estado: 'sin revisar' })],
   'huecos-verbos': [fila('huecos-verbos', { id: 'hv1', verbo: 'ser', tiempo: 'presente', frase_pt_con_hueco: 'Eu ___ novo aqui', respuesta: 'sou', es: 'Soy nuevo aquí' })],
   textos: [fila('textos', { id: 'c1', tipo: 'chat', titulo: 'La cuenta', punto: '1', nivel: '1', tema: 'Comida', glosas: 'conta=cuenta', estado: 'sin revisar' }), fila('textos', { id: 't9', tipo: 'texto', titulo: 'Otro', punto: '9', nivel: '1', tema: 'Comida', estado: 'sin revisar' })],
   'textos-frases': [
@@ -112,7 +113,7 @@ describe('convertir el material', () => {
 
 describe('elegir lo que va en la app', () => {
   const nada = { palabrasHastaPunto: 0, palabras: [], normas: [], gramatica: [] };
-  const vacio = { palabras: [], ejemplos: [], verbos: [], conjugaciones: [], normas: [], gramatica: [], huecos: [], expresiones: [], textos: [], dichos: [] };
+  const vacio = { palabras: [], ejemplos: [], verbos: [], conjugaciones: [], normas: [], gramatica: [], huecos: [], usos: [], expresiones: [], textos: [], dichos: [] };
   it('hasta un punto, a mano o porque ya se publicó', () => {
     const van = (s, registro = new Map()) => seleccionar(convertir(), vacio, { ...nada, ...s }, registro).palabras.map((p) => p.id);
     expect(van({})).toEqual([]);
@@ -149,13 +150,18 @@ describe('elegir lo que va en la app', () => {
 describe('validar y escribir', () => {
   /** Un verbo no va sin sus tres primeros tiempos. */
   const conTiempos = (m) => { m.verbos.push(...['pasado', 'imperfecto'].map((tiempo) => ({ ...m.verbos[0], tiempo }))); };
-  const elegido = () => seleccionar(convertir(conTiempos), { palabras: [], ejemplos: [], verbos: [], conjugaciones: [], normas: [], gramatica: [], huecos: [], expresiones: [], textos: [], dichos: [] },
+  const elegido = () => seleccionar(convertir(conTiempos), { palabras: [], ejemplos: [], verbos: [], conjugaciones: [], normas: [], gramatica: [], huecos: [], usos: [], expresiones: [], textos: [], dichos: [] },
     { palabrasHastaPunto: 9, palabras: [], normas: ['n01'], gramatica: ['g01'] }, new Map());
   it('una expresión no lleva a la app ni su fuente ni su región', () => {
     const [e, ...otras] = paraLaApp(elegido()).expresiones;
     expect(otras).toEqual([]);
     expect(e).toMatchObject({ id: 'e1', pt: 'Oi!', es: '¡Hola!', punto: 1, conQuien: 'todos', revision: 'dudosa' });
     expect(JSON.stringify(convertir().expresiones)).not.toMatch(/ciudad|web/);
+  });
+  it('un hueco lleva por qué va eso y lo que también vale, y un uso, sus formas y no su fuente', () => {
+    const { huecos, usos } = paraLaApp(elegido());
+    expect(huecos[0]).toMatchObject({ respuesta: 'Eu', tambien: ['Nós', 'A gente'], porque: 'Eu es yo.' });
+    expect(usos).toEqual([{ id: 'u1', formas: ['no', 'na'], titulo: 'No es em + o', porque: 'Dice dónde.', pt: 'Está no bar.', es: 'Está en el bar.', estructura: 'g01' }]);
   });
   it('un chat llega con sus mensajes en orden y quién los dice', () => {
     expect(paraLaApp(elegido()).textos[0]).toEqual({
@@ -178,6 +184,8 @@ describe('validar y escribir', () => {
     ['un verbo sin uno de sus tiempos', (t) => { t.verbos.splice(1, 1); }, 'falta el pasado'],
     ['un tiempo sin todas las personas', (t) => { t.conjugaciones[0].futuro = 'serei|será'; }, 'el futuro no tiene cuatro personas'],
     ['hueco de algo que no existe', (t) => { t.huecos[0].elemento = 'g99'; }, 'no hay verbo ni gramática g99'],
+    ['un hueco de una página sin su porqué', (t) => { t.huecos[0].porque = ''; }, 'falta por qué va eso'],
+    ['un uso con una página que no existe', (t) => { t.usos[0].estructura = 'g99'; }, 'la página g99 no existe'],
     ['frase sin hueco', (t) => { t.huecos[0].pt = 'Eu moro aqui.'; }, 'tiene que haber un hueco'],
     ['un nivel que no existe', (t) => { t.textos[0].nivel = '4'; }, 'el nivel "4" no existe'],
     ['un tipo que no es texto ni chat', (t) => { t.textos[0].tipo = 'carta'; }, 'el tipo "carta" no existe'],

@@ -1,7 +1,7 @@
 import { clavesDe, ordenarHalladas } from './buscar';
 import { enOrden, losDemas, type Conjugado } from './conjugar';
 import { conjugadas } from './texto';
-import type { Contenido, Ejemplo, Norma, Palabra, Verbo } from './tipos';
+import type { Contenido, Ejemplo, Norma, Palabra, Uso, Verbo } from './tipos';
 
 export interface Ficha extends Palabra {
   normas: Norma[];
@@ -44,8 +44,12 @@ export function crearDiccionario(c: Contenido) {
     return candidatas.find((x) => clave(x.pt) === clave(forma)) ?? candidatas[0];
   };
 
+  /** Cómo se usa, por las formas que se le den: *no* tiene lo suyo y lo de *em*. */
+  const usosDe = (...formas: string[]): Uso[] => c.usos.filter((u) => formas.some((f) => u.formas.includes(clave(f))));
+
   return {
     abrir,
+    usosDe,
     palabraDe,
     /** La ficha de lo que se toca. */
     ficha(forma: string): Ficha | undefined {

@@ -64,6 +64,18 @@ export interface Verbo {
 /** Los demás tiempos de un verbo: `eu|você|nós|vocês`. Solo se miran, no se preguntan. */
 export type Conjugacion = { id: string; palabra: string } & Record<'futuro' | 'condicional' | 'subjuntivo' | 'subjuntivo-pasado' | 'subjuntivo-futuro' | 'gerundio' | 'participio', string>;
 
+/** Cómo se usa una palabra, cuando saber qué quiere decir no basta. */
+export interface Uso {
+  id: string;
+  formas: string[];
+  titulo: string;
+  porque: string;
+  pt: string;
+  es: string;
+  /** La página de gramática que lo cuenta entero, si la hay. */
+  estructura: string;
+}
+
 export interface Estructura {
   id: string;
   titulo: string;
@@ -82,6 +94,8 @@ interface Hueco extends Par {
   id: string;
   elemento: string;
   respuesta: string;
+  tambien: string[];
+  porque: string;
 }
 
 /** Algo que se dice entero, con a quién se le puede decir. */
@@ -130,6 +144,7 @@ export interface Contenido {
   conjugaciones: Conjugacion[];
   gramatica: Estructura[];
   huecos: Hueco[];
+  usos: Uso[];
   expresiones: Expresion[];
   /** Palabras distintas que solo cambian en una tilde. Es una lista cerrada. */
   parejas: Par[][];

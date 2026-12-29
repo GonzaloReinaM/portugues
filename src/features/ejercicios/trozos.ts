@@ -17,7 +17,7 @@ export function trozosTocables(
   return trozos.map(({ texto, de, glosa }) => {
     if (/\p{L}/u.test(texto)) n += 1;
     if (!de) return glosa ? el('button', { type: 'button', className: ['palabra', ...clase(n, '')].filter(Boolean).join(' '), textContent: texto, onclick: () => { fichas.abrir(deGlosa(texto, [glosa])); } }) : texto;
-    const pieza = el('button', { type: 'button', textContent: texto, onclick: () => { if ('pt' in de) tocar(de, { texto, glosa }); else fichas.abrir(de); } });
+    const pieza = el('button', { type: 'button', textContent: texto, onclick: () => { if ('pt' in de) tocar(de, { texto, glosa }); else fichas.alTocar(texto, de)?.(); } });
     pieza.className = ['palabra', ...clase(n, de.id)].filter(Boolean).join(' ');
     pieza.dataset['de'] = de.id;
     return pieza;

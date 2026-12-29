@@ -4,7 +4,7 @@ import type { Diccionario } from '../core/diccionario';
 import { ponerAMano } from '../core/estrellas';
 import { esMia } from '../core/mias';
 import { traduccion } from '../core/texto';
-import type { Ejemplo, Estado, Estructura, Norma, Palabra, Respuesta } from '../core/tipos';
+import type { Ejemplo, Estado, Estructura, Norma, Palabra, Respuesta, Uso } from '../core/tipos';
 import { t } from '../i18n/t';
 import { altavoz } from './altavoz';
 import { boton, el } from './el';
@@ -26,10 +26,31 @@ interface Vivo {
   respuestasDe: (id: string) => Promise<Respuesta[]>;
 }
 
-export function crearFichas(diccionario: Diccionario, vivo: Vivo, alFallar: (e: unknown) => void, practicar: (id: string) => (() => void) | undefined) {
+export function crearFichas(diccionario: Diccionario, gramatica: readonly Estructura[], vivo: Vivo, alFallar: (e: unknown) => void, practicar: (id: string) => (() => void) | undefined) {
   const panel = crearPanel();
   let alPoner: ((e: Estado) => void) | undefined;
   const caja = (...hijos: Node[]) => el('div', { className: 'caja' }, ...hijos);
+
+  /** Cómo se usa, con su frase. Debajo, las páginas que lo cuentan enteras. */
+  function comoSeUsa(usos: readonly Uso[]): HTMLElement[] {
+    if (!usos.length) return [];
+    const paginas = gramatica.filter((g) => usos.some((u) => u.estructura === g.id));
+    return [
+      el('h2', { textContent: t('ficha.usos') }),
+      ...usos.map((u) => caja(el('p', { className: 'fuerte', textContent: u.titulo }), el('p', { textContent: u.porque }),
+        el('p', {}, texto(u.pt), el('br'), el('span', { className: 'gris', textContent: u.es })))),
+      ...paginas.map((g) => boton(g.titulo, () => { abrir(g); })),
+    ];
+  }
+
+  /** Lo que se puede contar de un trozo de una frase: la ficha de su palabra o, si no es del curso, cómo se usa. */
+  function alTocar(trozo: string, pagina?: Estructura): (() => void) | undefined {
+    const f = diccionario.ficha(trozo);
+    if (f) return () => { abrir(f, { texto: trozo }); };
+    const usos = diccionario.usosDe(trozo);
+    if (usos.length) return () => { panel.abrir(trozo, el('h1', { className: 'grande', lang: 'pt-BR', textContent: trozo.toLowerCase() }), ...comoSeUsa(usos)); };
+    return pagina && (() => { abrir(pagina); });
+  }
 
   /** Lo que quiere decir en esa frase y, si es otra forma del verbo, cuál. */
   function enLaFrase(p: Palabra, { texto: tocado, glosa }: Tocado): HTMLElement[] {
@@ -56,6 +77,7 @@ export function crearFichas(diccionario: Diccionario, vivo: Vivo, alFallar: (e: 
       return;
     }
     const f = diccionario.abrir(p);
+    const usos = diccionario.usosDe(p.pt, ...(tocado ? [tocado.texto] : []));
     // En medio de un ejercicio no hay.
     const ahora = practicar(p.id);
     panel.abrir(
@@ -68,6 +90,7 @@ export function crearFichas(diccionario: Diccionario, vivo: Vivo, alFallar: (e: 
       suyo,
       ...(ahora ? [boton(t('ficha.practicar'), ahora)] : []),
       ...f.formaDe.map((otra) => boton(t('ficha.forma', { pt: otra.pt, es: traduccion(otra) }), () => { abrir(otra); })),
+      ...comoSeUsa(usos),
       ...f.normas.map(norma),
       ...f.tiempos.map((v) => caja(...tiempoDe(v))),
       ...(f.masTiempos.length ? [plegado(t('ficha.mas-tiempos'), () => f.masTiempos.map((v) => caja(...tiempoDe(v))))] : []),
@@ -98,8 +121,8 @@ export function crearFichas(diccionario: Diccionario, vivo: Vivo, alFallar: (e: 
 
   function texto(frase: string): HTMLElement {
     const trozos = frase.split(/(\p{L}+)/u).map((trozo) => {
-      const f = diccionario.ficha(trozo);
-      return f ? el('button', { type: 'button', className: 'palabra', textContent: trozo, onclick: () => { abrir(f, { texto: trozo }); } }) : trozo;
+      const hacer = alTocar(trozo);
+      return hacer ? el('button', { type: 'button', className: 'palabra', textContent: trozo, onclick: hacer }) : trozo;
     });
     return el('span', { className: 'frase', lang: 'pt-BR' }, ...trozos);
   }
@@ -113,7 +136,7 @@ export function crearFichas(diccionario: Diccionario, vivo: Vivo, alFallar: (e: 
   const mostrar = (nombre: string, ...hijos: Node[]): void => { panel.abrir(nombre, ...hijos); };
   /** Quien esté corrigiendo se entera de las estrellas puestas a mano, para no pisarlas. Solo el último. */
   const alPonerEstrellas = (hacer: (e: Estado) => void): void => { alPoner = hacer; };
-  return { abrir, enLaFrase, alPonerEstrellas, mostrar, texto, norma, ejemplo, cerrar: panel.cerrar };
+  return { abrir, alTocar, enLaFrase, alPonerEstrellas, mostrar, texto, norma, ejemplo, cerrar: panel.cerrar };
 }
 
 export type Fichas = ReturnType<typeof crearFichas>;

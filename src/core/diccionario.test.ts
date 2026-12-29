@@ -32,7 +32,10 @@ const d = crearDiccionario({
     presente('w4', 'contar', 'conto', 'conta'), presente('w5', 'ser', 'sou', 'é'),
   ],
   gramatica: [],
-  huecos: [], expresiones: [], parejas: [], plurales: [],
+  huecos: [], usos: [
+    { id: 'u1', formas: ['no'], titulo: 'No es em + o', porque: '', pt: '', es: '', estructura: '' },
+    { id: 'u2', formas: ['em', 'no', 'na'], titulo: 'Dónde está', porque: '', pt: '', es: '', estructura: '' },
+  ], expresiones: [], parejas: [], plurales: [],
   equivalentes: {}, noValen: [], textos: [], conjugaciones: [{
     id: 'w4-tiempos', palabra: 'w4', futuro: 'contarei|contará|contaremos|contarão', condicional: '|||', subjuntivo: 'conte|conte|contemos|contem',
     'subjuntivo-pasado': '|||', 'subjuntivo-futuro': '|||', gerundio: 'contando', participio: 'contado / volta',
@@ -40,6 +43,11 @@ const d = crearDiccionario({
 });
 
 describe('tocar una palabra', () => {
+  it('de una contracción sale de qué está hecha y los usos de su preposición', () => {
+    expect(d.usosDe('No').map((u) => u.id)).toEqual(['u1', 'u2']);
+    expect(d.usosDe('em').map((u) => u.id)).toEqual(['u2']);
+    expect(d.usosDe('olhar')).toEqual([]);
+  });
   it('se reconocen los demás tiempos, y si ya era otra palabra gana la otra', () => {
     expect(['conte', 'contarão', 'contando', 'volta'].map((f) => d.palabraDe(f)?.pt)).toEqual(['contar', 'contar', 'contar', 'volta']);
     expect(d.ficha('contar')?.masTiempos.map((x) => x.tiempo)).toEqual(['futuro', 'condicional', 'subjuntivo', 'subjuntivo-pasado', 'subjuntivo-futuro', 'gerundio', 'participio']);

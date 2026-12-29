@@ -19,6 +19,9 @@ export const NUEVAS_POR_TANDA = 3;
 /** Al practicar gramática, las páginas y tiempos nuevos que se enseñan en una tanda. */
 export const PAGINAS_NUEVAS = 3;
 
+/** Al practicar una página, los huecos con los que se empieza. Después se puede seguir con los demás. */
+export const HUECOS_DE_PAGINA = 5;
+
 /** Huecos de cada palabra que salen de las frases de otras. */
 export const FRASES_DE_OTRAS = 4;
 
