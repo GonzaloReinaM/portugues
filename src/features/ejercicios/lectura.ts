@@ -1,13 +1,12 @@
 import type { Fichas } from '../../ui/ficha';
-import { trozosTocables } from './trozos';
+import { trozosTocables, type Tocar } from './trozos';
 import { boton, el } from '../../ui/el';
 import { altavoz } from '../../ui/altavoz';
 import { t } from '../../i18n/t';
 import type { Frase } from '../../core/textos';
-import type { Palabra } from '../../core/tipos';
 
 /** Un texto entero para leerlo seguido. Cada párrafo se escucha y enseña su traducción si se pide. */
-export function lectura(frases: readonly Frase[], fichas: Fichas, tocar: (p: Palabra) => void): HTMLElement {
+export function lectura(frases: readonly Frase[], fichas: Fichas, tocar: Tocar): HTMLElement {
   // Frase a frase: algunas voces se cortan con un párrafo largo.
   const todo = el('div', { className: 'entre' }, el('span', { className: 'gris', textContent: t('leer.todo') }),
     altavoz(frases.flatMap((f) => f.pt.split(/(?<=[.!?])\s+/)), { nombre: t('leer.todo') }));

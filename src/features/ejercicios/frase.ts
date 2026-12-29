@@ -9,7 +9,7 @@ import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
 import { altavoz } from '../../ui/altavoz';
 import { boton, el } from '../../ui/el';
-import type { Fichas } from '../../ui/ficha';
+import type { Fichas, Tocado } from '../../ui/ficha';
 import { filaTeclas } from '../../ui/teclas';
 import { pausar, type Cabecera } from './cabecera';
 import { MOTIVOS } from './mandos';
@@ -160,8 +160,8 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string; o
   };
 
   /** Lo que se puede decir de una palabra: por qué se falló, o que estaba bien. */
-  function porQue(p: Palabra): void {
-    panelDe(fichas, p, { motivos: MOTIVOS, marcada: marcadas(arreglo)[p.id], marcar: (m) => {
+  function porQue(p: Palabra, tocado: Tocado): void {
+    panelDe(fichas, p, tocado, { motivos: MOTIVOS, marcada: marcadas(arreglo)[p.id], marcar: (m) => {
       // Lo último que se dice de una palabra es lo que vale, también si antes se le pusieron estrellas.
       puestas[p.id] = undefined;
       if (!m) {

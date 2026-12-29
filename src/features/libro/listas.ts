@@ -8,6 +8,7 @@ import { estrellasDe } from '../../ui/estrellas';
 import type { Fichas } from '../../ui/ficha';
 import { fila } from '../../ui/fila';
 import { tiempoDe } from '../../ui/gramatica';
+import { plegado } from '../../ui/plegado';
 
 export function listaFichas(
   entradas: Palabra[], fichas: Fichas, estados: ReadonlyMap<string, Estado>,
@@ -24,17 +25,11 @@ export function listaDiccionario(entradas: Entrada[]): HTMLElement {
     el('p', {}, el('span', { className: 'fuerte', lang: 'pt-BR', textContent: e.pt }), el('span', { className: 'gris', textContent: traduccion(e) })), altavoz(e.pt))));
 }
 
-/** Un apartado que se abre al tocarlo. Lo de dentro se hace al abrirlo, para que la pantalla no pese. */
-export function plegado(titulo: string, dentro: () => Node[]): HTMLElement {
-  const caja = el('div');
-  return el('details', { ontoggle: () => { if (!caja.childElementCount) caja.append(...dentro()); } }, el('summary', { textContent: titulo }), caja);
-}
-
 /** Cada verbo plegado, con sus tiempos dentro. Al lado de cada uno, `suyo`. */
-export function listaVerbos(verbos: readonly Verbo[], suyo: (v: Verbo) => HTMLElement): HTMLElement[] {
+export function listaVerbos(verbos: readonly Verbo[], suyo: (v: Verbo) => HTMLElement[]): HTMLElement[] {
   return [...Map.groupBy(verbos, (v) => v.palabra).values()].map((tiempos) => plegado(
     [...new Set(tiempos.map((v) => `${v.verbo} = ${traduccion(v)}`))].join(''),
-    () => tiempos.flatMap((v) => tiempoDe(v, suyo(v)))));
+    () => tiempos.flatMap((v) => tiempoDe(v, ...suyo(v)))));
 }
 
 /** Cada expresión con a quién se le dice, el riesgo y un diálogo. Lo que no tenga dato no sale. */

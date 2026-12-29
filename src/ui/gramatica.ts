@@ -1,4 +1,5 @@
-import type { Estructura, Norma, Verbo } from '../core/tipos';
+import type { Conjugado } from '../core/conjugar';
+import type { Estructura, Norma } from '../core/tipos';
 import { t } from '../i18n/t';
 import { el } from './el';
 
@@ -17,14 +18,16 @@ export function paginaGramatica(g: Estructura, texto: (frase: string) => HTMLEle
   );
 }
 
-/** Un tiempo de un verbo, con su nombre y, si hay, algo a su derecha. */
-export const tiempoDe = (v: Verbo, ...derecha: Node[]): HTMLElement[] => [
-  el('div', { className: 'entre' }, el('p', { className: 'fuerte', textContent: t(`tiempo.${v.tiempo}`) }), ...derecha), tablaVerbo(v)];
+/** Un tiempo de un verbo, con su nombre, para qué sirve y, si hay, algo a su derecha. */
+export const tiempoDe = (v: Conjugado, ...derecha: Node[]): HTMLElement[] => [
+  el('div', { className: 'entre' }, el('p', { className: 'fuerte', textContent: t(`tiempo.${v.tiempo}`) }), ...derecha),
+  el('p', { className: 'gris', textContent: t(`uso.${v.tiempo}`) }),
+  v.suelta ? el('p', { lang: 'pt-BR', textContent: v.suelta }) : tablaVerbo(v)];
 
-function tablaVerbo(v: Verbo): HTMLElement {
+function tablaVerbo(v: Conjugado): HTMLElement {
   const formas = [['verbo.eu', v.eu], ['verbo.voce', v.voce], ['verbo.nos', v.nos], ['verbo.voces', v.voces]] as const;
   return el('ul', {}, ...formas.filter(([, forma]) => forma).map(([quien, forma]) =>
-    el('li', {}, el('span', { className: 'gris', textContent: t(quien) }), el('span', { lang: 'pt-BR', textContent: forma })),
+    el('li', {}, el('span', { className: 'gris', textContent: t(quien) }), el('span', { lang: 'pt-BR', textContent: forma ?? '' })),
   ));
 }
 

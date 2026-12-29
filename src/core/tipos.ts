@@ -61,6 +61,9 @@ export interface Verbo {
   revision: Revision;
 }
 
+/** Los demás tiempos de un verbo: `eu|você|nós|vocês`. Solo se miran, no se preguntan. */
+export type Conjugacion = { id: string; palabra: string } & Record<'futuro' | 'condicional' | 'subjuntivo' | 'subjuntivo-pasado' | 'subjuntivo-futuro' | 'gerundio' | 'participio', string>;
+
 export interface Estructura {
   id: string;
   titulo: string;
@@ -124,6 +127,7 @@ export interface Contenido {
   normas: Norma[];
   ejemplos: Ejemplo[];
   verbos: Verbo[];
+  conjugaciones: Conjugacion[];
   gramatica: Estructura[];
   huecos: Hueco[];
   expresiones: Expresion[];

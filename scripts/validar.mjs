@@ -9,6 +9,7 @@ export const COLUMNAS = {
   ],
   ejemplos: ['id', 'palabra', 'pt', 'es', 'hablada', 'estado'],
   verbos: ['id', 'palabra', 'verbo', 'es', 'tiempo', 'eu', 'voce', 'voces', 'nos', 'irregular', 'punto', 'fuente', 'revision', 'nota', 'estado'],
+  conjugaciones: ['id', 'palabra', 'verbo', 'futuro', 'condicional', 'subjuntivo', 'subjuntivo_pasado', 'subjuntivo_futuro', 'gerundio', 'participio', 'revision', 'estado'],
   normas: ['id', 'regla', 'explicacion', 'ejemplos', 'irregulares', 'punto', 'fuente', 'revision', 'nota', 'estado'],
   expresiones: ['id', 'pt', 'es', 'punto', 'tema', 'con_quien', 'riesgo', 'respuesta', 'dialogo', 'dialogo_es', 'hablada', 'se_dice', 'revision', 'estado'],
   huecos: ['id', 'elemento', 'pt', 'respuesta', 'es', 'estado'],
@@ -21,6 +22,7 @@ const OBLIGATORIAS = {
   ejemplos: ['palabra', 'pt', 'es'],
   // *Chover* solo tiene una persona.
   verbos: ['palabra', 'verbo', 'es', 'tiempo', 'voce', 'punto'],
+  conjugaciones: ['palabra', 'verbo', 'gerundio', 'participio'],
   gramatica: ['titulo', 'linea', 'tablas', 'punto'],
   expresiones: ['pt', 'es', 'punto', 'con_quien', 'revision'],
   huecos: ['elemento', 'pt', 'respuesta', 'es'],
@@ -72,10 +74,15 @@ export function validar(tablas) {
     if (escritas.has(p.pt)) errores.push(`${p.id}: "${p.pt}" ya es ${escritas.get(p.pt)}`);
     escritas.set(p.pt, p.id);
   }
-  for (const nombre of ['ejemplos', 'verbos']) {
+  for (const nombre of ['ejemplos', 'verbos', 'conjugaciones']) {
     for (const f of activas(nombre)) if (!palabras.has(f.palabra)) errores.push(`${f.id}: la palabra ${f.palabra} no existe`);
   }
   for (const v of activas('verbos')) if (!TIEMPOS.includes(v.tiempo)) errores.push(`${v.id}: el tiempo "${v.tiempo}" no existe`);
+  // Un verbo sin alguno de sus tiempos saldría a medias en su ficha.
+  for (const c of activas('conjugaciones')) {
+    for (const t of TIEMPOS) if (!activas('verbos').some((v) => v.palabra === c.palabra && v.tiempo === t)) errores.push(`${c.id}: falta el ${t}`);
+    for (const t of ['futuro', 'condicional', 'subjuntivo', 'subjuntivo_pasado', 'subjuntivo_futuro']) if (c[t].split('|').length !== 4) errores.push(`${c.id}: el ${t} no tiene cuatro personas`);
+  }
   for (const n of activas('normas')) if (!NORMAS.has(n.regla)) errores.push(`${n.id}: la norma "${n.regla}" no existe`);
   const conEstrellas = new Set([...activas('gramatica'), ...activas('verbos')].map((f) => f.id));
   for (const h of activas('huecos')) {

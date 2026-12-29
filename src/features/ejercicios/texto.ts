@@ -7,14 +7,14 @@ import type { Contenido, Palabra, Respuesta, Tanda } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import type { Almacen } from '../../storage/db';
 import { boton, el } from '../../ui/el';
-import type { Fichas } from '../../ui/ficha';
+import type { Fichas, Tocado } from '../../ui/ficha';
 import { abrirBorrador } from './borrador';
 import { crearCabecera, pausar } from './cabecera';
 import { conversacion } from './conversacion';
 import { finDeTanda } from './fin';
 import { deLoLeido, marcasDe, preguntarFrase, type Leido } from './frase';
 import { lectura } from './lectura';
-import { panelDe } from './trozos';
+import { panelDe, type Tocar } from './trozos';
 
 interface Entorno {
   texto: Texto;
@@ -83,7 +83,7 @@ export async function pantallaTexto(entorno: Entorno): Promise<HTMLElement> {
         suyo.apuntar({ noSabidas: [...leido.noSabidas] });
       },
     };
-    const tocar = (p: Palabra): void => { preguntarSiLaSabia(p, leido); };
+    const tocar: Tocar = (p, tocado) => { preguntarSiLaSabia(p, tocado, leido); };
     const charla = esChat ? [conversacion(texto.frases, leidas.at(-1) ?? escribe, new Set(leidas), { fichas, tocar, suyo: loEscrito, alFallar })] : [];
     if (escribe) {
       const [arriba, formulario] = preguntarFrase(escribe, escribe.entera, {
@@ -104,11 +104,11 @@ export async function pantallaTexto(entorno: Entorno): Promise<HTMLElement> {
   }
 
   /** Al tocar una palabra leída se ve qué es, y se dice si no se sabía. */
-  function preguntarSiLaSabia(p: Palabra, leido: Leido): void {
+  function preguntarSiLaSabia(p: Palabra, tocado: Tocado, leido: Leido): void {
     const { noSabidas } = leido;
     tocadas.add(p.id);
     borrador?.apuntar({ tocadas: [...tocadas] });
-    panelDe(fichas, p, {
+    panelDe(fichas, p, tocado, {
       motivos: ['no-la-sabia'], marcada: noSabidas.has(p.id) ? 'no-la-sabia' : undefined, bien: t('leer.sabia'),
       marcar: (m) => {
         if (m) noSabidas.add(p.id);
@@ -121,7 +121,7 @@ export async function pantallaTexto(entorno: Entorno): Promise<HTMLElement> {
   }
 
   /** Lo que solo se lee. */
-  function leer(leidas: Frase[], leido: Leido, tocar: (p: Palabra) => void): Node[] {
+  function leer(leidas: Frase[], leido: Leido, tocar: Tocar): Node[] {
     const seguir = boton(t(esChat ? 'ejercicio.siguiente' : 'leer.terminar'), () => {
       if (seguir.disabled) return;
       seguir.disabled = true;

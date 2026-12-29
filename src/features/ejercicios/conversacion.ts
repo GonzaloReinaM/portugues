@@ -1,15 +1,14 @@
 import type { Frase } from '../../core/textos';
-import type { Palabra } from '../../core/tipos';
 import { t } from '../../i18n/t';
 import { altavoz } from '../../ui/altavoz';
 import { boton, el } from '../../ui/el';
 import type { Fichas } from '../../ui/ficha';
-import { trozosTocables } from './trozos';
+import { trozosTocables, type Tocar } from './trozos';
 
 interface Con {
   fichas: Fichas;
   /** Tocar una palabra de lo que se está leyendo ahora. En lo de antes abre su ficha. */
-  tocar: (p: Palabra) => void;
+  tocar: Tocar;
   /** Lo que se escribió en ese mensaje. */
   suyo: (id: string) => Promise<string>;
   alFallar: (e: unknown) => void;

@@ -8,6 +8,7 @@ export function seleccionar(todo, actual, { palabrasHastaPunto, palabras, normas
     palabras: todo.palabras.filter((p) => elegidas.has(p.id)),
     ejemplos: todo.ejemplos.filter((e) => elegidas.has(e.palabra)),
     verbos: todo.verbos.filter((v) => elegidas.has(v.palabra)),
+    conjugaciones: todo.conjugaciones.filter((v) => elegidas.has(v.palabra)),
     normas: todo.normas.filter((n) => normas.includes(n.id) || registro.has(n.id)),
     gramatica: todo.gramatica.filter((g) => gramatica.includes(g.id) || registro.has(g.id)),
   };

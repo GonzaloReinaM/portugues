@@ -212,3 +212,392 @@ w0164-imperfecto,w0164,gostar,gustar,imperfecto,gostava,gostava,gostavam,gostáv
 w0167-imperfecto,w0167,pôr,poner,imperfecto,punha,punha,punham,púnhamos,si,4,memoria; las regulares por script,sin revisar,,activa
 w0270-imperfecto,w0270,chamar,llamar,imperfecto,chamava,chamava,chamavam,chamávamos,no,4,memoria; las regulares por script,sin revisar,,activa
 w0138-imperfecto,w0138,trabalhar,trabajar,imperfecto,trabalhava,trabalhava,trabalhavam,trabalhávamos,no,4,memoria; las regulares por script,sin revisar,,activa
+w0085-imperfecto,w0085,dever,deber,imperfecto,devia,devia,deviam,devíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0065-imperfecto,w0065,precisar,necesitar,imperfecto,precisava,precisava,precisavam,precisávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0045-imperfecto,w0045,esperar,esperar,imperfecto,esperava,esperava,esperavam,esperávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0323-presente,w0323,jantar,cenar|cena,presente,janto,janta,jantam,jantamos,no,1,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0323-imperfecto,w0323,jantar,cenar|cena,imperfecto,jantava,jantava,jantavam,jantávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0124-imperfecto,w0124,sentir,sentir,imperfecto,sentia,sentia,sentiam,sentíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0104-imperfecto,w0104,sair,salir,imperfecto,saía,saía,saíam,saíamos,si,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0600-presente,w0600,descer,bajar,presente,desço,desce,descem,descemos,no,1,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0600-imperfecto,w0600,descer,bajar,imperfecto,descia,descia,desciam,descíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0321-presente,w0321,escutar,escuchar,presente,escuto,escuta,escutam,escutamos,no,1,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0321-pasado,w0321,escutar,escuchar,pasado,escutei,escutou,escutaram,escutamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0321-imperfecto,w0321,escutar,escuchar,imperfecto,escutava,escutava,escutavam,escutávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0116-imperfecto,w0116,olhar,mirar,imperfecto,olhava,olhava,olhavam,olhávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0061-imperfecto,w0061,conseguir,conseguir,imperfecto,conseguia,conseguia,conseguiam,conseguíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0126-imperfecto,w0126,ouvir,oír,imperfecto,ouvia,ouvia,ouviam,ouvíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0128-imperfecto,w0128,voltar,volver,imperfecto,voltava,voltava,voltavam,voltávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0069-imperfecto,w0069,entender,entender,imperfecto,entendia,entendia,entendiam,entendíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0080-imperfecto,w0080,levar,llevar,imperfecto,levava,levava,levavam,levávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0076-imperfecto,w0076,encontrar,encontrar,imperfecto,encontrava,encontrava,encontravam,encontrávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0086-imperfecto,w0086,conhecer,conocer,imperfecto,conhecia,conhecia,conheciam,conhecíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0077-imperfecto,w0077,acabar,acabar,imperfecto,acabava,acabava,acabavam,acabávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1028-presente,w1028,passear,pasear,presente,passeio,passeia,passeiam,passeamos,si,1,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1028-pasado,w1028,passear,pasear,pasado,passeei,passeou,passearam,passeamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1028-imperfecto,w1028,passear,pasear,imperfecto,passeava,passeava,passeavam,passeávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0091-imperfecto,w0091,passar,pasar,imperfecto,passava,passava,passavam,passávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0088-imperfecto,w0088,amar,amar,imperfecto,amava,amava,amavam,amávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0096-imperfecto,w0096,ajudar,ayudar,imperfecto,ajudava,ajudava,ajudavam,ajudávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0092-imperfecto,w0092,pedir,pedir,imperfecto,pedia,pedia,pediam,pedíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0093-imperfecto,w0093,entrar,entrar,imperfecto,entrava,entrava,entravam,entrávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0094-imperfecto,w0094,contar,contar,imperfecto,contava,contava,contavam,contávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1024-presente,w1024,convidar,invitar,presente,convido,convida,convidam,convidamos,no,1,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1024-imperfecto,w1024,convidar,invitar,imperfecto,convidava,convidava,convidavam,convidávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0099-imperfecto,w0099,tomar,tomar,imperfecto,tomava,tomava,tomavam,tomávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0779-presente,w0779,acordar,despertarse,presente,acordo,acorda,acordam,acordamos,no,1,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0779-imperfecto,w0779,acordar,despertarse,imperfecto,acordava,acordava,acordavam,acordávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0120-imperfecto,w0120,mandar,mandar|enviar,imperfecto,mandava,mandava,mandavam,mandávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0122-imperfecto,w0122,andar,andar,imperfecto,andava,andava,andavam,andávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0123-imperfecto,w0123,dormir,dormir,imperfecto,dormia,dormia,dormiam,dormíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0125-imperfecto,w0125,pagar,pagar,imperfecto,pagava,pagava,pagavam,pagávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1085-presente,w1085,nadar,nadar,presente,nado,nada,nadam,nadamos,no,1,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1085-pasado,w1085,nadar,nadar,pasado,nadei,nadou,nadaram,nadamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1085-imperfecto,w1085,nadar,nadar,imperfecto,nadava,nadava,nadavam,nadávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0345-presente,w0345,conversar,hablar|conversar,presente,converso,conversa,conversam,conversamos,no,1,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0345-imperfecto,w0345,conversar,hablar|conversar,imperfecto,conversava,conversava,conversavam,conversávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0814-presente,w0814,dirigir,conducir|dirigir,presente,dirijo,dirige,dirigem,dirigimos,no,1,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0814-pasado,w0814,dirigir,conducir|dirigir,pasado,dirigi,dirigiu,dirigiram,dirigimos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0814-imperfecto,w0814,dirigir,conducir|dirigir,imperfecto,dirigia,dirigia,dirigiam,dirigíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0355-presente,w0355,viajar,viajar,presente,viajo,viaja,viajam,viajamos,no,1,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0355-imperfecto,w0355,viajar,viajar,imperfecto,viajava,viajava,viajavam,viajávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0343-presente,w0343,escrever,escribir,presente,escrevo,escreve,escrevem,escrevemos,no,1,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0343-imperfecto,w0343,escrever,escribir,imperfecto,escrevia,escrevia,escreviam,escrevíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0750-presente,w0750,virar,girar|convertirse en,presente,viro,vira,viram,viramos,no,1,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0750-pasado,w0750,virar,girar|convertirse en,pasado,virei,virou,viraram,viramos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0750-imperfecto,w0750,virar,girar|convertirse en,imperfecto,virava,virava,viravam,virávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0398-presente,w0398,quebrar,romper,presente,quebro,quebra,quebram,quebramos,no,1,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0398-pasado,w0398,quebrar,romper,pasado,quebrei,quebrou,quebraram,quebramos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0398-imperfecto,w0398,quebrar,romper,imperfecto,quebrava,quebrava,quebravam,quebrávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0412-presente,w0412,fechar,cerrar,presente,fecho,fecha,fecham,fechamos,no,1,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0412-pasado,w0412,fechar,cerrar,pasado,fechei,fechou,fecharam,fechamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0412-imperfecto,w0412,fechar,cerrar,imperfecto,fechava,fechava,fechavam,fechávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0772-imperfecto,w0772,provar,probar|demostrar,imperfecto,provava,provava,provavam,provávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1032-imperfecto,w1032,aproveitar,aprovechar,imperfecto,aproveitava,aproveitava,aproveitavam,aproveitávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0165-imperfecto,w0165,trazer,traer,imperfecto,trazia,trazia,traziam,trazíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0166-imperfecto,w0166,ler,leer,imperfecto,lia,lia,liam,líamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0129-imperfecto,w0129,pegar,coger,imperfecto,pegava,pegava,pegavam,pegávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0132-imperfecto,w0132,perguntar,preguntar,imperfecto,perguntava,perguntava,perguntavam,perguntávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0133-imperfecto,w0133,preocupar,preocupar,imperfecto,preocupava,preocupava,preocupavam,preocupávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0135-imperfecto,w0135,parecer,parecer,imperfecto,parecia,parecia,pareciam,parecíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0136-imperfecto,w0136,mostrar,mostrar|enseñar,imperfecto,mostrava,mostrava,mostravam,mostrávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0149-imperfecto,w0149,comprar,comprar,imperfecto,comprava,comprava,compravam,comprávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0177-imperfecto,w0177,cair,caer,imperfecto,caía,caía,caíam,caíamos,si,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0181-imperfecto,w0181,beber,beber,imperfecto,bebia,bebia,bebiam,bebíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0189-imperfecto,w0189,tentar,intentar,imperfecto,tentava,tentava,tentavam,tentávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0193-imperfecto,w0193,ligar,llamar (por teléfono)|encender,imperfecto,ligava,ligava,ligavam,ligávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0195-imperfecto,w0195,parar,parar,imperfecto,parava,parava,paravam,parávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0198-imperfecto,w0198,tocar,tocar,imperfecto,tocava,tocava,tocavam,tocávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0200-imperfecto,w0200,tirar,quitar|sacar,imperfecto,tirava,tirava,tiravam,tirávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0208-imperfecto,w0208,lembrar,recordar,imperfecto,lembrava,lembrava,lembravam,lembrávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0210-imperfecto,w0210,aprender,aprender,imperfecto,aprendia,aprendia,aprendiam,aprendíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0212-imperfecto,w0212,perder,perder,imperfecto,perdia,perdia,perdiam,perdíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0215-imperfecto,w0215,usar,usar,imperfecto,usava,usava,usavam,usávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0217-imperfecto,w0217,procurar,buscar,imperfecto,procurava,procurava,procuravam,procurávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0226-imperfecto,w0226,desculpar,perdonar|disculpar,imperfecto,desculpava,desculpava,desculpavam,desculpávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0237-imperfecto,w0237,importar,importar,imperfecto,importava,importava,importavam,importávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0101-imperfecto,w0101,chegar,llegar,imperfecto,chegava,chegava,chegavam,chegávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0745-imperfecto,w0745,chorar,llorar,imperfecto,chorava,chorava,choravam,chorávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0785-imperfecto,w0785,chover,llover,imperfecto,,chovia,,,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0949-presente,w0949,tomar banho,ducharse|bañarse,presente,tomo banho,toma banho,tomam banho,tomamos banho,no,2,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0949-pasado,w0949,tomar banho,ducharse|bañarse,pasado,tomei banho,tomou banho,tomaram banho,tomamos banho,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0949-imperfecto,w0949,tomar banho,ducharse|bañarse,imperfecto,tomava banho,tomava banho,tomavam banho,tomávamos banho,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+wn2001-imperfecto,wn2001,melhorar,mejorar,imperfecto,melhorava,melhorava,melhoravam,melhorávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+wn2004-imperfecto,wn2004,queimar,quemar,imperfecto,queimava,queimava,queimavam,queimávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0249-presente,w0249,continuar,continuar,presente,continuo,continua,continuam,continuamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0249-pasado,w0249,continuar,continuar,pasado,continuei,continuou,continuaram,continuamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0249-imperfecto,w0249,continuar,continuar,imperfecto,continuava,continuava,continuavam,continuávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0255-presente,w0255,acontecer,pasar|ocurrir,presente,,acontece,acontecem,,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0255-imperfecto,w0255,acontecer,pasar|ocurrir,imperfecto,,acontecia,aconteciam,,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0262-presente,w0262,cortar,cortar,presente,corto,corta,cortam,cortamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0262-pasado,w0262,cortar,cortar,pasado,cortei,cortou,cortaram,cortamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0262-imperfecto,w0262,cortar,cortar,imperfecto,cortava,cortava,cortavam,cortávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0277-presente,w0277,guardar,guardar,presente,guardo,guarda,guardam,guardamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0277-pasado,w0277,guardar,guardar,pasado,guardei,guardou,guardaram,guardamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0277-imperfecto,w0277,guardar,guardar,imperfecto,guardava,guardava,guardavam,guardávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0282-presente,w0282,buscar,buscar|recoger,presente,busco,busca,buscam,buscamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0282-pasado,w0282,buscar,buscar|recoger,pasado,busquei,buscou,buscaram,buscamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0282-imperfecto,w0282,buscar,buscar|recoger,imperfecto,buscava,buscava,buscavam,buscávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0295-presente,w0295,limpar,limpiar,presente,limpo,limpa,limpam,limpamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0295-pasado,w0295,limpar,limpiar,pasado,limpei,limpou,limparam,limpamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0295-imperfecto,w0295,limpar,limpiar,imperfecto,limpava,limpava,limpavam,limpávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0298-presente,w0298,seguir,seguir,presente,sigo,segue,seguem,seguimos,si,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0298-pasado,w0298,seguir,seguir,pasado,segui,seguiu,seguiram,seguimos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0298-imperfecto,w0298,seguir,seguir,imperfecto,seguia,seguia,seguiam,seguíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0300-presente,w0300,ganhar,ganar,presente,ganho,ganha,ganham,ganhamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0300-pasado,w0300,ganhar,ganar,pasado,ganhei,ganhou,ganharam,ganhamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0300-imperfecto,w0300,ganhar,ganar,imperfecto,ganhava,ganhava,ganhavam,ganhávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0302-presente,w0302,brincar,jugar|bromear,presente,brinco,brinca,brincam,brincamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0302-pasado,w0302,brincar,jugar|bromear,pasado,brinquei,brincou,brincaram,brincamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0302-imperfecto,w0302,brincar,jugar|bromear,imperfecto,brincava,brincava,brincavam,brincávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0303-presente,w0303,descobrir,descubrir,presente,descubro,descobre,descobrem,descobrimos,si,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0303-pasado,w0303,descobrir,descubrir,pasado,descobri,descobriu,descobriram,descobrimos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0303-imperfecto,w0303,descobrir,descubrir,imperfecto,descobria,descobria,descobriam,descobríamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0306-presente,w0306,terminar,terminar,presente,termino,termina,terminam,terminamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0306-pasado,w0306,terminar,terminar,pasado,terminei,terminou,terminaram,terminamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0306-imperfecto,w0306,terminar,terminar,imperfecto,terminava,terminava,terminavam,terminávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0315-presente,w0315,significar,significar,presente,significo,significa,significam,significamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0315-pasado,w0315,significar,significar,pasado,signifiquei,significou,significaram,significamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0315-imperfecto,w0315,significar,significar,imperfecto,significava,significava,significavam,significávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0316-presente,w0316,começar,empezar,presente,começo,começa,começam,começamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0316-imperfecto,w0316,começar,empezar,imperfecto,começava,começava,começavam,começávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0318-presente,w0318,descansar,descansar,presente,descanso,descansa,descansam,descansamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0318-pasado,w0318,descansar,descansar,pasado,descansei,descansou,descansaram,descansamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0318-imperfecto,w0318,descansar,descansar,imperfecto,descansava,descansava,descansavam,descansávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0319-presente,w0319,cuidar,cuidar,presente,cuido,cuida,cuidam,cuidamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0319-pasado,w0319,cuidar,cuidar,pasado,cuidei,cuidou,cuidaram,cuidamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0319-imperfecto,w0319,cuidar,cuidar,imperfecto,cuidava,cuidava,cuidavam,cuidávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1018-presente,w1018,gastar,gastar,presente,gasto,gasta,gastam,gastamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1018-pasado,w1018,gastar,gastar,pasado,gastei,gastou,gastaram,gastamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1018-imperfecto,w1018,gastar,gastar,imperfecto,gastava,gastava,gastavam,gastávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0068-presente,w0068,deixar,dejar,presente,deixo,deixa,deixam,deixamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0068-imperfecto,w0068,deixar,dejar,imperfecto,deixava,deixava,deixavam,deixávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0361-presente,w0361,relaxar,relajarse,presente,relaxo,relaxa,relaxam,relaxamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0361-pasado,w0361,relaxar,relajarse,pasado,relaxei,relaxou,relaxaram,relaxamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0361-imperfecto,w0361,relaxar,relajarse,imperfecto,relaxava,relaxava,relaxavam,relaxávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0568-presente,w0568,aceitar,aceptar,presente,aceito,aceita,aceitam,aceitamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0568-pasado,w0568,aceitar,aceptar,pasado,aceitei,aceitou,aceitaram,aceitamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0568-imperfecto,w0568,aceitar,aceptar,imperfecto,aceitava,aceitava,aceitavam,aceitávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0757-presente,w0757,baixar,bajar|descargar,presente,baixo,baixa,baixam,baixamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0757-pasado,w0757,baixar,bajar|descargar,pasado,baixei,baixou,baixaram,baixamos,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0757-imperfecto,w0757,baixar,bajar|descargar,imperfecto,baixava,baixava,baixavam,baixávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0860-presente,w0860,seguir reto,seguir recto,presente,sigo reto,segue reto,seguem reto,seguimos reto,si,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0860-pasado,w0860,seguir reto,seguir recto,pasado,segui reto,seguiu reto,seguiram reto,seguimos reto,no,3,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0860-imperfecto,w0860,seguir reto,seguir recto,imperfecto,seguia reto,seguia reto,seguiam reto,seguíamos reto,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1019-presente,w1019,lavar,lavar,presente,lavo,lava,lavam,lavamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1019-pasado,w1019,lavar,lavar,pasado,lavei,lavou,lavaram,lavamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1019-imperfecto,w1019,lavar,lavar,imperfecto,lavava,lavava,lavavam,lavávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1021-presente,w1021,visitar,visitar,presente,visito,visita,visitam,visitamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1021-pasado,w1021,visitar,visitar,pasado,visitei,visitou,visitaram,visitamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1021-imperfecto,w1021,visitar,visitar,imperfecto,visitava,visitava,visitavam,visitávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0325-presente,w0325,discutir,discutir,presente,discuto,discute,discutem,discutimos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0325-pasado,w0325,discutir,discutir,pasado,discuti,discutiu,discutiram,discutimos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0325-imperfecto,w0325,discutir,discutir,imperfecto,discutia,discutia,discutiam,discutíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0331-presente,w0331,rir,reír,presente,rio,ri,riem,rimos,si,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0331-imperfecto,w0331,rir,reír,imperfecto,ria,ria,riam,ríamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0334-presente,w0334,funcionar,funcionar,presente,funciono,funciona,funcionam,funcionamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0334-pasado,w0334,funcionar,funcionar,pasado,funcionei,funcionou,funcionaram,funcionamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0334-imperfecto,w0334,funcionar,funcionar,imperfecto,funcionava,funcionava,funcionavam,funcionávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0336-presente,w0336,correr,correr,presente,corro,corre,correm,corremos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0336-imperfecto,w0336,correr,correr,imperfecto,corria,corria,corriam,corríamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0337-presente,w0337,existir,existir,presente,existo,existe,existem,existimos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0337-pasado,w0337,existir,existir,pasado,existi,existiu,existiram,existimos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0337-imperfecto,w0337,existir,existir,imperfecto,existia,existia,existiam,existíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0342-presente,w0342,acreditar,creer,presente,acredito,acredita,acreditam,acreditamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0342-pasado,w0342,acreditar,creer,pasado,acreditei,acreditou,acreditaram,acreditamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0342-imperfecto,w0342,acreditar,creer,imperfecto,acreditava,acreditava,acreditavam,acreditávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1026-presente,w1026,estudar,estudiar,presente,estudo,estuda,estudam,estudamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1026-imperfecto,w1026,estudar,estudiar,imperfecto,estudava,estudava,estudavam,estudávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0348-presente,w0348,imaginar,imaginar,presente,imagino,imagina,imaginam,imaginamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0348-pasado,w0348,imaginar,imaginar,pasado,imaginei,imaginou,imaginaram,imaginamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0348-imperfecto,w0348,imaginar,imaginar,imperfecto,imaginava,imaginava,imaginavam,imaginávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0352-presente,w0352,manter,mantener,presente,mantenho,mantém,mantêm,mantemos,si,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0352-pasado,w0352,manter,mantener,pasado,mantive,manteve,mantiveram,mantivemos,si,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0352-imperfecto,w0352,manter,mantener,imperfecto,mantinha,mantinha,mantinham,mantínhamos,si,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0358-presente,w0358,faltar,faltar,presente,falto,falta,faltam,faltamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0358-pasado,w0358,faltar,faltar,pasado,faltei,faltou,faltaram,faltamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0358-imperfecto,w0358,faltar,faltar,imperfecto,faltava,faltava,faltavam,faltávamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0369-presente,w0369,vestir,vestir,presente,visto,veste,vestem,vestimos,si,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0369-pasado,w0369,vestir,vestir,pasado,vesti,vestiu,vestiram,vestimos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0369-imperfecto,w0369,vestir,vestir,imperfecto,vestia,vestia,vestiam,vestíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0371-presente,w0371,receber,recibir,presente,recebo,recebe,recebem,recebemos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0371-imperfecto,w0371,receber,recibir,imperfecto,recebia,recebia,recebiam,recebíamos,no,4,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0381-presente,w0381,decidir,decidir,presente,decido,decide,decidem,decidimos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0381-imperfecto,w0381,decidir,decidir,imperfecto,decidia,decidia,decidiam,decidíamos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0385-presente,w0385,confiar,confiar,presente,confio,confia,confiam,confiamos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0385-pasado,w0385,confiar,confiar,pasado,confiei,confiou,confiaram,confiamos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0385-imperfecto,w0385,confiar,confiar,imperfecto,confiava,confiava,confiavam,confiávamos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0389-presente,w0389,perdoar,perdonar,presente,perdoo,perdoa,perdoam,perdoamos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0389-pasado,w0389,perdoar,perdonar,pasado,perdoei,perdoou,perdoaram,perdoamos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0389-imperfecto,w0389,perdoar,perdonar,imperfecto,perdoava,perdoava,perdoavam,perdoávamos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0390-presente,w0390,casar,casar|casarse,presente,caso,casa,casam,casamos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0390-pasado,w0390,casar,casar|casarse,pasado,casei,casou,casaram,casamos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0390-imperfecto,w0390,casar,casar|casarse,imperfecto,casava,casava,casavam,casávamos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0391-presente,w0391,divertir,divertir,presente,divirto,diverte,divertem,divertimos,si,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0391-pasado,w0391,divertir,divertir,pasado,diverti,divertiu,divertiram,divertimos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0391-imperfecto,w0391,divertir,divertir,imperfecto,divertia,divertia,divertiam,divertíamos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0400-presente,w0400,aparecer,aparecer,presente,apareço,aparece,aparecem,aparecemos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0400-pasado,w0400,aparecer,aparecer,pasado,apareci,apareceu,apareceram,aparecemos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0400-imperfecto,w0400,aparecer,aparecer,imperfecto,aparecia,aparecia,apareciam,aparecíamos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0401-presente,w0401,valer,valer,presente,valho,vale,valem,valemos,si,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0401-pasado,w0401,valer,valer,pasado,vali,valeu,valeram,valemos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0401-imperfecto,w0401,valer,valer,imperfecto,valia,valia,valiam,valíamos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0419-presente,w0419,colocar,poner,presente,coloco,coloca,colocam,colocamos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0419-imperfecto,w0419,colocar,poner,imperfecto,colocava,colocava,colocavam,colocávamos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0433-presente,w0433,mudar,cambiar,presente,mudo,muda,mudam,mudamos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0433-imperfecto,w0433,mudar,cambiar,imperfecto,mudava,mudava,mudavam,mudávamos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0435-imperfecto,w0435,dançar,bailar,imperfecto,dançava,dançava,dançavam,dançávamos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0444-presente,w0444,explicar,explicar,presente,explico,explica,explicam,explicamos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0444-imperfecto,w0444,explicar,explicar,imperfecto,explicava,explicava,explicavam,explicávamos,no,5,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0449-presente,w0449,machucar,hacer daño|lastimar,presente,machuco,machuca,machucam,machucamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0449-pasado,w0449,machucar,hacer daño|lastimar,pasado,machuquei,machucou,machucaram,machucamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0449-imperfecto,w0449,machucar,hacer daño|lastimar,imperfecto,machucava,machucava,machucavam,machucávamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0451-presente,w0451,responder,responder,presente,respondo,responde,respondem,respondemos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0451-imperfecto,w0451,responder,responder,imperfecto,respondia,respondia,respondiam,respondíamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0452-imperfecto,w0452,cozinhar,cocinar,imperfecto,cozinhava,cozinhava,cozinhavam,cozinhávamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0454-presente,w0454,esquecer,olvidar,presente,esqueço,esquece,esquecem,esquecemos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0454-imperfecto,w0454,esquecer,olvidar,imperfecto,esquecia,esquecia,esqueciam,esquecíamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0458-presente,w0458,cantar,cantar,presente,canto,canta,cantam,cantamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0458-pasado,w0458,cantar,cantar,pasado,cantei,cantou,cantaram,cantamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0458-imperfecto,w0458,cantar,cantar,imperfecto,cantava,cantava,cantavam,cantávamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0462-presente,w0462,emprestar,prestar,presente,empresto,empresta,emprestam,emprestamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0462-pasado,w0462,emprestar,prestar,pasado,emprestei,emprestou,emprestaram,emprestamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0462-imperfecto,w0462,emprestar,prestar,imperfecto,emprestava,emprestava,emprestavam,emprestávamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0468-presente,w0468,subir,subir,presente,subo,sobe,sobem,subimos,si,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0468-imperfecto,w0468,subir,subir,imperfecto,subia,subia,subiam,subíamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0472-presente,w0472,vender,vender,presente,vendo,vende,vendem,vendemos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0472-pasado,w0472,vender,vender,pasado,vendi,vendeu,venderam,vendemos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0472-imperfecto,w0472,vender,vender,imperfecto,vendia,vendia,vendiam,vendíamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0476-presente,w0476,esconder,esconder,presente,escondo,esconde,escondem,escondemos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0476-pasado,w0476,esconder,esconder,pasado,escondi,escondeu,esconderam,escondemos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0476-imperfecto,w0476,esconder,esconder,imperfecto,escondia,escondia,escondiam,escondíamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0484-presente,w0484,criar,crear|criar,presente,crio,cria,criam,criamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0484-pasado,w0484,criar,crear|criar,pasado,criei,criou,criaram,criamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0484-imperfecto,w0484,criar,crear|criar,imperfecto,criava,criava,criavam,criávamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0486-presente,w0486,entregar,entregar,presente,entrego,entrega,entregam,entregamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0486-pasado,w0486,entregar,entregar,pasado,entreguei,entregou,entregaram,entregamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0486-imperfecto,w0486,entregar,entregar,imperfecto,entregava,entregava,entregavam,entregávamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0499-presente,w0499,enviar,enviar,presente,envio,envia,enviam,enviamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0499-pasado,w0499,enviar,enviar,pasado,enviei,enviou,enviaram,enviamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0499-imperfecto,w0499,enviar,enviar,imperfecto,enviava,enviava,enviavam,enviávamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0500-presente,w0500,apostar,apostar,presente,aposto,aposta,apostam,apostamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0500-pasado,w0500,apostar,apostar,pasado,apostei,apostou,apostaram,apostamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0500-imperfecto,w0500,apostar,apostar,imperfecto,apostava,apostava,apostavam,apostávamos,no,6,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0531-presente,w0531,jogar,jugar,presente,jogo,joga,jogam,jogamos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0531-pasado,w0531,jogar,jugar,pasado,joguei,jogou,jogaram,jogamos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0531-imperfecto,w0531,jogar,jugar,imperfecto,jogava,jogava,jogavam,jogávamos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0584-presente,w0584,merecer,merecer,presente,mereço,merece,merecem,merecemos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0584-pasado,w0584,merecer,merecer,pasado,mereci,mereceu,mereceram,merecemos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0584-imperfecto,w0584,merecer,merecer,imperfecto,merecia,merecia,mereciam,merecíamos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0635-presente,w0635,avisar,avisar,presente,aviso,avisa,avisam,avisamos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0635-pasado,w0635,avisar,avisar,pasado,avisei,avisou,avisaram,avisamos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0635-imperfecto,w0635,avisar,avisar,imperfecto,avisava,avisava,avisavam,avisávamos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0665-presente,w0665,escapar,escapar,presente,escapo,escapa,escapam,escapamos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0665-pasado,w0665,escapar,escapar,pasado,escapei,escapou,escaparam,escapamos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0665-imperfecto,w0665,escapar,escapar,imperfecto,escapava,escapava,escapavam,escapávamos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0675-presente,w0675,apresentar,presentar,presente,apresento,apresenta,apresentam,apresentamos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0675-pasado,w0675,apresentar,presentar,pasado,apresentei,apresentou,apresentaram,apresentamos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0675-imperfecto,w0675,apresentar,presentar,imperfecto,apresentava,apresentava,apresentavam,apresentávamos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0753-presente,w0753,escolher,elegir,presente,escolho,escolhe,escolhem,escolhemos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0753-imperfecto,w0753,escolher,elegir,imperfecto,escolhia,escolhia,escolhiam,escolhíamos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0865-presente,w0865,mexer,mover,presente,mexo,mexe,mexem,mexemos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0865-pasado,w0865,mexer,mover,pasado,mexi,mexeu,mexeram,mexemos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0865-imperfecto,w0865,mexer,mover,imperfecto,mexia,mexia,mexiam,mexíamos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0870-presente,w0870,desistir,rendirse|desistir,presente,desisto,desiste,desistem,desistimos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0870-pasado,w0870,desistir,rendirse|desistir,pasado,desisti,desistiu,desistiram,desistimos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0870-imperfecto,w0870,desistir,rendirse|desistir,imperfecto,desistia,desistia,desistiam,desistíamos,no,7,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0556-presente,w0556,resolver,resolver,presente,resolvo,resolve,resolvem,resolvemos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0556-pasado,w0556,resolver,resolver,pasado,resolvi,resolveu,resolveram,resolvemos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0556-imperfecto,w0556,resolver,resolver,imperfecto,resolvia,resolvia,resolviam,resolvíamos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1035-presente,w1035,trocar,cambiar,presente,troco,troca,trocam,trocamos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1035-pasado,w1035,trocar,cambiar,pasado,troquei,trocou,trocaram,trocamos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1035-imperfecto,w1035,trocar,cambiar,imperfecto,trocava,trocava,trocavam,trocávamos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0621-presente,w0621,abraçar,abrazar,presente,abraço,abraça,abraçam,abraçamos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0621-pasado,w0621,abraçar,abrazar,pasado,abracei,abraçou,abraçaram,abraçamos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0621-imperfecto,w0621,abraçar,abrazar,imperfecto,abraçava,abraçava,abraçavam,abraçávamos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0643-presente,w0643,bater,golpear|llamar (a la puerta),presente,bato,bate,batem,batemos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0643-pasado,w0643,bater,golpear|llamar (a la puerta),pasado,bati,bateu,bateram,batemos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0643-imperfecto,w0643,bater,golpear|llamar (a la puerta),imperfecto,batia,batia,batiam,batíamos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0659-presente,w0659,respirar,respirar,presente,respiro,respira,respiram,respiramos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0659-pasado,w0659,respirar,respirar,pasado,respirei,respirou,respiraram,respiramos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0659-imperfecto,w0659,respirar,respirar,imperfecto,respirava,respirava,respiravam,respirávamos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0776-presente,w0776,namorar,salir con (ser novios),presente,namoro,namora,namoram,namoramos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0776-pasado,w0776,namorar,salir con (ser novios),pasado,namorei,namorou,namoraram,namoramos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0776-imperfecto,w0776,namorar,salir con (ser novios),imperfecto,namorava,namorava,namoravam,namorávamos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0796-presente,w0796,pedir desculpa,pedir perdón,presente,peço desculpa,pede desculpa,pedem desculpa,pedimos desculpa,si,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0796-pasado,w0796,pedir desculpa,pedir perdón,pasado,pedi desculpa,pediu desculpa,pediram desculpa,pedimos desculpa,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0796-imperfecto,w0796,pedir desculpa,pedir perdón,imperfecto,pedia desculpa,pedia desculpa,pediam desculpa,pedíamos desculpa,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0835-imperfecto,w0835,almoçar,comer (a mediodía),imperfecto,almoçava,almoçava,almoçavam,almoçávamos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0866-presente,w0866,agir,actuar,presente,ajo,age,agem,agimos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0866-pasado,w0866,agir,actuar,pasado,agi,agiu,agiram,agimos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0866-imperfecto,w0866,agir,actuar,imperfecto,agia,agia,agiam,agíamos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0877-presente,w0877,estacionar,aparcar,presente,estaciono,estaciona,estacionam,estacionamos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0877-pasado,w0877,estacionar,aparcar,pasado,estacionei,estacionou,estacionaram,estacionamos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0877-imperfecto,w0877,estacionar,aparcar,imperfecto,estacionava,estacionava,estacionavam,estacionávamos,no,8,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0527-presente,w0527,levantar,levantar,presente,levanto,levanta,levantam,levantamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0527-pasado,w0527,levantar,levantar,pasado,levantei,levantou,levantaram,levantamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0527-imperfecto,w0527,levantar,levantar,imperfecto,levantava,levantava,levantavam,levantávamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0532-presente,w0532,agradecer,agradecer,presente,agradeço,agradece,agradecem,agradecemos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0532-pasado,w0532,agradecer,agradecer,pasado,agradeci,agradeceu,agradeceram,agradecemos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0532-imperfecto,w0532,agradecer,agradecer,imperfecto,agradecia,agradecia,agradeciam,agradecíamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0539-presente,w0539,beijar,besar,presente,beijo,beija,beijam,beijamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0539-pasado,w0539,beijar,besar,pasado,beijei,beijou,beijaram,beijamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0539-imperfecto,w0539,beijar,besar,imperfecto,beijava,beijava,beijavam,beijávamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0546-presente,w0546,sentar,sentar|sentarse,presente,sento,senta,sentam,sentamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0546-imperfecto,w0546,sentar,sentar|sentarse,imperfecto,sentava,sentava,sentavam,sentávamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0558-presente,w0558,proteger,proteger,presente,protejo,protege,protegem,protegemos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0558-pasado,w0558,proteger,proteger,pasado,protegi,protegeu,protegeram,protegemos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0558-imperfecto,w0558,proteger,proteger,imperfecto,protegia,protegia,protegiam,protegíamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0576-presente,w0576,preparar,preparar,presente,preparo,prepara,preparam,preparamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0576-pasado,w0576,preparar,preparar,pasado,preparei,preparou,prepararam,preparamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0576-imperfecto,w0576,preparar,preparar,imperfecto,preparava,preparava,preparavam,preparávamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0581-presente,w0581,preferir,preferir,presente,prefiro,prefere,preferem,preferimos,si,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0581-pasado,w0581,preferir,preferir,pasado,preferi,preferiu,preferiram,preferimos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0581-imperfecto,w0581,preferir,preferir,imperfecto,preferia,preferia,preferiam,preferíamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0601-presente,w0601,largar,soltar,presente,largo,larga,largam,largamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0601-pasado,w0601,largar,soltar,pasado,larguei,largou,largaram,largamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0601-imperfecto,w0601,largar,soltar,imperfecto,largava,largava,largavam,largávamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0649-presente,w0649,desligar,apagar|colgar,presente,desligo,desliga,desligam,desligamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0649-pasado,w0649,desligar,apagar|colgar,pasado,desliguei,desligou,desligaram,desligamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0649-imperfecto,w0649,desligar,apagar|colgar,imperfecto,desligava,desligava,desligavam,desligávamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0749-presente,w0749,experimentar,probar,presente,experimento,experimenta,experimentam,experimentamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0749-pasado,w0749,experimentar,probar,pasado,experimentei,experimentou,experimentaram,experimentamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0749-imperfecto,w0749,experimentar,probar,imperfecto,experimentava,experimentava,experimentavam,experimentávamos,no,9,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0533-presente,w0533,demorar,tardar,presente,demoro,demora,demoram,demoramos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0533-pasado,w0533,demorar,tardar,pasado,demorei,demorou,demoraram,demoramos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0533-imperfecto,w0533,demorar,tardar,imperfecto,demorava,demorava,demoravam,demorávamos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0596-presente,w0596,costumar,soler,presente,costumo,costuma,costumam,costumamos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0596-pasado,w0596,costumar,soler,pasado,costumei,costumou,costumaram,costumamos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0596-imperfecto,w0596,costumar,soler,imperfecto,costumava,costumava,costumavam,costumávamos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0626-imperfecto,w0626,adorar,encantar,imperfecto,adorava,adorava,adoravam,adorávamos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0640-presente,w0640,crescer,crecer,presente,cresço,cresce,crescem,crescemos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0640-pasado,w0640,crescer,crecer,pasado,cresci,cresceu,cresceram,crescemos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0640-imperfecto,w0640,crescer,crecer,imperfecto,crescia,crescia,cresciam,crescíamos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0760-presente,w0760,perceber,darse cuenta|notar,presente,percebo,percebe,percebem,percebemos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0760-imperfecto,w0760,perceber,darse cuenta|notar,imperfecto,percebia,percebia,percebiam,percebíamos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1037-presente,w1037,apagar,apagar|borrar,presente,apago,apaga,apagam,apagamos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1037-pasado,w1037,apagar,apagar|borrar,pasado,apaguei,apagou,apagaram,apagamos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1037-imperfecto,w1037,apagar,apagar|borrar,imperfecto,apagava,apagava,apagavam,apagávamos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0803-presente,w0803,curtir,disfrutar,presente,curto,curte,curtem,curtimos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0803-pasado,w0803,curtir,disfrutar,pasado,curti,curtiu,curtiram,curtimos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0803-imperfecto,w0803,curtir,disfrutar,imperfecto,curtia,curtia,curtiam,curtíamos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0843-presente,w0843,segurar,sujetar|agarrar,presente,seguro,segura,seguram,seguramos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0843-pasado,w0843,segurar,sujetar|agarrar,pasado,segurei,segurou,seguraram,seguramos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0843-imperfecto,w0843,segurar,sujetar|agarrar,imperfecto,segurava,segurava,seguravam,segurávamos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0911-presente,w0911,dar um jeito,apañárselas|arreglarlo,presente,dou um jeito,dá um jeito,dão um jeito,damos um jeito,si,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0911-pasado,w0911,dar um jeito,apañárselas|arreglarlo,pasado,dei um jeito,deu um jeito,deram um jeito,demos um jeito,si,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0911-imperfecto,w0911,dar um jeito,apañárselas|arreglarlo,imperfecto,dava um jeito,dava um jeito,davam um jeito,dávamos um jeito,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0941-presente,w0941,se virar,apañárselas,presente,me viro,se vira,se viram,nos viramos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0941-pasado,w0941,se virar,apañárselas,pasado,me virei,se virou,se viraram,nos viramos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0941-imperfecto,w0941,se virar,apañárselas,imperfecto,me virava,se virava,se viravam,nos virávamos,no,10,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0512-presente,w0512,morrer,morir,presente,morro,morre,morrem,morremos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0512-imperfecto,w0512,morrer,morir,imperfecto,morria,morria,morriam,morríamos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0518-presente,w0518,tratar,tratar,presente,trato,trata,tratam,tratamos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0518-pasado,w0518,tratar,tratar,pasado,tratei,tratou,trataram,tratamos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0518-imperfecto,w0518,tratar,tratar,imperfecto,tratava,tratava,tratavam,tratávamos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0529-presente,w0529,assistir,ver|asistir,presente,assisto,assiste,assistem,assistimos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0529-imperfecto,w0529,assistir,ver|asistir,imperfecto,assistia,assistia,assistiam,assistíamos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0572-presente,w0572,servir,servir,presente,sirvo,serve,servem,servimos,si,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0572-pasado,w0572,servir,servir,pasado,servi,serviu,serviram,servimos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0572-imperfecto,w0572,servir,servir,imperfecto,servia,servia,serviam,servíamos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1048-presente,w1048,arrumar,ordenar|arreglar,presente,arrumo,arruma,arrumam,arrumamos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1048-pasado,w1048,arrumar,ordenar|arreglar,pasado,arrumei,arrumou,arrumaram,arrumamos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w1048-imperfecto,w1048,arrumar,ordenar|arreglar,imperfecto,arrumava,arrumava,arrumavam,arrumávamos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0619-presente,w0619,bastar,bastar,presente,,basta,bastam,,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0619-pasado,w0619,bastar,bastar,pasado,,bastou,bastaram,,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0619-imperfecto,w0619,bastar,bastar,imperfecto,,bastava,bastavam,,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0680-presente,w0680,nascer,nacer,presente,nasço,nasce,nascem,nascemos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0680-imperfecto,w0680,nascer,nacer,imperfecto,nascia,nascia,nasciam,nascíamos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0808-presente,w0808,concordar,estar de acuerdo,presente,concordo,concorda,concordam,concordamos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0808-pasado,w0808,concordar,estar de acuerdo,pasado,concordei,concordou,concordaram,concordamos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0808-imperfecto,w0808,concordar,estar de acuerdo,imperfecto,concordava,concordava,concordavam,concordávamos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0968-presente,w0968,postar,publicar (en redes),presente,posto,posta,postam,postamos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0968-pasado,w0968,postar,publicar (en redes),pasado,postei,postou,postaram,postamos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0968-imperfecto,w0968,postar,publicar (en redes),imperfecto,postava,postava,postavam,postávamos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0992-presente,w0992,temperar,aliñar|sazonar,presente,tempero,tempera,temperam,temperamos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0992-pasado,w0992,temperar,aliñar|sazonar,pasado,temperei,temperou,temperaram,temperamos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+w0992-imperfecto,w0992,temperar,aliñar|sazonar,imperfecto,temperava,temperava,temperavam,temperávamos,no,11,"https://en.wiktionary.org (tablas de conjugación, por kaikki.org, 2026-12-30)",sin revisar,,activa
+wn2001-presente,wn2001,melhorar,mejorar,presente,melhoro,melhora,melhoram,melhoramos,no,2,regla regular (script),sin revisar,,activa
+wn2004-presente,wn2004,queimar,quemar,presente,queimo,queima,queimam,queimamos,no,2,regla regular (script),sin revisar,,activa
+wn2001-pasado,wn2001,melhorar,mejorar,pasado,melhorei,melhorou,melhoraram,melhoramos,no,3,memoria; las regulares por script,sin revisar,,activa
+wn2004-pasado,wn2004,queimar,quemar,pasado,queimei,queimou,queimaram,queimamos,no,3,memoria; las regulares por script,sin revisar,,activa

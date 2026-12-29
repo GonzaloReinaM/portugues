@@ -33,9 +33,10 @@ export function crearMias(textos: readonly Texto[]): Pregunta[] {
   const significa = new Map<string, Set<string>>();
   const frases = new Map<string, Texto['frases']>();
   for (const f of textos.flatMap((x) => x.frases)) {
-    for (const { texto, glosa } of f.entera.trozos) {
-      if (!glosa) continue;
+    for (const { texto, de, glosa } of f.entera.trozos) {
       const pt = texto.toLowerCase();
+      // Una forma de un verbo del curso puede estar guardada de antes. La palabra misma no hace falta.
+      if (!glosa || (de && 'pt' in de && de.pt === pt)) continue;
       significa.set(pt, (significa.get(pt) ?? new Set()).add(glosa));
       frases.set(pt, [...new Set([...(frases.get(pt) ?? []), f])]);
     }

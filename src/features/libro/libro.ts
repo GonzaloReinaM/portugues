@@ -10,7 +10,8 @@ import { boton, el } from '../../ui/el';
 import type { Fichas } from '../../ui/ficha';
 import { estrellasDe } from '../../ui/estrellas';
 import { paginaGramatica, paginaNorma } from '../../ui/gramatica';
-import { listaDiccionario, listaExpresiones, listaFichas, listaVerbos, plegado } from './listas';
+import { listaDiccionario, listaExpresiones, listaFichas, listaVerbos } from './listas';
+import { plegado } from '../../ui/plegado';
 
 const VISTAS = ['vocabulario', 'verbos', 'gramatica', 'expresiones', 'puntos'] as const;
 export type Vista = (typeof VISTAS)[number];
@@ -66,8 +67,10 @@ export async function pantallaLibro({ contenido, mias, diccionario, fichas, alma
     }));
   }
 
+  /** De algunos tiempos no hay ejercicios, y unas estrellas ahí no se moverían nunca. */
+  const sePractican = new Set(contenido.huecos.map((h) => h.elemento));
   const estrellas = (id: string): HTMLElement => estrellasDe(id, estados.get(id), guardar, alFallar);
-  const verbos = (suyos: readonly Verbo[]): HTMLElement[] => listaVerbos(suyos, (v) => estrellas(v.id));
+  const verbos = (suyos: readonly Verbo[]): HTMLElement[] => listaVerbos(suyos, (v) => (sePractican.has(v.id) ? [estrellas(v.id)] : []));
   const pagina = (g: Estructura): HTMLElement => plegado(g.titulo, () => [
     estrellas(g.id), boton(t('libro.practicar'), () => { practicarPagina(g.id); }), paginaGramatica(g, fichas.texto)]);
 

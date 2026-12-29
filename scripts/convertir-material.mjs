@@ -12,6 +12,7 @@ export const MATERIAL = {
   palabras: PALABRA,
   'frases-por-norma': PALABRA,
   verbos: ['id_palabra', 'verbo', 'es', 'tiempo', 'eu', 'voce', 'voces', 'nos', 'irregular', 'se_ensena_en_punto', 'fuente', 'estado'],
+  conjugaciones: ['id_palabra', 'verbo', 'futuro', 'condicional', 'subjuntivo', 'subjuntivo_pasado', 'subjuntivo_futuro', 'gerundio', 'participio', 'fuente', 'estado'],
   normas: ['id', 'regla', 'punto', 'ejemplos', 'excepciones', 'fuente', 'estado'],
   estructuras: ['id', 'nombre', 'punto', 'linea_uso', 'pagina', 'error_tipico', 'fuente', 'estado'],
   valoracion: ['pt', 'es', 'pista', 'genero', 'parecido', 'norma', 'contexto', 'hablada', 'falso_amigo', 'fuente', 'duda'],
@@ -125,7 +126,7 @@ function deVuelta({ palabras, ejemplos, verbos, normas }) {
       estado: juntarRevision({ revision, nota }),
     })),
     verbos: verbos.map(({ id: _id, palabra, punto, revision, nota, estado: _estado, ...v }) => ({
-      ...v, id_palabra: palabra, es: comoTexto(v.es), se_ensena_en_punto: punto, estado: juntarRevision({ revision, nota }),
+      ...v, id_palabra: palabra.replace(/^wn/, 'n'), es: comoTexto(v.es), se_ensena_en_punto: punto, estado: juntarRevision({ revision, nota }),
     })),
     normas: normas.map(({ regla: _regla, explicacion, ejemplos: buenos, irregulares, revision, nota, estado: _estado, ...n }) => ({
       ...n, regla: explicacion, ejemplos: pares(buenos), excepciones: pares(irregulares), estado: juntarRevision({ revision, nota }),
@@ -168,7 +169,7 @@ export function convertirMaterial(tablas, paginas) {
   const convertido = {
     ...convertirPalabras(tablas),
     verbos: tablas.verbos.map(({ id_palabra: palabra, se_ensena_en_punto: punto, estado, ...v }) => ({
-      ...v, id: `${palabra}-${v.tiempo}`, palabra, punto, es: comoLista(v.es), ...partirRevision(estado, v.verbo), estado: 'activa',
+      ...v, id: `${idPalabra(palabra)}-${v.tiempo}`, palabra: idPalabra(palabra), punto, es: comoLista(v.es), ...partirRevision(estado, v.verbo), estado: 'activa',
     })),
     normas: tablas.normas.map(({ regla, excepciones, estado, ...n }) => ({
       ...n, regla: nombreDePagina(n.id), explicacion: regla, ejemplos: pares(n.ejemplos), irregulares: pares(excepciones),
@@ -177,6 +178,7 @@ export function convertirMaterial(tablas, paginas) {
   };
   comprobarVuelta(tablas, convertido);
   return { ...convertido, ejemplos: [...convertido.ejemplos, ...convertirSegundas(tablas, convertido.palabras)], normas: conPractica(convertido.normas, tablas['huecos-normas']), huecos: convertirHuecos(tablas, convertido.verbos), expresiones: convertirExpresiones(tablas),
+    conjugaciones: tablas.conjugaciones.map(({ id_palabra: palabra, estado, fuente: _fuente, ...c }) => ({ ...c, id: `${idPalabra(palabra)}-tiempos`, palabra: idPalabra(palabra), revision: partirRevision(estado, c.verbo).revision, estado: 'activa' })),
     textos: tablas.textos.map(({ estado, ...x }) => ({ ...x, revision: partirRevision(estado, x.id).revision, estado: 'activa' })),
     dichos: tablas['textos-frases'].map((f) => ({ ...f, estado: 'activa' })),
     gramatica: tablas.estructuras.map((e) => convertirEstructura(e, paginas)) };

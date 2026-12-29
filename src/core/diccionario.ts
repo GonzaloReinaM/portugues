@@ -1,4 +1,5 @@
 import { clavesDe, ordenarHalladas } from './buscar';
+import { enOrden, losDemas, type Conjugado } from './conjugar';
 import { conjugadas } from './texto';
 import type { Contenido, Ejemplo, Norma, Palabra, Verbo } from './tipos';
 
@@ -7,26 +8,33 @@ export interface Ficha extends Palabra {
   ejemplos: Ejemplo[];
   /** Sus tiempos, si es un verbo. */
   tiempos: Verbo[];
+  /** Los que solo se miran. */
+  masTiempos: Conjugado[];
   /** Palabras de las que esta también es una forma: *olho* es ojo y también forma de *olhar*. */
   formaDe: Palabra[];
 }
 
 export function crearDiccionario(c: Contenido) {
   const clave = (forma: string): string => forma.normalize('NFC').toLowerCase();
-  const tiemposDe = (p: Palabra) => c.verbos.filter((v) => v.palabra === p.id);
+  const tiemposDe = (p: Palabra) => enOrden(c.verbos.filter((v) => v.palabra === p.id));
+  const masDe = new Map(c.conjugaciones.map((x) => [x.palabra, losDemas(x)]));
   const entradas = c.palabras.map((palabra) => ({
     palabra,
     formas: new Set([palabra.pt, ...palabra.formas, ...tiemposDe(palabra).flatMap(conjugadas)].map(clave)),
+    // Para reconocerlas al tocarlas. Al escribir no valen por el infinitivo.
+    mas: new Set((masDe.get(palabra.id) ?? []).flatMap((m) => [m.eu, m.voce, m.nos, m.voces, m.suelta].flatMap((f) => f?.split(' / ') ?? [])).filter(Boolean)),
   }));
   // Al tocar una palabra se respetan las tildes: "e" y "é" son distintas.
   const porForma = new Map<string, Palabra[]>();
   for (const { palabra, formas } of entradas) for (const f of formas) porForma.set(f, [...(porForma.get(f) ?? []), palabra]);
+  for (const { palabra, mas } of entradas) for (const f of mas) if (!porForma.has(f)) porForma.set(f, [palabra]);
 
   const abrir = (p: Palabra): Ficha => ({
     ...p,
     normas: c.normas.filter((n) => p.norma.includes(n.regla)),
     ejemplos: c.ejemplos.filter((e) => e.palabra === p.id),
     tiempos: tiemposDe(p),
+    masTiempos: masDe.get(p.id) ?? [],
     formaDe: (porForma.get(clave(p.pt)) ?? []).filter((otra) => otra !== p),
   });
 

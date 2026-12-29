@@ -33,10 +33,17 @@ const d = crearDiccionario({
   ],
   gramatica: [],
   huecos: [], expresiones: [], parejas: [], plurales: [],
-  equivalentes: {}, noValen: [], textos: [],
+  equivalentes: {}, noValen: [], textos: [], conjugaciones: [{
+    id: 'w4-tiempos', palabra: 'w4', futuro: 'contarei|contará|contaremos|contarão', condicional: '|||', subjuntivo: 'conte|conte|contemos|contem',
+    'subjuntivo-pasado': '|||', 'subjuntivo-futuro': '|||', gerundio: 'contando', participio: 'contado / volta',
+  }],
 });
 
 describe('tocar una palabra', () => {
+  it('se reconocen los demás tiempos, y si ya era otra palabra gana la otra', () => {
+    expect(['conte', 'contarão', 'contando', 'volta'].map((f) => d.palabraDe(f)?.pt)).toEqual(['contar', 'contar', 'contar', 'volta']);
+    expect(d.ficha('contar')?.masTiempos.map((x) => x.tiempo)).toEqual(['futuro', 'condicional', 'subjuntivo', 'subjuntivo-pasado', 'subjuntivo-futuro', 'gerundio', 'participio']);
+  });
   it.each([['olho', 'ojo', 'olhar'], ['como', 'como', 'comer'], ['volta', 'vuelta', 'voltar'], ['conta', 'cuenta', 'contar']])(
     '%s abre lo suyo y desde ahí se llega al verbo', (forma, es, verbo) => {
       expect(d.ficha(forma)?.es[0]).toBe(es);

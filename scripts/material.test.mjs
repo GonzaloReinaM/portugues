@@ -40,6 +40,7 @@ const material = () => ({
   ],
   'frases-por-norma': [fila('frases-por-norma', { id: 'n0001', pt: 'dente', es: 'diente', punto: '1', parecido: 'con norma', estado: 'sin revisar' })],
   verbos: [fila('verbos', { id_palabra: 'w2', verbo: 'ser', es: 'ser', tiempo: 'presente', eu: 'sou', voce: 'é', voces: 'são', nos: 'somos', irregular: 'si', se_ensena_en_punto: '1', fuente: 'x', estado: 'sin revisar; una nota' })],
+  conjugaciones: [fila('conjugaciones', { id_palabra: 'w2', verbo: 'ser', futuro: 'serei|será|seremos|serão', condicional: 'seria|seria|seríamos|seriam', subjuntivo: 'seja|seja|sejamos|sejam', subjuntivo_pasado: 'fosse|fosse|fôssemos|fossem', subjuntivo_futuro: 'for|for|formos|forem', gerundio: 'sendo', participio: 'sido', fuente: 'x', estado: 'sin revisar' })],
   normas: [fila('normas', { id: 'n01', regla: 'El ue suele ser o', punto: '1', ejemplos: 'puerta > porta; nuevo > novo', excepciones: 'pues > pois', fuente: 'x', estado: 'sin revisar' })],
   estructuras: [fila('estructuras', { id: 'g01', nombre: 'Pronombres', punto: '1', linea_uso: 'Para decir quién.', pagina: 'gramatica-punto-01.md, página 1', error_tipico: 'Mal: Com mim. Bien: Comigo. / Mal: Ajudo-te Bien: Eu te ajudo', fuente: 'y', estado: 'sin revisar' })],
   valoracion: [fila('valoracion', { pt: 'conta', norma: 'ue->o, -ón/-o->-ão' })],
@@ -111,7 +112,7 @@ describe('convertir el material', () => {
 
 describe('elegir lo que va en la app', () => {
   const nada = { palabrasHastaPunto: 0, palabras: [], normas: [], gramatica: [] };
-  const vacio = { palabras: [], ejemplos: [], verbos: [], normas: [], gramatica: [], huecos: [], expresiones: [], textos: [], dichos: [] };
+  const vacio = { palabras: [], ejemplos: [], verbos: [], conjugaciones: [], normas: [], gramatica: [], huecos: [], expresiones: [], textos: [], dichos: [] };
   it('hasta un punto, a mano o porque ya se publicó', () => {
     const van = (s, registro = new Map()) => seleccionar(convertir(), vacio, { ...nada, ...s }, registro).palabras.map((p) => p.id);
     expect(van({})).toEqual([]);
@@ -146,7 +147,9 @@ describe('elegir lo que va en la app', () => {
 });
 
 describe('validar y escribir', () => {
-  const elegido = () => seleccionar(convertir(), { palabras: [], ejemplos: [], verbos: [], normas: [], gramatica: [], huecos: [], expresiones: [], textos: [], dichos: [] },
+  /** Un verbo no va sin sus tres primeros tiempos. */
+  const conTiempos = (m) => { m.verbos.push(...['pasado', 'imperfecto'].map((tiempo) => ({ ...m.verbos[0], tiempo }))); };
+  const elegido = () => seleccionar(convertir(conTiempos), { palabras: [], ejemplos: [], verbos: [], conjugaciones: [], normas: [], gramatica: [], huecos: [], expresiones: [], textos: [], dichos: [] },
     { palabrasHastaPunto: 9, palabras: [], normas: ['n01'], gramatica: ['g01'] }, new Map());
   it('una expresión no lleva a la app ni su fuente ni su región', () => {
     const [e, ...otras] = paraLaApp(elegido()).expresiones;
@@ -172,6 +175,8 @@ describe('validar y escribir', () => {
     ['bloque sin traducción', (t) => { t.palabras[0].bloques = 'a conta'; }, 'bloque mal escrito'],
     ['dos palabras iguales', (t) => { t.palabras[1].pt = 'conta'; }, '"conta" ya es w1'],
     ['verbo sin su palabra', (t) => { t.verbos[0].palabra = 'w99'; }, 'la palabra w99 no existe'],
+    ['un verbo sin uno de sus tiempos', (t) => { t.verbos.splice(1, 1); }, 'falta el pasado'],
+    ['un tiempo sin todas las personas', (t) => { t.conjugaciones[0].futuro = 'serei|será'; }, 'el futuro no tiene cuatro personas'],
     ['hueco de algo que no existe', (t) => { t.huecos[0].elemento = 'g99'; }, 'no hay verbo ni gramática g99'],
     ['frase sin hueco', (t) => { t.huecos[0].pt = 'Eu moro aqui.'; }, 'tiene que haber un hueco'],
     ['un nivel que no existe', (t) => { t.textos[0].nivel = '4'; }, 'el nivel "4" no existe'],

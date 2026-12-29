@@ -8,7 +8,7 @@ import type { Contenido, Estructura, Material, Palabra } from './tipos';
 interface Trozo {
   texto: string;
   de?: Palabra | Estructura;
-  /** Si no es de nadie, lo que quiere decir en ese texto. */
+  /** Lo que quiere decir en ese texto. */
   glosa?: string;
 }
 
@@ -48,7 +48,8 @@ export function crearEnteras(c: Contenido): (pt: string, glosas?: Material['glos
       const suya = (forma === 'a' ? laA(todos[i + 2]?.toLowerCase()) : undefined) ?? diccionario.palabraDe(texto);
       const glosa = glosas[forma];
       if (!suya && glosa) return { texto, glosa };
-      const de = suya ?? enPagina.get(forma) ?? dentroDe(forma, pt) ?? diccionario.palabraDe(HABLADO[forma] ?? '');
+      if (suya) return { texto, de: suya, ...(glosa && { glosa }) };
+      const de = enPagina.get(forma) ?? dentroDe(forma, pt) ?? diccionario.palabraDe(HABLADO[forma] ?? '');
       return de && LETRAS.test(texto) ? { texto, de } : { texto };
     });
     // Una cifra tampoco se puede señalar.

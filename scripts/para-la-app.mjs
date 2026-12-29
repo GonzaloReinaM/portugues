@@ -13,6 +13,7 @@ const TABLAS = {
   }),
   ejemplos: (e) => e,
   verbos: (v) => ({ ...v, es: lista(v.es), irregular: v.irregular === 'si', punto: Number(v.punto) }),
+  conjugaciones: ({ subjuntivo_pasado, subjuntivo_futuro, verbo: _verbo, revision: _revision, ...c }) => ({ ...c, 'subjuntivo-pasado': subjuntivo_pasado, 'subjuntivo-futuro': subjuntivo_futuro }),
   normas: (n) => ({ ...n, ejemplos: conPares(n.ejemplos), irregulares: conPares(n.irregulares), punto: Number(n.punto) }),
   gramatica: (g) => g,
   huecos: (h) => h,
