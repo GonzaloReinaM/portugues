@@ -10,7 +10,9 @@ const app = paraLaApp({
   gramatica: JSON.parse(readFileSync('content/gramatica.json', 'utf8')),
 });
 const diccionario = crearDiccionario(app);
-const punto1 = app.palabras.filter((p) => p.punto === 1);
+// Los bloques van aparte, con sus pruebas en src/app/construcciones.test.ts.
+const palabras = app.palabras.filter((p) => p.tipo !== 'bloque');
+const punto1 = palabras.filter((p) => p.punto === 1);
 
 describe('el punto 1 publicado', () => {
   it('tiene sus 371 palabras, cada una con su frase', () => {
@@ -33,8 +35,8 @@ describe('el punto 1 publicado', () => {
   });
 
   it('va delante de las palabras de prueba de otros puntos, que siguen', () => {
-    expect(app.palabras.slice(0, punto1.length).every((p) => p.punto === 1)).toBe(true);
-    expect(app.palabras.slice(punto1.length).map((p) => p.pt)).toEqual(expect.arrayContaining(['coração', 'ônibus', 'amanhã', 'copo', 'trabalho']));
+    expect(palabras.slice(0, punto1.length).every((p) => p.punto === 1)).toBe(true);
+    expect(palabras.slice(punto1.length).map((p) => p.pt)).toEqual(expect.arrayContaining(['coração', 'ônibus', 'amanhã', 'copo', 'trabalho']));
     expect(new Set(app.palabras.map((p) => p.orden)).size).toBe(app.palabras.length);
   });
 

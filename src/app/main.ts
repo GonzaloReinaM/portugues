@@ -7,6 +7,7 @@ import { pantallaTexto } from '../features/ejercicios/texto';
 import { pantallaTextos } from '../features/ejercicios/textos';
 import { pantallaInicio } from '../features/inicio/inicio';
 import { pantallaLibro, type Vista } from '../features/libro/libro';
+import { bloquesQueTocan } from '../core/bloques';
 import { crearDetector } from '../core/detectar';
 import type { Color, Que } from '../core/elegir';
 import { crearGrande, type Grande } from '../core/buscar';
@@ -133,6 +134,9 @@ async function arrancar(): Promise<void> {
           throw new SinDiccionario('', { cause: e });
         })),
         practicarPagina: practicarSolo,
+        practicarBloques: () => {
+          almacen.progreso().then((p) => { ir({ pantalla: 'ejercicios', modo: 'flojas', que: 'flojas', de: bloquesQueTocan(datos.palabras, p, new Date().toISOString()) }); }).catch(alFallar);
+        },
         practicarFrases: (dichas) => { ir({ pantalla: 'oir', dichas }); },
         practicar: (punto) => {
           eleccion = { ...eleccion, puntos: [punto] };

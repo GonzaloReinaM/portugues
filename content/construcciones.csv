@@ -1,0 +1,136 @@
+id,patron,si_es,porque,estructura,pieza,revision,estado
+m001,(?:o|a|os|as|um|uma|do|da|dos|das|no|na|nos|nas|ao|à|pelo|pela) (?:~ )?~ (?:dele|deles),,"Es su, de él o de ellos. Primero la cosa y detrás el dueño, dele. Si dijeras sua o seu, se entendería tu, y no de quién es.",g04,,sin revisar,activa
+m002,(?:o|a|os|as|um|uma|do|da|dos|das|no|na|nos|nas|ao|à|pelo|pela) (?:~ )?~ (?:dela|delas),,"Es su, de ella o de ellas. Primero la cosa y detrás el dueño, dela. Si dijeras sua o seu, se entendería tu, y no de quién es.",g04,,sin revisar,activa
+m003,(?:o|a|os|as) ~ de vocês,,"Vuestro se dice de vocês, detrás de la cosa. Vosso no se usa en Brasil.",g04,,sin revisar,activa
+m004,(?:(?:o|a|os|as) )?(?:seu|sua|seus|suas) ~,\b(?:tu|tus|tuy[oa]s?|vuestr[oa]s?)\b,"Se entiende como tu. Manda la cosa: seu con algo masculino, sua con algo femenino. Para su, de él o de ella, iría dele o dela detrás.",g04,,sin revisar,activa
+m005,(?:o|a|os|as)? ?(?:seu|sua|seus|suas) ~,\bsus?\b,"Aquí es su. Escrito, seu puede ser de él, de ella o de usted. Al hablar, de él y de ella se dicen dele y dela, y seu suena a tu.",g04,,sin revisar,activa
+m006,(?:o|a|os|as) (?:meu|minha|meus|minhas|nosso|nossa|nossos|nossas) ~,,"Delante de mi y de nuestro se suele poner el artículo, cosa que en español no se hace. Sin él también vale. Manda la cosa: minha con algo femenino.",g04,,sin revisar,activa
+m007,(?:meu|minha|meus|minhas|nosso|nossa|nossos|nossas) ~,,"Manda la cosa y no quién habla: meu y nosso con algo masculino, minha y nossa con algo femenino.",g04,si,sin revisar,activa
+m008,(?:da|do|na|no|das|dos|nas|nos|ao|à|pelo|pela) (?:minha|meu|sua|seu|nossa|nosso|minhas|meus|suas|seus|nossos|nossas) ~,,"Delante del posesivo suele ir artículo, y ese artículo se pega a la preposición: de + a minha es da minha.",g04,,sin revisar,activa
+m009,<ir> (?:lá )?(?:para|pra|pro) (?!~r)~,,"Donde en español va «a», con ir se dice para. Al hablar, pra. Es el sitio al que vas.",g05,,sin revisar,activa
+m010,<ir> (?:no|na|nos|nas) ~,,"Al hablar, con ir se oye no y na en vez de ao y à. Quiere decir a el o a la.",g05,,sin revisar,activa
+m011,<ir> (?:ao|à|aos|às) ~,,"Ir lleva a, y se pega con el artículo del sitio: a + o es ao, a + a es à.",g06,,sin revisar,activa
+m012,<chegar> (?:em|no|na|nos|nas) (?!(?:segunda|terça|quarta|quinta|sexta|sábado|domingo|hora|um|dois|três|quatro|cinco|dez)\b)~,,"Llegar lleva em, donde en español va «a»: llegar a casa es chegar em casa.",,,sin revisar,activa
+m013,<voltar> (?:para|pra|pro) ~,,"Volver a un sitio lleva para, donde en español va «a».",g05,,sin revisar,activa
+m014,de (?:carro|ônibus|avião|táxi|metrô|trem|moto|bicicleta|bike|barco|navio),\ben\b,"En qué vas: en español en, en portugués de, sin artículo.",g23,,sin revisar,activa
+m015,em casa,,"Casa, la tuya, va sin artículo. Por eso es em casa y no na casa.",g23,,sin revisar,activa
+m016,(?:para|pra|de) casa,,"Casa, la tuya, va sin artículo, así que la preposición no se pega con nada.",g23,,sin revisar,activa
+m017,(?:na|da|para a|pra) casa (?:de|do|da|dos|das|dele|dela),,"Si se dice de quién es la casa, ya lleva artículo: na casa da Ana.",g23,,sin revisar,activa
+m018,(?:no|na) (?:domingo|segunda|terça|quarta|quinta|sexta|sábado|fim),,Con los días va em + artículo. En español basta con el: el domingo es no domingo.,g23,,sin revisar,activa
+m019,em (?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro),,"Los meses van sin artículo, así que em va suelta.",g23,,sin revisar,activa
+m020,(?<!café )(?:da|do) (?:manhã|tarde|noite),,"Con la hora delante va da: às oito da manhã. Sola, de manhã.",g23,si,sin revisar,activa
+m021,de (?:manhã|tarde|noite),,"Por la mañana, por la tarde, por la noche: con de y sin artículo.",g23,,sin revisar,activa
+m022,às (?:uma|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze),,"Las horas llevan a + as, que se pega: às. Es a las.",g06,,sin revisar,activa
+m023,no,\ben el\b|\bal\b|\bel\b,"No es em + o, en el. Em dice dónde o cuándo, y la o es el artículo de lo que viene detrás.",g23,si,sin revisar,activa
+m024,na,,"Na es em + a, en la. Em dice dónde o cuándo, y la a es el artículo de lo que viene detrás.",g23,si,sin revisar,activa
+m025,nas,,"Nas es em + as, en las.",g06,si,sin revisar,activa
+m026,nos(?! ~(?:mos|am|em)\b),\ben los\b,"Nos es em + os, en los.",g06,si,sin revisar,activa
+m027,do,,"Do es de + o. De dice de quién o de dónde, y la o es el artículo de lo que viene detrás.",g23,si,sin revisar,activa
+m028,da,,"Da es de + a. De dice de quién o de dónde, y la a es el artículo de lo que viene detrás.",g23,si,sin revisar,activa
+m029,dos,,"Dos es de + os, de los.",g06,si,sin revisar,activa
+m030,das,,"Das es de + as, de las.",g06,si,sin revisar,activa
+m031,ao,,"Ao es a + o, al.",g06,si,sin revisar,activa
+m032,à,,"À es a + a, a la. La tilde dice que hay dos aes juntas.",g06,si,sin revisar,activa
+m033,(?:pelo|pela|pelos|pelas),,"Es por y el artículo, pegados: por + o es pelo, y por + a, pela.",g06,si,sin revisar,activa
+m034,(?:num|numa),,"Es em + um o em + uma, pegados. Sin pegar también vale.",g06,si,sin revisar,activa
+m035,(?:nesse|nessa|nesses|nessas|neste|nesta|nisso),,Em se pega con esse: nesse es en ese o en este.,g10,si,sin revisar,activa
+m036,(?:desse|dessa|desses|dessas|deste|desta|disso),,De se pega con esse: desse es de ese o de este.,g10,si,sin revisar,activa
+m037,(?:naquele|naquela|naqueles|naquelas|daquele|daquela|daqueles|daquelas|àquela|àquele),,"Em y de se pegan con aquele: naquele, en aquel, y daquele, de aquel.",g10,si,sin revisar,activa
+m038,(?:nele|nela|neles|nelas),,Em se pega con ele: nele es en él.,g06,si,sin revisar,activa
+m039,daqui,,"De + aqui se pega: daqui, de aquí.",,si,sin revisar,activa
+m040,(?:me|te) (?!dá\b|dê\b)~,,"Me y te van delante del verbo, también al empezar la frase. Nunca detrás ni pegados, como en «ayúdame».",g08,si,sin revisar,activa
+m041,(?:<ir>|<poder>|<querer>|<conseguir>|<precisar>|<vir>|<dever>) (?:me|te|se|nos) ~r,,"Con dos verbos, el pronombre va en medio, pegado al segundo. Ni delante de todo ni al final, como en español.",g08,,sin revisar,activa
+m042,me d[áê],,"Dame es me dá, con me delante. Es lo normal al pedir algo, y con por favor suena bien.",g08,,sin revisar,activa
+m043,(?:<ver>|<conhecer>|<ajudar>|<amar>|<chamar>|<levar>|<encontrar>|<convidar>|<esperar>|<abraçar>|<buscar>|<deixar>|<colocar>|<pegar>|<guardar>) (?:ele|ela|eles|elas),\b(?:lo|la|los|las|le|les)\b,"Al hablar, lo, la, los y las son ele, ela, eles y elas, detrás del verbo. O y a solo se escriben.",g08,,sin revisar,activa
+m044,(?:para|pra) mim,,"Detrás de para, yo es mim. Si después viniera un verbo, sería para eu.",g08,,sin revisar,activa
+m045,(?:para|pra) eu ~r,,"Detrás de para va eu, y no mim, porque eu es quien hace lo que viene detrás.",g08,,sin revisar,activa
+m046,comigo,,Conmigo es comigo. Com mim no existe.,g08,,sin revisar,activa
+m047,com você,\bcontigo\b,"Contigo se dice com você, sin cambiar nada.",g08,,sin revisar,activa
+m048,com a gente,,Con nosotros. A gente no cambia nunca.,g02,,sin revisar,activa
+m049,a gente ~,,"A gente es nosotros, pero el verbo va en singular, como con ela.",g02,,sin revisar,activa
+m050,<ir> (?:não )?~r,\b(?:voy|vas|va|vamos|vais|van) a\b,"Lo que vas a hacer: ir y el verbo, sin «a» en medio.",g17,,sin revisar,activa
+m051,<estar> (?:~ )?(?!lind|quando|mundo|fundo|segundo)~ndo,,Lo que está pasando: estar y el verbo en -ndo. Solo cambia estar.,g18,,sin revisar,activa
+m052,tinha(?:m|mos)? (?:~ )?~(?:ado|ido|feito|visto|dito|aberto|escrito|posto),\bhab,"Había hecho algo: tinha y el participio, que no cambia.",g22,,sin revisar,activa
+m053,(?:quando|enquanto|assim que) (?:(?:eu|você|ele|ela|a gente|vocês|eles|elas|alguém|(?:o|a) ~) )?(?:não )?<subjuntivo-futuro>,\bcuando\b|\bmientras\b|\ben cuanto\b,"Detrás de quando, para algo que aún no ha pasado, el verbo va en una forma propia. Es el cuando llegue del español.",,,sin revisar,activa
+m054,se (?:(?:eu|você|ele|ela|a gente|vocês|eles|elas|alguém|(?:o|a) ~) )?(?:não )?<subjuntivo-futuro>,\bsi\b,"Detrás de se, para algo que puede pasar, el verbo va en una forma propia. Es el si viene del español.",,,sin revisar,activa
+m055,se (?:(?:eu|você|ele|ela|a gente|vocês|eles|elas) )?(?:não )?<subjuntivo-pasado>,\bsi\b,"Detrás de se, para algo que no es real: si yo fuera, si tuviera.",,,sin revisar,activa
+m056,(?:que|talvez|tomara que) (?:(?:eu|você|ele|ela|a gente|vocês|eles|elas|tudo|não|isso|(?:o|a) ~) )*<subjuntivo>,,"Detrás de querer que, esperar que o talvez, el verbo va en subjuntivo, igual que en español: que hable, que venga.",,,sin revisar,activa
+m057,(?:tem|tinha|teve)(?! (?:~ )?~(?:ado|ido|feito|visto|dito|aberto|escrito)\b),\b(?:hay|había|hubo|habrá|haya)\b,"Aquí tem es hay. Se dice así al hablar, y no cambia aunque sean varias cosas.",g14,,sin revisar,activa
+m058,há,\bhay\b|\bhace\b,"Há es hay, más de escrito. Con tiempo, hace: há dois anos.",g14,,sin revisar,activa
+m059,<fazer> (?!todo)(?:~ )?(?:~ )?(?:anos?|meses|mês|dias?|horas?|tempo|semanas?|minutos?),\b(?:hace|hacía|lleva)\b,"Hace tiempo es faz, y no cambia: faz dois anos.",,,sin revisar,activa
+m060,<ter> ~ anos,\baños\b,"La edad se dice con ter, igual que en español.",g14,,sin revisar,activa
+m061,<estar> com (?:muit[oa] |tant[oa] |um pouco de )?(?:fome|sede|sono|frio|calor|pressa|medo|preguiça|vergonha|raiva|ciúmes?|saudades?|vontade|dor|dúvida),,"Lo que en español se tiene, en portugués se está con ello: estou com fome.",g15,,sin revisar,activa
+m062,com (?:muit[oa] )?(?:fome|sede|sono|frio|calor|pressa|medo|preguiça|vergonha|saudades?|vontade|dor),,"Con hambre, sueño o frío va estar com, y no ter.",g15,si,sin revisar,activa
+m063,<gostar> (?:muito |mais |tanto )?(?:de|do|da|dos|das|desse|dessa|desses|dessas|disso|dele|dela|deles|delas|daqui),,"Gostar lleva siempre de, y manda la persona: eu gosto de algo, no «algo me gusta».",g12,,sin revisar,activa
+m064,<gostar>,\bgust|\bencant,"Con gostar manda la persona: eu gosto, ela gosta. En español manda la cosa.",g12,si,sin revisar,activa
+m065,<precisar> ~r,,"Precisar con un verbo detrás es tener que o hacer falta, y va sin de.",,,sin revisar,activa
+m066,<achar> que,,Achar que es creer que. Sin de.,g13,,sin revisar,activa
+m067,<achar>,\bencontr|\bhall,Aquí achar es encontrar. Con que detrás es creer.,g13,,sin revisar,activa
+m068,<ligar> (?:para|pra|pro),,Llamar por teléfono a alguien es ligar para.,,,sin revisar,activa
+m069,<ficar> (?:em|no|na|nos|nas|perto|longe|ali|aqui|lá|ao|do outro|a \w+ ),\best[áa]n?\b|\bqued,"Para decir dónde está un sitio se usa ficar o ser. Con una persona, ficar es quedarse.",,,sin revisar,activa
+m070,<ficar>,\b(?:pon|puse|pus|volv|qued),"Ficar es quedarse, y también ponerse: ficar triste, ponerse triste.",,si,sin revisar,activa
+m071,<ser> (?:ali|aqui|lá|longe|perto|logo ali|na|no|em),\best[áa]n?\b,"Dónde está un sitio, que no se mueve, se dice con ser. Con personas y cosas va estar.",,,sin revisar,activa
+m072,<pasado>,\b(?:he|has|ha|hemos|habéis|han) (?:~ )?~(?:ado|ido|ído|cho|sto|rto|elto),En Brasil hay un solo pasado: he hecho y hice se dicen igual.,g19,,sin revisar,activa
+m073,<imperfecto>,,"Cómo eran las cosas o lo que se hacía siempre. Hacía, no hizo.",g21,si,sin revisar,activa
+m074,já,,"Já es ya. Con un verbo en pasado, algo que ya está hecho, y en una pregunta, alguna vez.",g19,si,sin revisar,activa
+m075,não (?:~ )?~ (?:mais),\bya no\b,Ya no: el não delante del verbo y el mais detrás.,g07,,sin revisar,activa
+m076,não (?:~ )?(?:~ )?(?:nada|ninguém|nenhum|nenhuma),,"Si nada, ninguém o nenhum van detrás del verbo, hace falta não delante, igual que en español.",g07,,sin revisar,activa
+m077,(?:ninguém|nunca|nada(?! n[oa]\b)) ~,,"Delante del verbo va solo, sin não.",g07,si,sin revisar,activa
+m078,"não, (?:~ )?não",,"Al contestar que no, não sale dos veces: una para decir que no y otra con el verbo.",g07,,sin revisar,activa
+m079,"(?<=^|— |[.!?] )(?!não)~(?:o|a|u|ei|m|i|é), sim",,"Para decir que sí se repite el verbo de la pregunta. El sim va detrás, si se quiere.",g09,,sin revisar,activa
+m080,muito ~,\bmuy\b,"Muy es muito, y delante de una cualidad no cambia nunca: muito bonita.",g16,si,sin revisar,activa
+m081,(?:muito|muita|muitos|muitas) (?!obrigad|d[aeo]s?\b|bem\b|mais\b|para\b|pra\b|com\b|em\b|n[ao]\b|naquel|quente\b)~,\bmuch[oa]s?\b,"Delante de un nombre, mucho concuerda: muito trabalho, muita água, muitos amigos.",g16,si,sin revisar,activa
+m082,mais (?:~ )?do que,,Más que se dice mais do que. El do se puede quitar.,,,sin revisar,activa
+m083,o que,\bqué\b,"Qué, al preguntar por una cosa, es o que. Delante de un nombre es solo que.",g09,,sin revisar,activa
+m084,o que,\blo que\b,Lo que es o que. Lo no existe en portugués: es o.,,,sin revisar,activa
+m085,por que,\bpor qué\b,"Para preguntar va separado. Para contestar, junto: porque.",g09,,sin revisar,activa
+m086,porque,,"Porque, junto, da el motivo. Para preguntar va separado.",g09,,sin revisar,activa
+m087,qual é,,"Para preguntar por un nombre, un número o un precio se dice qual é, cuál es, donde en español a veces va qué o cómo.",g09,,sin revisar,activa
+m088,a que horas,,A qué hora se dice en plural: a que horas.,g09,,sin revisar,activa
+m089,(?<!a )que horas são,,Qué hora es se pregunta en plural: que horas são.,g09,,sin revisar,activa
+m090,mas,,"Mas, sin i, es pero. Mais, con i, es más.",g11,si,sin revisar,activa
+m091,(?:para|pra) (?:não )?~r,\bpara\b,"Con un verbo detrás, para dice con qué fin, igual que en español.",g05,,sin revisar,activa
+m092,até (?:amanhã|logo|mais|segunda|domingo|sexta|sábado|já),,Para despedirse se dice até y cuándo os vais a ver.,g05,,sin revisar,activa
+m093,(?:esse|essa|esses|essas) (?:aqui|aí),,"Como esse vale para este y para ese, se añade aqui o aí para distinguir.",g10,,sin revisar,activa
+m094,(?:esse|essa|esses|essas),\best[eao]s?\b,"Al hablar, este y esta se dicen esse y essa. Este se guarda para escribir.",g10,si,sin revisar,activa
+m095,isso,\besto\b|\beso\b,"Eso y esto, sin decir qué cosa, es isso. No cambia.",g10,si,sin revisar,activa
+m096,tudo,,"Todo, solo, sin un nombre detrás, es tudo. Con nombre es todo o toda.",,si,sin revisar,activa
+m097,(?:o|a) ~ (?:todo|toda|inteiro|inteira),,"Con todo detrás, el día entero: o dia todo. Delante y sin artículo, cada día: todo dia.",,,sin revisar,activa
+m098,(?:o|do|no|ao|pelo|um|meu|seu) (?:leite|sal|mel|nariz|sangue|costume|legume),,"Ojo al artículo: en portugués es masculino y en español, femenino.",g03,,sin revisar,activa
+m099,(?:a|da|na|à|pela|uma|minha|sua) (?:cor|dor|árvore|ponte|viagem|mensagem|passagem|paisagem|garagem|bagagem|origem),,"Ojo al artículo: en portugués es femenina y en español, masculina.",g03,,sin revisar,activa
+m100,(?:no|do|o|ao|pelo) brasil,,"Brasil lleva artículo, o Brasil, así que la preposición se pega.",g23,,sin revisar,activa
+m101,(?:na|da|a|à) (?:espanha|europa|amazônia|frança|itália),,"Este nombre lleva artículo, a Espanha, así que la preposición se pega.",g23,,sin revisar,activa
+m102,em (?:madri|são paulo|manaus|belém|brasília|minas|salvador|paris|portugal),,"Casi todas las ciudades van sin artículo, así que em va suelta. El Rio sí lo lleva: no Rio.",g23,,sin revisar,activa
+m103,(?:do|no|o|ao) (?:rio(?! amazonas)|acre|paraná|maranhão),\b(?:en|a|de) río\b|\bacre\b|\bparaná\b|maranh,"Este lugar lleva artículo, así que la preposición se pega.",g23,,sin revisar,activa
+m104,o (?:senhor|seu ~),\busted\b,"O senhor es usted, para un hombre. El verbo va como con él.",g01,,sin revisar,activa
+m105,a senhora,\busted\b,"A senhora es usted, para una mujer. El verbo va como con ella.",g01,,sin revisar,activa
+m106,(?:vocês) ~,,"Vocês es vosotros y ustedes, y el verbo va como con ellos.",g01,si,sin revisar,activa
+m107,(?:vamos|vamo|bora) ~r,\bvamos a\b|\b(?:~)(?:emos|amos)\b,"Para proponer algo: vamos y el verbo, sin «a».",g17,,sin revisar,activa
+m108,<deixar> (?:eu|ele|ela|você|a gente) ~r,,"Dejar hacer algo: deixar, quién, y el verbo sin cambiar. Deixa eu ver, déjame ver.",,,sin revisar,activa
+m109,<ajudar> (?:a )?~r,,Ayudar a hacer algo: la a es la misma que en español.,,si,sin revisar,activa
+m110,<conseguir> ~r,,"No puedo, de no ser capaz, es não consigo. Poder se queda para el permiso.",,,sin revisar,activa
+m111,<saber> ~r,,Saber hacer algo va igual que en español.,,,sin revisar,activa
+m112,<querer> ~r,,"Querer y el verbo sin cambiar, sin nada en medio.",,si,sin revisar,activa
+m113,<poder> (?:~ )?~r,,"Poder y el verbo sin cambiar, sin nada en medio.",,si,sin revisar,activa
+m114,sem ~r,,Sin hacer algo: sem y el verbo sin cambiar.,g05,,sin revisar,activa
+m115,(?:para|pra) (?:você|vocês|ela|ele|a senhora|o senhor|eles|elas),,"Para alguien, o a alguien: te lo doy es dou para você.",g05,,sin revisar,activa
+m116,<dizer> (?:para|pra) ~,,Decirle algo a alguien lleva para.,g05,,sin revisar,activa
+m117,<falar> (?:para|pra) ~,,"Decirle algo a alguien lleva para. Hablar con alguien, com.",g05,,sin revisar,activa
+m118,<dar> (?:~ )?(?:~ )?(?:para|pra) (?:mim|você|ela|ele|a|o|os|as),,"Darle algo a alguien lleva para, donde en español va «a».",g05,,sin revisar,activa
+m119,<olhar> (?:para|pra),,"Mirar algo es olhar para, y mirar a alguien también.",,,sin revisar,activa
+m120,<perguntar> (?:para|pra),,Preguntarle a alguien lleva para.,,,sin revisar,activa
+m121,(?!sobrinh|caipirinh|padrinh|madrinh|campainh|passarinh|espinh|sardinh|golfinh|figurinh|cursinh|sozinh|vizinh|caminh|minh|tinh|linh|cozinh|rainh|galinh|vinh|farinh|marinh|vinha|dinh|carinh|ninh|adivinh)~(?:inho|inha|inhos|inhas),,"Con -inho se dice que algo es pequeño, y sobre todo se dice con cariño: cafezinho.",,,sin revisar,activa
+m122,é que,,"Es que, igual que en español. En una pregunta se mete sin que cambie nada: onde é que fica?",,,sin revisar,activa
+m123,aonde,,"Aonde es a + onde: adónde, con verbos de ir. Dónde está algo se pregunta con onde.",g09,,sin revisar,activa
+m124,que (?!o\b|a\b|os\b|as\b|~ (?:o|a|que|você)\b)~ (?!d[aeo]\b|que\b)~(?=!),\bqué ~ (?:tan|más)\b|\bqué ~ ~!,"Qué algo tan bonito: la cosa y la cualidad, sin tan ni más en medio.",,,sin revisar,activa
+m125,né,,"Né es não é: ¿no?, ¿verdad? Se pone al final para que el otro diga que sí.",g09,,sin revisar,activa
+m126,(?:tá|tô|tava|tavam|tamos),,"Es estar, como se habla: tô es estou, tá es está y tava, estava.",g18,si,sin revisar,activa
+m127,(?:pra|pro),,"Es para, como se habla. Pro es para + o.",g06,si,sin revisar,activa
+m128,cê,,"Cê es você, como se habla.",g01,si,sin revisar,activa
+m129,cadê,,"Cadê es dónde está, muy de hablar. Va sin verbo: cadê a chave?",,,sin revisar,activa
+m130,(?:outro|outra) ~,,"Otro va igual que en español, y con um delante también vale.",,si,sin revisar,activa
+m131,eu ~,,"El eu se dice más que en español, porque muchas formas del verbo son iguales.",g01,si,sin revisar,activa
+m132,(?:um|uma) ~,,Um con lo masculino y uma con lo femenino.,g03,si,sin revisar,activa
+m133,(?:(?:o|os|as) ~|a (?!~r|(?:gente|cada|que|pé|partir|você|ele|ela|mim|uma?|duas|dois|três|paris|madri|manaus|belém|são)\b)~),,"El artículo: o es el y a es la. En plural, os y as.",g03,si,sin revisar,activa
+m134,<ser>,\bes\b|\bson\b|\bsoy\b|\beres\b|\bera\b,"Ser, para lo que algo es y cómo es. Estar es para cómo está ahora.",,si,sin revisar,activa
+m135,<estar>,,"Estar, para cómo está algo ahora o dónde está alguien. Ser es para lo que es.",,si,sin revisar,activa

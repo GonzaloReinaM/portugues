@@ -1,3 +1,4 @@
+import { PORQUES } from '../../core/ajustes';
 import { cambiosDeFrase, type ArregloDeFrase, type DeLaFrase } from '../../core/contestar-frase';
 import type { Cambios } from '../../core/contestar';
 import { normalizar } from '../../core/corregir';
@@ -10,6 +11,7 @@ import type { Almacen } from '../../storage/db';
 import { altavoz } from '../../ui/altavoz';
 import { boton, el } from '../../ui/el';
 import type { Fichas, Tocado } from '../../ui/ficha';
+import { plegado } from '../../ui/plegado';
 import { filaTeclas } from '../../ui/teclas';
 import { pausar, type Cabecera } from './cabecera';
 import { MOTIVOS } from './mandos';
@@ -182,6 +184,13 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string; o
     return suyas.flatMap(({ texto, como }, i) => [el('span', { className: CLASES[como], textContent: casan ? tuyas[i] ?? texto : texto }), ' ']);
   }
 
+  /** De lo fallado, por qué va así. Lo demás de la frase, plegado. */
+  function porQueVaAsi(falladas: readonly number[]): HTMLElement[] {
+    const deEsas = falladas.length ? fichas.porques(entera, falladas).slice(0, PORQUES) : [];
+    const demas = fichas.porques(entera).filter((x) => !deEsas.some((y) => y.isEqualNode(x)));
+    return [...deEsas, ...(demas.length ? [plegado(t(deEsas.length ? 'frase.porque-todo' : 'frase.porque'), () => demas)] : [])];
+  }
+
   function ensenar({ otraManera, comparada: { buenas, suyas, resultado }, respuesta: { escrito } }: Contestada): void {
     const mal = resultado === 'mal' && !arreglo.vale;
     const suMarca = marcadas(arreglo);
@@ -200,6 +209,7 @@ export function preguntarFrase(pregunta: { id: string; pt: string; es: string; o
       ...(!largo && !otraManera && escrito && resultado !== 'bien' ? [el('p', { lang: 'pt-BR' }, ...suyas.flatMap(({ texto, como }) => [el('span', { className: CLASES[como], textContent: texto }), ' ']))] : []),
       el('div', { className: 'palabra-y-puntos' }, el('p', { className: largo ? 'entera larga' : 'entera', lang: 'pt-BR' }, ...buena), altavoz(pt)),
       ...(mal ? [el('p', { className: 'gris', textContent: t('frase.toca') })] : []),
+      ...porQueVaAsi(mal ? buenas.flatMap((como, n) => (como === 'falla' ? [n] : [])) : []),
       ...(mal && escrito ? [boton(t('arreglo.vale'), () => { cambiar({ marcadas: {}, vale: true }); })] : []),
       ...(arreglo.vale ? [boton(t('arreglo.deshacer'), () => { cambiar({ marcadas: {} }); })] : []));
   }

@@ -36,7 +36,7 @@ const d = crearDiccionario({
     { id: 'u1', formas: ['no'], titulo: 'No es em + o', porque: '', pt: '', es: '', estructura: '' },
     { id: 'u2', formas: ['em', 'no', 'na'], titulo: 'Dónde está', porque: '', pt: '', es: '', estructura: '' },
   ], expresiones: [], parejas: [], plurales: [],
-  equivalentes: {}, noValen: [], textos: [], conjugaciones: [{
+  equivalentes: {}, noValen: [], textos: [], construcciones: [], conjugaciones: [{
     id: 'w4-tiempos', palabra: 'w4', futuro: 'contarei|contará|contaremos|contarão', condicional: '|||', subjuntivo: 'conte|conte|contemos|contem',
     'subjuntivo-pasado': '|||', 'subjuntivo-futuro': '|||', gerundio: 'contando', participio: 'contado / volta',
   }],

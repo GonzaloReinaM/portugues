@@ -5,6 +5,7 @@ Construidos seguidos, a petición del usuario, el 28 al 33, el uso diario entero
 Después, también seguidos, el 34, huecos en frases, el 48 y el 49, Memorizar, el 57, verbos y gramática, y del 40 las ocho páginas de gramática del punto 1. Del 47 están los botones de ejercicio en Inicio, pero aún no se elige de dónde ni cuáles.
 En la 0.6.15, el 41, las 42 expresiones del punto 1, y el 55 y el 56, las normas con su doble resultado. En la 0.6.17 se preguntan en las dos direcciones, con frases en todo mezclado, y la palabra fallada pasa a la lista general.
 En la 0.6.18, del 50 al 54: las frases enteras, con las 76 del punto 1 que solo llevan palabras conocidas, y al acabar de memorizar.
+En la 0.6.37, por qué va así cada frase al leerla, al tocar una palabra y al fallarla, y los bloques de palabras que van siempre juntas: se ven en los textos y se practican desde el Libro.
 En la 0.6.36, cómo se usa cada palabra pequeña en su ficha, la página de «de o do, em o no», y las páginas de los puntos 1 a 3 con 35 huecos o más, cada uno con su porqué: primero cinco y después todos.
 En la 0.6.35, todos los tiempos de los 200 verbos, con el presente primero, para qué sirve cada uno, y qué forma es la que se ha tocado en una frase.
 En la 0.6.34, los repasos se espacian según lo que se sabe, cada palabra del punto 1 tiene dos frases o más, el Libro busca en las frases, y lo que se deja a medio escribir sigue ahí.

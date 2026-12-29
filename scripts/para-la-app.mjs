@@ -18,6 +18,7 @@ const TABLAS = {
   gramatica: (g) => g,
   huecos: (h) => ({ ...h, tambien: lista(h.tambien) }),
   usos: ({ revision: _revision, ...u }) => ({ ...u, formas: lista(u.formas) }),
+  construcciones: ({ revision: _revision, si_es: siEs, ...x }) => ({ ...x, siEs, pieza: x.pieza === 'si' }),
   expresiones: ({ con_quien: conQuien, dialogo_es: dialogoEs, se_dice: seDice, ...e }) => ({ ...e, conQuien, dialogoEs, seDice, punto: Number(e.punto) }),
   textos: (x) => ({ ...x, punto: Number(x.punto), nivel: Number(x.nivel), glosas: Object.fromEntries(pares(x.glosas, '=')) }),
   dichos: (f) => f,

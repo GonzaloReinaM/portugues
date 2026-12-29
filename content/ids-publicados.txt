@@ -1067,6 +1067,109 @@ w1088,camiseta
 w1089,quilo
 w1090,mosquito
 w1091,caixa eletrônico
+w1100,ter que
+w1101,gostar de
+w1102,precisar de
+w1103,estar com fome
+w1104,estar com vontade de
+w1105,estar com pressa
+w1106,a gente vai
+w1107,todo mundo
+w1108,todo dia
+w1109,o dia todo
+w1110,um pouco de
+w1111,muito obrigado
+w1112,tudo certo
+w1113,por aqui
+w1114,de manhã
+w1115,à noite
+w1116,hoje em dia
+w1117,a pé
+w1118,muito prazer
+w1119,é claro
+w1120,acabar de
+w1121,ainda não
+w1122,também não
+w1123,por isso
+w1124,por causa de
+w1125,depois de
+w1126,antes de
+w1127,perto de
+w1128,longe de
+w1129,do lado de
+w1130,em cima de
+w1131,dentro de
+w1132,na frente de
+w1133,fazer sentido
+w1134,dar certo
+w1135,dar errado
+w1136,dar tempo
+w1137,ficar com
+w1138,ficar em casa
+w1139,ir de carro
+w1140,tomar café da manhã
+w1141,mais ou menos
+w1142,de vez em quando
+w1143,o tempo todo
+w1144,uma vez por semana
+w1145,até agora
+w1146,já que
+w1147,dar pra
+w1148,pode deixar
+w1149,quer dizer
+w1150,ou seja
+w1151,só que
+w1152,mesmo assim
+w1153,na verdade
+w1154,pelo menos
+w1155,de repente
+w1156,de qualquer jeito
+w1157,além disso
+w1158,em vez de
+w1159,assim que
+w1160,desde que
+w1161,mais do que
+w1162,menos mal
+w1163,ainda bem
+w1164,tomara que
+w1165,acho que sim
+w1166,acho que não
+w1167,esquecer de
+w1168,lembrar de
+w1169,começar a
+w1170,parar de
+w1171,estar a fim de
+w1172,dar vontade de
+w1173,fazer falta
+w1174,sentir falta de
+w1175,tomar uma decisão
+w1176,chegar em casa
+w1177,na hora de
+w1178,em ponto
+w1179,o mais rápido possível
+w1180,por enquanto
+w1181,enquanto isso
+w1182,de propósito
+w1183,sem querer
+w1184,à toa
+w1185,em compensação
+w1186,por acaso
+w1187,no fundo
+w1188,no fim das contas
+w1189,a não ser que
+w1190,valer a pena
+w1191,ter razão
+w1192,ter a ver com
+w1193,prestar atenção
+w1194,dar uma olhada
+w1195,bater papo
+w1196,pegar no sono
+w1197,perder a hora
+w1198,estar acostumado com
+w1199,sonhar com
+w1200,se preocupar com
+w1201,se dar bem com
+w1202,combinar com
 n0001,-ón → -ão
 n0002,ch → it
 n0003,j → lh
@@ -2398,6 +2501,212 @@ w0898-f2,w0898
 w0861-f2,w0861
 w1056-f2,w1056
 w0439-f2,w0439
+w1100-f1,w1100
+w1101-f1,w1101
+w1102-f1,w1102
+w1103-f1,w1103
+w1104-f1,w1104
+w1105-f1,w1105
+w1106-f1,w1106
+w1107-f1,w1107
+w1108-f1,w1108
+w1109-f1,w1109
+w1110-f1,w1110
+w1111-f1,w1111
+w1112-f1,w1112
+w1113-f1,w1113
+w1114-f1,w1114
+w1115-f1,w1115
+w1116-f1,w1116
+w1117-f1,w1117
+w1118-f1,w1118
+w1119-f1,w1119
+w1120-f1,w1120
+w1121-f1,w1121
+w1122-f1,w1122
+w1123-f1,w1123
+w1124-f1,w1124
+w1125-f1,w1125
+w1126-f1,w1126
+w1127-f1,w1127
+w1128-f1,w1128
+w1129-f1,w1129
+w1130-f1,w1130
+w1131-f1,w1131
+w1132-f1,w1132
+w1133-f1,w1133
+w1134-f1,w1134
+w1135-f1,w1135
+w1136-f1,w1136
+w1137-f1,w1137
+w1138-f1,w1138
+w1139-f1,w1139
+w1140-f1,w1140
+w1141-f1,w1141
+w1142-f1,w1142
+w1143-f1,w1143
+w1144-f1,w1144
+w1145-f1,w1145
+w1146-f1,w1146
+w1147-f1,w1147
+w1148-f1,w1148
+w1149-f1,w1149
+w1150-f1,w1150
+w1151-f1,w1151
+w1152-f1,w1152
+w1153-f1,w1153
+w1154-f1,w1154
+w1155-f1,w1155
+w1156-f1,w1156
+w1157-f1,w1157
+w1158-f1,w1158
+w1159-f1,w1159
+w1160-f1,w1160
+w1161-f1,w1161
+w1162-f1,w1162
+w1163-f1,w1163
+w1164-f1,w1164
+w1165-f1,w1165
+w1166-f1,w1166
+w1167-f1,w1167
+w1168-f1,w1168
+w1169-f1,w1169
+w1170-f1,w1170
+w1171-f1,w1171
+w1172-f1,w1172
+w1173-f1,w1173
+w1174-f1,w1174
+w1175-f1,w1175
+w1176-f1,w1176
+w1177-f1,w1177
+w1178-f1,w1178
+w1179-f1,w1179
+w1180-f1,w1180
+w1181-f1,w1181
+w1182-f1,w1182
+w1183-f1,w1183
+w1184-f1,w1184
+w1185-f1,w1185
+w1186-f1,w1186
+w1187-f1,w1187
+w1188-f1,w1188
+w1189-f1,w1189
+w1190-f1,w1190
+w1191-f1,w1191
+w1192-f1,w1192
+w1193-f1,w1193
+w1194-f1,w1194
+w1195-f1,w1195
+w1196-f1,w1196
+w1197-f1,w1197
+w1198-f1,w1198
+w1199-f1,w1199
+w1200-f1,w1200
+w1201-f1,w1201
+w1202-f1,w1202
+w1100-f2,w1100
+w1101-f2,w1101
+w1102-f2,w1102
+w1103-f2,w1103
+w1104-f2,w1104
+w1105-f2,w1105
+w1106-f2,w1106
+w1107-f2,w1107
+w1108-f2,w1108
+w1109-f2,w1109
+w1110-f2,w1110
+w1111-f2,w1111
+w1112-f2,w1112
+w1113-f2,w1113
+w1114-f2,w1114
+w1115-f2,w1115
+w1116-f2,w1116
+w1117-f2,w1117
+w1118-f2,w1118
+w1119-f2,w1119
+w1120-f2,w1120
+w1121-f2,w1121
+w1122-f2,w1122
+w1123-f2,w1123
+w1124-f2,w1124
+w1125-f2,w1125
+w1126-f2,w1126
+w1127-f2,w1127
+w1128-f2,w1128
+w1129-f2,w1129
+w1130-f2,w1130
+w1131-f2,w1131
+w1132-f2,w1132
+w1133-f2,w1133
+w1134-f2,w1134
+w1135-f2,w1135
+w1136-f2,w1136
+w1137-f2,w1137
+w1138-f2,w1138
+w1139-f2,w1139
+w1140-f2,w1140
+w1141-f2,w1141
+w1142-f2,w1142
+w1143-f2,w1143
+w1144-f2,w1144
+w1145-f2,w1145
+w1146-f2,w1146
+w1147-f2,w1147
+w1148-f2,w1148
+w1149-f2,w1149
+w1150-f2,w1150
+w1151-f2,w1151
+w1152-f2,w1152
+w1153-f2,w1153
+w1154-f2,w1154
+w1155-f2,w1155
+w1156-f2,w1156
+w1157-f2,w1157
+w1158-f2,w1158
+w1159-f2,w1159
+w1160-f2,w1160
+w1161-f2,w1161
+w1162-f2,w1162
+w1163-f2,w1163
+w1164-f2,w1164
+w1165-f2,w1165
+w1166-f2,w1166
+w1167-f2,w1167
+w1168-f2,w1168
+w1169-f2,w1169
+w1170-f2,w1170
+w1171-f2,w1171
+w1172-f2,w1172
+w1173-f2,w1173
+w1174-f2,w1174
+w1175-f2,w1175
+w1176-f2,w1176
+w1177-f2,w1177
+w1178-f2,w1178
+w1179-f2,w1179
+w1180-f2,w1180
+w1181-f2,w1181
+w1182-f2,w1182
+w1183-f2,w1183
+w1184-f2,w1184
+w1185-f2,w1185
+w1186-f2,w1186
+w1187-f2,w1187
+w1188-f2,w1188
+w1189-f2,w1189
+w1190-f2,w1190
+w1191-f2,w1191
+w1192-f2,w1192
+w1193-f2,w1193
+w1194-f2,w1194
+w1195-f2,w1195
+w1196-f2,w1196
+w1197-f2,w1197
+w1198-f2,w1198
+w1199-f2,w1199
+w1200-f2,w1200
+w1201-f2,w1201
+w1202-f2,w1202
 v0001,ser
 v0002,estar
 w0003-presente,ser
@@ -4368,6 +4677,244 @@ u083,Olhar o ver
 u084,Volver, y volver a hacer
 u085,Esperar y tener esperanza
 u086,Llevan de
+ub001,ter que
+ub002,gostar de
+ub003,precisar de
+ub004,estar com fome
+ub005,estar com vontade de
+ub006,estar com pressa
+ub007,a gente vai
+ub008,todo mundo
+ub009,todo dia
+ub010,o dia todo
+ub011,um pouco de
+ub012,muito obrigado
+ub013,tudo certo
+ub014,por aqui
+ub015,de manhã
+ub016,à noite
+ub017,hoje em dia
+ub018,a pé
+ub019,muito prazer
+ub020,é claro
+ub021,acabar de
+ub022,ainda não
+ub023,também não
+ub024,por isso
+ub025,por causa de
+ub026,depois de
+ub027,antes de
+ub028,perto de
+ub029,longe de
+ub030,do lado de
+ub031,em cima de
+ub032,dentro de
+ub033,na frente de
+ub034,fazer sentido
+ub035,dar certo
+ub036,dar errado
+ub037,dar tempo
+ub038,ficar com
+ub039,ficar em casa
+ub040,ir de carro
+ub041,tomar café da manhã
+ub042,mais ou menos
+ub043,de vez em quando
+ub044,o tempo todo
+ub045,uma vez por semana
+ub046,até agora
+ub047,já que
+ub048,dar pra
+ub049,pode deixar
+ub050,quer dizer
+ub051,ou seja
+ub052,só que
+ub053,mesmo assim
+ub054,na verdade
+ub055,pelo menos
+ub056,de repente
+ub057,de qualquer jeito
+ub058,além disso
+ub059,em vez de
+ub060,assim que
+ub061,desde que
+ub062,mais do que
+ub063,menos mal
+ub064,ainda bem
+ub065,tomara que
+ub066,acho que sim
+ub067,acho que não
+ub068,esquecer de
+ub069,lembrar de
+ub070,começar a
+ub071,parar de
+ub072,estar a fim de
+ub073,dar vontade de
+ub074,fazer falta
+ub075,sentir falta de
+ub076,tomar uma decisão
+ub077,chegar em casa
+ub078,na hora de
+ub079,em ponto
+ub080,o mais rápido possível
+ub081,por enquanto
+ub082,enquanto isso
+ub083,de propósito
+ub084,sem querer
+ub085,à toa
+ub086,em compensação
+ub087,por acaso
+ub088,no fundo
+ub089,no fim das contas
+ub090,a não ser que
+ub091,valer a pena
+ub092,ter razão
+ub093,ter a ver com
+ub094,prestar atenção
+ub095,dar uma olhada
+ub096,bater papo
+ub097,pegar no sono
+ub098,perder a hora
+ub099,estar acostumado com
+ub100,sonhar com
+ub101,se preocupar com
+ub102,se dar bem com
+ub103,combinar com
+m001,(?:o|a|os|as|um|uma|do|da|dos|das|no|na|nos|nas|ao|à|pelo|pela) (?:~ )?~ (?:dele|deles)
+m002,(?:o|a|os|as|um|uma|do|da|dos|das|no|na|nos|nas|ao|à|pelo|pela) (?:~ )?~ (?:dela|delas)
+m003,(?:o|a|os|as) ~ de vocês
+m004,(?:(?:o|a|os|as) )?(?:seu|sua|seus|suas) ~
+m005,(?:o|a|os|as)? ?(?:seu|sua|seus|suas) ~
+m006,(?:o|a|os|as) (?:meu|minha|meus|minhas|nosso|nossa|nossos|nossas) ~
+m007,(?:meu|minha|meus|minhas|nosso|nossa|nossos|nossas) ~
+m008,(?:da|do|na|no|das|dos|nas|nos|ao|à|pelo|pela) (?:minha|meu|sua|seu|nossa|nosso|minhas|meus|suas|seus|nossos|nossas) ~
+m009,<ir> (?:lá )?(?:para|pra|pro) (?!~r)~
+m010,<ir> (?:no|na|nos|nas) ~
+m011,<ir> (?:ao|à|aos|às) ~
+m012,<chegar> (?:em|no|na|nos|nas) (?!(?:segunda|terça|quarta|quinta|sexta|sábado|domingo|hora|um|dois|três|quatro|cinco|dez)\b)~
+m013,<voltar> (?:para|pra|pro) ~
+m014,de (?:carro|ônibus|avião|táxi|metrô|trem|moto|bicicleta|bike|barco|navio)
+m015,em casa
+m016,(?:para|pra|de) casa
+m017,(?:na|da|para a|pra) casa (?:de|do|da|dos|das|dele|dela)
+m018,(?:no|na) (?:domingo|segunda|terça|quarta|quinta|sexta|sábado|fim)
+m019,em (?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)
+m020,(?<!café )(?:da|do) (?:manhã|tarde|noite)
+m021,de (?:manhã|tarde|noite)
+m022,às (?:uma|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze)
+m023,no
+m024,na
+m025,nas
+m026,nos(?! ~(?:mos|am|em)\b)
+m027,do
+m028,da
+m029,dos
+m030,das
+m031,ao
+m032,à
+m033,(?:pelo|pela|pelos|pelas)
+m034,(?:num|numa)
+m035,(?:nesse|nessa|nesses|nessas|neste|nesta|nisso)
+m036,(?:desse|dessa|desses|dessas|deste|desta|disso)
+m037,(?:naquele|naquela|naqueles|naquelas|daquele|daquela|daqueles|daquelas|àquela|àquele)
+m038,(?:nele|nela|neles|nelas)
+m039,daqui
+m040,(?:me|te) (?!dá\b|dê\b)~
+m041,(?:<ir>|<poder>|<querer>|<conseguir>|<precisar>|<vir>|<dever>) (?:me|te|se|nos) ~r
+m042,me d[áê]
+m043,(?:<ver>|<conhecer>|<ajudar>|<amar>|<chamar>|<levar>|<encontrar>|<convidar>|<esperar>|<abraçar>|<buscar>|<deixar>|<colocar>|<pegar>|<guardar>) (?:ele|ela|eles|elas)
+m044,(?:para|pra) mim
+m045,(?:para|pra) eu ~r
+m046,comigo
+m047,com você
+m048,com a gente
+m049,a gente ~
+m050,<ir> (?:não )?~r
+m051,<estar> (?:~ )?(?!lind|quando|mundo|fundo|segundo)~ndo
+m052,tinha(?:m|mos)? (?:~ )?~(?:ado|ido|feito|visto|dito|aberto|escrito|posto)
+m053,(?:quando|enquanto|assim que) (?:(?:eu|você|ele|ela|a gente|vocês|eles|elas|alguém|(?:o|a) ~) )?(?:não )?<subjuntivo-futuro>
+m054,se (?:(?:eu|você|ele|ela|a gente|vocês|eles|elas|alguém|(?:o|a) ~) )?(?:não )?<subjuntivo-futuro>
+m055,se (?:(?:eu|você|ele|ela|a gente|vocês|eles|elas) )?(?:não )?<subjuntivo-pasado>
+m056,(?:que|talvez|tomara que) (?:(?:eu|você|ele|ela|a gente|vocês|eles|elas|tudo|não|isso|(?:o|a) ~) )*<subjuntivo>
+m057,(?:tem|tinha|teve)(?! (?:~ )?~(?:ado|ido|feito|visto|dito|aberto|escrito)\b)
+m058,há
+m059,<fazer> (?!todo)(?:~ )?(?:~ )?(?:anos?|meses|mês|dias?|horas?|tempo|semanas?|minutos?)
+m060,<ter> ~ anos
+m061,<estar> com (?:muit[oa] |tant[oa] |um pouco de )?(?:fome|sede|sono|frio|calor|pressa|medo|preguiça|vergonha|raiva|ciúmes?|saudades?|vontade|dor|dúvida)
+m062,com (?:muit[oa] )?(?:fome|sede|sono|frio|calor|pressa|medo|preguiça|vergonha|saudades?|vontade|dor)
+m063,<gostar> (?:muito |mais |tanto )?(?:de|do|da|dos|das|desse|dessa|desses|dessas|disso|dele|dela|deles|delas|daqui)
+m064,<gostar>
+m065,<precisar> ~r
+m066,<achar> que
+m067,<achar>
+m068,<ligar> (?:para|pra|pro)
+m069,<ficar> (?:em|no|na|nos|nas|perto|longe|ali|aqui|lá|ao|do outro|a \w+ )
+m070,<ficar>
+m071,<ser> (?:ali|aqui|lá|longe|perto|logo ali|na|no|em)
+m072,<pasado>
+m073,<imperfecto>
+m074,já
+m075,não (?:~ )?~ (?:mais)
+m076,não (?:~ )?(?:~ )?(?:nada|ninguém|nenhum|nenhuma)
+m077,(?:ninguém|nunca|nada(?! n[oa]\b)) ~
+m078,não, (?:~ )?não
+m079,(?<=^|— |[.!?] )(?!não)~(?:o|a|u|ei|m|i|é), sim
+m080,muito ~
+m081,(?:muito|muita|muitos|muitas) (?!obrigad|d[aeo]s?\b|bem\b|mais\b|para\b|pra\b|com\b|em\b|n[ao]\b|naquel|quente\b)~
+m082,mais (?:~ )?do que
+m083,o que
+m084,o que
+m085,por que
+m086,porque
+m087,qual é
+m088,a que horas
+m089,(?<!a )que horas são
+m090,mas
+m091,(?:para|pra) (?:não )?~r
+m092,até (?:amanhã|logo|mais|segunda|domingo|sexta|sábado|já)
+m093,(?:esse|essa|esses|essas) (?:aqui|aí)
+m094,(?:esse|essa|esses|essas)
+m095,isso
+m096,tudo
+m097,(?:o|a) ~ (?:todo|toda|inteiro|inteira)
+m098,(?:o|do|no|ao|pelo|um|meu|seu) (?:leite|sal|mel|nariz|sangue|costume|legume)
+m099,(?:a|da|na|à|pela|uma|minha|sua) (?:cor|dor|árvore|ponte|viagem|mensagem|passagem|paisagem|garagem|bagagem|origem)
+m100,(?:no|do|o|ao|pelo) brasil
+m101,(?:na|da|a|à) (?:espanha|europa|amazônia|frança|itália)
+m102,em (?:madri|são paulo|manaus|belém|brasília|minas|salvador|paris|portugal)
+m103,(?:do|no|o|ao) (?:rio(?! amazonas)|acre|paraná|maranhão)
+m104,o (?:senhor|seu ~)
+m105,a senhora
+m106,(?:vocês) ~
+m107,(?:vamos|vamo|bora) ~r
+m108,<deixar> (?:eu|ele|ela|você|a gente) ~r
+m109,<ajudar> (?:a )?~r
+m110,<conseguir> ~r
+m111,<saber> ~r
+m112,<querer> ~r
+m113,<poder> (?:~ )?~r
+m114,sem ~r
+m115,(?:para|pra) (?:você|vocês|ela|ele|a senhora|o senhor|eles|elas)
+m116,<dizer> (?:para|pra) ~
+m117,<falar> (?:para|pra) ~
+m118,<dar> (?:~ )?(?:~ )?(?:para|pra) (?:mim|você|ela|ele|a|o|os|as)
+m119,<olhar> (?:para|pra)
+m120,<perguntar> (?:para|pra)
+m121,(?!sobrinh|caipirinh|padrinh|madrinh|campainh|passarinh|espinh|sardinh|golfinh|figurinh|cursinh|sozinh|vizinh|caminh|minh|tinh|linh|cozinh|rainh|galinh|vinh|farinh|marinh|vinha|dinh|carinh|ninh|adivinh)~(?:inho|inha|inhos|inhas)
+m122,é que
+m123,aonde
+m124,que (?!o\b|a\b|os\b|as\b|~ (?:o|a|que|você)\b)~ (?!d[aeo]\b|que\b)~(?=!)
+m125,né
+m126,(?:tá|tô|tava|tavam|tamos)
+m127,(?:pra|pro)
+m128,cê
+m129,cadê
+m130,(?:outro|outra) ~
+m131,eu ~
+m132,(?:um|uma) ~
+m133,(?:(?:o|os|as) ~|a (?!~r|(?:gente|cada|que|pé|partir|você|ele|ela|mim|uma?|duas|dois|três|paris|madri|manaus|belém|são)\b)~)
+m134,<ser>
+m135,<estar>
 t01,La fiesta de mi abuela
 t02,El señor del autobús
 c01,La fiesta en casa de la suegra

@@ -76,6 +76,18 @@ export interface Uso {
   estructura: string;
 }
 
+/** Una regla de cómo se monta una frase, y cómo reconocerla. */
+export interface Construccion {
+  id: string;
+  /** Con `~` para una palabra, `~r` para un infinitivo y `<ir>` para las formas de un verbo. */
+  patron: string;
+  /** Si está, tiene que salir también en la traducción. */
+  siEs: string;
+  porque: string;
+  estructura: string;
+  pieza: boolean;
+}
+
 export interface Estructura {
   id: string;
   titulo: string;
@@ -145,6 +157,7 @@ export interface Contenido {
   gramatica: Estructura[];
   huecos: Hueco[];
   usos: Uso[];
+  construcciones: Construccion[];
   expresiones: Expresion[];
   /** Palabras distintas que solo cambian en una tilde. Es una lista cerrada. */
   parejas: Par[][];

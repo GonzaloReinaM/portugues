@@ -1,4 +1,5 @@
 // Frases que se escriben enteras: cuáles valen para preguntarse y en qué se diferencia lo escrito.
+import { crearBloques, type Bloque } from './bloques';
 import { normalizar } from './corregir';
 import { crearDiccionario } from './diccionario';
 import { sinTildes } from './texto';
@@ -10,12 +11,16 @@ interface Trozo {
   de?: Palabra | Estructura;
   /** Lo que quiere decir en ese texto. */
   glosa?: string;
+  /** Si va siempre con las de al lado. */
+  bloque?: Bloque;
 }
 
 export interface Entera {
   trozos: Trozo[];
   /** Las palabras del curso que lleva, una vez cada una. */
   palabras: Palabra[];
+  /** Lo que quiere decir entera, si se sabe. */
+  es?: string;
 }
 
 const LETRAS = /(\p{L}+)/u;
@@ -26,8 +31,9 @@ const LIBRES = ['ah'];
 const TRAS_PREPOSICION = /^(?:\p{L}+[aei]r|pé|partir|cada|uma?|você|eles?|elas?|mim|nós|belém|manaus|são)$/u;
 
 /** Solo valen las frases en las que todo es del curso o sale en una página de gramática. */
-export function crearEnteras(c: Contenido): (pt: string, glosas?: Material['glosas']) => Entera | undefined {
+export function crearEnteras(c: Contenido): (pt: string, es?: string, glosas?: Material['glosas']) => Entera | undefined {
   const diccionario = crearDiccionario(c);
+  const bloquesDe = crearBloques(c.palabras);
   const enPagina = new Map<string, Estructura>();
   for (const g of c.gramatica) {
     const todo = [...g.tablas.flatMap((x) => x.filas.flat()), ...g.ejemplos.map((e) => e.pt)].join(' ').toLowerCase().split(LETRAS);
@@ -42,8 +48,10 @@ export function crearEnteras(c: Contenido): (pt: string, glosas?: Material['glos
   const [articulo, gente] = [deLa('o'), deLa('gente')];
   /** *A* suelta es dos palabras, y en «a gente» va con la otra. */
   const laA = (sigue = ''): Palabra | undefined => (sigue === 'gente' ? gente : sigue && !TRAS_PREPOSICION.test(sigue) ? articulo : undefined);
-  return (pt, glosas = {}) => {
-    const trozos = pt.split(LETRAS).filter(Boolean).map((texto, i, todos): Trozo => {
+  return (pt, es, glosas = {}) => {
+    const partes = pt.split(LETRAS).filter(Boolean);
+    const bloques = bloquesDe(partes);
+    const trozos = partes.map((texto, i, todos): Trozo => {
       const forma = texto.toLowerCase();
       const suya = (forma === 'a' ? laA(todos[i + 2]?.toLowerCase()) : undefined) ?? diccionario.palabraDe(texto);
       const glosa = glosas[forma];
@@ -51,11 +59,11 @@ export function crearEnteras(c: Contenido): (pt: string, glosas?: Material['glos
       if (suya) return { texto, de: suya, ...(glosa && { glosa }) };
       const de = enPagina.get(forma) ?? dentroDe(forma, pt) ?? diccionario.palabraDe(HABLADO[forma] ?? '');
       return de && LETRAS.test(texto) ? { texto, de } : { texto };
-    });
+    }).map((x, i) => { const bloque = bloques[i]; return bloque ? { ...x, bloque } : x; });
     // Una cifra tampoco se puede señalar.
     if (trozos.some(({ texto, de, glosa }) => !de && !glosa && /[\p{L}\d]/u.test(texto) && !LIBRES.includes(texto.toLowerCase()))) return undefined;
     const suyas = trozos.flatMap(({ de }) => (de && 'pt' in de ? [de] : []));
-    return { trozos, palabras: [...new Map(suyas.map((p) => [p.id, p])).values()] };
+    return { trozos, palabras: [...new Map(suyas.map((p) => [p.id, p])).values()], ...(es && { es }) };
   };
 }
 

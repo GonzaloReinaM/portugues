@@ -26,7 +26,7 @@ export const LEER = 'leer';
 export function crearTextos(c: Contenido): Texto[] {
   const entera = crearEnteras(c);
   return c.textos.map((x) => {
-    const frases = x.frases.map((f) => ({ ...f, entera: entera(f.pt, x.glosas) ?? { trozos: [{ texto: f.pt }], palabras: [] } }));
+    const frases = x.frases.map((f) => ({ ...f, entera: entera(f.pt, f.es, x.glosas) ?? { trozos: [{ texto: f.pt }], palabras: [] } }));
     const palabras = [...new Map(frases.flatMap((f) => f.entera.palabras).map((p) => [p.id, p])).values()];
     return { ...x, frases, palabras };
   });

@@ -120,6 +120,14 @@ export async function responder(page: Page, escrito: string): Promise<void> {
   await boton(page, 'Comprobar').click();
 }
 
+/** Abre un texto desde su lista, para leerlo o para traducirlo. */
+export async function abrirTexto(page: Page, titulo = '', para: 'leer' | 'traducir' = 'leer'): Promise<void> {
+  await page.goto('./');
+  await boton(page, 'Textos').click();
+  const fila = page.locator('.fila').filter({ hasText: titulo });
+  await (para === 'leer' ? fila.locator('.abre') : fila.getByRole('button', { name: 'Traducir' })).click();
+}
+
 /** Abre la app cortada de internet, ya con todo guardado. */
 export async function abrirSinRed(page: Page): Promise<void> {
   await page.goto('./');

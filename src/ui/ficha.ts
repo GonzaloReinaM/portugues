@@ -1,7 +1,9 @@
 // Panel con la ficha de una palabra, y texto en el que cada palabra conocida se toca.
+import type { Nota } from '../core/construcciones';
 import { queForma } from '../core/conjugar';
 import type { Diccionario } from '../core/diccionario';
 import { ponerAMano } from '../core/estrellas';
+import type { Entera } from '../core/frases';
 import { esMia } from '../core/mias';
 import { traduccion } from '../core/texto';
 import type { Ejemplo, Estado, Estructura, Norma, Palabra, Respuesta, Uso } from '../core/tipos';
@@ -13,10 +15,15 @@ import { paginaGramatica, paginaNorma, tiempoDe } from './gramatica';
 import { crearPanel } from './panel';
 import { plegado } from './plegado';
 
+/** Las páginas de *no*, *da* o *pelo*. Son una palabra sola, pero hay que saber por qué van pegadas. */
+const PEGADAS = ['g06', 'g23'];
+
 /** Lo que se ha tocado en una frase, y lo que quiere decir en ella si se sabe. */
 export interface Tocado {
   texto: string;
   glosa?: string | undefined;
+  /** La frase, y cuál de sus palabras es, por orden. */
+  en?: { entera: Entera; n: number };
 }
 
 /** De dónde sale lo que el usuario lleva hecho con cada palabra. */
@@ -43,17 +50,35 @@ export function crearFichas(diccionario: Diccionario, gramatica: readonly Estruc
     ];
   }
 
+  /** Un trozo de la frase y por qué va así. Si va siempre junto, lo que quiere decir y su ficha. */
+  const explicada = ({ trozo, porque, bloque }: Nota): HTMLElement => caja(
+    el('p', { className: 'fuerte', lang: 'pt-BR', textContent: trozo }),
+    ...(bloque ? [el('p', { className: 'gris', textContent: t('ficha.bloque', { pt: bloque.pt, es: traduccion(bloque) }) })] : []),
+    ...(porque ? [el('p', { textContent: porque })] : []),
+    ...(bloque ? [boton(t('ficha.ver', { pt: bloque.pt }), () => { abrir(bloque); }, 'linea')] : []));
+
+  /** Por qué va así esa palabra en su frase. Lo que ya cuente `usos` no se repite. */
+  function porqueAhi(en: Tocado['en'], conUsos: boolean): HTMLElement[] {
+    const notas = en ? diccionario.notasDe(en.entera).filter((x) => x.desde <= en.n && x.hasta >= en.n && !(conUsos && x.pieza)) : [];
+    const paginas = conUsos ? [] : gramatica.filter((g) => notas.some((x) => x.estructura === g.id));
+    return [...notas.map(explicada), ...paginas.map((g) => boton(g.titulo, () => { abrir(g); }))];
+  }
+
+  /** Por qué va así una frase entera o, si se dicen cuáles, esas palabras suyas. */
+  const porques = (entera: Entera, cuales?: readonly number[]): HTMLElement[] => diccionario.notasDe(entera)
+    .filter((x) => (cuales ? cuales.some((n) => x.desde <= n && x.hasta >= n) : !x.pieza || PEGADAS.includes(x.estructura))).map(explicada);
+
   /** Lo que se puede contar de un trozo de una frase: la ficha de su palabra o, si no es del curso, cómo se usa. */
-  function alTocar(trozo: string, pagina?: Estructura): (() => void) | undefined {
+  function alTocar(trozo: string, pagina?: Estructura, en?: Tocado['en']): (() => void) | undefined {
     const f = diccionario.ficha(trozo);
-    if (f) return () => { abrir(f, { texto: trozo }); };
+    if (f) return () => { abrir(f, { texto: trozo, ...(en && { en }) }); };
     const usos = diccionario.usosDe(trozo);
-    if (usos.length) return () => { panel.abrir(trozo, el('h1', { className: 'grande', lang: 'pt-BR', textContent: trozo.toLowerCase() }), ...comoSeUsa(usos)); };
+    if (usos.length) return () => { panel.abrir(trozo, el('h1', { className: 'grande', lang: 'pt-BR', textContent: trozo.toLowerCase() }), ...porqueAhi(en, true), ...comoSeUsa(usos)); };
     return pagina && (() => { abrir(pagina); });
   }
 
   /** Lo que quiere decir en esa frase y, si es otra forma del verbo, cuál. */
-  function enLaFrase(p: Palabra, { texto: tocado, glosa }: Tocado): HTMLElement[] {
+  function enLaFrase(p: Palabra, { texto: tocado, glosa, en }: Tocado, conUsos = false): HTMLElement[] {
     const f = diccionario.abrir(p);
     const forma = tocado.toLowerCase();
     const formas = forma === p.pt ? [] : queForma(tocado, [...f.tiempos, ...f.masTiempos]);
@@ -62,6 +87,7 @@ export function crearFichas(diccionario: Diccionario, gramatica: readonly Estruc
       ...formas.map(({ tiempo, personas }) => el('p', { textContent: t('ficha.esa-forma', {
         forma, tiempo: [t(`tiempo.${tiempo}`), ...personas.map((x) => t(`verbo.${x}`))].join(', '),
       }) })),
+      ...porqueAhi(en, conUsos),
     ];
   }
 
@@ -86,7 +112,7 @@ export function crearFichas(diccionario: Diccionario, gramatica: readonly Estruc
       el('p', { className: 'traduccion' }, traduccion(f), ...(f.punto ? [el('span', { className: 'gris', textContent: t('ficha.punto', { n: f.punto }) })] : [])),
       ...(f.pista ? [el('p', { className: 'gris', textContent: f.pista })] : []),
       ...(f.seDice ? [el('p', { textContent: t('ficha.dice', { como: f.seDice }) })] : []),
-      ...(tocado ? enLaFrase(p, tocado) : []),
+      ...(tocado ? enLaFrase(p, tocado, usos.length > 0) : []),
       suyo,
       ...(ahora ? [boton(t('ficha.practicar'), ahora)] : []),
       ...f.formaDe.map((otra) => boton(t('ficha.forma', { pt: otra.pt, es: traduccion(otra) }), () => { abrir(otra); })),
@@ -136,7 +162,7 @@ export function crearFichas(diccionario: Diccionario, gramatica: readonly Estruc
   const mostrar = (nombre: string, ...hijos: Node[]): void => { panel.abrir(nombre, ...hijos); };
   /** Quien esté corrigiendo se entera de las estrellas puestas a mano, para no pisarlas. Solo el último. */
   const alPonerEstrellas = (hacer: (e: Estado) => void): void => { alPoner = hacer; };
-  return { abrir, alTocar, enLaFrase, alPonerEstrellas, mostrar, texto, norma, ejemplo, cerrar: panel.cerrar };
+  return { abrir, alTocar, enLaFrase, porques, alPonerEstrellas, mostrar, texto, norma, ejemplo, cerrar: panel.cerrar };
 }
 
 export type Fichas = ReturnType<typeof crearFichas>;

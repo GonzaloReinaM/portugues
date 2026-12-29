@@ -21,6 +21,10 @@ export const PAGINAS_NUEVAS = 3;
 
 /** Al practicar una página, los huecos con los que se empieza. Después se puede seguir con los demás. */
 export const HUECOS_DE_PAGINA = 5;
+/** Cuántos porqués se enseñan de una vez al fallar. */
+export const PORQUES = 3;
+/** Bloques de palabras que se practican de una vez. */
+export const BLOQUES_POR_TANDA = 5;
 
 /** Huecos de cada palabra que salen de las frases de otras. */
 export const FRASES_DE_OTRAS = 4;

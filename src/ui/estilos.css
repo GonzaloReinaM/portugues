@@ -172,6 +172,7 @@ ul:has(> .fila) { padding-block: 4px; }
 .puntos[data-estrellas='3'] { color: var(--verde); }
 /* Una fila de pestañas. La elegida, rellena. */
 .vistas { display: flex; gap: 2px; margin-top: var(--hueco); padding: 4px; border-radius: var(--radio-boton); background: var(--papel); }
+.dos-filas { display: grid; grid-template-columns: repeat(3, 1fr); }
 .vistas button { flex: 1 1 auto; width: auto; min-height: var(--toque); margin: 0; padding: 0 3px; border: 0; border-radius: 24px; background: none; color: var(--gris); font-size: 13px; white-space: nowrap; font-weight: 600; }
 .vistas button[aria-current='page'] { background: var(--marca); color: var(--sobre-marca); }
 .vistas button[aria-pressed='true'] { background: var(--tinte); color: var(--enlace); }
@@ -233,6 +234,10 @@ progress::-webkit-progress-value { border-radius: 6px; background: var(--marca);
 .cabecera h1.largo { font-size: 17px; font-weight: 500; line-height: 1.35; letter-spacing: 0; text-wrap: wrap; }
 .larga { font-size: 18px; font-weight: 500; line-height: 1.75; }
 .larga button.palabra { min-height: 0; }
+.parrafo .caja, .globo .caja { background: var(--suave); }
+/* Palabras que van siempre juntas. */
+.bloque { border-bottom: 2px solid var(--marca); }
+.bloque button.palabra { text-decoration: none; }
 .fila > button.linea { width: auto; margin: 0; padding: 0 0 0 8px; }
 button.linea { border-color: transparent; background: none; color: var(--enlace); font-weight: 600; }
 .altavoz { display: inline-flex; align-items: center; gap: 6px; }

@@ -11,17 +11,37 @@ export type Tocar = (p: Palabra, tocado: Tocado) => void;
 
 /** Una frase en la que se toca cada palabra. Lo que es de gramática abre su página. `clase` recibe qué palabra es, por orden, y su id. */
 export function trozosTocables(
-  { trozos }: Entera, fichas: Fichas, tocar: Tocar, clase: (n: number, id: string) => string[] = () => [],
+  entera: Entera, fichas: Fichas, tocar: Tocar, clase: (n: number, id: string) => string[] = () => [],
 ): (Node | string)[] {
   let n = -1;
-  return trozos.map(({ texto, de, glosa }) => {
+  const piezas = entera.trozos.map(({ texto, de, glosa }) => {
     if (/\p{L}/u.test(texto)) n += 1;
-    if (!de) return glosa ? el('button', { type: 'button', className: ['palabra', ...clase(n, '')].filter(Boolean).join(' '), textContent: texto, onclick: () => { fichas.abrir(deGlosa(texto, [glosa])); } }) : texto;
-    const pieza = el('button', { type: 'button', textContent: texto, onclick: () => { if ('pt' in de) tocar(de, { texto, glosa }); else fichas.alTocar(texto, de)?.(); } });
+    const en = { entera, n };
+    if (!de) return glosa ? el('button', { type: 'button', className: ['palabra', ...clase(n, '')].filter(Boolean).join(' '), textContent: texto, onclick: () => { fichas.abrir(deGlosa(texto, [glosa]), { texto, en }); } }) : texto;
+    const pieza = el('button', { type: 'button', textContent: texto, onclick: () => { if ('pt' in de) tocar(de, { texto, glosa, en }); else fichas.alTocar(texto, de, en)?.(); } });
     pieza.className = ['palabra', ...clase(n, de.id)].filter(Boolean).join(' ');
     pieza.dataset['de'] = de.id;
     return pieza;
   });
+  // Las que van siempre juntas se ven como una sola pieza.
+  return piezas.flatMap((pieza, i): (Node | string)[] => {
+    const bloque = entera.trozos[i]?.bloque;
+    if (!bloque) return [pieza];
+    if (entera.trozos[i - 1]?.bloque === bloque) return [];
+    return [el('span', { className: 'bloque' }, ...piezas.filter((_, j) => entera.trozos[j]?.bloque === bloque))];
+  });
+}
+
+/** Un botón que enseña y esconde por qué va así una frase. Si no hay nada que contar, no sale. */
+export function verPorque(entera: Entera, fichas: Fichas): { boton: HTMLElement[]; sitio: HTMLElement } {
+  const sitio = el('div', { hidden: true });
+  const ver = boton(t('leer.porque'), () => {
+    if (!sitio.childElementCount) sitio.append(...fichas.porques(entera));
+    sitio.hidden = !sitio.hidden;
+    ver.ariaExpanded = String(!sitio.hidden);
+  }, 'linea');
+  ver.ariaExpanded = 'false';
+  return { boton: fichas.porques(entera).length ? [ver] : [], sitio };
 }
 
 interface Marcar {
@@ -42,5 +62,6 @@ export function panelDe(fichas: Fichas, p: Palabra, tocado: Tocado, { motivos, m
       return b;
     }),
     ...(marcada ? [boton(bien, () => { marcar(); })] : []),
-    boton(t('frase.ficha'), () => { fichas.abrir(p, tocado); }));
+    // Por qué va así en la frase ya se ha contado en este panel.
+    boton(t('frase.ficha'), () => { fichas.abrir(p, { texto: tocado.texto, glosa: tocado.glosa }); }));
 }

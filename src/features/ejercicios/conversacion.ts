@@ -3,7 +3,7 @@ import { t } from '../../i18n/t';
 import { altavoz } from '../../ui/altavoz';
 import { boton, el } from '../../ui/el';
 import type { Fichas } from '../../ui/ficha';
-import { trozosTocables, type Tocar } from './trozos';
+import { trozosTocables, verPorque, type Tocar } from './trozos';
 
 interface Con {
   fichas: Fichas;
@@ -35,9 +35,10 @@ export function conversacion(frases: readonly Frase[], hasta: Frase | undefined,
       }));
       return mensaje;
     }
+    const porque = verPorque(f.entera, fichas);
     const mensaje: HTMLElement = el('div', { className: ahora.has(f) ? 'globo leyendo' : 'globo' },
       el('p', { lang: 'pt-BR' }, ...trozosTocables(f.entera, fichas, ahora.has(f) ? tocar : fichas.abrir)),
-      el('div', { className: 'entre' }, boton(t('leer.traduccion'), () => { alterna(f.es, linea, mensaje); }, 'linea'), altavoz(f.pt)));
+      el('div', { className: 'entre' }, boton(t('leer.traduccion'), () => { alterna(f.es, linea, mensaje); }, 'linea'), ...porque.boton, altavoz(f.pt)), porque.sitio);
     return mensaje;
   })));
 }

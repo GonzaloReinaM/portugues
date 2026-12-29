@@ -94,7 +94,7 @@ export function crearPreguntas(c: Contenido): Record<Suelto, Pregunta[]> {
   const porId = new Map(c.palabras.map((p) => [p.id, p]));
   const enteras = c.ejemplos.flatMap((e): Pregunta[] => {
     const p = porId.get(e.palabra);
-    const trozos = entera(e.pt);
+    const trozos = entera(e.pt, e.es);
     return p && trozos ? [{ ...dePalabra(p), id: `${e.id}-entera`, ensenar: false, entera: trozos, otras: e.hablada ? [e.hablada] : [], palabra: { ...p, pt: e.pt, es: [e.es], pista: '', formas: [] } }] : [];
   });
   const huecos = c.ejemplos.flatMap((e): Pregunta[] => {

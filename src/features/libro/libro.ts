@@ -1,4 +1,5 @@
 import { EJEMPLOS, HALLADAS } from '../../core/ajustes';
+import { esBloque } from '../../core/bloques';
 import { conEsasPalabras, type Grande } from '../../core/buscar';
 import { COLORES, colorDe, type Color } from '../../core/elegir';
 import type { Diccionario } from '../../core/diccionario';
@@ -13,7 +14,7 @@ import { paginaGramatica, paginaNorma } from '../../ui/gramatica';
 import { listaDiccionario, listaExpresiones, listaFichas, listaVerbos } from './listas';
 import { plegado } from '../../ui/plegado';
 
-const VISTAS = ['vocabulario', 'verbos', 'gramatica', 'expresiones', 'puntos'] as const;
+const VISTAS = ['vocabulario', 'bloques', 'verbos', 'gramatica', 'expresiones', 'puntos'] as const;
 export type Vista = (typeof VISTAS)[number];
 
 interface Entorno {
@@ -35,15 +36,16 @@ interface Entorno {
   practicar: (punto: number) => void;
   /** Una página de gramática. */
   practicarPagina: (id: string) => void;
+  practicarBloques: () => void;
   /** Las frases hechas de una situación. */
   practicarFrases: (cuales: Expresion[]) => void;
 }
 
-export async function pantallaLibro({ contenido, mias, diccionario, fichas, almacen, nota, alFallar, color, buscando, practicar, practicarPagina, practicarFrases, por = 'vocabulario', grande }: Entorno): Promise<HTMLElement> {
+export async function pantallaLibro({ contenido, mias, diccionario, fichas, almacen, nota, alFallar, color, buscando, practicar, practicarPagina, practicarBloques, practicarFrases, por = 'vocabulario', grande }: Entorno): Promise<HTMLElement> {
   const estados = new Map((await almacen.estados()).map((e) => [e.id, e]));
   const ahora = new Date().toISOString();
   const cuerpo = el('div');
-  const barra = el('div', { className: 'vistas' });
+  const barra = el('div', { className: 'vistas dos-filas' });
   const campo = el('input', { type: 'search', ariaLabel: t('libro.buscar'), placeholder: t('libro.buscar'), autocomplete: 'off' });
   let vista = por;
   let filtro = color;
@@ -80,6 +82,11 @@ export async function pantallaLibro({ contenido, mias, diccionario, fichas, alma
       filtros(),
       el('p', { className: 'gris', textContent: t('libro.sinRevisar') }),
       lista(porNombre.filter((p) => !filtro || colorDe(estados.get(p.id), ahora) === filtro)),
+    ],
+    bloques: () => [
+      el('p', { className: 'gris', textContent: t('libro.van-juntas') }),
+      boton(t('libro.practicar'), practicarBloques),
+      lista(contenido.palabras.filter(esBloque).toSorted((a, b) => Number(b.tipo === 'bloque') - Number(a.tipo === 'bloque') || a.punto - b.punto)),
     ],
     verbos: () => verbos(contenido.verbos),
     gramatica: () => contenido.gramatica.map(pagina),

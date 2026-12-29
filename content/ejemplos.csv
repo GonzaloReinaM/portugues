@@ -1314,3 +1314,209 @@ w0898-f2,w0898,O meu sogro gosta de vinho,A mi suegro le gusta el vino,,activa
 w0861-f2,w0861,A sogra dele mora no Rio,Su suegra vive en Río,,activa
 w1056-f2,w1056,Estou com muito sono,Tengo mucho sueño,,activa
 w0439-f2,w0439,"Estou com fome, vamos comer?","Tengo hambre, ¿vamos a comer?",,activa
+w1100-f1,w1100,Eu tenho que ir agora.,Tengo que irme ahora.,,activa
+w1101-f1,w1101,Eu gosto de praia.,Me gusta la playa.,,activa
+w1102-f1,w1102,Eu preciso de ajuda.,Necesito ayuda.,,activa
+w1103-f1,w1103,Eu estou com fome.,Tengo hambre.,,activa
+w1104-f1,w1104,Estou com vontade de sair.,Tengo ganas de salir.,,activa
+w1105-f1,w1105,Hoje eu estou com pressa.,Hoy tengo prisa.,,activa
+w1106-f1,w1106,Amanhã a gente vai à praia.,Mañana vamos a la playa.,,activa
+w1107-f1,w1107,Todo mundo já chegou.,Ya ha llegado todo el mundo.,,activa
+w1108-f1,w1108,Eu tomo café todo dia.,Tomo café todos los días.,,activa
+w1109-f1,w1109,Choveu o dia todo.,Ha llovido el día entero.,,activa
+w1110-f1,w1110,Quero um pouco de água.,Quiero un poco de agua.,,activa
+w1111-f1,w1111,Muito obrigado pela ajuda!,¡Muchas gracias por la ayuda!,,activa
+w1112-f1,w1112,Está tudo certo com a viagem.,Está todo en orden con el viaje.,,activa
+w1113-f1,w1113,Tem uma farmácia por aqui?,¿Hay una farmacia por aquí?,,activa
+w1114-f1,w1114,De manhã eu corro na praia.,Por la mañana corro por la playa.,,activa
+w1115-f1,w1115,À noite eu fico em casa.,Por la noche me quedo en casa.,,activa
+w1116-f1,w1116,Hoje em dia tudo é caro.,Hoy en día todo es caro.,,activa
+w1117-f1,w1117,Eu vou a pé para o trabalho.,Voy andando al trabajo.,,activa
+w1118-f1,w1118,"Muito prazer, eu sou o irmão dela.","Encantado, soy el hermano de ella.",,activa
+w1119-f1,w1119,É claro que eu vou!,¡Claro que voy!,,activa
+w1120-f1,w1120,Eu acabei de chegar.,Acabo de llegar.,,activa
+w1121-f1,w1121,Ela ainda não chegou.,Todavía no ha llegado.,,activa
+w1122-f1,w1122,Eu também não sei.,Yo tampoco lo sé.,,activa
+w1123-f1,w1123,"Estou cansado, por isso não vou.","Estoy cansado, por eso no voy.",,activa
+w1124-f1,w1124,Fechou por causa da chuva.,Cerró a causa de la lluvia.,,activa
+w1125-f1,w1125,"Depois de comer, eu durmo.","Después de comer, duermo.",,activa
+w1126-f1,w1126,Me liga antes de sair.,Llámame antes de salir.,,activa
+w1127-f1,w1127,Eu moro perto da praia.,Vivo cerca de la playa.,,activa
+w1128-f1,w1128,O hotel é longe do centro.,El hotel está lejos del centro.,,activa
+w1129-f1,w1129,O banco fica do lado da padaria.,El banco está al lado de la panadería.,,activa
+w1130-f1,w1130,A chave está em cima da mesa.,La llave está encima de la mesa.,,activa
+w1131-f1,w1131,O passaporte está dentro da mala.,El pasaporte está dentro de la maleta.,,activa
+w1132-f1,w1132,Ele está na frente do hotel.,Está delante del hotel.,,activa
+w1133-f1,w1133,Isso não faz sentido.,Eso no tiene sentido.,,activa
+w1134-f1,w1134,Vai dar certo!,¡Va a salir bien!,,activa
+w1135-f1,w1135,Deu errado de novo.,Ha salido mal otra vez.,,activa
+w1136-f1,w1136,Não vai dar tempo.,No va a dar tiempo.,,activa
+w1137-f1,w1137,Pode ficar com o troco.,Quédate con el cambio.,,activa
+w1138-f1,w1138,Hoje eu quero ficar em casa.,Hoy quiero quedarme en casa.,,activa
+w1139-f1,w1139,É melhor ir de carro.,Es mejor ir en coche.,,activa
+w1140-f1,w1140,Vamos tomar café da manhã?,¿Vamos a desayunar?,,activa
+w1141-f1,w1141,Custa mais ou menos cem reais.,Cuesta más o menos cien reales.,,activa
+w1142-f1,w1142,De vez em quando eu cozinho.,De vez en cuando cocino.,,activa
+w1143-f1,w1143,Ele fala o tempo todo.,Habla todo el tiempo.,,activa
+w1144-f1,w1144,Eu nado uma vez por semana.,Nado una vez por semana.,,activa
+w1145-f1,w1145,Até agora está tudo bem.,Hasta ahora va todo bien.,,activa
+w1146-f1,w1146,"Já que você está aqui, me ajuda.","Ya que estás aquí, ayúdame.",,activa
+w1147-f1,w1147,Dá pra ir a pé?,¿Se puede ir andando?,,activa
+w1148-f1,w1148,"Pode deixar, eu pago.","Déjalo, pago yo.",,activa
+w1149-f1,w1149,O que quer dizer essa palavra?,¿Qué quiere decir esta palabra?,,activa
+w1150-f1,w1150,"Ele não ligou, ou seja, não vem.","No ha llamado, es decir, no viene.",,activa
+w1151-f1,w1151,"Eu quero ir, só que estou cansado.","Quiero ir, lo que pasa es que estoy cansado.",,activa
+w1152-f1,w1152,"Estava frio, mas fomos mesmo assim.","Hacía frío, pero fuimos aun así.",,activa
+w1153-f1,w1153,"Na verdade, eu não sei.","En realidad, no lo sé.",,activa
+w1154-f1,w1154,Pelo menos não choveu.,Por lo menos no ha llovido.,,activa
+w1155-f1,w1155,De repente começou a chover.,De repente empezó a llover.,,activa
+w1156-f1,w1156,Eu vou de qualquer jeito.,Voy de todas formas.,,activa
+w1157-f1,w1157,"É caro e, além disso, é longe.","Es caro y, además, está lejos.",,activa
+w1158-f1,w1158,Vamos amanhã em vez de hoje.,Vamos mañana en vez de hoy.,,activa
+w1159-f1,w1159,Me avisa assim que chegar.,Avísame en cuanto llegues.,,activa
+w1160-f1,w1160,Está triste desde que ele foi embora.,Está triste desde que él se fue.,,activa
+w1161-f1,w1161,Ela sabe mais do que eu.,Sabe más que yo.,,activa
+w1162-f1,w1162,Menos mal que você veio!,¡Menos mal que has venido!,,activa
+w1163-f1,w1163,Ainda bem que eu trouxe casaco.,Menos mal que he traído abrigo.,,activa
+w1164-f1,w1164,Tomara que não chova.,Ojalá no llueva.,,activa
+w1165-f1,w1165,Ele vem? Acho que sim.,¿Viene? Creo que sí.,,activa
+w1166-f1,w1166,Vai chover? Acho que não.,¿Va a llover? Creo que no.,,activa
+w1167-f1,w1167,Eu esqueci de ligar.,Se me olvidó llamar.,,activa
+w1168-f1,w1168,Você lembra de mim?,¿Te acuerdas de mí?,,activa
+w1169-f1,w1169,Começou a chover.,Ha empezado a llover.,,activa
+w1170-f1,w1170,Para de rir!,¡Deja de reírte!,,activa
+w1171-f1,w1171,Você está a fim de sair?,¿Te apetece salir?,,activa
+w1172-f1,w1172,Dá vontade de ficar aqui.,Dan ganas de quedarse aquí.,,activa
+w1173-f1,w1173,Você faz falta aqui.,Aquí se te echa de menos.,,activa
+w1174-f1,w1174,Eu sinto falta de você.,Te echo de menos.,,activa
+w1175-f1,w1175,A gente precisa tomar uma decisão.,Tenemos que tomar una decisión.,,activa
+w1176-f1,w1176,Me avisa quando chegar em casa.,Avísame cuando llegues a casa.,,activa
+w1177-f1,w1177,"Na hora de pagar, ele some.","A la hora de pagar, desaparece.",,activa
+w1178-f1,w1178,A gente sai às nove em ponto.,Salimos a las nueve en punto.,,activa
+w1179-f1,w1179,Vem o mais rápido possível.,Ven lo antes posible.,,activa
+w1180-f1,w1180,"Por enquanto, estou bem aqui.","De momento, estoy bien aquí.",,activa
+w1181-f1,w1181,"Enquanto isso, eu faço o café.","Mientras tanto, yo hago el café.",,activa
+w1182-f1,w1182,"Desculpa, não foi de propósito.","Perdona, no ha sido a propósito.",,activa
+w1183-f1,w1183,Eu quebrei sem querer.,Lo rompí sin querer.,,activa
+w1184-f1,w1184,Eu vim à toa.,He venido para nada.,,activa
+w1185-f1,w1185,"É caro. Em compensação, é ótimo.","Es caro. En cambio, es buenísimo.",,activa
+w1186-f1,w1186,Você viu a minha chave por acaso?,¿Has visto mi llave por casualidad?,,activa
+w1187-f1,w1187,"No fundo, ele é legal.","En el fondo, es majo.",,activa
+w1188-f1,w1188,"No fim das contas, deu tudo certo.","Al fin y al cabo, salió todo bien.",,activa
+w1189-f1,w1189,"Eu vou, a não ser que chova.","Voy, a no ser que llueva.",,activa
+w1190-f1,w1190,Vale a pena visitar.,Merece la pena visitarlo.,,activa
+w1191-f1,w1191,Você tem razão.,Tienes razón.,,activa
+w1192-f1,w1192,Isso tem a ver com o trabalho.,Eso tiene que ver con el trabajo.,,activa
+w1193-f1,w1193,Presta atenção na estrada!,¡Presta atención a la carretera!,,activa
+w1194-f1,w1194,Dá uma olhada nisso.,Échale un vistazo a esto.,,activa
+w1195-f1,w1195,A gente bateu papo a noite toda.,Estuvimos charlando toda la noche.,,activa
+w1196-f1,w1196,Eu peguei no sono no sofá.,Me quedé dormido en el sofá.,,activa
+w1197-f1,w1197,Eu perdi a hora hoje.,Hoy se me han pegado las sábanas.,,activa
+w1198-f1,w1198,Eu estou acostumado com o calor.,Estoy acostumbrado al calor.,,activa
+w1199-f1,w1199,Eu sonhei com você.,He soñado contigo.,,activa
+w1200-f1,w1200,Não se preocupa com isso.,No te preocupes por eso.,,activa
+w1201-f1,w1201,Eu me dou bem com o meu sogro.,Me llevo bien con mi suegro.,,activa
+w1202-f1,w1202,Eu combinei com ela às oito.,He quedado con ella a las ocho.,,activa
+w1100-f2,w1100,A gente tem que comprar pão.,Tenemos que comprar pan.,,activa
+w1101-f2,w1101,Você gosta de dançar?,¿Te gusta bailar?,,activa
+w1102-f2,w1102,Você precisa de alguma coisa?,¿Necesitas algo?,,activa
+w1103-f2,w1103,Ela está com fome?,¿Ella tiene hambre?,,activa
+w1104-f2,w1104,Você está com vontade de comer pizza?,¿Tienes ganas de comer pizza?,,activa
+w1105-f2,w1105,Por que você está com pressa?,¿Por qué tienes prisa?,,activa
+w1106-f2,w1106,A gente vai de carro?,¿Vamos en coche?,,activa
+w1107-f2,w1107,Todo mundo quer café.,Todo el mundo quiere café.,,activa
+w1108-f2,w1108,Ela trabalha todo dia.,Trabaja todos los días.,,activa
+w1109-f2,w1109,Eu fiquei em casa o dia todo.,Me quedé en casa el día entero.,,activa
+w1110-f2,w1110,Eu falo um pouco de português.,Hablo un poco de portugués.,,activa
+w1111-f2,w1111,Muito obrigado pelo jantar.,Muchas gracias por la cena.,,activa
+w1112-f2,w1112,Deu tudo certo!,¡Salió todo bien!,,activa
+w1113-f2,w1113,É por aqui?,¿Es por aquí?,,activa
+w1114-f2,w1114,Você trabalha de manhã?,¿Trabajas por la mañana?,,activa
+w1115-f2,w1115,A festa é à noite.,La fiesta es por la noche.,,activa
+w1116-f2,w1116,Hoje em dia ninguém liga.,Hoy en día nadie llama.,,activa
+w1117-f2,w1117,"É perto, vamos a pé.","Está cerca, vamos andando.",,activa
+w1118-f2,w1118,"Muito prazer, minha senhora!","¡Encantado, señora!",,activa
+w1119-f2,w1119,Posso entrar? É claro!,¿Puedo entrar? ¡Claro que sí!,,activa
+w1120-f2,w1120,Ela acabou de sair.,Acaba de salir.,,activa
+w1121-f2,w1121,Eu ainda não comi.,Todavía no he comido.,,activa
+w1122-f2,w1122,Ele também não quer ir.,Él tampoco quiere ir.,,activa
+w1123-f2,w1123,É por isso que eu gosto daqui.,Por eso me gusta esto.,,activa
+w1124-f2,w1124,Eu vim por causa de você.,He venido por ti.,,activa
+w1125-f2,w1125,A gente se vê depois do trabalho.,Nos vemos después del trabajo.,,activa
+w1126-f2,w1126,Eu chego antes do jantar.,Llego antes de la cena.,,activa
+w1127-f2,w1127,Tem um banco perto do hotel.,Hay un banco cerca del hotel.,,activa
+w1128-f2,w1128,É longe do aeroporto?,¿Está lejos del aeropuerto?,,activa
+w1129-f2,w1129,Senta do lado do seu irmão.,Siéntate al lado de tu hermano.,,activa
+w1130-f2,w1130,Coloca em cima da cama.,Ponlo encima de la cama.,,activa
+w1131-f2,w1131,Tem alguém dentro do carro.,Hay alguien dentro del coche.,,activa
+w1132-f2,w1132,Tem um táxi na frente da casa.,Hay un taxi delante de la casa.,,activa
+w1133-f2,w1133,Agora faz sentido!,¡Ahora tiene sentido!,,activa
+w1134-f2,w1134,O plano deu certo.,El plan salió bien.,,activa
+w1135-f2,w1135,E se der errado?,¿Y si sale mal?,,activa
+w1136-f2,w1136,Dá tempo de tomar um café?,¿Da tiempo a tomar un café?,,activa
+w1137-f2,w1137,Eu fico com esse.,Me quedo con este.,,activa
+w1138-f2,w1138,A gente ficou em casa ontem.,Ayer nos quedamos en casa.,,activa
+w1139-f2,w1139,Você vai de carro?,¿Vas en coche?,,activa
+w1140-f2,w1140,Eu tomo café da manhã às oito.,Desayuno a las ocho.,,activa
+w1141-f2,w1141,Tudo bem? Mais ou menos.,¿Qué tal? Regular.,,activa
+w1142-f2,w1142,Ela me liga de vez em quando.,Me llama de vez en cuando.,,activa
+w1143-f2,w1143,Ela pensa nisso o tempo todo.,Piensa en eso todo el tiempo.,,activa
+w1144-f2,w1144,A gente se vê uma vez por semana.,Nos vemos una vez por semana.,,activa
+w1145-f2,w1145,Ela não ligou até agora.,Hasta ahora no ha llamado.,,activa
+w1146-f2,w1146,"Já que é grátis, eu quero.","Ya que es gratis, lo quiero.",,activa
+w1147-f2,w1147,Não dá pra entender.,No se entiende.,,activa
+w1148-f2,w1148,Pode deixar que eu levo as malas.,"Tranquilo, que llevo yo las maletas.",,activa
+w1149-f2,w1149,"É amanhã, quer dizer, hoje à noite.","Es mañana, o sea, esta noche.",,activa
+w1150-f2,w1150,"Fecha às seis, ou seja, em dez minutos.","Cierra a las seis, es decir, en diez minutos.",,activa
+w1151-f2,w1151,"É bonito, só que é caro.","Es bonito, pero es caro.",,activa
+w1152-f2,w1152,Mesmo assim eu gostei.,Aun así me gustó.,,activa
+w1153-f2,w1153,Na verdade eu sou espanhol.,En realidad soy español.,,activa
+w1154-f2,w1154,Fica pelo menos uma semana!,¡Quédate por lo menos una semana!,,activa
+w1155-f2,w1155,De repente ele vem amanhã.,A lo mejor viene mañana.,,activa
+w1156-f2,w1156,A gente paga de qualquer jeito.,Pagamos de todas formas.,,activa
+w1157-f2,w1157,"Além disso, eu não tenho tempo.","Además, no tengo tiempo.",,activa
+w1158-f2,w1158,"Em vez de carne, eu quero peixe.","En vez de carne, quiero pescado.",,activa
+w1159-f2,w1159,"Assim que puder, eu ligo.","En cuanto pueda, llamo.",,activa
+w1160-f2,w1160,Eu estudo desde que acordei.,Estudio desde que me he despertado.,,activa
+w1161-f2,w1161,Custa mais do que eu pensava.,Cuesta más de lo que pensaba.,,activa
+w1162-f2,w1162,"Não choveu, menos mal.","No ha llovido, menos mal.",,activa
+w1163-f2,w1163,"Já passou, ainda bem.","Ya ha pasado, por suerte.",,activa
+w1164-f2,w1164,Tomara que dê certo!,¡Ojalá salga bien!,,activa
+w1165-f2,w1165,"Acho que sim, mas vou ver.","Creo que sí, pero voy a mirar.",,activa
+w1166-f2,w1166,Acho que não vai dar.,Creo que no va a poder ser.,,activa
+w1167-f2,w1167,Não esquece de trazer água.,No te olvides de traer agua.,,activa
+w1168-f2,w1168,Eu não lembro do nome dele.,No me acuerdo de su nombre.,,activa
+w1169-f2,w1169,Eu comecei a estudar ontem.,Empecé a estudiar ayer.,,activa
+w1170-f2,w1170,Ele parou de fumar.,Dejó de fumar.,,activa
+w1171-f2,w1171,Não estou a fim de cozinhar.,No me apetece cocinar.,,activa
+w1172-f2,w1172,Me deu vontade de chorar.,Me dieron ganas de llorar.,,activa
+w1173-f2,w1173,Um carro faz falta.,Hace falta un coche.,,activa
+w1174-f2,w1174,Sinto falta da comida espanhola.,Echo de menos la comida española.,,activa
+w1175-f2,w1175,Ela tomou uma decisão difícil.,Tomó una decisión difícil.,,activa
+w1176-f2,w1176,Cheguei em casa às dez.,Llegué a casa a las diez.,,activa
+w1177-f2,w1177,Me chama na hora de sair.,Llámame a la hora de salir.,,activa
+w1178-f2,w1178,São duas em ponto.,Son las dos en punto.,,activa
+w1179-f2,w1179,Eu respondo o mais rápido possível.,Respondo lo antes posible.,,activa
+w1180-f2,w1180,É só isso por enquanto.,Es solo eso por ahora.,,activa
+w1181-f2,w1181,"Enquanto isso, ela dormia.","Mientras tanto, ella dormía.",,activa
+w1182-f2,w1182,Ele fez de propósito.,Lo hizo adrede.,,activa
+w1183-f2,w1183,"Foi sem querer, desculpa.","Ha sido sin querer, perdona.",,activa
+w1184-f2,w1184,Não foi à toa.,No fue por casualidad.,,activa
+w1185-f2,w1185,"Chove muito, em compensação é verde.","Llueve mucho, en cambio es verde.",,activa
+w1186-f2,w1186,A gente se encontrou por acaso.,Nos encontramos por casualidad.,,activa
+w1187-f2,w1187,No fundo eu já sabia.,En el fondo ya lo sabía.,,activa
+w1188-f2,w1188,"No fim das contas, ela tinha razão.","Al fin y al cabo, ella tenía razón.",,activa
+w1189-f2,w1189,"A gente sai cedo, a não ser que você durma.","Salimos temprano, a no ser que duermas.",,activa
+w1190-f2,w1190,Não vale a pena brigar.,No merece la pena discutir.,,activa
+w1191-f2,w1191,Ela sempre tem razão.,Ella siempre tiene razón.,,activa
+w1192-f2,w1192,O que eu tenho a ver com isso?,¿Qué tengo yo que ver con eso?,,activa
+w1193-f2,w1193,Ele não prestou atenção.,No prestó atención.,,activa
+w1194-f2,w1194,Vou dar uma olhada.,Voy a echar un vistazo.,,activa
+w1195-f2,w1195,Vamos bater um papo?,¿Charlamos un rato?,,activa
+w1196-f2,w1196,Ela pegou no sono rápido.,Se quedó dormida enseguida.,,activa
+w1197-f2,w1197,"Corre, você vai perder a hora!","¡Corre, que se te hace tarde!",,activa
+w1198-f2,w1198,Não estou acostumado com isso.,No estoy acostumbrado a esto.,,activa
+w1199-f2,w1199,Ela sonha com uma casa na praia.,Sueña con una casa en la playa.,,activa
+w1200-f2,w1200,Ela se preocupa com a família.,Se preocupa por la familia.,,activa
+w1201-f2,w1201,Ela se dá bem com todo mundo.,Se lleva bien con todo el mundo.,,activa
+w1202-f2,w1202,Essa camisa combina com você.,Esa camisa te pega.,,activa

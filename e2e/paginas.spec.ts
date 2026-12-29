@@ -2,7 +2,7 @@ import { expect } from '@playwright/test';
 import { crearTextos } from '../src/core/textos';
 import type { Contenido } from '../src/core/tipos';
 import generado from '../src/generado/contenido.json' with { type: 'json' };
-import { boton, pocoContraste, responder, test } from './comun';
+import { abrirTexto, boton, pocoContraste, responder, test } from './comun';
 
 const curso = generado as Contenido;
 const pagina = curso.gramatica.find((g) => g.id === 'g23');
@@ -29,9 +29,7 @@ test('practico una página: salen cinco, cada una dice por qué, y sigo con toda
 
 test('tocar «no» en un texto dice de qué está hecha y lleva a su página', async ({ page }) => {
   const texto = crearTextos(curso).find((x) => x.tipo === 'texto' && x.nivel === 1 && x.frases.some((f) => / no /.test(f.pt)));
-  await page.goto('./');
-  await boton(page, 'Textos').click();
-  await page.locator('.fila').filter({ hasText: texto?.titulo ?? '' }).locator('.abre').click();
+  await abrirTexto(page, texto?.titulo);
   await page.locator('.leyendo').getByRole('button', { name: 'no', exact: true }).first().click();
   const panel = page.getByRole('dialog');
   await expect(panel.locator('.caja .fuerte').first()).toHaveText('No es em + o');

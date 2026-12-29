@@ -1,4 +1,5 @@
 import { clavesDe, ordenarHalladas } from './buscar';
+import { crearConstrucciones } from './construcciones';
 import { enOrden, losDemas, type Conjugado } from './conjugar';
 import { conjugadas } from './texto';
 import type { Contenido, Ejemplo, Norma, Palabra, Uso, Verbo } from './tipos';
@@ -50,6 +51,8 @@ export function crearDiccionario(c: Contenido) {
   return {
     abrir,
     usosDe,
+    /** Por qué una frase está montada así. */
+    notasDe: crearConstrucciones(c),
     palabraDe,
     /** La ficha de lo que se toca. */
     ficha(forma: string): Ficha | undefined {

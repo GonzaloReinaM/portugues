@@ -70,7 +70,7 @@ describe('cómo se usa', () => {
 
   it('la frase de cada uso lleva la palabra, o una forma suya', () => {
     const sin = curso.usos.filter((u) => {
-      const formas = new Set(u.formas.flatMap((f) => [f, ...(diccionario.ficha(f)?.tiempos.flatMap((v) => [v.eu, v.voce, v.nos, v.voces]) ?? [])]));
+      const formas = new Set(u.formas.flatMap((f) => [f, ...(f.includes(' ') ? diccionario.ficha(f)?.formas ?? [] : []), ...(diccionario.ficha(f)?.tiempos.flatMap((v) => [v.eu, v.voce, v.nos, v.voces]) ?? [])]));
       return ![...formas].some((f) => f && ` ${u.pt.toLowerCase().replace(/[^\p{L} ]/gu, '')} `.includes(` ${f} `));
     });
     expect(sin.map((u) => u.id)).toEqual([]);

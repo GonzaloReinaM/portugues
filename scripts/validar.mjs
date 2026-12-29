@@ -14,6 +14,7 @@ export const COLUMNAS = {
   expresiones: ['id', 'pt', 'es', 'punto', 'tema', 'con_quien', 'riesgo', 'respuesta', 'dialogo', 'dialogo_es', 'hablada', 'se_dice', 'revision', 'estado'],
   huecos: ['id', 'elemento', 'pt', 'respuesta', 'es', 'tambien', 'porque', 'estado'],
   usos: ['id', 'formas', 'titulo', 'porque', 'pt', 'es', 'estructura', 'revision', 'estado'],
+  construcciones: ['id', 'patron', 'si_es', 'porque', 'estructura', 'pieza', 'revision', 'estado'],
   textos: ['id', 'tipo', 'titulo', 'punto', 'nivel', 'tema', 'glosas', 'revision', 'estado'],
   dichos: ['id', 'texto', 'quien', 'pt', 'es', 'estado'],
 };
@@ -28,6 +29,7 @@ const OBLIGATORIAS = {
   expresiones: ['pt', 'es', 'punto', 'con_quien', 'revision'],
   huecos: ['elemento', 'pt', 'respuesta', 'es'],
   usos: ['formas', 'titulo', 'porque', 'pt', 'es'],
+  construcciones: ['patron', 'porque'],
   textos: ['tipo', 'titulo', 'punto', 'nivel', 'tema', 'revision'],
   dichos: ['texto', 'pt', 'es'],
 };
@@ -92,7 +94,7 @@ export function validar(tablas) {
     if (h.pt.split('___').length !== 2) errores.push(`${h.id}: tiene que haber un hueco, y solo uno`);
   }
   const paginas = new Set(activas('gramatica').map((g) => g.id));
-  for (const u of activas('usos')) if (u.estructura && !paginas.has(u.estructura)) errores.push(`${u.id}: la página ${u.estructura} no existe`);
+  for (const u of [...activas('usos'), ...activas('construcciones')]) if (u.estructura && !paginas.has(u.estructura)) errores.push(`${u.id}: la página ${u.estructura} no existe`);
   for (const h of activas('huecos')) if (paginas.has(h.elemento) && !h.porque) errores.push(`${h.id}: falta por qué va eso`);
   for (const x of activas('textos')) {
     const suyas = activas('dichos').filter((f) => f.texto === x.id);

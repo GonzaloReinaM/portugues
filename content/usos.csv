@@ -85,3 +85,106 @@ u083,olhar|ver,Olhar o ver,Olhar es mirar y ver es ver. Olha! es ¡mira!,"Olha, 
 u084,voltar,"Volver, y volver a hacer",Voltar para casa es volver a casa. Voltar a fazer es volver a hacerlo.,Eu volto para casa às seis.,Vuelvo a casa a las seis.,,sin revisar,activa
 u085,esperar,Esperar y tener esperanza,"Sin a delante de la persona: espero você, te espero.",Eu te espero aqui.,Te espero aquí.,,sin revisar,activa
 u086,lembrar|esquecer,Llevan de,"Acordarse de es lembrar de, y olvidarse de, esquecer de.",Você lembra de mim?,¿Te acuerdas de mí?,,sin revisar,activa
+ub001,ter que,ter que,Detrás va el verbo sin cambiar. Solo cambia ter.,A gente tem que comprar pão.,Tenemos que comprar pan.,,sin revisar,activa
+ub002,gostar de,gostar de,"Aprende gostar con su de, como una sola pieza. Se olvida siempre, porque en español no hay nada en medio.",Você gosta de dançar?,¿Te gusta bailar?,,sin revisar,activa
+ub003,precisar de,precisar de,"Con una cosa lleva de. Con un verbo, no: preciso ir.",Você precisa de alguma coisa?,¿Necesitas algo?,,sin revisar,activa
+ub004,estar com fome,estar com fome,"El hambre no se tiene: se está con ella. Igual com sede, com sono, com frio.",Ela está com fome?,¿Ella tiene hambre?,,sin revisar,activa
+ub005,estar com vontade de,estar com vontade de,"Es estar com, como con el hambre, y detrás de y lo que quieres.",Você está com vontade de comer pizza?,¿Tienes ganas de comer pizza?,,sin revisar,activa
+ub006,estar com pressa,estar com pressa,"Otra que se está con ella, y no se tiene.",Por que você está com pressa?,¿Por qué tienes prisa?,,sin revisar,activa
+ub007,a gente vai,a gente vai,"A gente es nosotros y el verbo va en singular. Se dice todo seguido, casi como una palabra.",A gente vai de carro?,¿Vamos en coche?,,sin revisar,activa
+ub008,todo mundo,todo mundo,"Sin artículo en medio, y el verbo en singular.",Todo mundo quer café.,Todo el mundo quiere café.,,sin revisar,activa
+ub009,todo dia,todo dia,"En singular y sin artículo es cada día. O dia todo es otra cosa, el día entero.",Ela trabalha todo dia.,Trabaja todos los días.,,sin revisar,activa
+ub010,o dia todo,o dia todo,"Con el todo detrás es el día entero. Delante y sin artículo, todo dia, es cada día.",Eu fiquei em casa o dia todo.,Me quedé en casa el día entero.,,sin revisar,activa
+ub011,um pouco de,um pouco de,Lleva de delante de una cosa. Con una cualidad va sin de: um pouco cansado.,Eu falo um pouco de português.,Hablo un poco de portugués.,,sin revisar,activa
+ub012,muito obrigado,muito obrigado,"Muito no cambia nunca aquí. Tú dices obrigado, y una mujer dice obrigada, hable con quien hable.",Muito obrigado pelo jantar.,Muchas gracias por la cena.,,sin revisar,activa
+ub013,tudo certo,tudo certo,"Sirve para decir que algo está arreglado, y también para saludar.",Deu tudo certo!,¡Salió todo bien!,,sin revisar,activa
+ub014,por aqui,por aqui,"Es cerca de donde estás, sin decir el punto exacto. También por ali y por lá.",É por aqui?,¿Es por aquí?,,sin revisar,activa
+ub015,de manhã,de manhã,"En español va por la, y aquí va de y nada más.",Você trabalha de manhã?,¿Trabajas por la mañana?,,sin revisar,activa
+ub016,à noite,à noite,Lleva el artículo pegado: a + a noite. De noite también se dice.,A festa é à noite.,La fiesta es por la noche.,,sin revisar,activa
+ub017,hoje em dia,hoje em dia,"Va siempre entero, con em suelta y sin artículo.",Hoje em dia ninguém liga.,Hoy en día nadie llama.,,sin revisar,activa
+ub018,a pé,a pé,"La a va sin tilde, porque pé es masculino.","É perto, vamos a pé.","Está cerca, vamos andando.",,sin revisar,activa
+ub019,muito prazer,muito prazer,"Se dice al conocer a alguien. Prazer, solo, también vale.","Muito prazer, minha senhora!","¡Encantado, señora!",,sin revisar,activa
+ub020,é claro,é claro,"Con que detrás sigue la frase. Solo, es una respuesta.",Posso entrar? É claro!,¿Puedo entrar? ¡Claro que sí!,,sin revisar,activa
+ub021,acabar de,acabar de,"Se dice en pasado, acabei, donde en español va en presente, acabo.",Ela acabou de sair.,Acaba de salir.,,sin revisar,activa
+ub022,ainda não,ainda não,El ainda va delante y el não pegado al verbo.,Eu ainda não comi.,Todavía no he comido.,,sin revisar,activa
+ub023,também não,também não,"Tampoco no existe como palabra. Son estas dos, siempre en este orden.",Ele também não quer ir.,Él tampoco quiere ir.,,sin revisar,activa
+ub024,por isso,por isso,"Delante la causa y detrás la consecuencia. Siempre con isso, nunca con esse.",É por isso que eu gosto daqui.,Por eso me gusta esto.,,sin revisar,activa
+ub025,por causa de,por causa de,"Vale para lo bueno y lo malo. El de se pega con el artículo: do, da.",Eu vim por causa de você.,He venido por ti.,,sin revisar,activa
+ub026,depois de,depois de,Lleva de con un verbo y con un nombre. El de se pega: depois do jantar.,A gente se vê depois do trabalho.,Nos vemos después del trabajo.,,sin revisar,activa
+ub027,antes de,antes de,Lleva de con un verbo y con un nombre. El de se pega: antes do almoço.,Eu chego antes do jantar.,Llego antes de la cena.,,sin revisar,activa
+ub028,perto de,perto de,El de se pega con el artículo de lo que viene detrás.,Tem um banco perto do hotel.,Hay un banco cerca del hotel.,,sin revisar,activa
+ub029,longe de,longe de,Dónde está un sitio va con ser o ficar. El de se pega con el artículo.,É longe do aeroporto?,¿Está lejos del aeropuerto?,,sin revisar,activa
+ub030,do lado de,do lado de,"Empieza con do, donde en español va al. Ao lado de también vale.",Senta do lado do seu irmão.,Siéntate al lado de tu hermano.,,sin revisar,activa
+ub031,em cima de,em cima de,"Son dos palabras, em cima. Lo contrario es embaixo de.",Coloca em cima da cama.,Ponlo encima de la cama.,,sin revisar,activa
+ub032,dentro de,dentro de,El de se pega con el artículo.,Tem alguém dentro do carro.,Hay alguien dentro del coche.,,sin revisar,activa
+ub033,na frente de,na frente de,Con na frente y no con delante. El de se pega.,Tem um táxi na frente da casa.,Hay un taxi delante de la casa.,,sin revisar,activa
+ub034,fazer sentido,fazer sentido,"El sentido no se tiene, se hace.",Agora faz sentido!,¡Ahora tiene sentido!,,sin revisar,activa
+ub035,dar certo,dar certo,Dar aquí es salir. Lo contrario es dar errado.,O plano deu certo.,El plan salió bien.,,sin revisar,activa
+ub036,dar errado,dar errado,"Es dar certo al revés, y va igual.",E se der errado?,¿Y si sale mal?,,sin revisar,activa
+ub037,dar tempo,dar tempo,"Nadie da el tiempo: dá tempo, sin decir quién.",Dá tempo de tomar um café?,¿Da tiempo a tomar un café?,,sin revisar,activa
+ub038,ficar com,ficar com,"Sin se: ficar, y no ficar-se. Entre dos personas también es liarse.",Eu fico com esse.,Me quedo con este.,,sin revisar,activa
+ub039,ficar em casa,ficar em casa,"Sin se, y casa sin artículo: em casa.",A gente ficou em casa ontem.,Ayer nos quedamos en casa.,,sin revisar,activa
+ub040,ir de carro,ir de carro,"En qué vas lleva de: de carro, de ônibus, de avião. A pie, a pé.",Você vai de carro?,¿Vas en coche?,,sin revisar,activa
+ub041,tomar café da manhã,tomar café da manhã,"No hay un verbo para desayunar. Es esta cadena entera, y se acorta en tomar café.",Eu tomo café da manhã às oito.,Desayuno a las ocho.,,sin revisar,activa
+ub042,mais ou menos,mais ou menos,"Con ou en medio. Si te preguntan qué tal, es regular.",Tudo bem? Mais ou menos.,¿Qué tal? Regular.,,sin revisar,activa
+ub043,de vez em quando,de vez em quando,"Va siempre entera, con em.",Ela me liga de vez em quando.,Me llama de vez en cuando.,,sin revisar,activa
+ub044,o tempo todo,o tempo todo,"El todo va detrás, como en o dia todo.",Ela pensa nisso o tempo todo.,Piensa en eso todo el tiempo.,,sin revisar,activa
+ub045,uma vez por semana,uma vez por semana,"Cambia el número y la cadena sigue: duas vezes por semana, três vezes por dia.",A gente se vê uma vez por semana.,Nos vemos una vez por semana.,,sin revisar,activa
+ub046,até agora,até agora,"Até es hasta, y va sin nada detrás.",Ela não ligou até agora.,Hasta ahora no ha llamado.,,sin revisar,activa
+ub047,já que,já que,Abre la frase con algo que los dos ya saben.,"Já que é grátis, eu quero.","Ya que es gratis, lo quiero.",,sin revisar,activa
+ub048,dar pra,dar pra,"Es si algo es posible, sin decir quién. Detrás va el verbo sin cambiar.",Não dá pra entender.,No se entiende.,,sin revisar,activa
+ub049,pode deixar,pode deixar,Dices que te encargas tú. No es pedir permiso para dejar algo.,Pode deixar que eu levo as malas.,"Tranquilo, que llevo yo las maletas.",,sin revisar,activa
+ub050,quer dizer,quer dizer,"Pregunta qué significa algo y también corrige lo que acabas de decir, como o sea.","É amanhã, quer dizer, hoje à noite.","Es mañana, o sea, esta noche.",,sin revisar,activa
+ub051,ou seja,ou seja,Dices lo mismo más claro. No cambia nunca.,"Fecha às seis, ou seja, em dez minutos.","Cierra a las seis, es decir, en diez minutos.",,sin revisar,activa
+ub052,só que,só que,Es un pero muy de hablar. No tiene que ver con solo.,"É bonito, só que é caro.","Es bonito, pero es caro.",,sin revisar,activa
+ub053,mesmo assim,mesmo assim,"Va delante o al final, siempre las dos juntas.",Mesmo assim eu gostei.,Aun así me gustó.,,sin revisar,activa
+ub054,na verdade,na verdade,"Lleva artículo, na, donde en español va en a secas.",Na verdade eu sou espanhol.,En realidad soy español.,,sin revisar,activa
+ub055,pelo menos,pelo menos,"Por + o, pegados: pelo. No cambia.",Fica pelo menos uma semana!,¡Quédate por lo menos una semana!,,sin revisar,activa
+ub056,de repente,de repente,"Además de de golpe, hablando es a lo mejor.",De repente ele vem amanhã.,A lo mejor viene mañana.,,sin revisar,activa
+ub057,de qualquer jeito,de qualquer jeito,Va con de y en singular. También es hacer algo de cualquier manera.,A gente paga de qualquer jeito.,Pagamos de todas formas.,,sin revisar,activa
+ub058,além disso,além disso,"Además no tiene una palabra sola: es além disso, siempre con el disso.","Além disso, eu não tenho tempo.","Además, no tengo tiempo.",,sin revisar,activa
+ub059,em vez de,em vez de,"Con un verbo detrás, sin cambiar: em vez de sair.","Em vez de carne, eu quero peixe.","En vez de carne, quiero pescado.",,sin revisar,activa
+ub060,assim que,assim que,"Si aún no ha pasado, el verbo va en una forma propia: chegar, puder, tiver.","Assim que puder, eu ligo.","En cuanto pueda, llamo.",,sin revisar,activa
+ub061,desde que,desde que,Es desde el momento en que. También puede ser con tal de que.,Eu estudo desde que acordei.,Estudio desde que me he despertado.,,sin revisar,activa
+ub062,mais do que,mais do que,El do sobra en español y aquí es lo normal. Mais que también vale.,Custa mais do que eu pensava.,Cuesta más de lo que pensaba.,,sin revisar,activa
+ub063,menos mal,menos mal,Se dice ainda bem más veces. Las dos se entienden.,"Não choveu, menos mal.","No ha llovido, menos mal.",,sin revisar,activa
+ub064,ainda bem,ainda bem,Junto no es todavía bien: es menos mal. Suele seguir que.,"Já passou, ainda bem.","Ya ha pasado, por suerte.",,sin revisar,activa
+ub065,tomara que,tomara que,"Detrás el verbo va en subjuntivo, como con ojalá.",Tomara que dê certo!,¡Ojalá salga bien!,,sin revisar,activa
+ub066,acho que sim,acho que sim,"Entera y sin más. Al revés, acho que não.","Acho que sim, mas vou ver.","Creo que sí, pero voy a mirar.",,sin revisar,activa
+ub067,acho que não,acho que não,"El não va al final, como en español.",Acho que não vai dar.,Creo que no va a poder ser.,,sin revisar,activa
+ub068,esquecer de,esquecer de,Manda la persona: eu esqueci. En español se te olvida a ti.,Não esquece de trazer água.,No te olvides de traer agua.,,sin revisar,activa
+ub069,lembrar de,lembrar de,Hablando va sin me: eu lembro.,Eu não lembro do nome dele.,No me acuerdo de su nombre.,,sin revisar,activa
+ub070,começar a,começar a,Con a y el verbo sin cambiar.,Eu comecei a estudar ontem.,Empecé a estudiar ayer.,,sin revisar,activa
+ub071,parar de,parar de,Dejar de hacer algo es parar. Deixar se guarda para permitir.,Ele parou de fumar.,Dejó de fumar.,,sin revisar,activa
+ub072,estar a fim de,estar a fim de,"Manda la persona, eu estou a fim, donde en español manda lo que apetece.",Não estou a fim de cozinhar.,No me apetece cocinar.,,sin revisar,activa
+ub073,dar vontade de,dar vontade de,"En singular, dá vontade, y no en plural como en español.",Me deu vontade de chorar.,Me dieron ganas de llorar.,,sin revisar,activa
+ub074,fazer falta,fazer falta,Quien falta es quien hace la acción: você faz falta. De una persona es que se la echa de menos.,Um carro faz falta.,Hace falta un coche.,,sin revisar,activa
+ub075,sentir falta de,sentir falta de,Lleva de con la persona. Estou com saudade es más tierno.,Sinto falta da comida espanhola.,Echo de menos la comida española.,,sin revisar,activa
+ub076,tomar uma decisão,tomar uma decisão,"Con tomar, igual que en español.",Ela tomou uma decisão difícil.,Tomó una decisión difícil.,,sin revisar,activa
+ub077,chegar em casa,chegar em casa,"Llegar lleva em, donde en español va a.",Cheguei em casa às dez.,Llegué a casa a las diez.,,sin revisar,activa
+ub078,na hora de,na hora de,"Con na, donde en español va a la.",Me chama na hora de sair.,Llámame a la hora de salir.,,sin revisar,activa
+ub079,em ponto,em ponto,"Detrás de la hora, sin nada más.",São duas em ponto.,Son las dos en punto.,,sin revisar,activa
+ub080,o mais rápido possível,o mais rápido possível,Va entera y no cambia.,Eu respondo o mais rápido possível.,Respondo lo antes posible.,,sin revisar,activa
+ub081,por enquanto,por enquanto,"Es por ahora, sabiendo que cambiará. Enquanto solo es mientras.",É só isso por enquanto.,Es solo eso por ahora.,,sin revisar,activa
+ub082,enquanto isso,enquanto isso,"Siempre con isso, y casi siempre al empezar.","Enquanto isso, ela dormia.","Mientras tanto, ella dormía.",,sin revisar,activa
+ub083,de propósito,de propósito,"Con de, donde en español va a.",Ele fez de propósito.,Lo hizo adrede.,,sin revisar,activa
+ub084,sem querer,sem querer,Lo contrario es de propósito.,"Foi sem querer, desculpa.","Ha sido sin querer, perdona.",,sin revisar,activa
+ub085,à toa,à toa,Con tilde. También es estar sin hacer nada.,Não foi à toa.,No fue por casualidad.,,sin revisar,activa
+ub086,em compensação,em compensação,Junta algo malo con lo bueno que lo arregla.,"Chove muito, em compensação é verde.","Llueve mucho, en cambio es verde.",,sin revisar,activa
+ub087,por acaso,por acaso,"Suaviza una pregunta, igual que en español.",A gente se encontrou por acaso.,Nos encontramos por casualidad.,,sin revisar,activa
+ub088,no fundo,no fundo,"Igual que en español, con em + o pegados.",No fundo eu já sabia.,En el fondo ya lo sabía.,,sin revisar,activa
+ub089,no fim das contas,no fim das contas,Va entera y no cambia.,"No fim das contas, ela tinha razão.","Al fin y al cabo, ella tenía razón.",,sin revisar,activa
+ub090,a não ser que,a não ser que,"Detrás va subjuntivo, igual que en español.","A gente sai cedo, a não ser que você durma.","Salimos temprano, a no ser que duermas.",,sin revisar,activa
+ub091,valer a pena,valer a pena,"Con valer, nunca con merecer.",Não vale a pena brigar.,No merece la pena discutir.,,sin revisar,activa
+ub092,ter razão,ter razão,"Esta sí es con ter, igual que en español.",Ela sempre tem razão.,Ella siempre tiene razón.,,sin revisar,activa
+ub093,ter a ver com,ter a ver com,"Es a ver, separado, donde en español va que ver.",O que eu tenho a ver com isso?,¿Qué tengo yo que ver con eso?,,sin revisar,activa
+ub094,prestar atenção,prestar atenção,"A qué se presta va con em: na estrada, no professor.",Ele não prestou atenção.,No prestó atención.,,sin revisar,activa
+ub095,dar uma olhada,dar uma olhada,"A qué se mira va con em: nisso, na foto.",Vou dar uma olhada.,Voy a echar un vistazo.,,sin revisar,activa
+ub096,bater papo,bater papo,"Bater es golpear, pero junto a papo es charlar. No se traduce por partes.",Vamos bater um papo?,¿Charlamos un rato?,,sin revisar,activa
+ub097,pegar no sono,pegar no sono,No se traduce por partes. Dormir demasiado es perder a hora.,Ela pegou no sono rápido.,Se quedó dormida enseguida.,,sin revisar,activa
+ub098,perder a hora,perder a hora,Es quedarse dormido y llegar tarde.,"Corre, você vai perder a hora!","¡Corre, que se te hace tarde!",,sin revisar,activa
+ub099,estar acostumado com,estar acostumado com,"Con com, donde en español va a. La a también vale.",Não estou acostumado com isso.,No estoy acostumbrado a esto.,,sin revisar,activa
+ub100,sonhar com,sonhar com,Igual que en español. Con você no cambia.,Ela sonha com uma casa na praia.,Sueña con una casa en la playa.,,sin revisar,activa
+ub101,se preocupar com,se preocupar com,"Con com, donde en español va por.",Ela se preocupa com a família.,Se preocupa por la familia.,,sin revisar,activa
+ub102,se dar bem com,se dar bem com,"Llevarse es se dar. Lo contrario, se dar mal com.",Ela se dá bem com todo mundo.,Se lleva bien con todo el mundo.,,sin revisar,activa
+ub103,combinar com,combinar com,Quedar con alguien es combinar. Con ropa o comida es que pegan bien.,Essa camisa combina com você.,Esa camisa te pega.,,sin revisar,activa

@@ -152,7 +152,7 @@ test('con el teclado abierto se ve el último mensaje, y el chat acaba leyendo l
   await expect(campo(page)).toBeVisible();
   const { width } = page.viewportSize() ?? { width: 400 };
   await page.setViewportSize({ width, height: 440 });
-  await expect(page.locator('.leyendo').last().locator('.linea')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.leyendo').last().getByRole('button', { name: 'Traducción' })).toBeInViewport({ ratio: 1 });
   for (const pieza of [page.locator('h1'), campo(page), boton(page, 'Comprobar')]) await expect(pieza).toBeInViewport({ ratio: 1 });
   await responder(page, pasos.at(-2)?.escribe?.pt ?? '');
   await boton(page, 'Siguiente').click();

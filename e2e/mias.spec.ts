@@ -2,7 +2,7 @@ import { expect } from '@playwright/test';
 import { crearTextos } from '../src/core/textos';
 import type { Contenido } from '../src/core/tipos';
 import generado from '../src/generado/contenido.json' with { type: 'json' };
-import { bajarCopia, boton, pocoContraste, responder, test } from './comun';
+import { abrirTexto, bajarCopia, boton, pocoContraste, responder, test } from './comun';
 
 const curso = generado as Contenido;
 const textos = crearTextos(curso);
@@ -49,9 +49,7 @@ test('en un párrafo con una palabra mal, solo esa sale señalada en lo mío', a
   const texto = textos.find((x) => x.tipo === 'texto' && (x.frases[0]?.pt.length ?? 0) > 80);
   const buena = texto?.frases[0]?.pt ?? '';
   const mala = buena.replace(/\p{L}{5,}/u, 'xxxxx');
-  await page.goto('./');
-  await boton(page, 'Textos').click();
-  await page.locator('.fila').filter({ hasText: texto?.titulo ?? '' }).getByRole('button', { name: 'Traducir' }).click();
+  await abrirTexto(page, texto?.titulo, 'traducir');
   await responder(page, mala);
   await expect(page.locator('.pregunta .falla')).toHaveText(['xxxxx']);
   await expect(page.locator('.pregunta p.gris').first()).toHaveText(mala);

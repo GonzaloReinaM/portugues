@@ -1,5 +1,5 @@
 import type { Fichas } from '../../ui/ficha';
-import { trozosTocables, type Tocar } from './trozos';
+import { trozosTocables, verPorque, type Tocar } from './trozos';
 import { boton, el } from '../../ui/el';
 import { altavoz } from '../../ui/altavoz';
 import { t } from '../../i18n/t';
@@ -17,8 +17,9 @@ export function lectura(frases: readonly Frase[], fichas: Fichas, tocar: Tocar):
       ver.ariaExpanded = String(!es.hidden);
     }, 'linea');
     ver.ariaExpanded = 'false';
+    const porque = verPorque(f.entera, fichas);
     return el('div', { className: 'parrafo' },
       el('p', { className: 'leyendo', lang: 'pt-BR' }, ...trozosTocables(f.entera, fichas, tocar)), es,
-      el('div', { className: 'entre' }, ver, altavoz(f.pt)));
+      el('div', { className: 'entre' }, ver, ...porque.boton, altavoz(f.pt)), porque.sitio);
   }));
 }
